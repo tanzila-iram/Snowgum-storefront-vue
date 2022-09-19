@@ -34,4 +34,9 @@ export default {
     margin: 0 0 0 var(--spacer-xs);
   }
 }
+.sf-top-bar__center{
+  p {
+    font-size: 16px;
+  }
+}
 </style>

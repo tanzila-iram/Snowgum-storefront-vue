@@ -1,50 +1,15 @@
+* {
+  box-sizing: border-box;
+}
 #__nuxt {
   @include SfProductCard;
 }
-.sf-header__actions{
-  align-items: end;
-  flex-direction: column;
+header{
+  .sf-header__actions{
+    align-items: end;
+    flex-direction: column;
+  }
 }
-.sf-header__search{
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 22px;
-  text-align: center;
-  letter-spacing: -0.408px;
-  color: #7D7D7D;
-  background-color: #fff;
-  border-color: #000;
-  border-radius: 5px;
-  height: 3rem;
-  outline: none;
-  flex-basis: auto;
-  &:focus{
-    outline: none;
-  }
-  input{
-    border: none;
-    padding: 0 3rem 0 1rem;
-    &:focus{
-      outline: none;
-    }
-  }
-  .sf-search-bar__button {
-    background-color: #7D7D7D;
-    top: 50%;
-    padding: 0 14px;
-    height: 94%;
-    -ms-transform: translate(0, -50%);
-    -webkit-transform: translate(0, -50%);
-    -moz-transform: translate(0, -50%);
-    -o-transform: translate(0, -50%);
-    transform: translate(0, -50%);
-    border-radius: 5px;
-    right: 2px;
-    svg{
-      --icon-color: #fff;
-    }
-  }
-}  
 .topbar {
   position: relative;
   background-color: #3F3F3F;
@@ -67,7 +32,7 @@
   margin: auto;
   #home{
     max-width: 100%;
-    padding: 0 40px;
+    padding: 0;
   }
 }
 .sf-product-card__price {
@@ -103,15 +68,18 @@
 }
 
 .glide__slide {
-  background-size: contain;
+  background-size: cover;
 }
 
-.sf-header__icons{
-  button{
-    svg{
-      fill: #fff;
-      path{
+header{
+  .sf-header__icons{
+    margin: 8px 0 15px;
+    button{
+      svg{
         fill: #fff;
+        path{
+          fill: #fff;
+        }
       }
     }
   }
@@ -140,12 +108,60 @@
   right: auto;
 }
 
+.sf-hero__control--right{
+  button{
+    .sf-arrow{
+      background-image: url(../assets/images/arrow-left.png);
+      background-size: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+      svg{
+        display: none;
+      }
+    }
+  }
+}
+.sf-hero__control--left{
+  button{
+    .sf-arrow{
+      background-image: url(../assets/images/arrow-left.png);
+      background-size: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+      svg{
+        display: none;
+      }
+    }
+  }
+}
+.sf-header__icons{
+  button {
+    margin-left: 18px;
+    &:first-child{
+      margin-left: 0;
+    }
+  }
+  img {
+    width: 26px;
+  }
+}
+.sf-search-bar{
+  input{
+    border: none;
+    padding: 0 3rem 0 1rem;
+    &:focus{
+      outline: none;
+    }
+  }
+}
+.sf-product-card{
+  .sf-image--wrapper {
+    min-height: 200px;
+  }
+}
 
 /* Media Queries Here */
 @media (min-width: 1024px){
-  .sf-search-bar {
-    --search-bar-width: 18rem;
-  }
   .sf-hero__bullets {
     display: none;
   }
@@ -189,12 +205,5 @@
   }
 }
 @media (max-width: 1000px) {
-  #layout{
-    max-width: 100% !important;
-    margin: auto;
-    #home{
-      max-width: 100% !important;
-      padding: 0 40px;
-    }
-  }
+ 
 }

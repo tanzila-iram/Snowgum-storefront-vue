@@ -1,8 +1,18 @@
 <template>
-  <VueSlickCarousel :arrows="true" :dots="true">
+  <VueSlickCarousel :arrows="true" :dots="false" :autoplay="true">
     <div v-for="image in images">
       <img v-bind:src="image" />
     </div>
+    <template #prevArrow="arrowOption">
+      <div class="custom-arrow">
+          <img src="../assets/images/arrow-left.png" />
+      </div>
+    </template>
+    <template #nextArrow="arrowOption">
+      <div class="custom-arrow">
+        <img src="../assets/images/arrow-right.png" />
+      </div>
+    </template>
   </VueSlickCarousel>
 </template>
 <script>
@@ -24,38 +34,23 @@ export default {
 
 </script>
 <style lang="scss" scoped>
-    .cus-categories{
-  background-color: #f8b59a;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  margin: 70px 0;
-  .cus-cat-inner {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    .cat-inner {
-      flex: 1;
-      text-align: center;
-      min-height: 250px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      img {
-        width: 100%;
-      }
-      button{
-        background-color: #d9d9d9;
-        color: #000000;
-        text-transform: capitalize;
-        &:hover, &:active{
-          background-color: #d9d9d9;
-          --button-background: #d9d9d9;
-          text-decoration: none;
-        }
-      }
-    }    
+  .slick-slide{
+    img {
+      width: 100%;
+    }
   }
-}
+  .slick-slider{
+    .slick-prev {
+      left: 10px;
+    }
+    .slick-next {
+      right: 10px;
+    }
+    .slick-prev, .slick-next{
+      z-index: 1;
+      &:before{
+        content: none;
+      }
+    }
+  }
 </style>
