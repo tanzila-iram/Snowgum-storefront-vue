@@ -93,14 +93,8 @@
             <img src="../assets/images/cart-icon.svg" />
             <SfBadge v-if="cartTotalItems > 0" class="sf-badge--number">{{cartTotalItems}}</SfBadge>
           </SfButton>
-
-        
         </div>
-   
       </template>
-     
-     
- 
     </SfHeader>
     <SearchResults
       :visible="isSearchOpen"
@@ -255,6 +249,8 @@ export default {
 .sf-header {
   --header-padding:  var(--spacer-sm);
   --header-background:  #F0652B;
+  --header-margin: 0 50px;
+  --header-width: 100%;
   &:not(.is-sticky) {
     --header-wrapper-position: relative;
   }
