@@ -85,11 +85,12 @@
             :aria-label="$t('components.app_header.aria_label_toggle_cart_sidebar_button')"
             @click="toggleCartSidebar"
           >
-            <SfIcon
+            <!-- <SfIcon
               class="sf-header__icon"
               icon="empty_cart"
               size="1.25rem"
-            />
+            /> -->
+            <img src="../assets/images/cart-icon.svg" />
             <SfBadge v-if="cartTotalItems > 0" class="sf-badge--number">{{cartTotalItems}}</SfBadge>
           </SfButton>
 
@@ -247,6 +248,9 @@ export default {
 };
 </script>
 
+<style>
+  @import '../assets/styles.scss';
+</style>
 <style lang="scss" scoped>
 .sf-header {
   --header-padding:  var(--spacer-sm);
@@ -276,8 +280,45 @@ export default {
   left: 40%;
 }
 
-</style>
-<style>
-  @import '../assets/styles.scss';
-  </style>
+.sf-search-bar{
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  letter-spacing: -0.408px;
+  color: #7D7D7D;
+  background-color: #fff;
+  border-color: #000;
+  border-radius: 5px;
+  height: 2.8rem;
+  margin: 15px 0 8px;
+  outline: none;
+  flex-basis: auto;
+  &:focus{
+    outline: none;
+  }
+  button {
+    background-color: #7D7D7D;
+    top: 50%;
+    padding: 0 14px;
+    height: 94%;
+    position: absolute;
+    -ms-transform: translate(0, -50%);
+    -webkit-transform: translate(0, -50%);
+    -moz-transform: translate(0, -50%);
+    -o-transform: translate(0, -50%);
+    transform: translate(0, -50%);
+    border-radius: 5px;
+    right: 2px;
+    svg{
+      --icon-color: #fff;
+    }
+  }
+}
 
+@media (min-width: 1024px){
+  .sf-search-bar {
+    --search-bar-width: 18rem;
+  }
+}
+</style>
