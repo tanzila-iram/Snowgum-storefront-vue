@@ -86,26 +86,30 @@
     <div class="cus-categories">
       <div class="cus-cat-inner">
         <div class="cat-inner">
-          <button
-            class="sf-button"
-            :aria-disabled="false"
-            :link="null"
-            type="button"
-            aria-label="button"
-          >
-            Shop Womens
-          </button>
+          <NuxtLink to="/c/categories/women">
+            <button
+              class="sf-button"
+              :aria-disabled="false"
+              :link="null"
+              type="button"
+              aria-label="button"
+            >
+              Shop Womens
+            </button>
+          </NuxtLink>
         </div>
         <div class="cat-inner">
-          <button
-            class="sf-button"
-            :aria-disabled="false"
-            :link="null"
-            type="button"
-            aria-label="button"
-          >
-            Shop Mens
-          </button>
+          <NuxtLink to="/c/categories/men">
+            <button
+              class="sf-button"
+              :aria-disabled="false"
+              :link="null"
+              type="button"
+              aria-label="button"
+            >
+              Shop Mens
+            </button>
+          </NuxtLink>
         </div>
       </div>
       <div class="cus-cat-sliders">

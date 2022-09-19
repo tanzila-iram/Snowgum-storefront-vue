@@ -170,6 +170,14 @@ header{
     padding: 0;
   }
 }
+@media screen and (max-width: 1365px){
+  .sf-header-navigation-item__item--desktop{
+    .sf-header-navigation-item__link {
+      padding: 20px 8px;
+      font-size: 14px;
+    }
+  }
+}
 @media (max-width: 1199px) {
   .sf-header__logo{
     img {

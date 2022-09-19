@@ -1,6 +1,6 @@
 <template>
     <div class="pro-card">
-      <NuxtLink to="link">
+      <NuxtLink v-bind:to="link">
         <div class="pro-img">
           <!-- <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" /> -->
           <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" />
@@ -39,8 +39,8 @@ export default {
   .pro-card {
     width: 100%;
     display: inline-block;
-    padding: 6px;
-    max-width: 240px;
+    padding: 15px;
+    max-width: 300px;
     font-family: var(--font-family--secondary);
     a{
       width: 100%;

@@ -169,4 +169,20 @@ export default {
       }
     }
   }
+  @media screen and (max-width: 1365px){
+    .sf-header__navigation {
+      margin-left: 0;
+      &.cus-right-menus {
+        margin-right: 0;
+        ul{
+          li{
+            a {
+              padding: 20px 8px;
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+  }
 </style>
