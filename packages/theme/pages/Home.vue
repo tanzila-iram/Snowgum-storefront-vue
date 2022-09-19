@@ -571,4 +571,38 @@ data() {
   display: inline-block;
   padding: 0 40px;
 }
+
+@media (max-width: 767px){
+  .cus-products-container {
+    padding: 0 20px;
+  }
+  .cus-categories{
+    .cus-cat-inner {
+      flex-direction: column;
+      .cat-inner{
+        min-height: 200px;
+        width: 100%;
+        &:first-child{
+          border-bottom: 2px solid #fff;
+        }
+      }
+    }
+  }
+  .cus-cat-sliders{
+    flex-direction: column;
+    .cat-slider-sec {
+      width: 100%;
+    }
+  }
+}
+@media (max-width: 480px){
+  .cus-categories{
+    margin: 40px 0;
+    .cus-cat-inner {
+      .cat-inner{
+        min-height: 150px;
+      }
+    }
+  }
+}
 </style>

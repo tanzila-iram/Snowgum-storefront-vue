@@ -322,4 +322,9 @@ export default {
     margin: 5px 0;
   }
 }
+@media (max-width: 480px) {
+  .sf-search-bar {
+    width: 100%;
+  }
+}
 </style>

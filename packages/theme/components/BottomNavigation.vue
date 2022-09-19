@@ -112,6 +112,7 @@ export default {
   --button-background: #f0652b;
 }
 .sf-bottom-navigation-item{
+  font-family: var(--font-family--secondary);
   &.is-active {
     color: #f0652b;
     --icon-color: #f0652b;

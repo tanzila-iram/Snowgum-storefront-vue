@@ -8,7 +8,7 @@
         <div class="pro-name">
           <h5>{{title}}</h5>
         </div>
-        <div class="pro-price" @click="checkData">
+        <div class="pro-price">
           <p class="sale-price"> {{salePrice && `SALE ${salePrice}`}}</p>
           <p class="normal-price">RRP {{price}}</p>
           <p class="club-price">{{clubPrice && `Club Price ${clubPrice}`}}</p>
