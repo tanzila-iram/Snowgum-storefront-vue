@@ -21,9 +21,7 @@
   import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css'
 export default {
     name:"Slider",
-    props:{
-      images:Array,
-    },
+    props:['images'],
     components:{VueSlickCarousel},
   methods:{
     consoles() {
