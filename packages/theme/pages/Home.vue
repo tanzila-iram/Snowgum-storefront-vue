@@ -42,7 +42,14 @@
             />
           </template>
           <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-            <SfProductCard
+            <ProductCard 
+            :data="product"
+            :title="productGetters.getName(product)" 
+            :image="productGetters.getCoverImage(product)" 
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+            />
+            <!-- <SfProductCard
               :title="productGetters.getName(product)"
               :image="productGetters.getCoverImage(product)"
               :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -53,7 +60,7 @@
               :wishlist-icon="isWishlistDisabled ? false : undefined"
               class="carousel__item__product"
               @click:wishlist="handleWishlistClick(product)"
-            />
+            /> -->
           </SfCarouselItem>
         </SfCarousel>
       </LazyHydrate>
@@ -75,7 +82,7 @@
         </template>
       </SfBannerGrid>
     </LazyHydrate>-->
-<ProductCard/>
+
     <div class="cus-categories">
       <div class="cus-cat-inner">
         <div class="cat-inner">
@@ -176,7 +183,14 @@
             />
           </template>
           <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-            <SfProductCard
+            <ProductCard 
+            :data="product"
+            :title="productGetters.getName(product)" 
+            :image="productGetters.getCoverImage(product)" 
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+            />
+            <!-- <SfProductCard
               :title="productGetters.getName(product)"
               :image="productGetters.getCoverImage(product)"
               :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -187,7 +201,7 @@
               :wishlist-icon="isWishlistDisabled ? false : undefined"
               class="carousel__item__product"
               @click:wishlist="handleWishlistClick(product)"
-            />
+            /> -->
           </SfCarouselItem>
         </SfCarousel>
       </LazyHydrate>
