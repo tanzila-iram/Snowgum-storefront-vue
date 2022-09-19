@@ -75,7 +75,7 @@
         </template>
       </SfBannerGrid>
     </LazyHydrate>-->
-
+<ProductCard/>
     <div class="cus-categories">
       <div class="cus-cat-inner">
         <div class="cat-inner">
@@ -218,6 +218,8 @@ import { useUiState } from '../composables';
 import cacheControl from './../helpers/cacheControl';
 import { image } from 'vee-validate/dist/rules';
 import Slider from '~/components/Slider.vue';
+import Product from '~/components/Common/ProductCard.vue';
+import ProductCard from '~/components/Common/ProductCard.vue';
 
 export default {
   name: 'Home',
@@ -240,7 +242,8 @@ export default {
     SfButton,
     NewsletterModal,
     LazyHydrate,
-    Slider
+    Slider,
+    ProductCard
 },
 data() {
   return{ images:['/catbanner/banner-cat-01.jpg','/catbanner/banner-cat-02.jpg']}
