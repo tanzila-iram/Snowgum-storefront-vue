@@ -16,8 +16,8 @@
 
     <LazyHydrate when-visible>
       <div class="similar-products">
-        <!--<SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>-->
-        <h2 class="sf-heading__title h2">New In</h2>
+        <SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>
+        <!-- <h2 class="sf-heading__title h2">New In</h2> -->
         <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
           {{ $t('pages.home.see_all') }}
         </nuxt-link>
@@ -45,8 +45,7 @@
             :title="productGetters.getName(product)"
             :image="productGetters.getCoverImage(product)"
             :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :max-rating="5"
-            :score-rating="productGetters.getAverageRating(product)"
+            :max-rating="0"            
             :show-add-to-cart-button="false"
             :is-in-wishlist="isInWishlist({ product })"
             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
@@ -140,8 +139,8 @@
 
     <LazyHydrate when-visible>
       <div class="similar-products">
-        <!--<SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>-->
-        <h2 class="sf-heading__title h2">Sale items</h2>
+        <SfHeading :title="$t('pages.home.sales_products_heading')" :level="2"/>
+        <!-- <h2 class="sf-heading__title h2">Sale items</h2> -->
         <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
           {{ $t('pages.home.see_all') }}
         </nuxt-link>
@@ -169,8 +168,7 @@
             :title="productGetters.getName(product)"
             :image="productGetters.getCoverImage(product)"
             :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :max-rating="5"
-            :score-rating="productGetters.getAverageRating(product)"
+            :max-rating="0"
             :show-add-to-cart-button="false"
             :is-in-wishlist="isInWishlist({ product })"
             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"

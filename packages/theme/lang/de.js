@@ -170,7 +170,8 @@ export default {
       cta_subscribe_title: 'Abonnieren',
       cta_subscribe_button_label: 'Newsletter abonnieren',
       cta_subscribe_description: 'Informieren Sie sich über bevorstehende Verkäufe und Veranstaltungen. Erhalten Sie Geschenke und Sonderangebote!',
-      similar_products_heading: 'Passen Sie damit zusammen',
+      similar_products_heading: 'Neu in',
+      sales_products_heading: 'Verkaufsartikel',
       aria_label_carousel_arrow_prev: 'vorh',
       aria_label_carousel_arrow_next: 'nächste'
     },
