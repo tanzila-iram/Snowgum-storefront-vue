@@ -170,8 +170,22 @@ header{
     padding: 0;
   }
 }
+@media (max-width: 1199px) {
+  .sf-header__logo{
+    img {
+      max-width: 280px;
+    }
+  }
+}
 @media (max-width: 1023px) {
   .sf-header__logo{
     position: static;
+    img {
+      max-width: 220px;
+    }
+  }
+  .sf-header__header{
+    flex-wrap: var(--header-flex-wrap, nowrap);
+    margin: 0 auto;
   }
 }

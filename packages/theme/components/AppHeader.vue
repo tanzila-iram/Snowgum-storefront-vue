@@ -14,9 +14,9 @@
         </a>
       </template>
      
-      <template #aside>
+      <!-- <template #aside>
         <LocaleSelector class="smartphone-only" />
-      </template>
+      </template> -->
       <template #search>
         <SfSearchBar
           ref="searchBarRef"
@@ -315,6 +315,11 @@ export default {
 @media (min-width: 1024px){
   .sf-search-bar {
     --search-bar-width: 18rem;
+  }
+}
+@media (max-width: 1023px){
+  .sf-search-bar {
+    margin: 5px 0;
   }
 }
 </style>
