@@ -99,14 +99,16 @@
           </button>
         </div>
       </div>
-      <div class="cus-cat-inner">
+      <Slider :images="images"/>
+       <Slider :images="images"/>
+      <!-- <div class="cus-cat-inner">
         <div class="cat-inner">
           <img src="/catbanner/banner-cat-01.jpg" />
         </div>
         <div class="cat-inner">
           <img src="/catbanner/banner-cat-02.jpg" />
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!--<LazyHydrate when-visible>
@@ -204,6 +206,7 @@ import LazyHydrate from 'vue-lazy-hydration';
 import { useUiState } from '../composables';
 import cacheControl from './../helpers/cacheControl';
 import { image } from 'vee-validate/dist/rules';
+import Slider from '~/components/Slider.vue';
 
 export default {
   name: 'Home',
@@ -225,8 +228,12 @@ export default {
     SfArrow,
     SfButton,
     NewsletterModal,
-    LazyHydrate
-  },
+    LazyHydrate,
+    Slider
+},
+data() {
+  return{ images:['/catbanner/banner-cat-01.jpg','/catbanner/banner-cat-02.jpg']}
+},
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
