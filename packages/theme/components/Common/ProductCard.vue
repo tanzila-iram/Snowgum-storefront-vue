@@ -22,7 +22,7 @@ export default {
 </script>
 <style lang="scss" scoped>
   .pro-card {
-    width: 100%;
+    width: 15.5rem;
     display: inline-block;
     font-family: var(--font-family--secondary);
     a{
@@ -35,6 +35,9 @@ export default {
       border: 1px solid #E3E3E3;
       padding: 6px;
       text-align: center;
+      img {
+        min-height: 150px;
+      }
     }
     .pro-name {
       width: 100%;
