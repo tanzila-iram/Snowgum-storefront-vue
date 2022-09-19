@@ -61,10 +61,11 @@
             :aria-label="$t('components.app_header.aria_label_open_account_button')"
             @click="handleAccountClick"
           >
-            <SfIcon
+            <!-- <SfIcon
               :icon="accountIcon"
               size="1.25rem"
-            />
+            /> -->
+            <img src="../assets/images/account-icon.svg" />
           </SfButton>
           <SfButton
             v-if="!isWishlistDisabled"

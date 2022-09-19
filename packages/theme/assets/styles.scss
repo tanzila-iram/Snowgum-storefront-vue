@@ -1,6 +1,10 @@
 #__nuxt {
   @include SfProductCard;
 }
+.sf-header__actions{
+  align-items: end;
+  flex-direction: column;
+}
 .sf-header__search{
   font-weight: 400;
   font-size: 14px;
@@ -8,8 +12,38 @@
   text-align: center;
   letter-spacing: -0.408px;
   color: #7D7D7D;
-  background-color:white;
+  background-color: #fff;
   border-color: #000;
+  border-radius: 5px;
+  height: 3rem;
+  outline: none;
+  flex-basis: auto;
+  &:focus{
+    outline: none;
+  }
+  input{
+    border: none;
+    padding: 0 3rem 0 1rem;
+    &:focus{
+      outline: none;
+    }
+  }
+  .sf-search-bar__button {
+    background-color: #7D7D7D;
+    top: 50%;
+    padding: 0 14px;
+    height: 94%;
+    -ms-transform: translate(0, -50%);
+    -webkit-transform: translate(0, -50%);
+    -moz-transform: translate(0, -50%);
+    -o-transform: translate(0, -50%);
+    transform: translate(0, -50%);
+    border-radius: 5px;
+    right: 2px;
+    svg{
+      --icon-color: #fff;
+    }
+  }
 }  
 .topbar {
   position: relative;
@@ -83,10 +117,6 @@
   }
 }
 
-.sf-search-bar__input[type=search] {
-  border: none;
-}
-
 .sf-arrow {
   --icon-color: #fff;
   &:hover{
@@ -104,7 +134,18 @@
   }
 }
 
+.sf-header__logo{
+  position: absolute;
+  left: auto;
+  right: auto;
+}
+
+
+/* Media Queries Here */
 @media (min-width: 1024px){
+  .sf-search-bar {
+    --search-bar-width: 18rem;
+  }
   .sf-hero__bullets {
     display: none;
   }
@@ -147,7 +188,7 @@
     }
   }
 }
-@media (max-width:1000px) {
+@media (max-width: 1000px) {
   #layout{
     max-width: 100% !important;
     margin: auto;
