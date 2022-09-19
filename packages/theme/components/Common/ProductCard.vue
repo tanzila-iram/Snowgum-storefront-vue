@@ -1,28 +1,42 @@
 <template>
     <div class="pro-card">
-      <a href="#">
+      <NuxtLink to="link">
         <div class="pro-img">
-          <img src="https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517" />
+          <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" />
         </div>
         <div class="pro-name">
-          <h5>SNOWGUM Hurley Short Sleeve Shirt Womens</h5>
+          <h5>{{title}}</h5>
         </div>
-        <div class="pro-price">
-          <p class="sale-price">SALE $79.95</p>
-          <p class="normal-price">RRP $99.95</p>
-          <p class="club-price">Club Price $69.95</p>
+        <div class="pro-price" @click="checkData">
+          <p class="sale-price"> {{salePrice && `SALE ${salePrice}`}}</p>
+          <p class="normal-price">RRP {{price}}</p>
+          <p class="club-price">{{clubPrice && `Club Price ${clubPrice}`}}</p>
         </div>
-      </a>
+      </NuxtLink>
     </div>
 </template>
 <script>
 export default {
-    name:"ProductCard"
+    name:"ProductCard",
+    props:[
+        "title",
+        "image",
+        "salePrice",
+        "clubPrice",
+        "price",
+        "link",
+        "data",
+        "onClick"],
+    methods:{
+        // checkData(){
+        //     console.log({title:this.title,image:this.image, price:this.salePrice,cprice:this.clubPrice, price:this.price, link:this.link,data:this.data })
+        // }
+    }
 }
 </script>
 <style lang="scss" scoped>
   .pro-card {
-    width: 100%;
+    width: 15.5rem;
     display: inline-block;
     font-family: var(--font-family--secondary);
     a{
