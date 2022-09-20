@@ -50,7 +50,7 @@ import updateCurrentUser from './api/updateCurrentUser';
 import updateItemQuantity from './api/updateItemQuantity';
 
 const defaultSettings = {
-  backendUrl: 'https://demo.spreecommerce.org',
+  backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency/',
   assetsUrl: null,
   spreeFeatures: {
     associateGuestCart: true,

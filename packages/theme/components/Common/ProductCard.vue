@@ -2,8 +2,8 @@
     <div class="pro-card">
       <NuxtLink v-bind:to="link">
         <div class="pro-img">
-          <!-- <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" /> -->
-          <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" />
+          <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" />
+          <!-- <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" /> -->
         </div>
         <div class="pro-name">
           <h5>{{title}}</h5>
