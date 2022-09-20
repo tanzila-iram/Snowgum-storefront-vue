@@ -4,6 +4,7 @@
 body{
   font-family: var(--font-family--secondary);
   --c-primary: #f0652b;
+  --c-primary-variant: #ee7543;
 }
 #__nuxt {
   @include SfProductCard;
@@ -164,7 +165,38 @@ header{
   }
 }
 
+.form{
+  .sf-checkbox__checkmark{
+    outline: none !important;
+  }
+  .sf-input__wrapper{
+    outline: none;
+    &:focus{
+      outline: none;
+    }
+  }
+  .sf-input{
+    input{
+      outline: none;
+      &:focus{
+        outline: none;
+      }
+    }
+  }
+  .sf-checkbox__label{
+    font-family: var(--font-family--secondary);
+  }
+}
+.sf-input__label {
+  font-size: 16px;
+}
+
 @media (min-width: 1024px){
+  body{
+    #error {
+      margin: 2.5rem auto !important;
+    }
+  }
   .sf-hero__bullets {
     display: none;
   }
