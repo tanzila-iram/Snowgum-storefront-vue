@@ -318,6 +318,12 @@ export default {
 @media (max-width: 1023px){
   .sf-search-bar {
     margin: 5px 0;
+    --search-bar-width: 18rem;
+  }
+}
+@media (max-width: 767px){
+  .sf-search-bar {
+    --search-bar-width: 16rem;
   }
 }
 @media (max-width: 480px) {

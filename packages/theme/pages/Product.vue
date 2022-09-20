@@ -69,34 +69,37 @@
             @click="addItem({ product, quantity: parseInt(qty) })"
           />
         </div>
-
-        <LazyHydrate when-idle>
-          <SfTabs :open-tab="1" class="product__tabs">
-            <SfTab :title="$t('pages.product.tab_title_description')" style="padding: 0; margin: 0">
-              <div v-html="productGetters.getDescription(product)" class="product__description" ></div>
-            </SfTab>
-            <SfTab
-              :title="$t('pages.product.tab_title_properties')"
-              class="product__tab"
-            >
-              <SfProperty
-                v-for="(property, i) in properties"
-                :key="i"
-                :name="property.name"
-                :value="property.value"
-                class="sf-property--full-width product__property"
-              >
-                <template v-if="property.name === 'Category'" #value>
-                  <SfButton class="product__property__button sf-button--text">
-                    {{ property.value }}
-                  </SfButton>
-                </template>
-              </SfProperty>
-            </SfTab>
-          </SfTabs>
-        </LazyHydrate>
       </div>
     </div>
+
+    <div class="cus-product-tabs">
+      <LazyHydrate when-idle>
+        <SfTabs :open-tab="1" class="product__tabs">
+          <SfTab :title="$t('pages.product.tab_title_description')" style="padding: 0; margin: 0">
+            <div v-html="productGetters.getDescription(product)" class="product__description" ></div>
+          </SfTab>
+          <SfTab
+            :title="$t('pages.product.tab_title_properties')"
+            class="product__tab"
+          >
+            <SfProperty
+              v-for="(property, i) in properties"
+              :key="i"
+              :name="property.name"
+              :value="property.value"
+              class="sf-property--full-width product__property"
+            >
+              <template v-if="property.name === 'Category'" #value>
+                <SfButton class="product__property__button sf-button--text">
+                  {{ property.value }}
+                </SfButton>
+              </template>
+            </SfProperty>
+          </SfTab>
+        </SfTabs>
+      </LazyHydrate>
+    </div>
+
 
     <LazyHydrate when-visible>
       <RelatedProducts
@@ -231,8 +234,9 @@ export default {
 #product {
   box-sizing: border-box;
   @include for-desktop {
-    max-width: 1272px;
+    max-width: 1270px;
     margin: 0 auto;
+    padding: 0 20px;
   }
 }
 .product {

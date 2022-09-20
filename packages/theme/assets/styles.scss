@@ -104,6 +104,7 @@ header{
   .sf-header-navigation-item__link{
     letter-spacing: -0.408px;
     color: #3F3F3F;
+    padding: 20px 12px;
   }
 }
 
@@ -189,6 +190,29 @@ header{
 }
 .sf-input__label {
   font-size: 16px;
+}
+.product__colors{
+  button {
+    border-radius: 50% !important;
+    border: 3px solid #000;
+    transform: none !important;
+    --color-size: 1.5rem;
+    &::after {
+      content: "";
+      border: 2px solid #fff;
+      position: absolute;
+      width: 94%;
+      height: 94%;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      -ms-transform: translate(-50%, -50%);
+      -webkit-transform: translate(-50%, -50%);
+      -moz-transform: translate(-50%, -50%);
+      -o-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
+  }
 }
 
 @media (min-width: 1024px){
