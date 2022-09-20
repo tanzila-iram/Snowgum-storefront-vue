@@ -30,28 +30,8 @@
           />
         </div>
         <div>
-          <SfSelect
-            v-e2e="'size-select'"
-            v-if="options.size"
-            :value="configuration.size"
-            @input="size => updateFilter({ size })"
-            :label="$t('pages.product.size_select_label')"
-            class="sf-select--underlined product__select-size"
-            :required="true"
-          >
-            <SfSelectOption
-              v-for="size in options.size"
-              :key="size.value"
-              :value="size.value"
-            >
-              {{size.value}}
-            </SfSelectOption>
-          </SfSelect>
-          <SfButton v-if="options.size" class="sf-button--text desktop-only product__guide">
-            {{ $t('pages.product.button_size_guide_label') }}
-          </SfButton>
           <div v-if="options.color && options.color.length > 1" class="product__colors desktop-only">
-            <p class="product__color-label">{{ $t('pages.product.color_label') }}:</p>
+            <p class="product__color-label">{{ $t('pages.product.color_label') }}</p>
             <SfColor
               v-for="(color, i) in options.color"
               :key="i"
@@ -61,6 +41,29 @@
               @click="updateFilter({ color: color.value })"
             />
           </div>
+          <div class="product__select desktop-only">
+            <p class="product__select-label">Size</p>
+            <SfSelect
+              v-e2e="'size-select'"
+              v-if="options.size"
+              :value="configuration.size"
+              @input="size => updateFilter({ size })"
+              :label="$t('pages.product.size_select_label')"
+              class="sf-select--underlined product__select-size"
+              :required="true"
+            >
+              <SfSelectOption
+                v-for="size in options.size"
+                :key="size.value"
+                :value="size.value"
+              >
+                {{size.value}}
+              </SfSelectOption>
+            </SfSelect>
+          </div>
+          <SfButton v-if="options.size" class="sf-button--text desktop-only product__guide">
+            {{ $t('pages.product.button_size_guide_label') }}
+          </SfButton>
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
             v-model="qty"
@@ -69,34 +72,37 @@
             @click="addItem({ product, quantity: parseInt(qty) })"
           />
         </div>
-
-        <LazyHydrate when-idle>
-          <SfTabs :open-tab="1" class="product__tabs">
-            <SfTab :title="$t('pages.product.tab_title_description')" style="padding: 0; margin: 0">
-              <div v-html="productGetters.getDescription(product)" class="product__description" ></div>
-            </SfTab>
-            <SfTab
-              :title="$t('pages.product.tab_title_properties')"
-              class="product__tab"
-            >
-              <SfProperty
-                v-for="(property, i) in properties"
-                :key="i"
-                :name="property.name"
-                :value="property.value"
-                class="sf-property--full-width product__property"
-              >
-                <template v-if="property.name === 'Category'" #value>
-                  <SfButton class="product__property__button sf-button--text">
-                    {{ property.value }}
-                  </SfButton>
-                </template>
-              </SfProperty>
-            </SfTab>
-          </SfTabs>
-        </LazyHydrate>
       </div>
     </div>
+
+    <div class="cus-product-tabs">
+      <LazyHydrate when-idle>
+        <SfTabs :open-tab="1" class="product__tabs">
+          <SfTab :title="$t('pages.product.tab_title_description')" style="padding: 0; margin: 0">
+            <div v-html="productGetters.getDescription(product)" class="product__description" ></div>
+          </SfTab>
+          <SfTab
+            :title="$t('pages.product.tab_title_properties')"
+            class="product__tab"
+          >
+            <SfProperty
+              v-for="(property, i) in properties"
+              :key="i"
+              :name="property.name"
+              :value="property.value"
+              class="sf-property--full-width product__property"
+            >
+              <template v-if="property.name === 'Category'" #value>
+                <SfButton class="product__property__button sf-button--text">
+                  {{ property.value }}
+                </SfButton>
+              </template>
+            </SfProperty>
+          </SfTab>
+        </SfTabs>
+      </LazyHydrate>
+    </div>
+
 
     <LazyHydrate when-visible>
       <RelatedProducts
@@ -106,9 +112,9 @@
       />
     </LazyHydrate>
 
-    <LazyHydrate when-visible>
+    <!-- <LazyHydrate when-visible>
       <InstagramFeed />
-    </LazyHydrate>
+    </LazyHydrate> -->
 
   </div>
 </template>
@@ -231,8 +237,9 @@ export default {
 #product {
   box-sizing: border-box;
   @include for-desktop {
-    max-width: 1272px;
+    max-width: 1270px;
     margin: 0 auto;
+    padding: 0 20px;
   }
 }
 .product {
@@ -301,12 +308,29 @@ export default {
     margin: 0;
   }
   &__select-size {
+    width: 50%;
+    padding: var(--spacer-xs) 0 0 0;
+    height: auto;
     margin: 0 var(--spacer-sm);
     @include for-desktop {
       margin: 0;
     }
   }
   &__colors {
+    flex-wrap: wrap;
+    @include font(
+      --product-color-font,
+      var(--font-weight--normal),
+      var(--font-size--lg),
+      1.6,
+      var(--font-family--secondary)
+    );
+    display: flex;
+    align-items: center;
+    margin-top: var(--spacer-sm);
+  }
+  &__select {
+    flex-wrap: wrap;
     @include font(
       --product-color-font,
       var(--font-weight--normal),
@@ -319,17 +343,26 @@ export default {
     margin-top: var(--spacer-sm);
   }
   &__color-label {
-    margin: 0 var(--spacer-sm) 0 0;
+    margin: 0 0 var(--spacer-xs) 0;
+    width: 100%;
+    display: flex;
+  }
+  &__select-label{
+    margin: 0;
+    width: 100%;
+    display: flex;
   }
   &__color {
-    margin: 0 var(--spacer-2xs);
+    margin: 0 var(--spacer-xs) 0 0;
   }
   &__add-to-cart {
-    margin: var(--spacer-2xl) 0 var(--spacer-sm);
+    margin: var(--spacer-lg) 0 var(--spacer-sm);
   }
   &__guide{
-    display: block;
-    margin: 0 0 var(--spacer-sm) auto;
+    display: inline-block;
+    margin: 0;
+    color: #7D7D7D;
+    text-transform: capitalize;
   }
   &__compare,
   &__save {
@@ -394,4 +427,11 @@ export default {
     transform: translate3d(0, 0, 0);
   }
 }
+
+@media (max-width: 1023px){
+  .product{
+    padding: 0 20px;
+  }
+}
+
 </style>

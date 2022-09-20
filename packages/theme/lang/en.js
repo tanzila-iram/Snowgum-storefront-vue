@@ -172,7 +172,7 @@ export default {
       cta_subscribe_button_label: 'Subscribe to newsletter',
       cta_subscribe_description: 'Be aware of upcoming sales and events. Receive gifts and special offers!',
       similar_products_heading: 'New In',
-      sales_products_heading: 'Sale items',
+      sales_products_heading: 'Sale Items',
       aria_label_carousel_arrow_prev: 'prev',
       aria_label_carousel_arrow_next: 'next'
     },

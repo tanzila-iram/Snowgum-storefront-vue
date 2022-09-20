@@ -382,4 +382,38 @@ export default {
     }
   }
 }
+.form{
+  .form__element {
+    margin-bottom: 10px;
+  }
+  button {
+    margin-top: 20px;
+    &:active{
+      text-decoration: none;
+    }
+  }
+  .action {
+    button {
+      margin-top: 0;
+    }
+  }
+}
+.modal{
+  .action {
+    margin: 15px 0 5px;
+  }
+  .bottom {
+    margin: 20px 0 5px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    .bottom__paragraph{
+      font-size: 20px;
+    }
+  }
+  .sf-modal__content{
+    p{
+      font-family: var(--font-family--secondary);
+    }
+  }
+}
 </style>
