@@ -122,17 +122,67 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.sf-header-navigation-item {
-  ::v-deep &__item--mobile {
-    display: block;
+  .sf-header-navigation-item {
+    ::v-deep &__item--mobile {
+      display: block;
+    }
   }
-}
-.sf-modal {
-  ::v-deep &__bar {
-    display: none;
+  .sf-modal {
+    ::v-deep &__bar {
+      display: none;
+    }
+    ::v-deep &__content {
+      padding: var(--modal-content-padding, var(--spacer-base) 0);
+    }
   }
-  ::v-deep &__content {
-    padding: var(--modal-content-padding, var(--spacer-base) 0);
+  .sf-header__navigation {
+    display: inline-block;
+    .sf-header-navigation-item{
+      display: inline-block;
+    }
+    &.cus-right-menus {
+      float: right;
+      margin-left: 0;
+      margin-right: 40px;
+      ul{
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        li{
+          a{
+            padding: var(--header-navigation-item-padding, calc(var(--spacer-lg) - 1px) var(--spacer-sm));
+            margin: var(--header-navigation-item-margin, 0);
+            display: inline-block;
+            color: var(--header-navigation-item-color, var(--c-dark-variant));
+            font: var(--font-weight--normal) var(--font-size--base)/1.2 var(--font-family--secondary);
+            letter-spacing: -0.408px;
+            color: #3F3F3F;
+            text-transform: uppercase;
+            cursor: pointer;
+            &:hover{
+              color: #f0652b;
+            }
+          }
+        }
+      }
+    }
   }
-}
+  @media screen and (max-width: 1365px){
+    .sf-header__navigation {
+      margin-left: 0;
+      &.cus-right-menus {
+        margin-right: 0;
+        ul{
+          li{
+            a {
+              padding: 20px 8px;
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+  }
 </style>

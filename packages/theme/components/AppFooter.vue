@@ -157,4 +157,23 @@ export default {
 .sf-footer-column__title{
   background: transparent;
 }
+
+@media (max-width: 1023px) {
+  .sf-footer {
+    padding: 10px 0;
+  }
+  .sf-footer-column__title {
+    padding: 12px 0;
+  }
+  .sf-footer-column__content{
+    .sf-list__item {
+      margin: 0 0 12px 0;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .sf-footer-column__title {
+    font-size: 14px;
+  }
+}
 </style>
