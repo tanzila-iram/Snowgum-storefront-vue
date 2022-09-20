@@ -108,4 +108,14 @@ export default {
   top: 0;
   right: 0;
 }
+.sf-circle-icon{
+  --button-background: #f0652b;
+}
+.sf-bottom-navigation-item{
+  font-family: var(--font-family--secondary);
+  &.is-active {
+    color: #f0652b;
+    --icon-color: #f0652b;
+  }
+}
 </style>

@@ -1,16 +1,19 @@
+* {
+  box-sizing: border-box;
+}
+body{
+  font-family: var(--font-family--secondary);
+  --c-primary: #f0652b;
+}
 #__nuxt {
   @include SfProductCard;
 }
-.sf-header__search{
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 22px;
-  text-align: center;
-  letter-spacing: -0.408px;
-  color: #7D7D7D;
-  background-color:white;
-  border-color: #000;
-}  
+header{
+  .sf-header__actions{
+    align-items: end;
+    flex-direction: column;
+  }
+}
 .topbar {
   position: relative;
   background-color: #3F3F3F;
@@ -33,7 +36,7 @@
   margin: auto;
   #home{
     max-width: 100%;
-    padding: 0 40px;
+    padding: 0;
   }
 }
 .sf-product-card__price {
@@ -69,22 +72,21 @@
 }
 
 .glide__slide {
-  background-size: contain;
+  background-size: cover;
 }
 
-.sf-header__icons{
-  button{
-    svg{
-      fill: #fff;
-      path{
+header{
+  .sf-header__icons{
+    margin: 8px 0 15px;
+    button{
+      svg{
         fill: #fff;
+        path{
+          fill: #fff;
+        }
       }
     }
   }
-}
-
-.sf-search-bar__input[type=search] {
-  border: none;
 }
 
 .sf-arrow {
@@ -104,6 +106,64 @@
   }
 }
 
+.sf-header__logo{
+  position: absolute;
+  left: auto;
+  right: auto;
+}
+
+.sf-hero__control--right{
+  button{
+    .sf-arrow{
+      background-image: url(../assets/images/arrow-left.png);
+      background-size: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+      svg{
+        display: none;
+      }
+    }
+  }
+}
+.sf-hero__control--left{
+  button{
+    .sf-arrow{
+      background-image: url(../assets/images/arrow-left.png);
+      background-size: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+      svg{
+        display: none;
+      }
+    }
+  }
+}
+.sf-header__icons{
+  button {
+    margin-left: 18px;
+    &:first-child{
+      margin-left: 0;
+    }
+  }
+  img {
+    width: 26px;
+  }
+}
+.sf-search-bar{
+  input{
+    border: none;
+    padding: 0 3rem 0 1rem;
+    &:focus{
+      outline: none;
+    }
+  }
+}
+.sf-product-card{
+  .sf-image--wrapper {
+    min-height: 200px;
+  }
+}
+
 @media (min-width: 1024px){
   .sf-hero__bullets {
     display: none;
@@ -112,48 +172,60 @@
     min-height: 31.5rem;
     padding: 0;
   }
-  .sf-header__navigation {
-    display: inline-block;
-    .sf-header-navigation-item{
-      display: inline-block;
+}
+@media (max-width: 1365px){
+  .sf-header-navigation-item__item--desktop{
+    .sf-header-navigation-item__link {
+      padding: 20px 8px;
+      font-size: 14px;
     }
-    &.cus-right-menus {
-      float: right;
-      margin-left: 0;
-      margin-right: 40px;
-      ul{
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: flex;
-        align-items: center;
-        li{
-          a{
-            padding: var(--header-navigation-item-padding, calc(var(--spacer-lg) - 1px) var(--spacer-sm));
-            margin: var(--header-navigation-item-margin, 0);
-            display: inline-block;
-            color: var(--header-navigation-item-color, var(--c-dark-variant));
-            font: var(--font-weight--normal) var(--font-size--base)/1.2 var(--font-family--secondary);
-            letter-spacing: -0.408px;
-            color: #3F3F3F;
-            text-transform: uppercase;
-            cursor: pointer;
-            &:hover{
-              color: #f0652b;
-            }
-          }
-        }
-      }
+  }
+  .sf-hero-item__wrapper{
+    min-height: 25.5rem;
+  }
+}
+@media (max-width: 1199px) {
+  .sf-header__logo{
+    img {
+      max-width: 280px;
     }
   }
 }
-@media (max-width:1000px) {
-  #layout{
-    max-width: 100% !important;
-    margin: auto;
-    #home{
-      max-width: 100% !important;
-      padding: 0 40px;
+@media (max-width: 1023px) {
+  .sf-header__logo{
+    position: static;
+    img {
+      max-width: 220px;
     }
+  }
+  .sf-header__header{
+    flex-wrap: var(--header-flex-wrap, nowrap);
+    margin: 0 auto;
+  }
+  .sf-hero-item__wrapper{
+    min-height: 23.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .sf-header__logo{
+    img {
+      max-width: 180px;
+    }
+  }
+  .sf-hero-item__wrapper {
+    min-height: 15.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .sf-header__header {
+    flex-direction: column;
+  }
+  header{
+    .sf-header__actions {
+      width: 100%;
+    }
+  }
+  .sf-hero-item__wrapper {
+    min-height: 10.5rem;
   }
 }

@@ -14,49 +14,57 @@
       </SfHero>
     </LazyHydrate>
 
-    <LazyHydrate when-visible>
-      <div class="similar-products">
-        <!--<SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>-->
-        <h2 class="sf-heading__title h2">New In</h2>
-        <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
-          {{ $t('pages.home.see_all') }}
-        </nuxt-link>
-      </div>
-    </LazyHydrate>
+    <div class="cus-products-container">
+      <LazyHydrate when-visible>
+        <div class="similar-products">
+          <SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>
+          <!-- <h2 class="sf-heading__title h2">New In</h2> -->
+          <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
+            {{ $t('pages.home.see_all') }}
+          </nuxt-link>
+        </div>
+      </LazyHydrate>
 
-    <LazyHydrate when-visible>
-      <SfCarousel class="carousel" :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }">
-        <template #prev="{go}">
-          <SfArrow
-            :aria-label="$t('pages.home.aria_label_carousel_arrow_prev')"
-            class="sf-arrow--left sf-arrow--long"
-            @click="go('prev')"
-          />
-        </template>
-        <template #next="{go}">
-          <SfArrow
-            :aria-label="$t('pages.home.aria_label_carousel_arrow_next')"
-            class="sf-arrow--right sf-arrow--long"
-            @click="go('next')"
-          />
-        </template>
-        <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-          <SfProductCard
-            :title="productGetters.getName(product)"
-            :image="productGetters.getCoverImage(product)"
-            :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :max-rating="5"
-            :score-rating="productGetters.getAverageRating(product)"
-            :show-add-to-cart-button="false"
-            :is-in-wishlist="isInWishlist({ product })"
-            :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
-            :wishlist-icon="isWishlistDisabled ? false : undefined"
-            class="carousel__item__product"
-            @click:wishlist="handleWishlistClick(product)"
-          />
-        </SfCarouselItem>
-      </SfCarousel>
-    </LazyHydrate>
+      <LazyHydrate when-visible>
+        <SfCarousel class="carousel" :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }">
+          <template #prev="{go}">
+            <SfArrow
+              :aria-label="$t('pages.home.aria_label_carousel_arrow_prev')"
+              class="sf-arrow--left sf-arrow--long"
+              @click="go('prev')"
+            />
+          </template>
+          <template #next="{go}">
+            <SfArrow
+              :aria-label="$t('pages.home.aria_label_carousel_arrow_next')"
+              class="sf-arrow--right sf-arrow--long"
+              @click="go('next')"
+            />
+          </template>
+          <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
+            <ProductCard 
+            :data="product"
+            :title="productGetters.getName(product)" 
+            :image="productGetters.getCoverImage(product)" 
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+            />
+            <!-- <SfProductCard
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :max-rating="0"            
+              :show-add-to-cart-button="false"
+              :is-in-wishlist="isInWishlist({ product })"
+              :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+              :wishlist-icon="isWishlistDisabled ? false : undefined"
+              class="carousel__item__product"
+              @click:wishlist="handleWishlistClick(product)"
+            /> -->
+          </SfCarouselItem>
+        </SfCarousel>
+      </LazyHydrate>
+    </div>
 
     <!--<LazyHydrate when-visible>
       <SfBannerGrid :banner-grid="1" class="banner-grid">
@@ -78,36 +86,49 @@
     <div class="cus-categories">
       <div class="cus-cat-inner">
         <div class="cat-inner">
-          <button
-            class="sf-button"
-            :aria-disabled="false"
-            :link="null"
-            type="button"
-            aria-label="button"
-          >
-            Shop Womens
-          </button>
+          <NuxtLink to="/c/categories/women">
+            <button
+              class="sf-button"
+              :aria-disabled="false"
+              :link="null"
+              type="button"
+              aria-label="button"
+            >
+              Shop Womens
+            </button>
+          </NuxtLink>
         </div>
         <div class="cat-inner">
-          <button
-            class="sf-button"
-            :aria-disabled="false"
-            :link="null"
-            type="button"
-            aria-label="button"
-          >
-            Shop Mens
-          </button>
+          <NuxtLink to="/c/categories/men">
+            <button
+              class="sf-button"
+              :aria-disabled="false"
+              :link="null"
+              type="button"
+              aria-label="button"
+            >
+              Shop Mens
+            </button>
+          </NuxtLink>
         </div>
       </div>
-      <div class="cus-cat-inner">
+      <div class="cus-cat-sliders">
+        <div class="cat-slider-sec">
+          <Slider :images="images"/>
+        </div>
+        <div class="cat-slider-sec">
+          <Slider :images="images"/>
+        </div>
+      </div>
+
+      <!-- <div class="cus-cat-inner">
         <div class="cat-inner">
           <img src="/catbanner/banner-cat-01.jpg" />
         </div>
         <div class="cat-inner">
           <img src="/catbanner/banner-cat-02.jpg" />
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!--<LazyHydrate when-visible>
@@ -138,49 +159,57 @@
       <InstagramFeed />
     </LazyHydrate>-->
 
-    <LazyHydrate when-visible>
-      <div class="similar-products">
-        <!--<SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>-->
-        <h2 class="sf-heading__title h2">Sale items</h2>
-        <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
-          {{ $t('pages.home.see_all') }}
-        </nuxt-link>
-      </div>
-    </LazyHydrate>
+    <div class="cus-products-container">
+      <LazyHydrate when-visible>
+        <div class="similar-products">
+          <SfHeading :title="$t('pages.home.sales_products_heading')" :level="2"/>
+          <!-- <h2 class="sf-heading__title h2">Sale items</h2> -->
+          <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
+            {{ $t('pages.home.see_all') }}
+          </nuxt-link>
+        </div>
+      </LazyHydrate>
 
-    <LazyHydrate when-visible>
-      <SfCarousel class="carousel" :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }">
-        <template #prev="{go}">
-          <SfArrow
-            :aria-label="$t('pages.home.aria_label_carousel_arrow_prev')"
-            class="sf-arrow--left sf-arrow--long"
-            @click="go('prev')"
-          />
-        </template>
-        <template #next="{go}">
-          <SfArrow
-            :aria-label="$t('pages.home.aria_label_carousel_arrow_next')"
-            class="sf-arrow--right sf-arrow--long"
-            @click="go('next')"
-          />
-        </template>
-        <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-          <SfProductCard
-            :title="productGetters.getName(product)"
-            :image="productGetters.getCoverImage(product)"
-            :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :max-rating="5"
-            :score-rating="productGetters.getAverageRating(product)"
-            :show-add-to-cart-button="false"
-            :is-in-wishlist="isInWishlist({ product })"
-            :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
-            :wishlist-icon="isWishlistDisabled ? false : undefined"
-            class="carousel__item__product"
-            @click:wishlist="handleWishlistClick(product)"
-          />
-        </SfCarouselItem>
-      </SfCarousel>
-    </LazyHydrate>
+      <LazyHydrate when-visible>
+        <SfCarousel class="carousel" :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }">
+          <template #prev="{go}">
+            <SfArrow
+              :aria-label="$t('pages.home.aria_label_carousel_arrow_prev')"
+              class="sf-arrow--left sf-arrow--long"
+              @click="go('prev')"
+            />
+          </template>
+          <template #next="{go}">
+            <SfArrow
+              :aria-label="$t('pages.home.aria_label_carousel_arrow_next')"
+              class="sf-arrow--right sf-arrow--long"
+              @click="go('next')"
+            />
+          </template>
+          <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
+            <ProductCard 
+            :data="product"
+            :title="productGetters.getName(product)" 
+            :image="productGetters.getCoverImage(product)" 
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+            />
+            <!-- <SfProductCard
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :max-rating="0"
+              :show-add-to-cart-button="false"
+              :is-in-wishlist="isInWishlist({ product })"
+              :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+              :wishlist-icon="isWishlistDisabled ? false : undefined"
+              class="carousel__item__product"
+              @click:wishlist="handleWishlistClick(product)"
+            /> -->
+          </SfCarouselItem>
+        </SfCarousel>
+      </LazyHydrate>
+    </div>
 
   </div>
 </template>
@@ -206,6 +235,9 @@ import LazyHydrate from 'vue-lazy-hydration';
 import { useUiState } from '../composables';
 import cacheControl from './../helpers/cacheControl';
 import { image } from 'vee-validate/dist/rules';
+import Slider from '~/components/Slider.vue';
+import Product from '~/components/Common/ProductCard.vue';
+import ProductCard from '~/components/Common/ProductCard.vue';
 
 export default {
   name: 'Home',
@@ -227,8 +259,13 @@ export default {
     SfArrow,
     SfButton,
     NewsletterModal,
-    LazyHydrate
-  },
+    LazyHydrate,
+    Slider,
+    ProductCard
+},
+data() {
+  return{ images:['/catbanner/banner-cat-01.jpg','/catbanner/banner-cat-02.jpg']}
+},
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
@@ -336,7 +373,7 @@ export default {
   box-sizing: border-box;
   padding: 0 var(--spacer-sm);
   @include for-desktop {
-    max-width: 1240px;
+    max-width: 100%;
     padding: 0;
     margin: 0 auto;
   }
@@ -442,12 +479,12 @@ export default {
 }
 
 .cus-categories{
-  background-color: #f8b59a;
   width: 100%;
   display: flex;
   flex-direction: column;
   margin: 70px 0;
   .cus-cat-inner {
+    background-color: #f8b59a;
     width: 100%;
     display: flex;
     align-items: center;
@@ -502,6 +539,71 @@ export default {
     bottom: 0;
     svg {
       --icon-color: #fff;
+    }
+  }
+}
+.cus-cat-sliders {
+  width: 100%;
+  display: flex;
+  .cat-slider-sec {
+    width: 50%;
+    float: left;
+  }
+  .slick-slider{
+    .slick-next {
+      right: 10px;
+      background-image: url(../assets/images/arrow-left.png);
+    }
+    .slick-prev {
+      left: 10px;
+      background-image: url(../assets/images/arrow-right.png);
+    }
+    .slick-prev, .slick-next{
+      z-index: 2;
+      background-size: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+  }
+}
+.cus-products-container{
+  width: 100%;
+  padding: 0;
+  max-width: 69rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 767px){
+  .cus-products-container{
+    padding: 0 20px;
+  }
+  .cus-categories{
+    .cus-cat-inner {
+      flex-direction: column;
+      .cat-inner{
+        min-height: 200px;
+        width: 100%;
+        &:first-child{
+          border-bottom: 2px solid #fff;
+        }
+      }
+    }
+  }
+  .cus-cat-sliders{
+    flex-direction: column;
+    .cat-slider-sec {
+      width: 100%;
+    }
+  }
+}
+@media (max-width: 480px){
+  .cus-categories{
+    margin: 40px 0;
+    .cus-cat-inner {
+      .cat-inner{
+        min-height: 150px;
+      }
     }
   }
 }
