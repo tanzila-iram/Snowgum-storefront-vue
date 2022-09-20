@@ -77,16 +77,24 @@
       </div>
       <SfLoader :class="{ loading }" :loading="loading">
         <div class="products" v-if="!loading">
-          <transition-group
+          <div
             v-if="isCategoryGridView"
             appear
             name="products__slide"
             tag="div"
             class="products__grid"
           >
-            <SfProductCard
-              v-e2e="'category-product-card'"
-              v-for="(product, i) in products"
+          <div
+          v-for="product in products">
+          <ProductCard 
+            :data="product"
+            :title="productGetters.getName(product)" 
+            :image="productGetters.getCoverImage(product)" 
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+            :link="localePath(`/products/${productGetters.getSlug(product)}`)"
+            />
+          </div>
+            <!-- <SfProductCard
               :key="productGetters.getSlug(product)"
               :style="{ '--index': i }"
               :title="productGetters.getName(product)"
@@ -102,15 +110,22 @@
               class="products__product-card"
               @click:wishlist="handleWishlistClick(product)"
               @click:add-to-cart="addItemToCart({ product, quantity: 1 })"
-            />
-          </transition-group>
-          <transition-group
+            /> -->
+          </div>
+          <!-- <transition-group
             v-else
             appear
             name="products__slide"
             tag="div"
             class="products__list"
           >
+          <ProductCard 
+            :data="product"
+            :title="productGetters.getName(product)" 
+            :image="productGetters.getCoverImage(product)" 
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+            />
             <SfProductCardHorizontal
               v-e2e="'category-product-card'"
               v-for="(product, i) in products"
@@ -153,7 +168,7 @@
                 </SfButton>
               </template>
             </SfProductCardHorizontal>
-          </transition-group>
+          </transition-group> -->
 
           <LazyHydrate on-interaction>
             <SfPagination
@@ -220,7 +235,7 @@ import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
 import cacheControl from './../helpers/cacheControl';
 import CategoryPageHeader from '~/components/CategoryPageHeader';
-
+import ProductCard from '~/components/Common/ProductCard.vue';
 // TODO(addToCart qty, horizontal): https://github.com/vuestorefront/storefront-ui/issues/1606
 export default {
   transition: 'fade',
@@ -319,7 +334,8 @@ export default {
     SfColor,
     SfHeading,
     SfProperty,
-    LazyHydrate
+    LazyHydrate,
+    ProductCard
   }
 };
 </script>

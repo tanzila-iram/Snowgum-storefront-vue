@@ -1,5 +1,5 @@
 <template>
-    <div class="pro-card">
+    <div class="pro-card" key="key">
       <NuxtLink v-bind:to="link">
         <div class="pro-img">
           <img v-bind:src="imageURL() || '~/assets/images/placeholder-1.jpg'" />
