@@ -146,8 +146,9 @@ export default {
   &__container {
     margin: var(--spacer-sm);
     @include for-desktop {
-      max-width: 69rem;
+      max-width: 1270px;
       margin: 0 auto;
+      padding: 0 20px;
     }
   }
 }

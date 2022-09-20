@@ -297,5 +297,9 @@ export default {
   font-family: var(--font-family--secondary);
   font-size: var(--font-size--sm);
 }
-
+.empty-cart__heading{
+  .sf-heading__title {
+    font-size: 22px;
+  }
+}
 </style>

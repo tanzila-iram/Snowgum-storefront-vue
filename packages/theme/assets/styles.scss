@@ -4,6 +4,7 @@
 body{
   font-family: var(--font-family--secondary);
   --c-primary: #f0652b;
+  --c-primary-variant: #ee7543;
 }
 #__nuxt {
   @include SfProductCard;
@@ -103,6 +104,7 @@ header{
   .sf-header-navigation-item__link{
     letter-spacing: -0.408px;
     color: #3F3F3F;
+    padding: 20px 12px;
   }
 }
 
@@ -164,7 +166,80 @@ header{
   }
 }
 
+.form{
+  .sf-checkbox__checkmark{
+    outline: none !important;
+  }
+  .sf-input__wrapper{
+    outline: none;
+    &:focus{
+      outline: none;
+    }
+  }
+  .sf-input{
+    input{
+      outline: none;
+      &:focus{
+        outline: none;
+      }
+    }
+  }
+  .sf-checkbox__label{
+    font-family: var(--font-family--secondary);
+  }
+}
+.sf-input__label {
+  font-size: 16px;
+}
+.product__colors{
+  button {
+    border-radius: 50% !important;
+    border: 3px solid #000;
+    transform: none !important;
+    --color-size: 1.5rem;
+    margin: 0 6px 0 0;
+    &::after {
+      content: "";
+      border: 2px solid #fff;
+      position: absolute;
+      width: 94%;
+      height: 94%;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      -ms-transform: translate(-50%, -50%);
+      -webkit-transform: translate(-50%, -50%);
+      -moz-transform: translate(-50%, -50%);
+      -o-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+.sf-select__dropdown{
+  outline: none;
+}
+.sf-tabs{
+  &__content{
+    &__tab {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      grid-gap: 1rem;
+      width: calc(100% - 1rem);
+      .product{
+        &__property{
+          margin: 0 !important;
+        }
+      }
+    }
+  }
+}
+
 @media (min-width: 1024px){
+  body{
+    #error {
+      margin: 2.5rem auto !important;
+    }
+  }
   .sf-hero__bullets {
     display: none;
   }
@@ -214,6 +289,15 @@ header{
   }
   .sf-hero-item__wrapper {
     min-height: 15.5rem;
+  }
+  .sf-tabs{
+    &__content{
+      &__tab {
+        grid-template-columns: 100% 100%;
+        display: flex;
+        flex-wrap: wrap;
+      }
+    }
   }
 }
 @media (max-width: 480px) {
