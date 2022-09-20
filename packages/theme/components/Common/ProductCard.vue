@@ -1,19 +1,19 @@
 <template>
     <div class="pro-card">
-      <NuxtLink v-bind:to="link">
+      <!-- <NuxtLink v-bind:to="link"> -->
         <div class="pro-img">
-          <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" />
+          <img v-bind:src="imageURL() || '~/assets/images/placeholder-1.jpg'" />
           <!-- <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" /> -->
         </div>
         <div class="pro-name">
           <h5>{{title}}</h5>
         </div>
-        <div class="pro-price">
+        <div class="pro-price" @click="imageURL(img)">
           <p class="sale-price"> {{salePrice && `SALE ${salePrice}`}}</p>
           <p class="normal-price">RRP {{price}}</p>
           <p class="club-price">{{clubPrice && `Club Price ${clubPrice}`}}</p>
         </div>
-      </NuxtLink>
+      <!-- </NuxtLink> -->
     </div>
 </template>
 <script>
@@ -29,9 +29,24 @@ export default {
         "data",
         "onClick"],
     methods:{
-        // checkData(){
-        //     console.log({title:this.title,image:this.image, price:this.salePrice,cprice:this.clubPrice, price:this.price, link:this.link,data:this.data })
-        // }
+        checkData(){
+          console.log({image:this.image})
+            // console.log({title:this.title,image:this.image, price:this.salePrice,cprice:this.clubPrice, price:this.price, link:this.link,data:this.data })
+        },
+
+        imageURL(){
+
+          // console.log(this.image.toString().split("/").splice(1,0))
+          let imageLink= this.image?.split("/") || []
+          let arr=[]
+          for(let i=0;i<imageLink.length;i++){
+            if(imageLink[i]!=='undefined'){
+              arr.push(imageLink[i])
+            }
+          }
+          let finalURL= "http://spree.snowgum-nuxtjs.s2.ths.agency/"+arr.join("/")
+          return finalURL
+        }
     }
 }
 </script>
