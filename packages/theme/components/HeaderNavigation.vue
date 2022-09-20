@@ -152,7 +152,7 @@ export default {
         align-items: center;
         li{
           a{
-            padding: var(--header-navigation-item-padding, calc(var(--spacer-lg) - 1px) var(--spacer-sm));
+            padding: 20px 12px;
             margin: var(--header-navigation-item-margin, 0);
             display: inline-block;
             color: var(--header-navigation-item-color, var(--c-dark-variant));
