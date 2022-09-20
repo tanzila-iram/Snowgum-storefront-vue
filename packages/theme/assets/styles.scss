@@ -1,6 +1,10 @@
 * {
   box-sizing: border-box;
 }
+body{
+  font-family: var(--font-family--secondary);
+  --c-primary: #f0652b;
+}
 #__nuxt {
   @include SfProductCard;
 }
@@ -160,7 +164,6 @@ header{
   }
 }
 
-/* Media Queries Here */
 @media (min-width: 1024px){
   .sf-hero__bullets {
     display: none;

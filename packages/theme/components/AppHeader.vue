@@ -242,9 +242,7 @@ export default {
 };
 </script>
 
-<style>
-  @import '../assets/styles.scss';
-</style>
+
 <style lang="scss" scoped>
 .sf-header {
   --header-padding:  var(--spacer-sm);

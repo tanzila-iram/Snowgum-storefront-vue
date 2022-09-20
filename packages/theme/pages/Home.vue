@@ -575,6 +575,9 @@ data() {
 }
 
 @media (max-width: 767px){
+  .cus-products-container{
+    padding: 0 20px;
+  }
   .cus-categories{
     .cus-cat-inner {
       flex-direction: column;
