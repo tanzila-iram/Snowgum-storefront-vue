@@ -1,6 +1,6 @@
 <template>
     <div class="pro-card">
-      <!-- <NuxtLink v-bind:to="link"> -->
+      <NuxtLink v-bind:to="link">
         <div class="pro-img">
           <img v-bind:src="imageURL() || '~/assets/images/placeholder-1.jpg'" />
           <!-- <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" /> -->
@@ -13,7 +13,7 @@
           <p class="normal-price">RRP {{price}}</p>
           <p class="club-price">{{clubPrice && `Club Price ${clubPrice}`}}</p>
         </div>
-      <!-- </NuxtLink> -->
+      </NuxtLink>
     </div>
 </template>
 <script>
