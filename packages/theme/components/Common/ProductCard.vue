@@ -68,7 +68,12 @@ export default {
       padding: 6px;
       text-align: center;
       img {
-        min-height: 150px;
+        width: 100%;
+        float: left;
+        height: 100%;
+        min-height: 250px;
+        max-height: 250px;
+        object-fit: cover;
       }
     }
     .pro-name {
