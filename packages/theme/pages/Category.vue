@@ -10,25 +10,28 @@
           <SfHeading
             :level="3"
             :title="$t('pages.category.categories')"
-            class="navbar__title" />
+            class="navbar__title"
+          />
         </LazyHydrate>
       </div>
-      <CategoryPageHeader :pagination="pagination"/>
+      <CategoryPageHeader :pagination="pagination" />
     </div>
 
     <div class="main section">
       <div class="sidebar desktop-only">
         <LazyHydrate when-idle>
           <SfLoader
-          :class="{ 'loading--categories': loading }"
-          :loading="loading">
+            :class="{ 'loading--categories': loading }"
+            :loading="loading"
+          >
             <SfAccordion
               v-e2e="'categories-accordion'"
               :open="activeCategory"
               :show-chevron="true"
             >
               <SfAccordionItem
-                v-for="(cat, i) in ((menu && menu.items) || (categoryTree && categoryTree.items))"
+                v-for="(cat, i) in (menu && menu.items) ||
+                  (categoryTree && categoryTree.items)"
                 :key="i"
                 :header="cat.name || cat.label"
               >
@@ -42,7 +45,9 @@
                         <template #label>
                           <nuxt-link
                             :to="localePath(getRoute(cat))"
-                            :class="cat.isCurrent ? 'sidebar--cat-selected' : ''"
+                            :class="
+                              cat.isCurrent ? 'sidebar--cat-selected' : ''
+                            "
                           >
                             All
                           </nuxt-link>
@@ -61,7 +66,9 @@
                         <template #label="{ label }">
                           <nuxt-link
                             :to="localePath(getRoute(subCat))"
-                            :class="subCat.isCurrent ? 'sidebar--cat-selected' : ''"
+                            :class="
+                              subCat.isCurrent ? 'sidebar--cat-selected' : ''
+                            "
                           >
                             {{ label }}
                           </nuxt-link>
@@ -84,16 +91,22 @@
             tag="div"
             class="products__grid"
           >
-          <div
-          v-for="product in products">
-          <ProductCard 
-            :data="product"
-            :title="productGetters.getName(product)" 
-            :image="productGetters.getCoverImage(product)" 
-            :price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :link="localePath(`/products/${productGetters.getSlug(product)}`)"
-            />
-          </div>
+            <div
+              v-for="product in products"
+              :key="productGetters.getSlug(product)"
+            >
+              <ProductCard
+                :data="product"
+                :title="productGetters.getName(product)"
+                :image="productGetters.getCoverImage(product)"
+                :price="
+                  $n(productGetters.getPrice(product).regular, 'currency')
+                "
+                :link="
+                  localePath(`/products/${productGetters.getSlug(product)}`)
+                "
+              />
+            </div>
             <!-- <SfProductCard
               :key="productGetters.getSlug(product)"
               :style="{ '--index': i }"
@@ -185,10 +198,16 @@
             v-show="pagination.totalPages > 1"
             class="products__show-on-page"
           >
-            <span class="products__show-on-page__label">{{ $t('pages.category.show_on_page') }}</span>
+            <span class="products__show-on-page__label">{{
+              $t('pages.category.show_on_page')
+            }}</span>
             <LazyHydrate on-interaction>
               <SfSelect
-                :value="pagination && pagination.itemsPerPage ? pagination.itemsPerPage.toString() : ''"
+                :value="
+                  pagination && pagination.itemsPerPage
+                    ? pagination.itemsPerPage.toString()
+                    : ''
+                "
                 class="products__items-per-page"
                 @input="th.changeItemsPerPage"
               >
@@ -229,7 +248,16 @@ import {
   SfProperty
 } from '@storefront-ui/vue';
 import { computed, onMounted, useContext } from '@nuxtjs/composition-api';
-import { useCart, useWishlist, productGetters, useFacet, facetGetters, useUser, wishlistGetters, useMenus } from '@vue-storefront/spree';
+import {
+  useCart,
+  useWishlist,
+  productGetters,
+  useFacet,
+  facetGetters,
+  useUser,
+  wishlistGetters,
+  useMenus
+} from '@vue-storefront/spree';
 import { useUiHelpers, useUiState } from '~/composables';
 import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
@@ -249,13 +277,24 @@ export default {
     const context = useContext();
     const { addItem: addItemToCart, isInCart } = useCart();
     const { result, search, loading, error } = useFacet();
-    const { wishlist, addItem: addItemToWishlist, isInWishlist, removeItem: removeItemFromWishlist } = useWishlist();
+    const {
+      wishlist,
+      addItem: addItemToWishlist,
+      isInWishlist,
+      removeItem: removeItemFromWishlist
+    } = useWishlist();
     const { isAuthenticated } = useUser();
     const { menu, loadMenu } = useMenus('header');
     const products = computed(() => facetGetters.getProducts(result.value));
-    const breadcrumbs = computed(() => facetGetters.getBreadcrumbs(result.value).map(e => ({...e, link: context.localePath(e.link)})));
+    const breadcrumbs = computed(() =>
+      facetGetters
+        .getBreadcrumbs(result.value)
+        .map((e) => ({ ...e, link: context.localePath(e.link) }))
+    );
     const pagination = computed(() => facetGetters.getPagination(result.value));
-    const categoryTree = computed(() => facetGetters.getCategoryTree(result.value));
+    const categoryTree = computed(() =>
+      facetGetters.getCategoryTree(result.value)
+    );
     const { locale } = context.app.i18n;
 
     const getRoute = (category) => {
@@ -273,11 +312,16 @@ export default {
         return '';
       }
 
-      const category = items.find(({ isCurrent, items }) => isCurrent || items.find(({ isCurrent }) => isCurrent));
+      const category = items.find(
+        ({ isCurrent, items }) =>
+          isCurrent || items.find(({ isCurrent }) => isCurrent)
+      );
       return category?.label || items[0]?.label;
     });
 
-    const isWishlistDisabled = computed(() => wishlistGetters.isWishlistDisabled(wishlist.value));
+    const isWishlistDisabled = computed(() =>
+      wishlistGetters.isWishlistDisabled(wishlist.value)
+    );
 
     const handleWishlistClick = async (product) => {
       if (!isAuthenticated.value) {
@@ -290,7 +334,11 @@ export default {
     };
 
     onMounted(async () => {
-      await loadMenu({menuType: 'header', menuName: 'Main menu', locale: locale});
+      await loadMenu({
+        menuType: 'header',
+        menuName: 'Main menu',
+        locale: locale
+      });
     });
 
     onSSR(async () => {
@@ -490,7 +538,7 @@ export default {
     }
   }
 }
-.wishlist__button{
+.wishlist__button {
   margin: 0 0 1rem auto;
   display: block;
 }

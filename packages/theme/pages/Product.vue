@@ -26,12 +26,20 @@
         <div class="product__price-and-rating">
           <SfPrice
             :regular="$n(productGetters.getPrice(product).regular, 'currency')"
-            :special="productGetters.getPrice(product).special && $n(productGetters.getPrice(product).special, 'currency')"
+            :special="
+              productGetters.getPrice(product).special &&
+                $n(productGetters.getPrice(product).special, 'currency')
+            "
           />
         </div>
         <div>
-          <div v-if="options.color && options.color.length > 1" class="product__colors desktop-only">
-            <p class="product__color-label">{{ $t('pages.product.color_label') }}</p>
+          <div
+            v-if="options.color && options.color.length > 1"
+            class="product__colors desktop-only"
+          >
+            <p class="product__color-label">
+              {{ $t('pages.product.color_label') }}
+            </p>
             <SfColor
               v-for="(color, i) in options.color"
               :key="i"
@@ -47,7 +55,7 @@
               v-e2e="'size-select'"
               v-if="options.size"
               :value="configuration.size"
-              @input="size => updateFilter({ size })"
+              @input="(size) => updateFilter({ size })"
               :label="$t('pages.product.size_select_label')"
               class="sf-select--underlined product__select-size"
               :required="true"
@@ -57,11 +65,14 @@
                 :key="size.value"
                 :value="size.value"
               >
-                {{size.value}}
+                {{ size.value }}
               </SfSelectOption>
             </SfSelect>
           </div>
-          <SfButton v-if="options.size" class="sf-button--text desktop-only product__guide">
+          <SfButton
+            v-if="options.size"
+            class="sf-button--text desktop-only product__guide"
+          >
             {{ $t('pages.product.button_size_guide_label') }}
           </SfButton>
           <SfAddToCart
@@ -74,35 +85,48 @@
         </div>
       </div>
     </div>
-
     <div class="cus-product-tabs">
       <LazyHydrate when-idle>
         <SfTabs :open-tab="1" class="product__tabs">
-          <SfTab :title="$t('pages.product.tab_title_description')" style="padding: 0; margin: 0">
-            <div v-html="productGetters.getDescription(product)" class="product__description" ></div>
+          <SfTab
+            :title="$t('pages.product.tab_title_description')"
+            style="padding: 0; margin: 0"
+          >
+            <div
+              v-html="
+                !!productGetters.getDescription(product)
+                  ? productGetters.getDescription(product)
+                  : '<p>No Description Found</p>'
+              "
+              class="product__description"
+            ></div>
           </SfTab>
           <SfTab
             :title="$t('pages.product.tab_title_properties')"
             class="product__tab"
           >
-            <SfProperty
-              v-for="(property, i) in properties"
-              :key="i"
-              :name="property.name"
-              :value="property.value"
-              class="sf-property--full-width product__property"
-            >
-              <template v-if="property.name === 'Category'" #value>
-                <SfButton class="product__property__button sf-button--text">
-                  {{ property.value }}
-                </SfButton>
-              </template>
-            </SfProperty>
+            <div v-if="properties.length > 0">
+              <SfProperty
+                v-for="(property, i) in properties"
+                :key="i"
+                :name="property.name"
+                :value="property.value"
+                class="sf-property--full-width product__property"
+              >
+                <template v-if="property.name === 'Category'" #value>
+                  <SfButton class="product__property__button sf-button--text">
+                    {{ property.value }}
+                  </SfButton>
+                </template>
+              </SfProperty>
+            </div>
+            <div v-else>
+              <p>No Properties Found</p>
+            </div>
           </SfTab>
         </SfTabs>
       </LazyHydrate>
     </div>
-
 
     <LazyHydrate when-visible>
       <RelatedProducts
@@ -115,7 +139,6 @@
     <!-- <LazyHydrate when-visible>
       <InstagramFeed />
     </LazyHydrate> -->
-
   </div>
 </template>
 <script>
@@ -140,7 +163,13 @@ import {
 
 import InstagramFeed from '~/components/InstagramFeed.vue';
 import RelatedProducts from '~/components/RelatedProducts.vue';
-import { ref, computed, useRoute, useRouter, useContext } from '@nuxtjs/composition-api';
+import {
+  ref,
+  computed,
+  useRoute,
+  useRouter,
+  useContext
+} from '@nuxtjs/composition-api';
 import { useProduct, useCart, productGetters } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
@@ -159,23 +188,53 @@ export default {
     const router = useRouter();
     const context = useContext();
     const { products, search } = useProduct('products');
-    const { products: relatedProducts, search: searchRelatedProducts, loading: relatedLoading } = useProduct('relatedProducts');
+    const {
+      products: relatedProducts,
+      search: searchRelatedProducts,
+      loading: relatedLoading
+    } = useProduct('relatedProducts');
     const { addItem, loading } = useCart();
     const { slug } = route.value.params;
 
-    const product = computed(() => productGetters.getFiltered(products.value, { master: true, attributes: route.value.query })[0]);
-    const optionTypes = computed(() => productGetters.getOptionTypeNames(product.value));
-    const options = computed(() => productGetters.getAttributes(products.value, optionTypes.value));
-    const configuration = computed(() => productGetters.getAttributes(product.value, optionTypes.value));
-    const categories = computed(() => productGetters.getCategoryIds(product.value));
-    const properties = computed(() => productGetters.getProperties(product.value));
-    const breadcrumbs = computed(() => productGetters.getBreadcrumbs(product.value).map(e => ({...e, link: context.localePath(e.link)})));
+    const product = computed(
+      () =>
+        productGetters.getFiltered(products.value, {
+          master: true,
+          attributes: route.value.query
+        })[0]
+    );
+    const optionTypes = computed(() =>
+      productGetters.getOptionTypeNames(product.value)
+    );
+    const options = computed(() =>
+      productGetters.getAttributes(products.value, optionTypes.value)
+    );
+    const configuration = computed(() =>
+      productGetters.getAttributes(product.value, optionTypes.value)
+    );
+    const categories = computed(() =>
+      productGetters.getCategoryIds(product.value)
+    );
+    const properties = computed(() =>
+      productGetters.getProperties(product.value)
+    );
+    const breadcrumbs = computed(() =>
+      productGetters
+        .getBreadcrumbs(product.value)
+        .map((e) => ({ ...e, link: context.localePath(e.link) }))
+    );
     const isInStock = computed(() => productGetters.getInStock(product.value));
-    const productGallery = computed(() => productGetters.getGallery(product.value));
+    const productGallery = computed(() =>
+      productGetters.getGallery(product.value)
+    );
+    console.log();
 
     onSSR(async () => {
       await search({ slug });
-      await searchRelatedProducts({ categoryId: [categories.value[0]], limit: 8 });
+      await searchRelatedProducts({
+        categoryId: [categories.value[0]],
+        limit: 8
+      });
     });
 
     const updateFilter = (filter) => {
@@ -193,7 +252,9 @@ export default {
       configuration,
       product,
       isInStock,
-      relatedProducts: computed(() => productGetters.getFiltered(relatedProducts.value, { master: true })),
+      relatedProducts: computed(() =>
+        productGetters.getFiltered(relatedProducts.value, { master: true })
+      ),
       relatedLoading,
       options,
       qty,
@@ -236,24 +297,29 @@ export default {
 <style lang="scss" scoped>
 #product {
   box-sizing: border-box;
+
   @include for-desktop {
     max-width: 1270px;
     margin: 0 auto;
     padding: 0 20px;
   }
 }
+
 .product {
   @include for-desktop {
     display: flex;
   }
+
   &__info {
     width: 100%;
     margin: var(--spacer-sm) auto;
+
     @include for-desktop {
       max-width: 32.625rem;
       margin: 0 0 0 7.5rem;
     }
   }
+
   &__header {
     --heading-title-color: var(--c-link);
     --heading-title-font-weight: var(--font-weight--bold);
@@ -261,29 +327,35 @@ export default {
     margin: 0 var(--spacer-sm);
     display: flex;
     justify-content: space-between;
+
     @include for-desktop {
       --heading-title-font-weight: var(--font-weight--semibold);
       margin: 0 auto;
     }
   }
+
   &__drag-icon {
     animation: moveicon 1s ease-in-out infinite;
   }
+
   &__price-and-rating {
     margin: 0 var(--spacer-sm) var(--spacer-base);
     align-items: center;
+
     @include for-desktop {
       display: flex;
       justify-content: space-between;
       margin: var(--spacer-sm) 0 var(--spacer-lg) 0;
     }
   }
+
   &__rating {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     margin: var(--spacer-xs) 0 var(--spacer-xs);
   }
+
   &__count {
     @include font(
       --count-font,
@@ -296,6 +368,7 @@ export default {
     text-decoration: none;
     margin: 0 0 0 var(--spacer-xs);
   }
+
   &__description {
     @include font(
       --product-description-font,
@@ -307,15 +380,18 @@ export default {
     padding: 0;
     margin: 0;
   }
+
   &__select-size {
     width: 50%;
     padding: var(--spacer-xs) 0 0 0;
     height: auto;
     margin: 0 var(--spacer-sm);
+
     @include for-desktop {
       margin: 0;
     }
   }
+
   &__colors {
     flex-wrap: wrap;
     @include font(
@@ -329,6 +405,7 @@ export default {
     align-items: center;
     margin-top: var(--spacer-sm);
   }
+
   &__select {
     flex-wrap: wrap;
     @include font(
@@ -342,52 +419,64 @@ export default {
     align-items: center;
     margin-top: var(--spacer-sm);
   }
+
   &__color-label {
     margin: 0 0 var(--spacer-xs) 0;
     width: 100%;
     display: flex;
   }
-  &__select-label{
+
+  &__select-label {
     margin: 0;
     width: 100%;
     display: flex;
   }
+
   &__color {
     margin: 0 var(--spacer-xs) 0 0;
   }
+
   &__add-to-cart {
     margin: var(--spacer-lg) 0 var(--spacer-sm);
   }
-  &__guide{
+
+  &__guide {
     display: inline-block;
     margin: 0;
-    color: #7D7D7D;
+    color: #7d7d7d;
     text-transform: capitalize;
   }
+
   &__compare,
   &__save {
     display: block;
     margin: var(--spacer-xl) 0 var(--spacer-base) auto;
   }
+
   &__compare {
     margin-top: 0;
   }
+
   &__tabs {
     --tabs-title-z-index: 0;
     margin: var(--spacer-lg) auto var(--spacer-2xl);
     --tabs-title-font-size: var(--font-size--lg);
   }
+
   &__property {
     margin: var(--spacer-sm) 0;
+
     &__button {
       --button-font-size: var(--font-size--base);
     }
   }
+
   &__review {
     padding-bottom: 24px;
     border-bottom: var(--c-light) solid 1px;
     margin-bottom: var(--spacer-base);
   }
+
   &__additional-info {
     color: var(--c-link);
     @include font(
@@ -397,41 +486,48 @@ export default {
       1.6,
       var(--font-family--primary)
     );
+
     &__title {
       font-weight: var(--font-weight--normal);
       font-size: var(--font-size--base);
       margin: 0 0 var(--spacer-sm);
+
       &:not(:first-child) {
         margin-top: 3.5rem;
       }
     }
+
     &__paragraph {
       margin: 0;
     }
   }
+
   &__gallery {
     flex: 1;
   }
 }
+
 .breadcrumbs {
   margin: var(--spacer-base) auto var(--spacer-lg);
 }
+
 @keyframes moveicon {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, 30%, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
 }
 
-@media (max-width: 1023px){
-  .product{
+@media (max-width: 1023px) {
+  .product {
     padding: 0 20px;
   }
 }
-
 </style>
