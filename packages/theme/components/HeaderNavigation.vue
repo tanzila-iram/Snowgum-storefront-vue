@@ -94,7 +94,7 @@ export default {
     );
 
     //dynamic categories
-    const categories = [];
+    let categories = [];
     for (let i = 0; i < categoryTree.value?.items?.length; i++) {
       categories.push(categoryTree.value?.items[i].label);
     }
