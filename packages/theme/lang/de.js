@@ -183,7 +183,7 @@ export default {
       tab_title_description: 'Beschreibung',
       tab_title_read_reviews: 'Bewertungen lesen',
       tab_title_properties: 'Eigenschaften',
-      related_products_title: 'Passen Sie es an'
+      related_products_title: 'Suchen Sie nach ähnlichen Artikeln'
     },
     reset_password: {
       reset_password: 'Passwort zurücksetzen',
