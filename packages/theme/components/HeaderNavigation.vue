@@ -94,11 +94,11 @@ export default {
     );
 
     //dynamic categories
-    let categories = [];
-    for (let i = 0; i < categoryTree.value?.items?.length; i++) {
-      categories.push(categoryTree.value?.items[i].label);
-    }
-    // const categories= ['women', 'men'];
+    // let categories = [];
+    // for (let i = 0; i < categoryTree.value?.items?.length; i++) {
+    //   categories.push(categoryTree.value?.items[i].label);
+    // }
+    const categories= ['women', 'men', 'kids', 'footwear', 'merino', 'skiwear', 'travel' , 'camp & hike', 'clearance'];
     const isCategoryTreeOrMenuAvailable = computed(
       () => categoryTree.value?.items?.length > 0 || !menu.value.isDisabled
     );
