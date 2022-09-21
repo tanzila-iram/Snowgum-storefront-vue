@@ -2,7 +2,7 @@
   <div class="pro-card" key="key">
     <NuxtLink v-bind:to="link">
       <div class="pro-img">
-        <img v-bind:src="imageURL() || '~/assets/images/placeholder-1.jpg'" />
+        <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" />
         <!-- <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" /> -->
       </div>
       <div class="pro-name">
@@ -34,19 +34,18 @@ export default {
     //   console.log({ image: this.image });
     //   // console.log({title:this.title,image:this.image, price:this.salePrice,cprice:this.clubPrice, price:this.price, link:this.link,data:this.data })
     // },
-
-    imageURL() {
-      let imageLink = this.image?.split('/') || [];
-      let arr = [];
-      for (let i = 0; i < imageLink.length; i++) {
-        if (imageLink[i] !== 'undefined') {
-          arr.push(imageLink[i]);
-        }
-      }
-      let finalURL =
-        'http://spree.snowgum-nuxtjs.s2.ths.agency/' + arr.join('/');
-      return finalURL;
-    }
+    // imageURL() {
+    //   let imageLink = this.image?.split('/') || [];
+    //   let arr = [];
+    //   for (let i = 0; i < imageLink.length; i++) {
+    //     if (imageLink[i] !== 'undefined') {
+    //       arr.push(imageLink[i]);
+    //     }
+    //   }
+    //   let finalURL =
+    //     'http://spree.snowgum-nuxtjs.s2.ths.agency/' + arr.join('/');
+    //   return finalURL;
+    //   }
   }
 };
 </script>
