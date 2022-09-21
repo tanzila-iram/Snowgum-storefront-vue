@@ -273,6 +273,9 @@ export default {
   bottom: 40%;
   left: 40%;
 }
+.sf-badge--number{
+  --badge-background: #3F3F3F;
+}
 
 .sf-search-bar{
   font-weight: 400;
