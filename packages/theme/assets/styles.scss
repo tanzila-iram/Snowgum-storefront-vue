@@ -221,13 +221,14 @@ header{
 .sf-tabs{
   &__content{
     &__tab {
-      display: grid;
-      grid-template-columns: 50% 50%;
-      grid-gap: 1rem;
-      width: calc(100% - 1rem);
+      display: inline-block;
+      width: 100%;
+      padding: var(--spacer-2xs) 0;
       .product{
         &__property{
-          margin: 0 !important;
+          width: 50%;
+          float: left;
+          padding: 0 12px;
         }
       }
     }
@@ -293,9 +294,13 @@ header{
   .sf-tabs{
     &__content{
       &__tab {
-        grid-template-columns: 100% 100%;
-        display: flex;
-        flex-wrap: wrap;
+        .product{
+          &__property{
+            width: 100%;
+            float: left;
+            padding: 0 12px;
+          }
+        }
       }
     }
   }

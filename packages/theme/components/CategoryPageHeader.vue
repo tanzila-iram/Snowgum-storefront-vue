@@ -44,7 +44,7 @@
       <span class="navbar__label smartphone-only">{{ pagination.totalItems }} {{ $t('components.category_page_header.items') }}</span>
     </div>
 
-    <div class="navbar__view">
+    <!-- <div class="navbar__view">
       <span class="navbar__view-label desktop-only">{{ $t('components.category_page_header.view') }}</span>
       <SfIcon
         v-e2e="'tiles-icon'"
@@ -68,7 +68,7 @@
         :aria-pressed="!isCategoryGridView"
         @click="changeToCategoryListView"
       />
-    </div>
+    </div> -->
     <LazyHydrate when-idle>
       <FiltersSidebar @close="toggleFilterSidebar"/>
     </LazyHydrate>
