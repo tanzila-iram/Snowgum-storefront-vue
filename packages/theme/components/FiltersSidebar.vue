@@ -263,16 +263,17 @@ export default {
 .filters {
   &__title {
     --heading-title-font-size: var(--font-size--xl);
-    margin: var(--spacer-xl) 0 var(--spacer-base) 0;
+    margin: var(--spacer-xs) 0 var(--spacer-base) 0;
     &:first-child {
-      margin: calc(var(--spacer-xl) + var(--spacer-base)) 0 var(--spacer-xs) 0;
+      margin: calc(var(--spacer-xs) + var(--spacer-base)) 0 var(--spacer-xs) 0;
     }
   }
   &__colors {
     display: flex;
+    flex-wrap: wrap;
   }
   &__color {
-    margin: var(--spacer-xs) var(--spacer-xs) var(--spacer-xs) 0;
+    margin: 0 var(--spacer-xs) 0 0;
   }
   &__chosen {
     color: var(--c-text-muted);
@@ -327,4 +328,5 @@ export default {
     margin: var(--spacer-xs) 0 0 0;
   }
 }
+
 </style>
