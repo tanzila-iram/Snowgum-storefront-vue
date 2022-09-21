@@ -50,7 +50,7 @@
             />
           </div>
           <div class="product__select desktop-only">
-            <p class="product__select-label">Size</p>
+            <!-- <p class="product__select-label">Size</p> -->
             <SfSelect
               v-e2e="'size-select'"
               v-if="options.size"
@@ -511,6 +511,31 @@ export default {
   margin: var(--spacer-base) auto var(--spacer-lg);
 }
 
+.sf-tabs{
+  &__content{
+    p{
+      @include font(
+        --count-font,
+        var(--font-weight--light),
+        var(--font-size--lg),
+        1.4,
+        var(--font-family--secondary)
+      );
+    }
+  }
+}
+.product__description{
+  p{
+    @include font(
+      --count-font,
+      var(--font-weight--light),
+      var(--font-size--lg),
+      1.4,
+      var(--font-family--secondary)
+    );
+  }
+}
+
 @keyframes moveicon {
   0% {
     transform: translate3d(0, 0, 0);
@@ -528,6 +553,13 @@ export default {
 @media (max-width: 1023px) {
   .product {
     padding: 0 20px;
+    &__header {
+      margin: 0;
+    }
+    &__price-and-rating{
+      margin-left: 0;
+      margin-right: 0;
+    }
   }
 }
 </style>

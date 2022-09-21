@@ -67,7 +67,7 @@
             /> -->
             <img src="../assets/images/account-icon.svg" />
           </SfButton>
-          <SfButton
+          <!-- <SfButton
             v-if="!isWishlistDisabled"
             class="sf-button--pure sf-header__action"
             :aria-label="$t('components.app_header.aria_label_toggle_wishlist_sidebar_button')"
@@ -79,7 +79,7 @@
               size="1.25rem"
             />
             <SfBadge v-if="wishlistTotalItems > 0" class="sf-badge--number">{{wishlistTotalItems}}</SfBadge>
-          </SfButton>
+          </SfButton> -->
           <SfButton
             class="sf-button--pure sf-header__action"
             :aria-label="$t('components.app_header.aria_label_toggle_cart_sidebar_button')"

@@ -1,5 +1,5 @@
 <template>
-  <SfSection :title-heading="title" class="section">
+  <SfSection :title-heading="title" class="section cus-related-pro">
     <SfLoader :class="{ loading }" :loading="loading">
       <SfCarousel
         :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }"
@@ -136,7 +136,8 @@ export default {
     margin: 0;
   }
   &__item {
-    margin: 1.9375rem 0 2.4375rem 0;
+    margin: 0.5rem 0;
   }
 }
+
 </style>

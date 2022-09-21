@@ -458,6 +458,13 @@ export default {
     @include for-desktop {
       justify-content: flex-start;
     }
+    > div{
+      width: 25%;
+    }
+    .pro-card {
+      padding: 8px;
+      max-width: none;
+    }
   }
   &__grid,
   &__list {
@@ -541,5 +548,33 @@ export default {
 .wishlist__button {
   margin: 0 0 1rem auto;
   display: block;
+}
+
+@media (max-width: 1023px){
+  .products {
+    &__grid {
+      > div{
+        width: 33.33%;
+      }
+    }
+  }
+}
+@media (max-width: 767px){
+  .products {
+    &__grid {
+      > div{
+        width: 50%;
+      }
+    }
+  }
+}
+@media (max-width: 420px){
+  .products {
+    &__grid {
+      > div{
+        width: 100%;
+      }
+    }
+  }
 }
 </style>

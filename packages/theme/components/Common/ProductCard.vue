@@ -54,7 +54,7 @@ export default {
 .pro-card {
   width: 100%;
   display: inline-block;
-  padding: 15px;
+  padding: 16px;
   max-width: 300px;
   font-family: var(--font-family--secondary);
   a {
@@ -105,6 +105,12 @@ export default {
       font-weight: 700;
       margin-top: 4px;
     }
+  }
+}
+
+@media (max-width: 767px){
+  .pro-card {
+    padding: 8px;
   }
 }
 </style>
