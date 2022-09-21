@@ -1,27 +1,55 @@
 <template>
-  <SfSection :title-heading="title" class="section">
+  <SfSection :title-heading="title" class="section cus-related-pro">
     <SfLoader :class="{ loading }" :loading="loading">
       <SfCarousel
         :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }"
         class="carousel"
       >
-        <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-          <SfProductCard
+        <SfCarouselItem
+          class="carousel__item"
+          v-for="(product, i) in products"
+          :key="i"
+        >
+          <ProductCard
+            :data="product"
             :title="productGetters.getName(product)"
             :image="productGetters.getCoverImage(product)"
-            :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :special-price="productGetters.getPrice(product).special && $n(productGetters.getPrice(product).special, 'currency')"
+            :price="$n(productGetters.getPrice(product).regular, 'currency')"
+            :link="
+              localePath(
+                `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                  product
+                )}`
+              )
+            "
+          />
+          <!-- <SfProductCard
+            :title="productGetters.getName(product)"
+            :image="productGetters.getCoverImage(product)"
+            :regular-price="
+              $n(productGetters.getPrice(product).regular, 'currency')
+            "
+            :special-price="
+              productGetters.getPrice(product).special &&
+                $n(productGetters.getPrice(product).special, 'currency')
+            "
             :max-rating="5"
             :score-rating="productGetters.getAverageRating(product)"
             :show-add-to-cart-button="true"
             :is-in-wishlist="isInWishlist({ product })"
             :is-added-to-cart="isInCart({ product })"
-            :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+            :link="
+              localePath(
+                `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                  product
+                )}`
+              )
+            "
             :wishlist-icon="isWishlistDisabled ? false : undefined"
             class="product-card"
             @click:wishlist="handleWishlistClick(product)"
             @click:add-to-cart="addItemToCart({ product, quantity: 1 })"
-          />
+          /> -->
         </SfCarouselItem>
       </SfCarousel>
     </SfLoader>
@@ -35,9 +63,16 @@ import {
   SfSection,
   SfLoader
 } from '@storefront-ui/vue';
-import { productGetters, useWishlist, useCart, useUser, wishlistGetters } from '@vue-storefront/spree';
+import {
+  productGetters,
+  useWishlist,
+  useCart,
+  useUser,
+  wishlistGetters
+} from '@vue-storefront/spree';
 import { computed } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
+import ProductCard from '~/components/Common/ProductCard.vue';
 
 export default {
   name: 'RelatedProducts',
@@ -45,7 +80,8 @@ export default {
     SfCarousel,
     SfProductCard,
     SfSection,
-    SfLoader
+    SfLoader,
+    ProductCard
   },
   props: {
     title: String,
@@ -54,11 +90,18 @@ export default {
   },
   setup() {
     const { addItem: addItemToCart, isInCart } = useCart();
-    const { wishlist, addItem: addItemToWishlist, isInWishlist, removeItem: removeItemFromWishlist } = useWishlist();
+    const {
+      wishlist,
+      addItem: addItemToWishlist,
+      isInWishlist,
+      removeItem: removeItemFromWishlist
+    } = useWishlist();
     const { isAuthenticated } = useUser();
     const { toggleLoginModal } = useUiState();
 
-    const isWishlistDisabled = computed(() => wishlistGetters.isWishlistDisabled(wishlist.value));
+    const isWishlistDisabled = computed(() =>
+      wishlistGetters.isWishlistDisabled(wishlist.value)
+    );
 
     const handleWishlistClick = async (product) => {
       if (!isAuthenticated.value) {
@@ -88,12 +131,12 @@ export default {
 }
 
 .carousel {
-    margin: 0 calc(0 - var(--spacer-sm)) 0 0;
+  margin: 0 calc(0 - var(--spacer-sm)) 0 0;
   @include for-desktop {
     margin: 0;
   }
   &__item {
-    margin: 1.9375rem 0 2.4375rem 0;
+    margin: 0.5rem 0;
   }
 }
 

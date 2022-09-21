@@ -96,6 +96,17 @@ header{
     --icon-color: #fff;
   }
 }
+
+.cus-related-pro{
+  .sf-arrow {
+    --icon-color: #000;
+    --button-background: transparent;
+    &:hover{
+      --icon-color: #000;
+    }
+  }
+}
+
 .hero .sf-hero__control--right, 
 .hero .sf-hero__control--left {
   display: block !important;
@@ -166,6 +177,15 @@ header{
   }
 }
 
+.sf-checkbox__checkmark{
+  outline: none !important;
+}
+.sf-button{
+  &:focus, &:active{
+    text-decoration: none;
+  }
+}
+
 .form{
   .sf-checkbox__checkmark{
     outline: none !important;
@@ -191,7 +211,15 @@ header{
 .sf-input__label {
   font-size: 16px;
 }
-.product__colors{
+.sf-checkbox__container, .sf-filter__label{
+  font-family: var(--font-family--secondary);
+}
+.sf-range{
+  .noUi-tooltip{
+    font-family: var(--font-family--secondary);
+  }
+}
+.filters__colors, .product__colors{
   button {
     border-radius: 50% !important;
     border: 3px solid #000;
@@ -231,11 +259,28 @@ header{
           padding: 0 12px;
         }
       }
+      p{
+        @include font(
+          --count-font,
+          var(--font-weight--light),
+          var(--font-size--lg),
+          1.4,
+          var(--font-family--secondary)
+        );
+      }
     }
+  }
+}
+.sf-section{
+  &__content{
+    margin: calc(var(--spacer-xs) * 2) 0 0 0;
   }
 }
 
 @media (min-width: 1024px){
+  .cus-related-pro{
+    margin-bottom: var(--spacer-lg);
+  }
   body{
     #error {
       margin: 2.5rem auto !important;
@@ -280,6 +325,16 @@ header{
   }
   .sf-hero-item__wrapper{
     min-height: 23.5rem;
+  }
+  .sf-tabs{
+    &__content{
+      padding: 0 var(--spacer-sm);
+      &__tab{
+        p{
+          font-size: 16px;
+        }
+      }
+    }
   }
 }
 @media (max-width: 767px) {

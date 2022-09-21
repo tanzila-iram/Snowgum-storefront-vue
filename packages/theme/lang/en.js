@@ -182,7 +182,7 @@ export default {
       color_label: 'Color',
       tab_title_description: 'Description',
       tab_title_properties: 'Properties',
-      related_products_title: 'Match it with'
+      related_products_title: 'Look for Similar Items'
     },
     reset_password: {
       reset_password: 'Reset password',
