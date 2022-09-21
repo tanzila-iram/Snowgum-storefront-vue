@@ -104,6 +104,19 @@ header{
     &:hover{
       --icon-color: #000;
     }
+    &:hover{
+      --button-box-shadow-opacity: 0;
+    }
+  }
+}
+
+.sf-sidebar{
+  &__bottom{
+    button{
+      &.sf-button{
+        --button-background: #f0652b;
+      }
+    }
   }
 }
 
@@ -177,7 +190,7 @@ header{
   }
 }
 
-.sf-checkbox__checkmark{
+.sf-checkbox__checkmark, input, select{
   outline: none !important;
 }
 .sf-button{
@@ -241,6 +254,9 @@ header{
       -o-transform: translate(-50%, -50%);
       transform: translate(-50%, -50%);
     }
+    &.is-active {
+      box-shadow: 0 0 6px #777;
+    }
   }
 }
 .sf-select__dropdown{
@@ -273,8 +289,36 @@ header{
 }
 .sf-section{
   &__content{
-    margin: calc(var(--spacer-xs) * 2) 0 0 0;
+    margin: calc(var(--spacer-xs) * 3) 0 0 0;
   }
+}
+.checkout{
+  &__main{
+    .form{
+      &__action{
+        button{
+          margin-top: var(--spacer-lg);
+        }
+      }
+    }
+  }
+  &__aside{
+    .promo-code{
+      input, button{
+        min-height: 40px;
+      }
+    }
+  }
+  &__steps{
+    &__action{
+      button{
+        margin-top: var(--spacer-lg);
+      }
+    }
+  }
+}
+#checkout{
+  padding-top: var(--spacer-lg);
 }
 
 @media (min-width: 1024px){
