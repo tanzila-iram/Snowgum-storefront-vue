@@ -2,7 +2,9 @@
   <div class="pro-card" key="key">
     <NuxtLink v-bind:to="link">
       <div class="pro-img">
-        <img v-bind:src="image || '~/assets/images/placeholder-1.jpg'" />
+        <img
+          v-bind:src="image || require('~/assets/images/placeholder-1.jpg')"
+        />
         <!-- <img v-bind:src="'https://snowgum.com.au/spree/products/2966/small/MALIA_Rose_P01.png?1653456517' || '~/assets/images/placeholder-1.jpg'" /> -->
       </div>
       <div class="pro-name">
@@ -107,7 +109,7 @@ export default {
   }
 }
 
-@media (max-width: 767px){
+@media (max-width: 767px) {
   .pro-card {
     padding: 8px;
   }
