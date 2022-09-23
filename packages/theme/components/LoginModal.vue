@@ -67,10 +67,13 @@
           </SfButton>
         </div>
         <div class="bottom">
-          <p class="bottom__paragraph">{{ $t('components.login_modal.no_account') }}</p>
-          <SfButton class="sf-button--text" @click="setCurrentScreen(SCREEN_REGISTER)">
+          <SfButton 
+            class="sf-button--full-width form__button form__join-club-btn"
+            @click="setCurrentScreen(SCREEN_REGISTER)"
+          >
             {{ $t('components.login_modal.register_today') }}
           </SfButton>
+          <p class="bottom__paragraph__head">{{ $t('components.login_modal.no_account') }}</p>
         </div>
       </div>
       <div v-else-if="currentScreen === SCREEN_FORGOTTEN">
@@ -372,6 +375,16 @@ export default {
     margin: 0 0 var(--spacer-base) 0;
     @include for-desktop {
       margin: 0;
+    }
+    &__head{
+      font-size: var(--font-size--sm);
+      font-weight: var(--font-weight--light);
+      color: var(--c-secondary);
+    }
+  }
+  .form{
+    &__join-club-btn{
+      background: var(--_c-dark-secondary);
     }
   }
 }

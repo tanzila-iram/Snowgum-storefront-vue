@@ -30,6 +30,7 @@ export default {
 .topbar {
   position: relative;
   z-index: 2;
+  background-color: #3F3F3F;
   &__button {
     margin: 0 0 0 var(--spacer-xs);
   }
