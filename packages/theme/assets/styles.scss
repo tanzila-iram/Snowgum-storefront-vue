@@ -384,7 +384,7 @@ header{
 @media (max-width: 767px) {
   .sf-header__logo{
     img {
-      max-width: 180px;
+      max-width: 160px;
     }
   }
   .sf-hero-item__wrapper {
@@ -405,6 +405,11 @@ header{
   }
 }
 @media (max-width: 480px) {
+  .sf-header__logo{
+    img {
+      max-width: 140px;
+    }
+  }
   .sf-header__header {
     flex-direction: column;
   }
