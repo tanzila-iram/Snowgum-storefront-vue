@@ -8,10 +8,10 @@
     >
       <!-- TODO: add mobile view buttons after SFUI team PR -->
       <template #logo>
-        <a :href="localePath('/')" class="sf-header__logo">
+        <NuxtLink to="/" class="sf-header__logo">
          <!-- <SfImage src="/icons/logo.svg" :alt="$t('components.app_header.alt_header_logo')" class="sf-header__logo-image"/> -->
           <img class="helloworld" src="../assets/images/logo.svg" /> 
-        </a>
+        </NuxtLink>
       </template>
      
       <!-- <template #aside>
@@ -272,6 +272,9 @@ export default {
   position: absolute;
   bottom: 40%;
   left: 40%;
+}
+.sf-badge--number{
+  --badge-background: #3F3F3F;
 }
 
 .sf-search-bar{

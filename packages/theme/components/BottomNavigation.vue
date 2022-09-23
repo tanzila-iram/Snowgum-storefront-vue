@@ -118,4 +118,7 @@ export default {
     --icon-color: #f0652b;
   }
 }
+.sf-badge--number{
+  --badge-background: #3F3F3F;
+}
 </style>

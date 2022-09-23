@@ -204,7 +204,7 @@ export default {
   }
 }
 .cart-summary {
-  margin-top: var(--spacer-xl);
+  margin-top: var(--spacer-lg);
 }
 .my-cart {
   flex: 1;
