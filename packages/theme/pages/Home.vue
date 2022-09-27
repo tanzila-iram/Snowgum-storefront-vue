@@ -17,16 +17,48 @@
     <div class="cus-products-container">
       <LazyHydrate when-visible>
         <div class="similar-products">
-          <SfHeading :title="$t('pages.home.similar_products_heading')" :level="2"/>
+          <SfHeading
+            :title="$t('pages.home.similar_products_heading')"
+            :level="2"
+          />
           <!-- <h2 class="sf-heading__title h2">New In</h2> -->
-          <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
+          <nuxt-link
+            :to="localePath('/c/categories/women')"
+            class="smartphone-only"
+          >
             {{ $t('pages.home.see_all') }}
           </nuxt-link>
         </div>
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <SfCarousel class="carousel" :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }">
+        <Slider v-if="products.length > 0">
+          <div v-for="(product, i) in products" :key="i">
+            <ProductCard
+              :data="product"
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :link="
+                localePath(
+                  `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                    product
+                  )}`
+                )
+              "
+            />
+          </div>
+        </Slider>
+        <div v-else class="no-productsfound">
+          <p>No products found</p>
+        </div>
+        <!-- <SfCarousel
+          class="carousel"
+          :settings="{
+            peek: 16,
+            breakpoints: { 1023: { peek: 0, perView: 2 } }
+          }"
+        >
           <template #prev="{go}">
             <SfArrow
               :aria-label="$t('pages.home.aria_label_carousel_arrow_prev')"
@@ -41,15 +73,25 @@
               @click="go('next')"
             />
           </template>
-          <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-            <ProductCard 
-            :data="product"
-            :title="productGetters.getName(product)" 
-            :image="productGetters.getCoverImage(product)" 
-            :price="$n(productGetters.getPrice(product).regular, 'currency')"
-             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+          <SfCarouselItem
+            class="carousel__item"
+            v-for="(product, i) in products"
+            :key="i"
+          >
+            <ProductCard
+              :data="product"
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :link="
+                localePath(
+                  `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                    product
+                  )}`
+                )
+              "
             />
-            <!-- <SfProductCard
+             <SfProductCard
               :title="productGetters.getName(product)"
               :image="productGetters.getCoverImage(product)"
               :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -60,9 +102,9 @@
               :wishlist-icon="isWishlistDisabled ? false : undefined"
               class="carousel__item__product"
               @click:wishlist="handleWishlistClick(product)"
-            /> -->
+            /> 
           </SfCarouselItem>
-        </SfCarousel>
+        </SfCarousel> -->
       </LazyHydrate>
     </div>
 
@@ -114,10 +156,17 @@
       </div>
       <div class="cus-cat-sliders">
         <div class="cat-slider-sec">
-          <Slider :images="images"/>
+          <Slider>
+            <div v-for="(image, i) in images" :key="i">
+              <img v-bind:src="image" /></div
+          ></Slider>
         </div>
         <div class="cat-slider-sec">
-          <Slider :images="images"/>
+          <Slider>
+            <div v-for="(image, i) in images" :key="i">
+              <img v-bind:src="image" />
+            </div>
+          </Slider>
         </div>
       </div>
 
@@ -162,16 +211,48 @@
     <div class="cus-products-container">
       <LazyHydrate when-visible>
         <div class="similar-products">
-          <SfHeading :title="$t('pages.home.sales_products_heading')" :level="2"/>
+          <SfHeading
+            :title="$t('pages.home.sales_products_heading')"
+            :level="2"
+          />
           <!-- <h2 class="sf-heading__title h2">Sale items</h2> -->
-          <nuxt-link :to="localePath('/c/categories/women')" class="smartphone-only">
+          <nuxt-link
+            :to="localePath('/c/categories/women')"
+            class="smartphone-only"
+          >
             {{ $t('pages.home.see_all') }}
           </nuxt-link>
         </div>
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <SfCarousel class="carousel" :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }">
+        <Slider v-if="products.length > 0">
+          <div v-for="(product, i) in products" :key="i">
+            <ProductCard
+              :data="product"
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :link="
+                localePath(
+                  `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                    product
+                  )}`
+                )
+              "
+            />
+          </div>
+        </Slider>
+        <div v-else class="no-productsfound">
+          <p>No Products Found</p>
+        </div>
+        <!-- <SfCarousel
+          class="carousel"
+          :settings="{
+            peek: 16,
+            breakpoints: { 1023: { peek: 0, perView: 2 } }
+          }"
+        >
           <template #prev="{go}">
             <SfArrow
               :aria-label="$t('pages.home.aria_label_carousel_arrow_prev')"
@@ -186,15 +267,25 @@
               @click="go('next')"
             />
           </template>
-          <SfCarouselItem class="carousel__item" v-for="(product, i) in products" :key="i">
-            <ProductCard 
-            :data="product"
-            :title="productGetters.getName(product)" 
-            :image="productGetters.getCoverImage(product)" 
-            :price="$n(productGetters.getPrice(product).regular, 'currency')"
-             :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
+          <SfCarouselItem
+            class="carousel__item"
+            v-for="(product, i) in products"
+            :key="i"
+          >
+            <ProductCard
+              :data="product"
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :link="
+                localePath(
+                  `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                    product
+                  )}`
+                )
+              "
             />
-            <!-- <SfProductCard
+             <SfProductCard
               :title="productGetters.getName(product)"
               :image="productGetters.getCoverImage(product)"
               :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -205,12 +296,11 @@
               :wishlist-icon="isWishlistDisabled ? false : undefined"
               class="carousel__item__product"
               @click:wishlist="handleWishlistClick(product)"
-            /> -->
+            />
           </SfCarouselItem>
-        </SfCarousel>
+        </SfCarousel> -->
       </LazyHydrate>
     </div>
-
   </div>
 </template>
 <script>
@@ -228,7 +318,14 @@ import {
   SfButton
 } from '@storefront-ui/vue';
 import { computed, onMounted, useContext } from '@nuxtjs/composition-api';
-import { useFacet, facetGetters, productGetters, useUser, useWishlist, wishlistGetters } from '@vue-storefront/spree';
+import {
+  useFacet,
+  facetGetters,
+  productGetters,
+  useUser,
+  useWishlist,
+  wishlistGetters
+} from '@vue-storefront/spree';
 import InstagramFeed from '~/components/InstagramFeed.vue';
 import NewsletterModal from '~/components/NewsletterModal.vue';
 import LazyHydrate from 'vue-lazy-hydration';
@@ -262,22 +359,31 @@ export default {
     LazyHydrate,
     Slider,
     ProductCard
-},
-data() {
-  return{ images:['/catbanner/banner-cat-01.jpg','/catbanner/banner-cat-02.jpg']}
-},
+  },
+  data() {
+    return {
+      images: ['/catbanner/banner-cat-01.jpg', '/catbanner/banner-cat-02.jpg']
+    };
+  },
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
     const { search, result } = useFacet('home');
     const { isAuthenticated } = useUser();
-    const { wishlist, addItem: addItemToWishlist, isInWishlist, removeItem: removeItemFromWishlist } = useWishlist();
+    const {
+      wishlist,
+      addItem: addItemToWishlist,
+      isInWishlist,
+      removeItem: removeItemFromWishlist
+    } = useWishlist();
 
     const products = computed(() => facetGetters.getProducts(result.value));
-    const isWishlistDisabled = computed(() => wishlistGetters.isWishlistDisabled(wishlist.value));
+    const isWishlistDisabled = computed(() =>
+      wishlistGetters.isWishlistDisabled(wishlist.value)
+    );
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/women' });
+      await search({ categorySlug: 'categories/men' });
     });
 
     const heroes = [
@@ -313,31 +419,31 @@ data() {
       }
     ];
 
-    const banners = [
-      {
-        slot: 'banner-A',
-        subtitle: '',
-        title: 'Shop Womens',
-        description:'',
-        buttonText: '',
-        image: {
-          mobile: $config.theme.home.bannerA.image.mobile,
-          desktop: $config.theme.home.bannerA.image.desktop
-        },
-        class: 'sf-banner--slim desktop-only',
-        link: $config.theme.home.bannerA.link
-      },
-      {
-        slot: 'banner-B',
-        subtitle: '',
-        title: 'Shop Mens',
-        description:'',
-        buttonText: '',
-        image: $config.theme.home.bannerB.image,
-        class: 'sf-banner--slim banner-central desktop-only',
-        link: $config.theme.home.bannerB.link
-      }
-    ];
+    // const banners = [
+    //   {
+    //     slot: 'banner-A',
+    //     subtitle: '',
+    //     title: 'Shop Womens',
+    //     description: '',
+    //     buttonText: '',
+    //     image: {
+    //       mobile: $config.theme.home.bannerA.image.mobile,
+    //       desktop: $config.theme.home.bannerA.image.desktop
+    //     },
+    //     class: 'sf-banner--slim desktop-only',
+    //     link: $config.theme.home.bannerA.link
+    //   },
+    //   {
+    //     slot: 'banner-B',
+    //     subtitle: '',
+    //     title: 'Shop Mens',
+    //     description: '',
+    //     buttonText: '',
+    //     image: $config.theme.home.bannerB.image,
+    //     class: 'sf-banner--slim banner-central desktop-only',
+    //     link: $config.theme.home.bannerB.link
+    //   }
+    // ];
 
     const onSubscribe = () => {
       toggleNewsletterModal();
@@ -356,7 +462,7 @@ data() {
     return {
       toggleNewsletterModal,
       onSubscribe,
-      banners,
+      // banners,
       heroes,
       products,
       productGetters,
@@ -382,7 +488,7 @@ data() {
 .hero {
   margin: var(--spacer-xl) auto var(--spacer-lg);
   --hero-item-background-position: center;
-  &.sf-hero{
+  &.sf-hero {
     margin-top: 0;
   }
   @include for-desktop {
@@ -403,7 +509,8 @@ data() {
     }
   }
   ::v-deep .sf-hero__control {
-    &--right, &--left {
+    &--right,
+    &--left {
       display: none;
     }
   }
@@ -458,7 +565,7 @@ data() {
 }
 
 .carousel {
-    margin: 0 calc(0 - var(--spacer-sm)) 0 0;
+  margin: 0 calc(0 - var(--spacer-sm)) 0 0;
   @include for-desktop {
     margin: 0;
   }
@@ -473,12 +580,12 @@ data() {
   }
   ::v-deep .sf-arrow--long .sf-arrow--right {
     --arrow-icon-transform: rotate(180deg);
-     -webkit-transform-origin: center;
-     transform-origin: center;
+    -webkit-transform-origin: center;
+    transform-origin: center;
   }
 }
 
-.cus-categories{
+.cus-categories {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -499,41 +606,42 @@ data() {
       img {
         width: 100%;
       }
-      button{
+      button {
         background-color: #d9d9d9;
         color: #000000;
         text-transform: capitalize;
-        &:hover, &:active{
+        &:hover,
+        &:active {
           background-color: #d9d9d9;
           --button-background: #d9d9d9;
           text-decoration: none;
         }
       }
-    }    
+    }
   }
 }
-.sf-carousel{
+.sf-carousel {
   .glide__slide {
     margin-top: 10px !important;
     margin-bottom: 10px !important;
   }
 }
-.sf-carousel__controls{
+.sf-carousel__controls {
   button {
     background-color: transparent;
     --icon-color: #000;
-    &:hover{
+    &:hover {
       -button-background: transparent;
       --icon-color: #000;
     }
-    &:before{
+    &:before {
       content: none;
     }
   }
 }
-.sf-search-bar{
-  button{
-    background-color: #7D7D7D;
+.sf-search-bar {
+  button {
+    background-color: #7d7d7d;
     padding: 0 7px;
     top: 0;
     bottom: 0;
@@ -548,8 +656,13 @@ data() {
   .cat-slider-sec {
     width: 50%;
     float: left;
+    .slick-list {
+      img {
+        width: 100%;
+      }
+    }
   }
-  .slick-slider{
+  .slick-slider {
     .slick-next {
       right: 10px;
       background-image: url(../assets/images/arrow-left.png);
@@ -558,7 +671,8 @@ data() {
       left: 10px;
       background-image: url(../assets/images/arrow-right.png);
     }
-    .slick-prev, .slick-next{
+    .slick-prev,
+    .slick-next {
       z-index: 2;
       background-size: 30px;
       background-repeat: no-repeat;
@@ -566,7 +680,7 @@ data() {
     }
   }
 }
-.cus-products-container{
+.cus-products-container {
   width: 100%;
   padding: 0 20px;
   max-width: 1270px;
@@ -574,31 +688,31 @@ data() {
   margin-right: auto;
 }
 
-@media (max-width: 767px){
-  .cus-categories{
+@media (max-width: 767px) {
+  .cus-categories {
     .cus-cat-inner {
       flex-direction: column;
-      .cat-inner{
+      .cat-inner {
         min-height: 200px;
         width: 100%;
-        &:first-child{
+        &:first-child {
           border-bottom: 2px solid #fff;
         }
       }
     }
   }
-  .cus-cat-sliders{
+  .cus-cat-sliders {
     flex-direction: column;
     .cat-slider-sec {
       width: 100%;
     }
   }
 }
-@media (max-width: 480px){
-  .cus-categories{
+@media (max-width: 480px) {
+  .cus-categories {
     margin: 40px 0;
     .cus-cat-inner {
-      .cat-inner{
+      .cat-inner {
         min-height: 150px;
       }
     }
