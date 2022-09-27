@@ -383,7 +383,7 @@ export default {
     );
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/women' });
+      await search({ categorySlug: 'categories/men' });
     });
 
     const heroes = [
@@ -419,31 +419,31 @@ export default {
       }
     ];
 
-    const banners = [
-      {
-        slot: 'banner-A',
-        subtitle: '',
-        title: 'Shop Womens',
-        description: '',
-        buttonText: '',
-        image: {
-          mobile: $config.theme.home.bannerA.image.mobile,
-          desktop: $config.theme.home.bannerA.image.desktop
-        },
-        class: 'sf-banner--slim desktop-only',
-        link: $config.theme.home.bannerA.link
-      },
-      {
-        slot: 'banner-B',
-        subtitle: '',
-        title: 'Shop Mens',
-        description: '',
-        buttonText: '',
-        image: $config.theme.home.bannerB.image,
-        class: 'sf-banner--slim banner-central desktop-only',
-        link: $config.theme.home.bannerB.link
-      }
-    ];
+    // const banners = [
+    //   {
+    //     slot: 'banner-A',
+    //     subtitle: '',
+    //     title: 'Shop Womens',
+    //     description: '',
+    //     buttonText: '',
+    //     image: {
+    //       mobile: $config.theme.home.bannerA.image.mobile,
+    //       desktop: $config.theme.home.bannerA.image.desktop
+    //     },
+    //     class: 'sf-banner--slim desktop-only',
+    //     link: $config.theme.home.bannerA.link
+    //   },
+    //   {
+    //     slot: 'banner-B',
+    //     subtitle: '',
+    //     title: 'Shop Mens',
+    //     description: '',
+    //     buttonText: '',
+    //     image: $config.theme.home.bannerB.image,
+    //     class: 'sf-banner--slim banner-central desktop-only',
+    //     link: $config.theme.home.bannerB.link
+    //   }
+    // ];
 
     const onSubscribe = () => {
       toggleNewsletterModal();
@@ -462,7 +462,7 @@ export default {
     return {
       toggleNewsletterModal,
       onSubscribe,
-      banners,
+      // banners,
       heroes,
       products,
       productGetters,
@@ -656,7 +656,7 @@ export default {
   .cat-slider-sec {
     width: 50%;
     float: left;
-    .slick-list{
+    .slick-list {
       img {
         width: 100%;
       }
