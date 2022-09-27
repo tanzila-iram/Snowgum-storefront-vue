@@ -54,7 +54,7 @@ export default {
 <style lang="scss" scoped>
 .pro-card {
   width: 100%;
-  display: inline-block;
+  margin: 0 auto;
   padding: 16px;
   max-width: 300px;
   font-family: var(--font-family--secondary);
