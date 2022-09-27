@@ -1,14 +1,14 @@
 <template>
   <div class="header-navigation">
     <div class="sf-header__navigation desktop-only">
-      {{ categoryTree }}
+      <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
         v-for="(category, index) in categoryTree.items"
         :key="index"
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.label"
-        :link="localePath(`/c/categories/${category.slug}`)"
+        :link="localePath(`/c/${category.slug}`)"
       />
       <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
@@ -16,7 +16,7 @@
         class="nav-item"
         v-e2e="`app-header-url_${category}`"
         :label="category"
-        :link="localePath(`/c/categories/${category}`)"
+        :link="localePath(`/c/${category}`)"
       /> -->
     </div>
     <div class="sf-header__navigation desktop-only cus-right-menus">
@@ -71,7 +71,7 @@
           <SfMenuItem
             :label="category"
             class="sf-header-navigation-item__menu-item"
-            :link="localePath(`/c/categories/${category}`)"
+            :link="localePath(`/c/${category}`)"
             @click.native="toggleMobileMenu"
           />
         </template>
@@ -95,7 +95,7 @@
 <script>
 import { SfMenuItem, SfModal, SfAccordion, SfList } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
-import { computed } from '@nuxtjs/composition-api';
+import { computed, onMounted } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 
@@ -108,9 +108,13 @@ export default {
     SfList
   },
   setup(props, context) {
-    const { result } = useFacet();
+    const { search, result } = useFacet();
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
+
+    onMounted(async () => {
+      await search({ categorySlug: 'categories' });
+    });
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
     );
