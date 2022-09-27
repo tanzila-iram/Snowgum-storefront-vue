@@ -21,13 +21,14 @@
     <div class="sf-header__navigation desktop-only cus-right-menus">
       <ul>
         <li>
-          <a>WEDNESDAY - ONE DAY DEAL</a>
+          <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
         </li>
         <li>
-          <a>GIFT CARDS</a>
+          <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
         </li>
       </ul>
     </div>
+    
     <SfModal v-if="isCategoryTreeOrMenuAvailable" :visible="isMobileMenuOpen">
       <SfAccordion open="" :multiple="false" transition="" showChevron>
         <SfAccordionItem
@@ -74,6 +75,16 @@
           />
         </template>
       </SfHeaderNavigationItem>
+      <div class="cus-right-menus cus-res-menus">
+        <ul>
+          <li>
+            <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
+          </li>
+          <li>
+            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+          </li>
+        </ul>
+      </div>
     </SfModal>
   </div>
 </template>
@@ -162,7 +173,7 @@ export default {
     display: none;
   }
   ::v-deep &__content {
-    padding: var(--modal-content-padding, var(--spacer-base) 0);
+    padding: var(--modal-content-padding, var(--spacer-base) 0 var(--spacer-2xl) 0);
   }
 }
 .sf-header__navigation {
@@ -170,47 +181,73 @@ export default {
   .sf-header-navigation-item {
     display: inline-block;
   }
-  &.cus-right-menus {
-    float: right;
-    margin-left: 0;
-    margin-right: 40px;
-    ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      li {
-        a {
-          padding: 20px 12px;
-          margin: var(--header-navigation-item-margin, 0);
-          display: inline-block;
-          color: var(--header-navigation-item-color, var(--c-dark-variant));
-          font: var(--font-weight--normal) var(--font-size--base) / 1.2
-            var(--font-family--secondary);
-          letter-spacing: -0.408px;
-          color: #3f3f3f;
-          text-transform: uppercase;
-          cursor: pointer;
-          &:hover {
-            color: #f0652b;
-          }
+}
+.cus-right-menus {
+  float: right;
+  margin-left: 0;
+  margin-right: 40px;
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    li {
+      a {
+        padding: 20px 12px;
+        margin: var(--header-navigation-item-margin, 0);
+        display: inline-block;
+        color: var(--header-navigation-item-color, var(--c-dark-variant));
+        font: var(--font-weight--normal) var(--font-size--base) / 1.2
+          var(--font-family--secondary);
+        letter-spacing: -0.408px;
+        color: #3f3f3f;
+        text-transform: uppercase;
+        cursor: pointer;
+        &:hover {
+          color: #f0652b;
         }
       }
     }
   }
 }
+
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
     margin-left: 0;
-    &.cus-right-menus {
-      margin-right: 0;
-      ul {
-        li {
-          a {
-            padding: 20px 8px;
-            font-size: 14px;
-          }
+  }
+  .cus-right-menus {
+    margin-right: 0;
+    ul {
+      li {
+        a {
+          padding: 20px 8px;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 1023px) {
+  .cus-right-menus{
+    &.cus-res-menus {
+      width: 100%;
+    }
+    ul{
+      align-items: flex-start;
+      flex-direction: column;
+      li{
+        width: 100%;
+        display: inline-block;
+        a{
+          font-size: 16px;
+          color: var(--menu-item-label-color, var(--c-dark-variant));
+          width: 100%;
+          display: inline-block;
+          border: var(--header-navigation-item-menu-item-border, var(--header-navigation-item-menu-item-border-style, solid) var(--header-navigation-item-menu-item-border-color, var(--c-light)));
+          border-width: 0 0 1px 0;
+          border-width: var(--header-navigation-item-menu-item-border-width, 0 0 1px 0);
+          padding: var(--header-navigation-item-menu-item-padding, var(--spacer-sm));
         }
       }
     }

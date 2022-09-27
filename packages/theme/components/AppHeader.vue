@@ -313,6 +313,7 @@ export default {
   }
 }
 
+
 @media (min-width: 1024px){
   .sf-search-bar {
     --search-bar-width: 18rem;

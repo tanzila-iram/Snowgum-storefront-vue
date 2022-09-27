@@ -49,7 +49,9 @@
             />
           </div>
         </Slider>
-        <div v-else>No products found</div>
+        <div v-else class="no-productsfound">
+          <p>No products found</p>
+        </div>
         <!-- <SfCarousel
           class="carousel"
           :settings="{
@@ -241,7 +243,9 @@
             />
           </div>
         </Slider>
-        <div v-else>No Products Found</div>
+        <div v-else class="no-productsfound">
+          <p>No Products Found</p>
+        </div>
         <!-- <SfCarousel
           class="carousel"
           :settings="{
@@ -652,6 +656,11 @@ export default {
   .cat-slider-sec {
     width: 50%;
     float: left;
+    .slick-list{
+      img {
+        width: 100%;
+      }
+    }
   }
   .slick-slider {
     .slick-next {
