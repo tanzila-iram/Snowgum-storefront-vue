@@ -2,13 +2,21 @@
   <div class="header-navigation">
     <div class="sf-header__navigation desktop-only">
       <SfHeaderNavigationItem
+        v-for="(category, index) in categoryTree.items"
+        :key="index"
+        class="nav-item"
+        v-e2e="`app-header-url_${category.slug}`"
+        :label="category.label"
+        :link="localePath(`/c/categories/${category.slug}`)"
+      />
+      <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
         :key="index"
         class="nav-item"
         v-e2e="`app-header-url_${category}`"
         :label="category"
         :link="localePath(`/c/categories/${category}`)"
-      />
+      /> -->
     </div>
     <div class="sf-header__navigation desktop-only cus-right-menus">
       <ul>
@@ -98,7 +106,17 @@ export default {
     // for (let i = 0; i < categoryTree.value?.items?.length; i++) {
     //   categories.push(categoryTree.value?.items[i].label);
     // }
-    const categories= ['women', 'men', 'kids', 'footwear', 'merino', 'skiwear', 'travel' , 'camp & hike', 'clearance'];
+    const categories = [
+      'women',
+      'men',
+      'kids',
+      'footwear',
+      'merino',
+      'skiwear',
+      'travel',
+      'camp & hike',
+      'clearance'
+    ];
     const isCategoryTreeOrMenuAvailable = computed(
       () => categoryTree.value?.items?.length > 0 || !menu.value.isDisabled
     );

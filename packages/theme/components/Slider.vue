@@ -1,8 +1,14 @@
 <template>
-  <VueSlickCarousel :arrows="true" :dots="false" :autoplay="true">
-    <div v-for="(image, i) in images" :key="i">
+  <VueSlickCarousel
+    :arrows="true"
+    :dots="false"
+    :autoplay="true"
+    :settings="settings"
+  >
+    <slot></slot>
+    <!-- <div v-for="(image, i) in images" :key="i">
       <img v-bind:src="image" />
-    </div>
+    </div> -->
     <template #prevArrow="arrowOption">
       <div class="custom-arrow">
         <img src="../assets/images/arrow-left.png" />
@@ -21,7 +27,7 @@ import 'vue-slick-carousel/dist/vue-slick-carousel.css';
 import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css';
 export default {
   name: 'Slider',
-  props: ['images'],
+  props: ['settings'],
   components: { VueSlickCarousel }
 };
 </script>
