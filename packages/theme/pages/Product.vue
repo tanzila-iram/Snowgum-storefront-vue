@@ -35,14 +35,14 @@
         </div>
         <div>
           <div
-            v-if="options.color && options.color.length > 1"
+            v-if="options.Colour && options.Colour.length > 1"
             class="product__colors desktop-only"
           >
             <p class="product__color-label">
               {{ $t('pages.product.color_label') }}
             </p>
             <SfColor
-              v-for="(color, i) in options.color"
+              v-for="(color, i) in options.Colour"
               :key="i"
               :color="color.value"
               :selected="color.value === configuration.color"
@@ -54,7 +54,7 @@
             <!-- <p class="product__select-label">Size</p> -->
             <SfSelect
               v-e2e="'size-select'"
-              v-if="options.size"
+              v-if="options.Size"
               :value="configuration.size"
               @input="(size) => updateFilter({ size })"
               :label="$t('pages.product.size_select_label')"
@@ -62,7 +62,7 @@
               :required="true"
             >
               <SfSelectOption
-                v-for="size in options.size"
+                v-for="size in options.Size"
                 :key="size.value"
                 :value="size.value"
               >
@@ -71,7 +71,7 @@
             </SfSelect>
           </div>
           <SfButton
-            v-if="options.size"
+            v-if="options.Size"
             class="sf-button--text desktop-only product__guide"
           >
             {{ $t('pages.product.button_size_guide_label') }}
@@ -204,6 +204,12 @@ export default {
           attributes: route.value.query
         })[0]
     );
+    // console.log(
+    //   product.value,
+    //   route.value,
+    //   route.value.query,
+    //   'lllllllllllllllllllllll'
+    // );
     const optionTypes = computed(() =>
       productGetters.getOptionTypeNames(product.value)
     );
@@ -230,7 +236,6 @@ export default {
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
-    console.log(product, options, 'lllllllllllllllllllllll');
 
     onSSR(async () => {
       await search({ slug });
