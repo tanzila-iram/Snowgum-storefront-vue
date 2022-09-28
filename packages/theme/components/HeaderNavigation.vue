@@ -203,7 +203,7 @@ export default {
         margin: var(--header-navigation-item-margin, 0);
         display: inline-block;
         color: var(--header-navigation-item-color, var(--c-dark-variant));
-        font: var(--font-weight--normal) var(--font-size--base) / 1.2
+        font: var(--font-weight--bold) var(--font-size--base) / 1.2
           var(--font-family--secondary);
         letter-spacing: -0.408px;
         color: #3f3f3f;

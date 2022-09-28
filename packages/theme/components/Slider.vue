@@ -55,4 +55,39 @@ export default {
     }
   }
 }
+.cus-products-container {
+  .slick-slider{
+    .slick-prev {
+      left: -20px;
+    }
+    .slick-next {
+      right: -20px;
+    }
+    img{
+      background: #f0652b;
+    }
+  }
+}
+
+@media (max-width: 1290px) {
+  .cus-products-container {
+    .slick-slider{
+      .slick-prev {
+        left: 0;
+      }
+      .slick-next {
+        right: 0;
+      }
+    }
+  }
+}
+@media (max-width: 420px) {
+  .cus-products-container {
+    .slick-slider{
+      .slick-next {
+        right: 4px;
+      }
+    }
+  }
+}
 </style>
