@@ -103,7 +103,7 @@
 <script>
 import { SfMenuItem, SfModal, SfAccordion, SfList } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
-import { computed, onMounted } from '@nuxtjs/composition-api';
+import { computed } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 export default {
@@ -115,13 +115,10 @@ export default {
     SfList
   },
   setup(props, context) {
-    const { search, result } = useFacet();
+    const { result } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
 
-    onMounted(async () => {
-      await search({ categorySlug: 'c' });
-    });
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
     );
@@ -131,17 +128,6 @@ export default {
     // for (let i = 0; i < categoryTree.value?.items?.length; i++) {
     //   categories.push(categoryTree.value?.items[i].label);
     // }
-    // const categories = [
-    //   'women',
-    //   'men',
-    //   'kids',
-    //   'footwear',
-    //   'merino',
-    //   'skiwear',
-    //   'travel',
-    //   'camp & hike',
-    //   'clearance'
-    // ];
     const isCategoryTreeOrMenuAvailable = computed(
       () => categoryTree.value?.items?.length > 0 || !menu.value.isDisabled
     );
@@ -162,7 +148,6 @@ export default {
     return {
       isCategoryTreeOrMenuAvailable,
       categoryTree,
-      // categories,
       isMobileMenuOpen,
       toggleMobileMenu,
       menu,
