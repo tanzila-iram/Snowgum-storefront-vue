@@ -182,6 +182,9 @@ export default {
 }
 .sf-header__navigation {
   display: inline-block;
+  width: calc(100% - 480px);
+  padding: 12px 0;
+  --header-navigation-margin: 0 auto 0 40px;
   .sf-header-navigation-item {
     display: inline-block;
   }
@@ -190,15 +193,17 @@ export default {
   float: right;
   margin-left: 0;
   margin-right: 40px;
+  width: 400px;
   ul {
     margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     li {
       a {
-        padding: 20px 12px;
+        padding: 16px 12px;
         margin: var(--header-navigation-item-margin, 0);
         display: inline-block;
         color: var(--header-navigation-item-color, var(--c-dark-variant));
@@ -219,13 +224,15 @@ export default {
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
     margin-left: 0;
+    width: calc(100% - 340px);
   }
   .cus-right-menus {
+    width: 340px;
     margin-right: 0;
     ul {
       li {
         a {
-          padding: 20px 8px;
+          padding: 16px 8px;
           font-size: 14px;
         }
       }
