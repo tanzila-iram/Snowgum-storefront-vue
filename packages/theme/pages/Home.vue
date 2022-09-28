@@ -130,48 +130,54 @@
 
     <div class="cus-categories">
       <div class="cus-cat-inner">
-        <div class="cat-inner">
-          <NuxtLink to="/c/categories/women">
-            <button
-              class="sf-button"
-              :aria-disabled="false"
-              :link="null"
-              type="button"
-              aria-label="button"
-            >
-              Shop Womens
-            </button>
-          </NuxtLink>
+        <div class="cat-half">
+          <div class="cat-inner">
+            <NuxtLink to="/c/categories/women">
+              <button
+                class="sf-button"
+                :aria-disabled="false"
+                :link="null"
+                type="button"
+                aria-label="button"
+              >
+                Shop Womens
+              </button>
+            </NuxtLink>
+          </div>
+          <div class="cat-slider-sec">
+            <Slider>
+              <div v-for="(image, i) in images" :key="i">
+                <img v-bind:src="image" /></div
+            ></Slider>
+          </div>
         </div>
-        <div class="cat-inner">
-          <NuxtLink to="/c/categories/men">
-            <button
-              class="sf-button"
-              :aria-disabled="false"
-              :link="null"
-              type="button"
-              aria-label="button"
-            >
-              Shop Mens
-            </button>
-          </NuxtLink>
+        <div class="cat-half">
+          <div class="cat-inner">
+            <NuxtLink to="/c/categories/men">
+              <button
+                class="sf-button"
+                :aria-disabled="false"
+                :link="null"
+                type="button"
+                aria-label="button"
+              >
+                Shop Mens
+              </button>
+            </NuxtLink>
+          </div>
+          <div class="cat-slider-sec">
+            <Slider>
+              <div v-for="(image, i) in images" :key="i">
+                <img v-bind:src="image" />
+              </div>
+            </Slider>
+          </div>
         </div>
       </div>
-      <div class="cus-cat-sliders">
-        <div class="cat-slider-sec">
-          <Slider>
-            <div v-for="(image, i) in images" :key="i">
-              <img v-bind:src="image" /></div
-          ></Slider>
-        </div>
-        <div class="cat-slider-sec">
-          <Slider>
-            <div v-for="(image, i) in images" :key="i">
-              <img v-bind:src="image" />
-            </div>
-          </Slider>
-        </div>
-      </div>
+      <!-- <div class="cus-cat-sliders">
+        
+        
+      </div> -->
 
       <!-- <div class="cus-cat-inner">
         <div class="cat-inner">
@@ -586,7 +592,7 @@ export default {
     border-bottom: 0;
     justify-content: center;
     padding-bottom: 0;
-    margin-bottom: 0;
+    margin-bottom: var(--spacer-xs);
   }
 }
 
@@ -625,30 +631,36 @@ export default {
   flex-direction: column;
   margin: 70px 0;
   .cus-cat-inner {
-    background-color: #f8b59a;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    .cat-inner {
+    .cat-half{
       flex: 1;
-      text-align: center;
-      min-height: 250px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      img {
+      width: 50%;
+      .cat-inner {
+        text-align: center;
+        min-height: 250px;
         width: 100%;
-      }
-      button {
-        background-color: #d9d9d9;
-        color: #000000;
-        text-transform: capitalize;
-        &:hover,
-        &:active {
+        display: flex;
+        align-items: center;
+        justify-content: center;        
+        background-color: #f8b59a;
+        button {
           background-color: #d9d9d9;
-          --button-background: #d9d9d9;
-          text-decoration: none;
+          color: #000000;
+          text-transform: capitalize;
+          &:hover,
+          &:active {
+            background-color: #d9d9d9;
+            --button-background: #d9d9d9;
+            text-decoration: none;
+          }
+        }
+      }
+      .cat-slider-sec{
+        img {
+          width: 100%;
         }
       }
     }
@@ -684,36 +696,6 @@ export default {
     }
   }
 }
-.cus-cat-sliders {
-  width: 100%;
-  display: flex;
-  .cat-slider-sec {
-    width: 50%;
-    float: left;
-    .slick-list {
-      img {
-        width: 100%;
-      }
-    }
-  }
-  .slick-slider {
-    .slick-next {
-      right: 10px;
-      background-image: url(../assets/images/arrow-left.png);
-    }
-    .slick-prev {
-      left: 10px;
-      background-image: url(../assets/images/arrow-right.png);
-    }
-    .slick-prev,
-    .slick-next {
-      z-index: 2;
-      background-size: 30px;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-  }
-}
 .cus-products-container {
   width: 100%;
   padding: 0 20px;
@@ -728,33 +710,35 @@ export default {
   }
   .cus-categories {
     margin: 0 0 40px 0;
+    .cus-cat-inner {
+      .cat-half{
+        .cat-inner {
+          min-height: 180px;
+        }
+      }
+    }
   }
 }
 @media (max-width: 767px) {
   .cus-categories {
     .cus-cat-inner {
       flex-direction: column;
-      .cat-inner {
-        min-height: 200px;
+      .cat-half{
         width: 100%;
-        &:first-child {
-          border-bottom: 2px solid #fff;
+        .cat-inner {
+          width: 100%;
         }
       }
-    }
-  }
-  .cus-cat-sliders {
-    flex-direction: column;
-    .cat-slider-sec {
-      width: 100%;
     }
   }
 }
 @media (max-width: 480px) {
   .cus-categories {
     .cus-cat-inner {
-      .cat-inner {
-        min-height: 150px;
+      .cat-half{
+        .cat-inner {
+          min-height: 150px;
+        }
       }
     }
   }

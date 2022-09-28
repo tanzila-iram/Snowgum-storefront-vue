@@ -93,8 +93,8 @@ export default {
 .modal {
   display: flex;
   justify-content: center;
-  --modal-index: 3;
-  --overlay-z-index: 3;
+  --modal-index: 2;
+  --overlay-z-index: 2;
   --modal-content-padding: var(--spacer-xl);
   &__input,
   .sf-input__label {

@@ -59,6 +59,16 @@
           </SfList>
         </SfAccordionItem>
       </SfAccordion>
+      <div class="cus-right-menus cus-res-menus">
+        <ul>
+          <li>
+            <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
+          </li>
+          <li>
+            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+          </li>
+        </ul>
+      </div>
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
       <SfHeaderNavigationItem
@@ -79,9 +89,7 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link :to="localePath('/')"
-              >WEDNESDAY - ONE DAY DEAL</nuxt-link
-            >
+            <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
           </li>
           <li>
             <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
@@ -249,6 +257,7 @@ export default {
           color: var(--menu-item-label-color, var(--c-dark-variant));
           width: 100%;
           display: inline-block;
+          font-weight: normal;
           border: var(
             --header-navigation-item-menu-item-border,
             var(--header-navigation-item-menu-item-border-style, solid)

@@ -23,7 +23,9 @@
             class="product__drag-icon smartphone-only"
           />
         </div>
-        <p v-if="!!productSku">SKU:{{ productSku }}</p>
+        <div class="product__sku">
+          <p v-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
+        </div>
         <div class="product__price-and-rating">
           <SfPrice
             :regular="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -321,6 +323,20 @@ export default {
     @include for-desktop {
       max-width: 32.625rem;
       margin: 0 0 0 7.5rem;
+    }
+  }
+
+  &__sku{
+    width: 100%;
+    p{
+      @include font(
+        --count-font,
+        var(--font-weight--normal),
+        var(--font-size--lg),
+        1.4,
+        var(--font-family--secondary)
+      );
+      color: #8D7F7B;
     }
   }
 

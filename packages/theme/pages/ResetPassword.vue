@@ -128,8 +128,8 @@ export default {
 <style lang="scss" scoped>
 
 .modal {
-  --modal-index: 3;
-  --overlay-z-index: 3;
+  --modal-index: 2;
+  --overlay-z-index: 2;
 }
 .form {
   margin-top: var(--spacer-sm);
