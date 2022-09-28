@@ -23,6 +23,9 @@
             class="product__drag-icon smartphone-only"
           />
         </div>
+        <div class="product__sku">
+          <p v-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
+        </div>
         <div class="product__price-and-rating">
           <SfPrice
             :regular="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -34,14 +37,14 @@
         </div>
         <div>
           <div
-            v-if="options.color && options.color.length > 1"
+            v-if="options.Colour && options.Colour.length > 1"
             class="product__colors desktop-only"
           >
             <p class="product__color-label">
               {{ $t('pages.product.color_label') }}
             </p>
             <SfColor
-              v-for="(color, i) in options.color"
+              v-for="(color, i) in options.Colour"
               :key="i"
               :color="color.value"
               :selected="color.value === configuration.color"
@@ -53,7 +56,7 @@
             <!-- <p class="product__select-label">Size</p> -->
             <SfSelect
               v-e2e="'size-select'"
-              v-if="options.size"
+              v-if="options.Size"
               :value="configuration.size"
               @input="(size) => updateFilter({ size })"
               :label="$t('pages.product.size_select_label')"
@@ -61,7 +64,7 @@
               :required="true"
             >
               <SfSelectOption
-                v-for="size in options.size"
+                v-for="size in options.Size"
                 :key="size.value"
                 :value="size.value"
               >
@@ -70,7 +73,7 @@
             </SfSelect>
           </div>
           <SfButton
-            v-if="options.size"
+            v-if="options.Size"
             class="sf-button--text desktop-only product__guide"
           >
             {{ $t('pages.product.button_size_guide_label') }}
@@ -203,6 +206,12 @@ export default {
           attributes: route.value.query
         })[0]
     );
+    // console.log(
+    //   product.value,
+    //   route.value,
+    //   route.value.query,
+    //   'lllllllllllllllllllllll'
+    // );
     const optionTypes = computed(() =>
       productGetters.getOptionTypeNames(product.value)
     );
@@ -227,7 +236,8 @@ export default {
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
     );
-    console.log();
+
+    const productSku = computed(() => productGetters.getSku(product.value));
 
     onSSR(async () => {
       await search({ slug });
@@ -264,7 +274,8 @@ export default {
       productGallery,
       optionTypes,
       properties,
-      breadcrumbs
+      breadcrumbs,
+      productSku
     };
   },
   components: {
@@ -317,6 +328,20 @@ export default {
     @include for-desktop {
       max-width: 32.625rem;
       margin: 0 0 0 7.5rem;
+    }
+  }
+
+  &__sku {
+    width: 100%;
+    p {
+      @include font(
+        --count-font,
+        var(--font-weight--normal),
+        var(--font-size--lg),
+        1.4,
+        var(--font-family--secondary)
+      );
+      color: #8d7f7b;
     }
   }
 
@@ -511,9 +536,9 @@ export default {
   margin: var(--spacer-base) auto var(--spacer-lg);
 }
 
-.sf-tabs{
-  &__content{
-    p{
+.sf-tabs {
+  &__content {
+    p {
       @include font(
         --count-font,
         var(--font-weight--light),
@@ -524,8 +549,8 @@ export default {
     }
   }
 }
-.product__description{
-  p{
+.product__description {
+  p {
     @include font(
       --count-font,
       var(--font-weight--light),
@@ -556,7 +581,7 @@ export default {
     &__header {
       margin: 0;
     }
-    &__price-and-rating{
+    &__price-and-rating {
       margin-left: 0;
       margin-right: 0;
     }

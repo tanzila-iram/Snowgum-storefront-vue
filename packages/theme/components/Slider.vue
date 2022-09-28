@@ -1,10 +1,8 @@
 <template>
-  <VueSlickCarousel
-    :arrows="true"
-    :dots="false"
-    :autoplay="true"
-    :settings="settings"
-  >
+  <!-- :arrows="true"
+  :dots="false"
+  :autoplay="true" -->
+  <VueSlickCarousel v-bind="config">
     <slot></slot>
     <!-- <div v-for="(image, i) in images" :key="i">
       <img v-bind:src="image" />
@@ -28,7 +26,12 @@ import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css';
 export default {
   name: 'Slider',
   props: ['settings'],
-  components: { VueSlickCarousel }
+  components: { VueSlickCarousel },
+  computed: {
+    config() {
+      return { arrow: true, dots: false, autoplay: true, ...this.settings };
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>
@@ -49,6 +52,41 @@ export default {
     z-index: 1;
     &:before {
       content: none;
+    }
+  }
+}
+.cus-products-container {
+  .slick-slider{
+    .slick-prev {
+      left: -20px;
+    }
+    .slick-next {
+      right: -20px;
+    }
+    img{
+      background: #f0652b;
+    }
+  }
+}
+
+@media (max-width: 1290px) {
+  .cus-products-container {
+    .slick-slider{
+      .slick-prev {
+        left: 0;
+      }
+      .slick-next {
+        right: 0;
+      }
+    }
+  }
+}
+@media (max-width: 420px) {
+  .cus-products-container {
+    .slick-slider{
+      .slick-next {
+        right: 4px;
+      }
     }
   }
 }

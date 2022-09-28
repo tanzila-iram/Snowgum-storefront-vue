@@ -59,19 +59,31 @@
           </SfList>
         </SfAccordionItem>
       </SfAccordion>
+      <div class="cus-right-menus cus-res-menus">
+        <ul>
+          <li>
+            <nuxt-link :to="localePath('/')"
+              >WEDNESDAY - ONE DAY DEAL</nuxt-link
+            >
+          </li>
+          <li>
+            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+          </li>
+        </ul>
+      </div>
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
       <SfHeaderNavigationItem
-        v-for="(category, index) in categories"
+        v-for="(category, index) in categoryTree.items"
         :key="index"
         class="nav-item"
-        v-e2e="`app-header-url_${category}`"
+        v-e2e="`app-header-url_${category / slug}`"
       >
         <template #mobile-navigation-item>
           <SfMenuItem
-            :label="category"
+            :label="category.label"
             class="sf-header-navigation-item__menu-item"
-            :link="localePath(`/c/${category}`)"
+            :link="localePath(`/c/${category.slug}`)"
             @click.native="toggleMobileMenu"
           />
         </template>
@@ -107,13 +119,12 @@ export default {
     SfList
   },
   setup(props, context) {
-    const { search, result } = useFacet();
+    const { search, result } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
 
-    onMounted(async () => {
-      await search({ categorySlug: 'categories/' });
-    });
+    onMounted(async () => search({ categorySlug: 'c/' }));
+
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
     );
@@ -123,17 +134,6 @@ export default {
     // for (let i = 0; i < categoryTree.value?.items?.length; i++) {
     //   categories.push(categoryTree.value?.items[i].label);
     // }
-    // const categories = [
-    //   'women',
-    //   'men',
-    //   'kids',
-    //   'footwear',
-    //   'merino',
-    //   'skiwear',
-    //   'travel',
-    //   'camp & hike',
-    //   'clearance'
-    // ];
     const isCategoryTreeOrMenuAvailable = computed(
       () => categoryTree.value?.items?.length > 0 || !menu.value.isDisabled
     );
@@ -154,7 +154,6 @@ export default {
     return {
       isCategoryTreeOrMenuAvailable,
       categoryTree,
-      // categories,
       isMobileMenuOpen,
       toggleMobileMenu,
       menu,
@@ -183,6 +182,9 @@ export default {
 }
 .sf-header__navigation {
   display: inline-block;
+  width: calc(100% - 480px);
+  padding: 12px 0;
+  --header-navigation-margin: 0 auto 0 40px;
   .sf-header-navigation-item {
     display: inline-block;
   }
@@ -191,19 +193,21 @@ export default {
   float: right;
   margin-left: 0;
   margin-right: 40px;
+  width: 400px;
   ul {
     margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     li {
       a {
-        padding: 20px 12px;
+        padding: 16px 12px;
         margin: var(--header-navigation-item-margin, 0);
         display: inline-block;
         color: var(--header-navigation-item-color, var(--c-dark-variant));
-        font: var(--font-weight--normal) var(--font-size--base) / 1.2
+        font: var(--font-weight--bold) var(--font-size--base) / 1.2
           var(--font-family--secondary);
         letter-spacing: -0.408px;
         color: #3f3f3f;
@@ -220,13 +224,15 @@ export default {
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
     margin-left: 0;
+    width: calc(100% - 340px);
   }
   .cus-right-menus {
+    width: 340px;
     margin-right: 0;
     ul {
       li {
         a {
-          padding: 20px 8px;
+          padding: 16px 8px;
           font-size: 14px;
         }
       }
@@ -249,6 +255,7 @@ export default {
           color: var(--menu-item-label-color, var(--c-dark-variant));
           width: 100%;
           display: inline-block;
+          font-weight: normal;
           border: var(
             --header-navigation-item-menu-item-border,
             var(--header-navigation-item-menu-item-border-style, solid)

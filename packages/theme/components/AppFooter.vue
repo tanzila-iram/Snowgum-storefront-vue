@@ -155,6 +155,11 @@ body{
   }
   .sf-footer-column {
     background: transparent;
+    .sf-list{
+      &__item {
+        margin: var(--spacer-xs) 0;
+      }
+    }
   }
   .sf-footer-column__title{
     background: transparent;
