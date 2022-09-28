@@ -462,7 +462,7 @@ export default {
       width: 25%;
     }
     .pro-card {
-      padding: 8px;
+      padding: 4px;
       max-width: none;
     }
   }

@@ -152,6 +152,7 @@ export const getProductProperties = (product: ProductVariant) => product ? produ
 export const getProductBreadcrumbs = (product: ProductVariant) => product ? product.breadcrumbs : [];
 
 export const getProductInStock = (product: ProductVariant): boolean => product?.inStock || false;
+export const getProductSku=(product: ProductVariant)=> product?.sku || null;
 
 const productGetters: ProductGetters<ProductVariant, ProductVariantFilters> = {
   getName: getProductName,
@@ -170,7 +171,8 @@ const productGetters: ProductGetters<ProductVariant, ProductVariantFilters> = {
   getOptionTypeNames: getProductOptionTypeNames,
   getProperties: getProductProperties,
   getBreadcrumbs: getProductBreadcrumbs,
-  getInStock: getProductInStock
+  getInStock: getProductInStock,
+  getSku: getProductSku
 };
 
 export default productGetters;
