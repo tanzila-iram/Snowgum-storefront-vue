@@ -23,6 +23,7 @@
             class="product__drag-icon smartphone-only"
           />
         </div>
+        <p v-if="!!productSku">SKU:{{ productSku }}</p>
         <div class="product__price-and-rating">
           <SfPrice
             :regular="$n(productGetters.getPrice(product).regular, 'currency')"
@@ -227,6 +228,8 @@ export default {
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
     );
+
+    const productSku = computed(() => productGetters.getSku(product.value));
     console.log(product, options, 'lllllllllllllllllllllll');
 
     onSSR(async () => {
@@ -264,7 +267,8 @@ export default {
       productGallery,
       optionTypes,
       properties,
-      breadcrumbs
+      breadcrumbs,
+      productSku
     };
   },
   components: {
