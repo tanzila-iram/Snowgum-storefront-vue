@@ -1,10 +1,8 @@
 <template>
-  <VueSlickCarousel
-    :arrows="true"
-    :dots="false"
-    :autoplay="true"
-    :settings="settings"
-  >
+  <!-- :arrows="true"
+  :dots="false"
+  :autoplay="true" -->
+  <VueSlickCarousel v-bind="config">
     <slot></slot>
     <!-- <div v-for="(image, i) in images" :key="i">
       <img v-bind:src="image" />
@@ -28,7 +26,12 @@ import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css';
 export default {
   name: 'Slider',
   props: ['settings'],
-  components: { VueSlickCarousel }
+  components: { VueSlickCarousel },
+  computed: {
+    config() {
+      return { arrow: true, dots: false, autoplay: true, ...this.settings };
+    }
+  }
 };
 </script>
 <style lang="scss" scoped>

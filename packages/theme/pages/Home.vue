@@ -32,7 +32,10 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <Slider v-if="products.length > 0">
+        <Slider
+          :settings="{ slidesToShow: 4, slidesToScroll: 1 }"
+          v-if="products.length > 0"
+        >
           <div v-for="(product, i) in products" :key="i">
             <ProductCard
               :data="product"
@@ -383,7 +386,7 @@ export default {
     );
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/' });
+      await search({ categorySlug: 'c/' });
     });
 
     const heroes = [

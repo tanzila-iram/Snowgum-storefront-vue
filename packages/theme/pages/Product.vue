@@ -227,7 +227,7 @@ export default {
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
     );
-    console.log();
+    console.log(product, options, 'lllllllllllllllllllllll');
 
     onSSR(async () => {
       await search({ slug });
@@ -511,9 +511,9 @@ export default {
   margin: var(--spacer-base) auto var(--spacer-lg);
 }
 
-.sf-tabs{
-  &__content{
-    p{
+.sf-tabs {
+  &__content {
+    p {
       @include font(
         --count-font,
         var(--font-weight--light),
@@ -524,8 +524,8 @@ export default {
     }
   }
 }
-.product__description{
-  p{
+.product__description {
+  p {
     @include font(
       --count-font,
       var(--font-weight--light),
@@ -556,7 +556,7 @@ export default {
     &__header {
       margin: 0;
     }
-    &__price-and-rating{
+    &__price-and-rating {
       margin-left: 0;
       margin-right: 0;
     }
