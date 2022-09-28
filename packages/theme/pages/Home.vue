@@ -32,10 +32,7 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <Slider
-          :settings="settings"
-          v-if="products.length > 0"
-        >
+        <Slider :settings="settings" v-if="products.length > 0">
           <div v-for="(product, i) in products" :key="i">
             <ProductCard
               :data="product"
@@ -235,10 +232,7 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <Slider 
-          :settings="settings"
-          v-if="products.length > 0"
-        >
+        <Slider :settings="settings" v-if="products.length > 0">
           <div v-for="(product, i) in products" :key="i">
             <ProductCard
               :data="product"
@@ -375,28 +369,30 @@ export default {
   data() {
     return {
       images: ['/catbanner/banner-cat-01.jpg', '/catbanner/banner-cat-02.jpg'],
-      settings: { "slidesToShow": 4, "slidesToScroll": 1,
-        "responsive": [
+      settings: {
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        responsive: [
           {
-            "breakpoint": 1024,
-            "settings": {
-              "slidesToShow": 3,
-              "slidesToScroll": 3
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 3
             }
           },
           {
-            "breakpoint": 600,
-            "settings": {
-              "slidesToShow": 2,
-              "slidesToScroll": 2,
-              "initialSlide": 2
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+              initialSlide: 2
             }
           },
           {
-            "breakpoint": 420,
-            "settings": {
-              "slidesToShow": 1,
-              "slidesToScroll": 1
+            breakpoint: 420,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1
             }
           }
         ]
@@ -420,9 +416,9 @@ export default {
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
 
-    onMounted(async () => {
-      await search({ categorySlug: 'c/' });
-    });
+    // onMounted(async () => {
+    //   await search({ categorySlug: 'c/' });
+    // });
 
     const heroes = [
       {
@@ -635,7 +631,7 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    .cat-half{
+    .cat-half {
       flex: 1;
       width: 50%;
       .cat-inner {
@@ -644,7 +640,7 @@ export default {
         width: 100%;
         display: flex;
         align-items: center;
-        justify-content: center;        
+        justify-content: center;
         background-color: #f8b59a;
         button {
           background-color: #d9d9d9;
@@ -658,7 +654,7 @@ export default {
           }
         }
       }
-      .cat-slider-sec{
+      .cat-slider-sec {
         img {
           width: 100%;
         }
@@ -711,7 +707,7 @@ export default {
   .cus-categories {
     margin: 0 0 40px 0;
     .cus-cat-inner {
-      .cat-half{
+      .cat-half {
         .cat-inner {
           min-height: 180px;
         }
@@ -723,7 +719,7 @@ export default {
   .cus-categories {
     .cus-cat-inner {
       flex-direction: column;
-      .cat-half{
+      .cat-half {
         width: 100%;
         .cat-inner {
           width: 100%;
@@ -735,7 +731,7 @@ export default {
 @media (max-width: 480px) {
   .cus-categories {
     .cus-cat-inner {
-      .cat-half{
+      .cat-half {
         .cat-inner {
           min-height: 150px;
         }
