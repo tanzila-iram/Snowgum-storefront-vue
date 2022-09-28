@@ -383,7 +383,7 @@ export default {
     );
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/men' });
+      await search({ categorySlug: 'categories/' });
     });
 
     const heroes = [
@@ -688,6 +688,14 @@ export default {
   margin-right: auto;
 }
 
+@media (max-width: 1023px) {
+  .cus-products-container {
+    margin-bottom: 40px;
+  }
+  .cus-categories {
+    margin: 0 0 40px 0;
+  }
+}
 @media (max-width: 767px) {
   .cus-categories {
     .cus-cat-inner {
@@ -710,7 +718,6 @@ export default {
 }
 @media (max-width: 480px) {
   .cus-categories {
-    margin: 40px 0;
     .cus-cat-inner {
       .cat-inner {
         min-height: 150px;
