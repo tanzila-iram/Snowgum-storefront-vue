@@ -8,7 +8,8 @@ export const getCategoryTree = (categories: any): AgnosticCategoryTree => {
     label: category.name,
     slug: category.slug,
     items: category.items.map(itemToTree),
-    isCurrent: category.id === current.id
+    // isCurrent: category.id === current.id
+    isCurrent: category?.id === current?.id || false
   });
 
   return itemToTree(root);

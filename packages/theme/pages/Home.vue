@@ -383,7 +383,7 @@ export default {
     );
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/men' });
+      await search({ categorySlug: 'categories/' });
     });
 
     const heroes = [
@@ -688,12 +688,11 @@ export default {
   margin-right: auto;
 }
 
-
 @media (max-width: 1023px) {
   .cus-products-container {
     margin-bottom: 40px;
   }
-  .cus-categories{
+  .cus-categories {
     margin: 0 0 40px 0;
   }
 }

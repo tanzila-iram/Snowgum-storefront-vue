@@ -98,7 +98,6 @@ import { useUiState } from '~/composables';
 import { computed, onMounted } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
-
 export default {
   name: 'HeaderNavigation',
   components: {
@@ -113,7 +112,7 @@ export default {
     const { menu, loadMenu } = useMenus('header');
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories' });
+      await search({ categorySlug: 'categories/' });
     });
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
@@ -124,30 +123,27 @@ export default {
     // for (let i = 0; i < categoryTree.value?.items?.length; i++) {
     //   categories.push(categoryTree.value?.items[i].label);
     // }
-    const categories = [
-      'women',
-      'men',
-      'kids',
-      'footwear',
-      'merino',
-      'skiwear',
-      'travel',
-      'camp & hike',
-      'clearance'
-    ];
+    // const categories = [
+    //   'women',
+    //   'men',
+    //   'kids',
+    //   'footwear',
+    //   'merino',
+    //   'skiwear',
+    //   'travel',
+    //   'camp & hike',
+    //   'clearance'
+    // ];
     const isCategoryTreeOrMenuAvailable = computed(
       () => categoryTree.value?.items?.length > 0 || !menu.value.isDisabled
     );
     const { locale } = context.root.$i18n;
-    console.log(categoryTree?.value?.items, 'categoryTree');
-
     const getRoute = (category) => {
       if (menu.value.isDisabled) {
         return '/c/' + category.slug;
       }
       return category.link;
     };
-
     onSSR(async () => {
       await loadMenu({
         menuType: 'header',
@@ -155,11 +151,10 @@ export default {
         locale: locale
       });
     });
-
     return {
       isCategoryTreeOrMenuAvailable,
       categoryTree,
-      categories,
+      // categories,
       isMobileMenuOpen,
       toggleMobileMenu,
       menu,
