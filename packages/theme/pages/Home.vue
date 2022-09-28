@@ -32,7 +32,10 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <Slider v-if="products.length > 0">
+        <Slider
+          :settings="settings"
+          v-if="products.length > 0"
+        >
           <div v-for="(product, i) in products" :key="i">
             <ProductCard
               :data="product"
@@ -226,7 +229,10 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible>
-        <Slider v-if="products.length > 0">
+        <Slider 
+          :settings="settings"
+          v-if="products.length > 0"
+        >
           <div v-for="(product, i) in products" :key="i">
             <ProductCard
               :data="product"
@@ -362,7 +368,33 @@ export default {
   },
   data() {
     return {
-      images: ['/catbanner/banner-cat-01.jpg', '/catbanner/banner-cat-02.jpg']
+      images: ['/catbanner/banner-cat-01.jpg', '/catbanner/banner-cat-02.jpg'],
+      settings: { "slidesToShow": 4, "slidesToScroll": 1,
+        "responsive": [
+          {
+            "breakpoint": 1024,
+            "settings": {
+              "slidesToShow": 3,
+              "slidesToScroll": 3
+            }
+          },
+          {
+            "breakpoint": 600,
+            "settings": {
+              "slidesToShow": 2,
+              "slidesToScroll": 2,
+              "initialSlide": 2
+            }
+          },
+          {
+            "breakpoint": 420,
+            "settings": {
+              "slidesToShow": 1,
+              "slidesToScroll": 1
+            }
+          }
+        ]
+      }
     };
   },
   setup() {
@@ -383,7 +415,7 @@ export default {
     );
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/' });
+      await search({ categorySlug: 'c/' });
     });
 
     const heroes = [
@@ -547,12 +579,14 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding-bottom: var(--spacer-2xs);
+  margin-bottom: var(--spacer-sm);
   --heading-padding: 0;
   border-bottom: 1px var(--c-light) solid;
   @include for-desktop {
     border-bottom: 0;
     justify-content: center;
     padding-bottom: 0;
+    margin-bottom: 0;
   }
 }
 

@@ -62,16 +62,16 @@
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
       <SfHeaderNavigationItem
-        v-for="(category, index) in categories"
+        v-for="(category, index) in categoryTree.items"
         :key="index"
         class="nav-item"
-        v-e2e="`app-header-url_${category}`"
+        v-e2e="`app-header-url_${category / slug}`"
       >
         <template #mobile-navigation-item>
           <SfMenuItem
-            :label="category"
+            :label="category.label"
             class="sf-header-navigation-item__menu-item"
-            :link="localePath(`/c/${category}`)"
+            :link="localePath(`/c/${category.slug}`)"
             @click.native="toggleMobileMenu"
           />
         </template>
@@ -112,7 +112,7 @@ export default {
     const { menu, loadMenu } = useMenus('header');
 
     onMounted(async () => {
-      await search({ categorySlug: 'categories/' });
+      await search({ categorySlug: 'c' });
     });
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
