@@ -62,7 +62,9 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
+            <nuxt-link :to="localePath('/')"
+              >WEDNESDAY - ONE DAY DEAL</nuxt-link
+            >
           </li>
           <li>
             <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
@@ -89,7 +91,9 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
+            <nuxt-link :to="localePath('/')"
+              >WEDNESDAY - ONE DAY DEAL</nuxt-link
+            >
           </li>
           <li>
             <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
@@ -103,7 +107,7 @@
 <script>
 import { SfMenuItem, SfModal, SfAccordion, SfList } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
-import { computed } from '@nuxtjs/composition-api';
+import { computed, onMounted } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 export default {
@@ -115,9 +119,11 @@ export default {
     SfList
   },
   setup(props, context) {
-    const { result } = useFacet('home');
+    const { search, result } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
+
+    onMounted(async () => search({ categorySlug: 'c/' }));
 
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)

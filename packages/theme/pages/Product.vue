@@ -331,9 +331,9 @@ export default {
     }
   }
 
-  &__sku{
+  &__sku {
     width: 100%;
-    p{
+    p {
       @include font(
         --count-font,
         var(--font-weight--normal),
@@ -341,7 +341,7 @@ export default {
         1.4,
         var(--font-family--secondary)
       );
-      color: #8D7F7B;
+      color: #8d7f7b;
     }
   }
 
