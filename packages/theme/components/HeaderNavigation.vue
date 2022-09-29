@@ -2,7 +2,7 @@
   <div class="header-navigation">
     <div class="sf-header__navigation desktop-only">
       <div class="header-menu-loader" v-if="loader">
-        <Skeleton :loading="true" height="30px" width=18% :count="5" />
+        <Skeleton :loading="loader" height="30px" width=10% :count="10" />
       </div>
       <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
@@ -23,7 +23,7 @@
         :link="localePath(`/c/${category}`)"
       /> -->
     </div>
-    <div class="sf-header__navigation desktop-only cus-right-menus">
+    <!-- <div class="sf-header__navigation desktop-only cus-right-menus">
       <ul>
         <li>
           <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
@@ -32,7 +32,7 @@
           <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
         </li>
       </ul>
-    </div>
+    </div> -->
 
     <SfModal v-if="isCategoryTreeOrMenuAvailable" :visible="isMobileMenuOpen">
       <SfAccordion open="" :multiple="false" transition="" showChevron>
@@ -194,20 +194,20 @@ export default {
   }
 }
 .sf-header__navigation {
-  display: inline-block;
-  width: calc(100% - 480px);
-  padding: 12px 0;
-  min-height: 76px;
-  --header-navigation-margin: 0 auto 0 40px;
+  // display: inline-block;
+  // width: calc(100% - 480px);
+  // width: 100%;
+  padding: 7px 0;
+  min-height: 65px;
+  --header-navigation-margin: 0 var(--spacer-xl);
+  flex-wrap: wrap;
+  justify-content: space-between;
   .sf-header-navigation-item {
-    display: inline-block;
+    // display: inline-block;
+    flex: none;
   }
 }
 .cus-right-menus {
-  float: right;
-  margin-left: 0;
-  margin-right: 40px;
-  width: 400px;
   ul {
     margin: 0;
     padding: 0;
@@ -237,12 +237,9 @@ export default {
 
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
-    margin-left: 0;
-    width: calc(100% - 340px);
+    margin: 0;
   }
   .cus-right-menus {
-    width: 340px;
-    margin-right: 0;
     ul {
       li {
         a {

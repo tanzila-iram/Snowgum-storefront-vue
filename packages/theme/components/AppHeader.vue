@@ -6,8 +6,19 @@
       :class="{'header-on-top': isSearchOpen}"
       :isNavVisible="isMobileMenuOpen"
     >
+
       <!-- TODO: add mobile view buttons after SFUI team PR -->
       <template #logo>
+        <div class="desktop-only cus-right-menus">
+        <ul>
+          <li>
+            <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
+          </li>
+          <li>
+            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+          </li>
+        </ul>
+      </div>
         <NuxtLink to="/" class="sf-header__logo">
          <!-- <SfImage src="/icons/logo.svg" :alt="$t('components.app_header.alt_header_logo')" class="sf-header__logo-image"/> -->
           <img class="helloworld" src="../assets/images/logo.svg" /> 
@@ -312,7 +323,39 @@ export default {
     }
   }
 }
-
+.cus-right-menus {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    li {
+      margin-right: var(--spacer-lg);
+      &:last-child{
+        margin: 0;
+      }
+      a {
+        padding: 2px 0;
+        margin: var(--header-navigation-item-margin, 0);
+        display: inline-block;
+        color: var(--header-navigation-item-color, var(--c-dark-variant));
+        font: var(--font-weight--bold) var(--font-size--base) / 1.2
+          var(--font-family--secondary);
+        letter-spacing: -0.408px;
+        color: #ffffff;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        font-size: 14px;
+        &:hover {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}
 
 @media (min-width: 1024px){
   .sf-search-bar {
