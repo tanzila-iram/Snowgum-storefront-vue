@@ -59,8 +59,6 @@ header{
 
 .header-navigation {
   background-color: #F5F5F5;
-  width: 100%;
-  display: inline-block;
 }
 
 .glide__slide {
@@ -344,6 +342,19 @@ body{
   }
 }
 
+.header-menu-loader{
+  margin: 10px 0;
+  > span{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pu-skeleton{
+    margin: 0 1%;
+    background-color: #e5e5e5 !important;
+  }
+}
+
 @media (min-width: 1024px){
   .cus-related-pro{
     margin-bottom: var(--spacer-lg);
@@ -422,6 +433,11 @@ body{
   }
 }
 @media (max-width: 767px) {
+  .product-loader{
+    .pu-skeleton {
+      height: 340px !important;
+    }
+  }
   body{
     .sf-header{
       &__logo{
@@ -450,6 +466,11 @@ body{
   }
 }
 @media (max-width: 480px) {
+  .product-loader{
+    .pu-skeleton {
+      height: 300px !important;
+    }
+  }
   body{
     .sf-header{
       &__logo{

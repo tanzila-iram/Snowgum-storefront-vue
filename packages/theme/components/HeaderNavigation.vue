@@ -1,8 +1,12 @@
 <template>
   <div class="header-navigation">
     <div class="sf-header__navigation desktop-only">
+      <div class="header-menu-loader" v-if="loader">
+        <Skeleton :loading="true" height="30px" width=18% :count="5" />
+      </div>
       <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
+        v-else
         v-for="(category, index) in categoryTree.items"
         :key="index"
         class="nav-item"
@@ -110,16 +114,24 @@ import { useUiState } from '~/composables';
 import { computed, onMounted } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
+import { Skeleton } from 'vue-loading-skeleton';
+
 export default {
   name: 'HeaderNavigation',
   components: {
     SfMenuItem,
     SfModal,
     SfAccordion,
-    SfList
+    SfList,
+    Skeleton
+  },
+  data(){
+    return{
+      loaderCount: 4
+    }
   },
   setup(props, context) {
-    const { search, result } = useFacet('home');
+    const { search, result, loading: loader } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
 
@@ -157,7 +169,8 @@ export default {
       isMobileMenuOpen,
       toggleMobileMenu,
       menu,
-      getRoute
+      getRoute,
+      loader
     };
   }
 };
@@ -184,6 +197,7 @@ export default {
   display: inline-block;
   width: calc(100% - 480px);
   padding: 12px 0;
+  min-height: 76px;
   --header-navigation-margin: 0 auto 0 40px;
   .sf-header-navigation-item {
     display: inline-block;
