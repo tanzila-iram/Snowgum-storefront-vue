@@ -8,9 +8,10 @@
       <LazyHydrate when-idle>
         <SfGallery :images="productGallery" class="product__gallery" />
       </LazyHydrate>
-
+      <SfLoader :class="{ loader: loader }" :loading="loader"></SfLoader>
       <div class="product__info">
         <div class="product__header">
+          <Skeleton :loading="loader" height="50px" width="200px" />
           <SfHeading
             :title="productGetters.getName(product)"
             :level="3"
@@ -161,7 +162,8 @@ import {
   SfSticky,
   SfBreadcrumbs,
   SfButton,
-  SfColor
+  SfColor,
+  SfLoader
 } from '@storefront-ui/vue';
 
 import InstagramFeed from '~/components/InstagramFeed.vue';
@@ -177,6 +179,7 @@ import { useProduct, useCart, productGetters } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
 import cacheControl from './../helpers/cacheControl';
+import { Skeleton } from 'vue-loading-skeleton';
 
 export default {
   name: 'Product',
@@ -190,7 +193,7 @@ export default {
     const route = useRoute();
     const router = useRouter();
     const context = useContext();
-    const { products, search } = useProduct('products');
+    const { products, search, loading: loader } = useProduct('products');
     const {
       products: relatedProducts,
       search: searchRelatedProducts,
@@ -198,7 +201,7 @@ export default {
     } = useProduct('relatedProducts');
     const { addItem, loading } = useCart();
     const { slug } = route.value.params;
-
+    console.log(loader, 'loader');
     const product = computed(
       () =>
         productGetters.getFiltered(products.value, {
@@ -206,18 +209,13 @@ export default {
           attributes: route.value.query
         })[0]
     );
-    // console.log(
-    //   product.value,
-    //   route.value,
-    //   route.value.query,
-    //   'lllllllllllllllllllllll'
-    // );
     const optionTypes = computed(() =>
       productGetters.getOptionTypeNames(product.value)
     );
     const options = computed(() =>
       productGetters.getAttributes(products.value, optionTypes.value)
     );
+    console.log(product.value, options, 'lllllllllllllllllllllll');
     const configuration = computed(() =>
       productGetters.getAttributes(product.value, optionTypes.value)
     );
@@ -270,6 +268,7 @@ export default {
       qty,
       addItem,
       loading,
+      loader,
       productGetters,
       productGallery,
       optionTypes,
@@ -288,6 +287,7 @@ export default {
     SfSelect,
     SfAddToCart,
     SfTabs,
+    SfLoader,
     SfGallery,
     SfIcon,
     SfImage,
@@ -297,7 +297,8 @@ export default {
     SfButton,
     InstagramFeed,
     RelatedProducts,
-    LazyHydrate
+    LazyHydrate,
+    Skeleton
   },
   data() {
     return { detailsIsActive: false };

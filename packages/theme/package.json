@@ -25,6 +25,7 @@
     "nuxt-i18n": "^6.28.0",
     "vee-validate": "^3.4.13",
     "vue-demi": "latest",
+    "vue-loading-skeleton": "^1.1.9",
     "vue-scrollto": "^2.20.0",
     "vue-server-renderer": "^2.6.14",
     "vue-slick-carousel": "^1.0.6"
