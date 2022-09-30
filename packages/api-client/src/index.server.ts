@@ -48,6 +48,7 @@ import saveShippingMethod from './api/saveShippingMethod';
 import updateAddress from './api/updateAddress';
 import updateCurrentUser from './api/updateCurrentUser';
 import updateItemQuantity from './api/updateItemQuantity';
+import getTaxonomies from './api/getTaxonomies';
 
 const defaultSettings = {
   // backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency',
@@ -133,7 +134,8 @@ const { createApiClient } = apiClientFactory<any, any>({
     changeCurrency,
     deleteAddress,
     getMenus,
-    getCMSPage
+    getCMSPage,
+    getTaxonomies
   },
   extensions: [tokenExtension]
 });
