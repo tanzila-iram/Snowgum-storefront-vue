@@ -1,8 +1,12 @@
 <template>
   <div class="header-navigation">
     <div class="sf-header__navigation desktop-only">
+      <div class="header-menu-loader" v-if="loader">
+        <Skeleton :loading="loader" height="30px" width=10% :count="10" />
+      </div>
       <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
+        v-else
         v-for="(category, index) in categoryTree.items"
         :key="index"
         class="nav-item"
@@ -19,7 +23,7 @@
         :link="localePath(`/c/${category}`)"
       /> -->
     </div>
-    <div class="sf-header__navigation desktop-only cus-right-menus">
+    <!-- <div class="sf-header__navigation desktop-only cus-right-menus">
       <ul>
         <li>
           <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
@@ -28,7 +32,7 @@
           <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
         </li>
       </ul>
-    </div>
+    </div> -->
 
     <SfModal v-if="isCategoryTreeOrMenuAvailable" :visible="isMobileMenuOpen">
       <SfAccordion open="" :multiple="false" transition="" showChevron>
@@ -110,16 +114,24 @@ import { useUiState } from '~/composables';
 import { computed, onMounted } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
+import { Skeleton } from 'vue-loading-skeleton';
+
 export default {
   name: 'HeaderNavigation',
   components: {
     SfMenuItem,
     SfModal,
     SfAccordion,
-    SfList
+    SfList,
+    Skeleton
+  },
+  data(){
+    return{
+      loaderCount: 4
+    }
   },
   setup(props, context) {
-    const { search, result } = useFacet('home');
+    const { search, result, loading: loader } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
 
@@ -157,7 +169,8 @@ export default {
       isMobileMenuOpen,
       toggleMobileMenu,
       menu,
-      getRoute
+      getRoute,
+      loader
     };
   }
 };
@@ -181,19 +194,20 @@ export default {
   }
 }
 .sf-header__navigation {
-  display: inline-block;
-  width: calc(100% - 480px);
-  padding: 12px 0;
-  --header-navigation-margin: 0 auto 0 40px;
+  // display: inline-block;
+  // width: calc(100% - 480px);
+  // width: 100%;
+  padding: 7px 0;
+  min-height: 65px;
+  --header-navigation-margin: 0 var(--spacer-xl);
+  flex-wrap: wrap;
+  justify-content: space-between;
   .sf-header-navigation-item {
-    display: inline-block;
+    // display: inline-block;
+    flex: none;
   }
 }
 .cus-right-menus {
-  float: right;
-  margin-left: 0;
-  margin-right: 40px;
-  width: 400px;
   ul {
     margin: 0;
     padding: 0;
@@ -223,12 +237,9 @@ export default {
 
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
-    margin-left: 0;
-    width: calc(100% - 340px);
+    margin: 0;
   }
   .cus-right-menus {
-    width: 340px;
-    margin-right: 0;
     ul {
       li {
         a {

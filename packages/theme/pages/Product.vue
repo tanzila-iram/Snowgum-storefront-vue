@@ -6,28 +6,35 @@
     />
     <div class="product">
       <LazyHydrate when-idle>
-        <SfGallery :images="productGallery" class="product__gallery" />
+        <div v-if="loader" class="product__gallery product-loader">
+          <Skeleton :loading="loader" height="380px" width=100% />
+        </div>
+        <SfGallery v-else :images="productGallery" class="product__gallery" />
       </LazyHydrate>
-
       <div class="product__info">
         <div class="product__header">
+          <Skeleton v-if="loader" :loading="loader" height="50px" width="280px" />
           <SfHeading
+            v-else
             :title="productGetters.getName(product)"
             :level="3"
             class="sf-heading--no-underline sf-heading--left"
           />
-          <SfIcon
+          <!-- <SfIcon
             icon="drag"
             size="xxl"
             color="var(--c-text-disabled)"
             class="product__drag-icon smartphone-only"
-          />
+          /> -->
         </div>
         <div class="product__sku">
-          <p v-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
+          <Skeleton v-if="loader" :loading="loader" height="25px" width="180px" />
+          <p v-else-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
         </div>
         <div class="product__price-and-rating">
+          <Skeleton v-if="loader" :loading="loader" height="30px" width="160px" />
           <SfPrice
+            v-else
             :regular="$n(productGetters.getPrice(product).regular, 'currency')"
             :special="
               productGetters.getPrice(product).special &&
@@ -36,48 +43,57 @@
           />
         </div>
         <div>
-          <div
-            v-if="options.Colour && options.Colour.length > 1"
-            class="product__colors desktop-only"
-          >
-            <p class="product__color-label">
-              {{ $t('pages.product.color_label') }}
-            </p>
-            <SfColor
-              v-for="(color, i) in options.Colour"
-              :key="i"
-              :color="color.value"
-              :selected="color.value === configuration.color"
-              class="product__color"
-              @click="updateFilter({ color: color.value })"
-            />
-          </div>
-          <div class="product__select desktop-only">
-            <!-- <p class="product__select-label">Size</p> -->
-            <SfSelect
-              v-e2e="'size-select'"
-              v-if="options.Size"
-              :value="configuration.size"
-              @input="(size) => updateFilter({ size })"
-              :label="$t('pages.product.size_select_label')"
-              class="sf-select--underlined product__select-size"
-              :required="true"
-            >
-              <SfSelectOption
-                v-for="size in options.Size"
-                :key="size.value"
-                :value="size.value"
+          <div>
+            <Skeleton v-if="loader" :loading="loader" height="60px" width="240px" />
+            <div v-else>
+              <div
+                v-if="options.Colour && options.Colour.length > 1"
+                class="product__colors desktop-only"
               >
-                {{ size.value }}
-              </SfSelectOption>
-            </SfSelect>
+                <p class="product__color-label">
+                  {{ $t('pages.product.color_label') }}
+                </p>
+                <SfColor
+                  v-for="(color, i) in options.Colour"
+                  :key="i"
+                  :color="color.value"
+                  :selected="color.value === configuration.color"
+                  class="product__color"
+                  @click="updateFilter({ color: color.value })"
+                />
+              </div>
+            </div>
           </div>
-          <SfButton
-            v-if="options.Size"
-            class="sf-button--text desktop-only product__guide"
-          >
-            {{ $t('pages.product.button_size_guide_label') }}
-          </SfButton>
+          <div>
+            <Skeleton v-if="loader" :loading="loader" height="55px" width="240px" />
+            <div v-else>
+              <div class="product__select desktop-only">
+                <SfSelect
+                  v-e2e="'size-select'"
+                  v-if="options.Size"
+                  :value="configuration.size"
+                  @input="(size) => updateFilter({ size })"
+                  :label="$t('pages.product.size_select_label')"
+                  class="sf-select--underlined product__select-size"
+                  :required="true"
+                >
+                  <SfSelectOption
+                    v-for="size in options.Size"
+                    :key="size.value"
+                    :value="size.value"
+                  >
+                    {{ size.value }}
+                  </SfSelectOption>
+                </SfSelect>
+              </div>
+              <SfButton
+                v-if="options.Size"
+                class="sf-button--text desktop-only product__guide"
+              >
+                {{ $t('pages.product.button_size_guide_label') }}
+              </SfButton>
+            </div>
+          </div>
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
             v-model="qty"
@@ -161,7 +177,8 @@ import {
   SfSticky,
   SfBreadcrumbs,
   SfButton,
-  SfColor
+  SfColor,
+  SfLoader
 } from '@storefront-ui/vue';
 
 import InstagramFeed from '~/components/InstagramFeed.vue';
@@ -177,6 +194,7 @@ import { useProduct, useCart, productGetters } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
 import cacheControl from './../helpers/cacheControl';
+import { Skeleton } from 'vue-loading-skeleton';
 
 export default {
   name: 'Product',
@@ -190,7 +208,7 @@ export default {
     const route = useRoute();
     const router = useRouter();
     const context = useContext();
-    const { products, search } = useProduct('products');
+    const { products, search, loading: loader } = useProduct('products');
     const {
       products: relatedProducts,
       search: searchRelatedProducts,
@@ -198,7 +216,7 @@ export default {
     } = useProduct('relatedProducts');
     const { addItem, loading } = useCart();
     const { slug } = route.value.params;
-
+    console.log(loader, 'loader');
     const product = computed(
       () =>
         productGetters.getFiltered(products.value, {
@@ -206,18 +224,13 @@ export default {
           attributes: route.value.query
         })[0]
     );
-    // console.log(
-    //   product.value,
-    //   route.value,
-    //   route.value.query,
-    //   'lllllllllllllllllllllll'
-    // );
     const optionTypes = computed(() =>
       productGetters.getOptionTypeNames(product.value)
     );
     const options = computed(() =>
       productGetters.getAttributes(products.value, optionTypes.value)
     );
+    console.log(product.value, options, 'lllllllllllllllllllllll');
     const configuration = computed(() =>
       productGetters.getAttributes(product.value, optionTypes.value)
     );
@@ -270,6 +283,7 @@ export default {
       qty,
       addItem,
       loading,
+      loader,
       productGetters,
       productGallery,
       optionTypes,
@@ -288,6 +302,7 @@ export default {
     SfSelect,
     SfAddToCart,
     SfTabs,
+    SfLoader,
     SfGallery,
     SfIcon,
     SfImage,
@@ -297,7 +312,8 @@ export default {
     SfButton,
     InstagramFeed,
     RelatedProducts,
-    LazyHydrate
+    LazyHydrate,
+    Skeleton
   },
   data() {
     return { detailsIsActive: false };
