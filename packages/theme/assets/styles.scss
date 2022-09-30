@@ -59,8 +59,6 @@ header{
 
 .header-navigation {
   background-color: #F5F5F5;
-  width: 100%;
-  display: inline-block;
 }
 
 .glide__slide {
@@ -133,6 +131,7 @@ body{
       color: #3F3F3F;
       padding: 16px 12px;
       font-weight: 600;
+      font-size: 14px;
     }
   }
 }
@@ -344,6 +343,26 @@ body{
   }
 }
 
+.header-menu-loader{
+  margin: 10px 0;
+  width: 100%;
+  > span{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pu-skeleton{
+    margin: 0 5px;
+    background-color: #e5e5e5 !important;
+  }
+}
+.sf-gallery{
+  &__thumbs {
+    overflow: auto;
+    max-height: 580px;
+  }
+}
+
 @media (min-width: 1024px){
   .cus-related-pro{
     margin-bottom: var(--spacer-lg);
@@ -366,18 +385,28 @@ body{
     .sf-header-navigation-item__item--desktop{
       .sf-header-navigation-item__link {
         padding: 16px 8px;
-        font-size: 14px;
       }
     }
     .sf-hero-item__wrapper{
       min-height: 25.5rem;
     }
+    .sf-header{
+      &__logo{
+        img {
+          max-width: 260px;
+        }
+      }
+    }
   }
 }
 @media (max-width: 1199px) {
-  .sf-header__logo{
-    img {
-      max-width: 280px;
+  body{
+    .sf-header{
+      &__logo{
+        img {
+          max-width: 240px;
+        }
+      }
     }
   }
 }
@@ -389,11 +418,6 @@ body{
     .sf-modal__container {
       z-index: 2;
     }
-  }
-  .no-productsfound {
-    margin: 30px 0;
-  }
-  body{
     .sf-header{
       &__logo{
         position: static;
@@ -410,6 +434,9 @@ body{
       min-height: 23.5rem;
     }
   }
+  .no-productsfound {
+    margin: 30px 0;
+  }
   .sf-tabs{
     &__content{
       padding: 0 var(--spacer-sm);
@@ -422,6 +449,11 @@ body{
   }
 }
 @media (max-width: 767px) {
+  .product-loader{
+    .pu-skeleton {
+      height: 340px !important;
+    }
+  }
   body{
     .sf-header{
       &__logo{
@@ -450,6 +482,11 @@ body{
   }
 }
 @media (max-width: 480px) {
+  .product-loader{
+    .pu-skeleton {
+      height: 300px !important;
+    }
+  }
   body{
     .sf-header{
       &__logo{
