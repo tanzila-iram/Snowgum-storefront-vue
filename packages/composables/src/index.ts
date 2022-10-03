@@ -19,6 +19,7 @@ export { default as useForgotPassword } from './useForgotPassword';
 export { default as useCountry } from './useCountry';
 export { default as useStore } from './useStore';
 export { default as useMenus } from './useMenus';
+export { default as useTaxonomies} from './useTaxonomies';
 export * from './getters';
 export * from './types';
 

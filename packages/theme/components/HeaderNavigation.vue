@@ -2,7 +2,7 @@
   <div class="header-navigation">
     <div class="sf-header__navigation desktop-only">
       <div class="header-menu-loader" v-if="loader">
-        <Skeleton :loading="loader" height="30px" width=10% :count="10" />
+        <Skeleton :loading="loader" height="30px" width="10%" :count="10" />
       </div>
       <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
@@ -113,7 +113,7 @@ import { SfMenuItem, SfModal, SfAccordion, SfList } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
 import { computed, onMounted } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
-import { onSSR } from '@vue-storefront/core';
+import { onSSR, useVSFContext } from '@vue-storefront/core';
 import { Skeleton } from 'vue-loading-skeleton';
 
 export default {
@@ -125,17 +125,22 @@ export default {
     SfList,
     Skeleton
   },
-  data(){
-    return{
-      loaderCount: 4
-    }
-  },
+
   setup(props, context) {
     const { search, result, loading: loader } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
 
-    onMounted(async () => search({ categorySlug: 'c/' }));
+    // const { $spree } = useVSFContext();
+
+    onMounted(async () => {
+      // let res = await $spree.api
+      //   .testApiMethod()
+      //   .then((res) => console.log(res))
+      //   .catch((err) => console.log(err));
+      // console.log(res, 'resssssssssssss');
+      await search({ categorySlug: 'c/' });
+    });
 
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
