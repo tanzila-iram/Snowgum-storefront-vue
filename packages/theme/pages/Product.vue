@@ -295,12 +295,12 @@ export default {
       });
     };
 
-    if (!product.value) {
-      router.push({
-        path: route.value.path
-      });
-      alert('variant not available');
-    }
+    // if (!product.value) {
+    //   router.push({
+    //     path: route.value.path
+    //   });
+    //   alert('variant not available');
+    // }
     return {
       updateFilter,
       configuration,
