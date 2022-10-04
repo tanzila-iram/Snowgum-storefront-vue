@@ -96,8 +96,21 @@ export default {
     }],
     'cookie-universal-nuxt',
     'vue-scrollto/nuxt',
-    '@vue-storefront/middleware/nuxt'
+    '@vue-storefront/middleware/nuxt',
+    '@nuxtjs/toast'
   ],
+  toast: {
+    position: 'top-right',
+    // register: [ // Register custom toasts
+    //   {
+    //     name: 'toast-error',
+    //     message: 'Oops...Something went wrong',
+    //     options: {
+    //       type: 'error'
+    //     }
+    //   }
+    // ]
+  },
   i18n: {
     detectBrowserLanguage: false,
     currency: 'USD',
@@ -188,7 +201,7 @@ export default {
   },
   router: {
     middleware: ['checkout', 'order-details'],
-    scrollBehavior (_to, _from, savedPosition) {
+    scrollBehavior(_to, _from, savedPosition) {
       if (savedPosition) {
         return savedPosition;
       } else {
@@ -219,5 +232,5 @@ export default {
   },
   publicRuntimeConfig: {
     theme
-  }
+  },
 };

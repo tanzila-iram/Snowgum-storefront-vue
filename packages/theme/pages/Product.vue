@@ -66,7 +66,7 @@
               width="240px"
             />
             <div v-else>
-              <div class="product__select desktop-only">
+              <div class="product__select">
                 <SfSelect
                   v-e2e="'size-select'"
                   v-if="options.Size"
@@ -87,7 +87,7 @@
               </div>
               <SfButton
                 v-if="options.Size"
-                class="sf-button--text desktop-only product__guide"
+                class="sf-button--text product__guide"
               >
                 {{ $t('pages.product.button_size_guide_label') }}
               </SfButton>
@@ -103,7 +103,7 @@
             <div v-else>
               <div
                 v-if="options.Colour && options.Colour.length > 1"
-                class="product__colors desktop-only"
+                class="product__colors"
               >
                 <p class="product__color-label">
                   {{ $t('pages.product.color_label') }}
@@ -241,7 +241,6 @@ export default {
     } = useProduct('relatedProducts');
     const { addItem, loading } = useCart();
     const { slug } = route.value.params;
-    console.log(loader, 'loader');
     const product = computed(
       () =>
         productGetters.getFiltered(products.value, {
@@ -255,7 +254,6 @@ export default {
     const options = computed(() =>
       productGetters.getAttributes(products.value, optionTypes.value)
     );
-    console.log(product.value, options, 'lllllllllllllllllllllll');
     const configuration = computed(() =>
       productGetters.getAttributes(product.value, optionTypes.value)
     );
@@ -295,12 +293,16 @@ export default {
       });
     };
 
-    if (!product.value) {
+    if (!product.value && Object.keys(route?.value?.query).length > 0) {
       router.push({
         path: route.value.path
       });
-      alert('variant not available');
+      context?.$toast?.show(
+        `No variant available for ${route.value.query.Size} Size in  ${route.value.query.Colour} Color`
+        // { duration: 5000 }
+      );
     }
+
     return {
       updateFilter,
       configuration,
