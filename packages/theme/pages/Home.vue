@@ -129,7 +129,7 @@
       <div class="cus-cat-inner">
         <div class="cat-half">
           <div class="cat-inner">
-            <NuxtLink to="/c/categories/women">
+            <NuxtLink to="/c/categories/womens">
               <button
                 class="sf-button"
                 :aria-disabled="false"
@@ -150,7 +150,7 @@
         </div>
         <div class="cat-half">
           <div class="cat-inner">
-            <NuxtLink to="/c/categories/men">
+            <NuxtLink to="/c/categories/mens">
               <button
                 class="sf-button"
                 :aria-disabled="false"
