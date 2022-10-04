@@ -70,7 +70,7 @@
                 <SfSelect
                   v-e2e="'size-select'"
                   v-if="options.Size"
-                  :value="configuration.size"
+                  :value="configuration.Size"
                   @input="(Size) => updateFilter({ Size })"
                   :label="$t('pages.product.size_select_label')"
                   class="sf-select--underlined product__select-size"
@@ -112,7 +112,7 @@
                   v-for="(color, i) in options.Colour"
                   :key="i"
                   :color="color.value"
-                  :selected="color.value === configuration.color"
+                  :selected="color.value === configuration.Colour"
                   class="product__color"
                   @click="updateFilter({ Colour: color.value })"
                 />
@@ -285,8 +285,8 @@ export default {
       });
     });
 
-    const updateFilter = (filter) => {
-      router.push({
+    const updateFilter = async (filter) => {
+      await router.push({
         path: route.value.path,
         query: {
           ...configuration.value,
@@ -295,6 +295,12 @@ export default {
       });
     };
 
+    if (!product.value) {
+      router.push({
+        path: route.value.path
+      });
+      alert('variant not available');
+    }
     return {
       updateFilter,
       configuration,
