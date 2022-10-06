@@ -120,5 +120,6 @@ export default {
 }
 .sf-badge--number{
   --badge-background: #3F3F3F;
+  background: #3F3F3F;
 }
 </style>

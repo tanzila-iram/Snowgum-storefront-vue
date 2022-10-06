@@ -1,29 +1,35 @@
 <template>
   <SfSection :title-heading="title" class="section cus-related-pro">
     <SfLoader :class="{ loading }" :loading="loading">
-      <SfCarousel
+      <!-- <SfCarousel
         :settings="{ peek: 16, breakpoints: { 1023: { peek: 0, perView: 2 } } }"
         class="carousel"
-      >
-        <SfCarouselItem
+      > -->
+      <!-- <SfCarouselItem
           class="carousel__item"
           v-for="(product, i) in products"
           :key="i"
-        >
-          <ProductCard
-            :data="product"
-            :title="productGetters.getName(product)"
-            :image="productGetters.getCoverImage(product)"
-            :price="$n(productGetters.getPrice(product).regular, 'currency')"
-            :link="
-              localePath(
-                `/p/${productGetters.getId(product)}/${productGetters.getSlug(
-                  product
-                )}`
-              )
-            "
-          />
-          <!-- <SfProductCard
+        > -->
+      <div class="cus-products-container">
+        <Slider :settings="settings" v-if="products.length > 0">
+          <div v-for="(product, i) in products" :key="i">
+            <ProductCard
+              :data="product"
+              :title="productGetters.getName(product)"
+              :image="productGetters.getCoverImage(product)"
+              :price="$n(productGetters.getPrice(product).regular, 'currency')"
+              :link="
+                localePath(
+                  `/p/${productGetters.getId(product)}/${productGetters.getSlug(
+                    product
+                  )}`
+                )
+              "
+            />
+          </div>
+        </Slider>
+      </div>
+      <!-- <SfProductCard
             :title="productGetters.getName(product)"
             :image="productGetters.getCoverImage(product)"
             :regular-price="
@@ -50,16 +56,16 @@
             @click:wishlist="handleWishlistClick(product)"
             @click:add-to-cart="addItemToCart({ product, quantity: 1 })"
           /> -->
-        </SfCarouselItem>
-      </SfCarousel>
+      <!-- </SfCarouselItem> -->
+      <!-- </SfCarousel> -->
     </SfLoader>
   </SfSection>
 </template>
 
 <script>
 import {
-  SfCarousel,
-  SfProductCard,
+  // SfCarousel,
+  // SfProductCard,
   SfSection,
   SfLoader
 } from '@storefront-ui/vue';
@@ -73,15 +79,49 @@ import {
 import { computed } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
 import ProductCard from '~/components/Common/ProductCard.vue';
+import Slider from './Slider.vue';
 
 export default {
   name: 'RelatedProducts',
   components: {
-    SfCarousel,
-    SfProductCard,
+    // SfCarousel,
+    // SfProductCard,
     SfSection,
     SfLoader,
-    ProductCard
+    ProductCard,
+    Slider
+  },
+  data() {
+    return {
+      settings: {
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 3
+            }
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+              initialSlide: 2
+            }
+          },
+          {
+            breakpoint: 420,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1
+            }
+          }
+        ]
+      }
+    };
   },
   props: {
     title: String,
@@ -139,5 +179,4 @@ export default {
     margin: 0.5rem 0;
   }
 }
-
 </style>
