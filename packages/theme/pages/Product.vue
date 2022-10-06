@@ -361,7 +361,7 @@ export default {
   @include for-desktop {
     max-width: 1270px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 15px;
   }
 }
 
@@ -376,7 +376,7 @@ export default {
 
     @include for-desktop {
       max-width: 32.625rem;
-      margin: 0 0 0 7.5rem;
+      margin: 0 0 0 5.5rem;
     }
   }
 

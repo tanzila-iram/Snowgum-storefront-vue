@@ -12,7 +12,7 @@
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.label"
-        :link="localePath(`/c/${category.slug}`)"
+        :link="localePath(`/c/${category.slug.split('/').pop()}`)"
       />
       <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
@@ -243,6 +243,8 @@ export default {
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
     margin: 0;
+    padding-left: 7px;
+    padding-right: 7px;
   }
   .cus-right-menus {
     ul {
