@@ -302,4 +302,12 @@ export default {
     font-size: 22px;
   }
 }
+
+@media (min-width: 1024px){
+  body{
+    .sf-collected-product__configuration {
+      display: flex;
+    }
+  }
+}
 </style>

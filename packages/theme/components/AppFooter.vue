@@ -1,77 +1,82 @@
 <template>
-  <SfFooter v-if="!menu.isDisabled" :column="parseInt(menuSize)" multiple class="footer">
-    <SfFooterColumn
-      v-for="(column, i) in menu && menu.items"
-      :key="i"
-      :title="column.name"
-    >
-      <SfList>
-        <SfListItem
-          v-for="(footerItem, j) in column.items"
-          :key="j">
-          <SfMenuItem
-            :label="footerItem.name"
-            :link="localePath(footerItem.link)"
-          />
-        </SfListItem>
-      </SfList>
-    </SfFooterColumn>
-  </SfFooter>
-  <SfFooter v-else :column="4" multiple class="footer">
-    <SfFooterColumn :title="$t('components.app_footer.about_us.title')">
-      <SfList>
-        <SfListItem
-          v-for="item in $t('components.app_footer.about_us.items')"
-          :key="item"
+  <div>
+    <SfFooter v-if="!menu.isDisabled" :column="parseInt(menuSize)" multiple class="footer">
+      <SfFooterColumn
+        v-for="(column, i) in menu && menu.items"
+        :key="i"
+        :title="column.name"
+      >
+        <SfList>
+          <SfListItem
+            v-for="(footerItem, j) in column.items"
+            :key="j">
+            <SfMenuItem
+              :label="footerItem.name"
+              :link="localePath(footerItem.link)"
+            />
+          </SfListItem>
+        </SfList>
+      </SfFooterColumn>
+    </SfFooter>
+    <SfFooter v-else :column="4" multiple class="footer">
+      <SfFooterColumn :title="$t('components.app_footer.about_us.title')">
+        <SfList>
+          <SfListItem
+            v-for="item in $t('components.app_footer.about_us.items')"
+            :key="item"
+            >
+            <SfMenuItem
+              :label="item"
+            />
+          </SfListItem>
+        </SfList>
+      </SfFooterColumn>
+      <SfFooterColumn :title="$t('components.app_footer.departments.title')">
+        <SfList>
+          <SfListItem
+            v-for="item in $t('components.app_footer.departments.items')"
+            :key="item"
           >
-          <SfMenuItem
-            :label="item"
-          />
-        </SfListItem>
-      </SfList>
-    </SfFooterColumn>
-    <SfFooterColumn :title="$t('components.app_footer.departments.title')">
-      <SfList>
-        <SfListItem
-          v-for="item in $t('components.app_footer.departments.items')"
-          :key="item"
-        >
-          <SfMenuItem
-            :label="item"
-          />
-        </SfListItem>
-      </SfList>
-    </SfFooterColumn>
-    <SfFooterColumn :title="$t('components.app_footer.help.title')">
-      <SfList>
-        <SfListItem
-          v-for="item in $t('components.app_footer.help.items')"
-          :key="item"
-        >
-          <SfMenuItem
-            :label="item"
-          />
-        </SfListItem>
-      </SfList>
-    </SfFooterColumn>
-    <!--<SfFooterColumn :title="$t('components.app_footer.payment_and_delivery.title')">
-      <SfList>
-        <SfListItem
-          v-for="item in $t('components.app_footer.payment_and_delivery.items')"
-          :key="item"
-        >
-          <SfMenuItem
-            :label="item"
-          />
-        </SfListItem>
-      </SfList>
-    </SfFooterColumn>-->
-    <SfFooterColumn :title="$t('components.app_footer.social.title')">
-      <div class="footer__socials">
-        <SfImage class="footer__social-image" v-for="item in $t('components.app_footer.social.items')" :key="item" :src="'/icons/'+item+'.svg'" :alt="item" width="32" height="32" />
-      </div>
-    </SfFooterColumn>
-  </SfFooter>
+            <SfMenuItem
+              :label="item"
+            />
+          </SfListItem>
+        </SfList>
+      </SfFooterColumn>
+      <SfFooterColumn :title="$t('components.app_footer.help.title')">
+        <SfList>
+          <SfListItem
+            v-for="item in $t('components.app_footer.help.items')"
+            :key="item"
+          >
+            <SfMenuItem
+              :label="item"
+            />
+          </SfListItem>
+        </SfList>
+      </SfFooterColumn>
+      <!--<SfFooterColumn :title="$t('components.app_footer.payment_and_delivery.title')">
+        <SfList>
+          <SfListItem
+            v-for="item in $t('components.app_footer.payment_and_delivery.items')"
+            :key="item"
+          >
+            <SfMenuItem
+              :label="item"
+            />
+          </SfListItem>
+        </SfList>
+      </SfFooterColumn>-->
+      <SfFooterColumn :title="$t('components.app_footer.social.title')">
+        <div class="footer__socials">
+          <SfImage class="footer__social-image" v-for="item in $t('components.app_footer.social.items')" :key="item" :src="'/icons/'+item+'.svg'" :alt="item" width="32" height="32" />
+        </div>
+      </SfFooterColumn>
+    </SfFooter>
+    <div class="footer-copy-right">
+      <p>© 2022 snowgum. All rights reserved.</p>
+    </div>
+  </div>
 </template>
 
 <script>
@@ -132,6 +137,8 @@ export default {
   }
   &__social-image {
     margin: 0 var(--spacer-2xs) 0 0;
+    width: 32px;
+    height: 32px;
   }
 }
 body{
@@ -169,6 +176,7 @@ body{
 @media (max-width: 1023px) {
   .sf-footer {
     padding: 10px 0;
+    margin-bottom: 0;
   }
   body{
     .sf-footer-column__title {

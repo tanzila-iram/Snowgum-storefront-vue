@@ -243,6 +243,8 @@ export default {
 @media screen and (max-width: 1365px) {
   .sf-header__navigation {
     margin: 0;
+    padding-left: 7px;
+    padding-right: 7px;
   }
   .cus-right-menus {
     ul {
