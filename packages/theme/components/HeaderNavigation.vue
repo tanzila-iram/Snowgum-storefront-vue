@@ -12,7 +12,7 @@
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.label"
-        :link="localePath(`/c/${category.slug}`)"
+        :link="localePath(`/c/${category.slug.split('/').pop()}`)"
       />
       <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
