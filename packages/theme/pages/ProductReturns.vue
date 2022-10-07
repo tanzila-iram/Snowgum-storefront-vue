@@ -11,7 +11,7 @@
       <h5>HOW TO RETURN:</h5>
       <p>You can return within 30 days of receipt of order</p>
       <p>The items must be in original condition with all labels and swing tags still attached</p>
-      <p>Please include your completed returns form (on the reverse side of the invoice that came with your parcel).&nbsp;If you no longer have a copy of the original returns form, <u><strong> <a class="file" href="/assets/Inspire_Returns_Form.pdf">please click here</a></strong></u> to download the online version. Fill in your details and attach it with your returned good(s).</p>
+      <p>Please include your completed returns form (on the reverse side of the invoice that came with your parcel).&nbsp;If you no longer have a copy of the original returns form, <u><strong> <a class="file" href="/Inspire_Returns_Form.pdf" target="_blank">please click here</a></strong></u> to download the online version. Fill in your details and attach it with your returned good(s).</p>
       <p>You should allow 15 working days for your return to be processed and replacement item (if required) to be dispatched.</p><br/>
 
       <h5>HOW TO EXCHANGE</h5>
