@@ -4,20 +4,48 @@
       <div class="content">
         <h4>Sizing Guides</h4>
         <div class="img-sec">
-          <img class="full-width" alt="" src="~/assets/images/content_gift_card_banner.jpeg" />
+          <img
+            class="full-width"
+            alt=""
+            src="~/assets/images/content_gift_card_banner.jpeg"
+          />
         </div>
 
         <p>Purchase your E-Gift card here.</p>
 
-        <p>Select the voucher value you would like to purchase, enter the recipients email address, their name and a short message and they will receive their email voucher as soon as you have processed and paid for this order.&nbsp;</p>
+        <p>
+          Select the voucher value you would like to purchase, enter the
+          recipients email address, their name and a short message and they will
+          receive their email voucher as soon as you have processed and paid for
+          this order.&nbsp;
+        </p>
 
-        <p>As an added feature, gift cards have a diminishing balance. So if your recipient doesn't spend it all at once, they can spend the balance on future purchases.</p>
+        <p>
+          As an added feature, gift cards have a diminishing balance. So if your
+          recipient doesn't spend it all at once, they can spend the balance on
+          future purchases.
+        </p>
 
-        <p>Note that the email you select for the recipient must be the same email address they use for purchasing on Snowgum.com.au. The gift card is not transferable and is emailed directly from us to the recipient. For gifts then it may be best to purchase the voucher on the day, at the time you want it delivered to your recipient.</p>
+        <p>
+          Note that the email you select for the recipient must be the same
+          email address they use for purchasing on Snowgum.com.au. The gift card
+          is not transferable and is emailed directly from us to the recipient.
+          For gifts then it may be best to purchase the voucher on the day, at
+          the time you want it delivered to your recipient.
+        </p>
 
-        <p>If you make a mistake with the recipients email address - don't worry - we can update the voucher for you. Just contact us at customer.service@snowgum.com.au with your name and email address and your recipients email address and the voucher amount and we can re-issue it to a new recipient for you.</p>
+        <p>
+          If you make a mistake with the recipients email address - don't worry
+          - we can update the voucher for you. Just contact us at
+          customer.service@snowgum.com.au with your name and email address and
+          your recipients email address and the voucher amount and we can
+          re-issue it to a new recipient for you.
+        </p>
 
-        <p>Any questions please contact us at customer.service@snowgum.com.au or phone 03 8401 5907 9am-5pm EST Mon-Fri</p>
+        <p>
+          Any questions please contact us at customer.service@snowgum.com.au or
+          phone 03 8401 5907 9am-5pm EST Mon-Fri
+        </p>
 
         <form class="form">
           <SfComponentSelect
@@ -31,7 +59,7 @@
               sf-component-select--underlined
             "
             required
-            :valid="valuevalueBlur || validValue(value)"
+            :valid="valueBlur || validValue(value)"
             error-message="Please choose your Value."
             @blur="valueBlur = false"
           >
@@ -95,79 +123,79 @@ export default {
 </script>
 
 <script>
-  import {
+import {
+  SfInput,
+  SfComponentSelect,
+  SfButton,
+  SfTextarea
+} from '@storefront-ui/vue';
+export default {
+  name: 'Default',
+  components: {
+    SfButton,
     SfInput,
     SfComponentSelect,
-    SfButton,
-    SfTextarea,
-  } from "@storefront-ui/vue";
-  export default {
-    name: "Default",
-    components: {
-      SfButton,
-      SfInput,
-      SfComponentSelect,
-      SfTextarea,
+    SfTextarea
+  },
+  data() {
+    return {
+      valid: false,
+      submitted: false,
+      recipientName: '',
+      recipientNameBlur: true,
+      value: '',
+      valueBlur: true,
+      email: '',
+      emailBlur: true,
+      values: [
+        '$10 E-Gift Card',
+        '$20 E-Gift Card',
+        '$30 E-Gift Card',
+        '$50 E-Gift Card',
+        '$100 E-Gift Card',
+        '$250 E-Gift Card',
+        '$500 E-Gift Card'
+      ],
+      message: '',
+      messageBlur: true
+    };
+  },
+  methods: {
+    validate() {
+      this.recipientNameBlur = false;
+      this.valueBlur = false;
+      this.emailBlur = false;
+      this.messageBlur = false;
+      if (
+        this.validEmail(this.email) &&
+        this.validRecipientName(this.recipientName) &&
+        this.validValue(this.value) &&
+        this.validMessage(this.message)
+      ) {
+        this.valid = true;
+      }
     },
-    data() {
-      return {
-        valid: false,
-        submitted: false,
-        recipientName: "",
-        recipientNameBlur: true,
-        value: "",
-        valueBlur: true,
-        email: "",
-        emailBlur: true,
-        values: [
-          "$10 E-Gift Card",
-          "$20 E-Gift Card",
-          "$30 E-Gift Card",
-          "$50 E-Gift Card",
-          "$100 E-Gift Card",
-          "$250 E-Gift Card",
-          "$500 E-Gift Card",
-        ],
-        message: "",
-        messageBlur: true,
-      };
+    validRecipientName(recipientName) {
+      return recipientName.length > 2;
     },
-    methods: {
-      validate() {
-        this.recipientNameBlur = false;
-        this.valueBlur = false;
-        this.emailBlur = false;
-        this.messageBlur = false;
-        if (
-          this.validEmail(this.email) &&
-          this.validRecipientName(this.recipientName) &&
-          this.validValue(this.value) &&
-          this.validMessage(this.message)
-        ) {
-          this.valid = true;
-        }
-      },
-      validRecipientName(recipientName) {
-        return recipientName.length > 2;
-      },
-      validValue(value) {
-        return !!value;
-      },
-      validEmail(email) {
-        const regex = /(.+)@(.+){2,}\.(.+){2,}/;
-        return regex.test(email.toLowerCase());
-      },
-      validMessage(message) {
-        return !!message && message.length > 10 && message.length <= 400;
-      },
-      submit() {
-        this.validate();
-        if (this.valid) {
-          this.submitted = true;
-        }
-      },
+    validValue(value) {
+      return !!value;
     },
-  };
+    validEmail(email) {
+      const regex = /(.+)@(.+){2,}\.(.+){2,}/;
+      return regex.test(email.toLowerCase());
+    },
+    validMessage(message) {
+      return !!message && message.length > 10 && message.length <= 400;
+    },
+    submit() {
+      this.validate();
+      if (this.valid) {
+        this.submitted = true;
+      }
+    }
+  }
+};
 </script>
 
 <style lang="scss" scoped>
@@ -200,7 +228,7 @@ export default {
   .form {
     &__action {
       margin-top: var(--spacer-lg);
-      button{
+      button {
         width: 100%;
       }
     }
