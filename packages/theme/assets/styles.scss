@@ -423,8 +423,16 @@ body{
       max-width: 400px;
     }
   }
+  h2{
+    font-size: 26px;
+  }
   h4{
     margin: 0 0 15px;
+  }
+  &.cus-contact-page{
+    h4 {
+      color: #f0652b;
+    }
   }
   h5{
     font-size: 16px;
@@ -434,11 +442,19 @@ body{
     margin: 0 0 15px;
     line-height: 24px;
     font-size: 16px;
-    a{
-      color: #f0652b;
-      &:hover{
-        text-decoration: underline;
-      }
+  }
+  a{
+    color: #f0652b;
+    &:hover{
+      text-decoration: underline;
+    }
+  }
+  ul{
+    padding-left: 30px;
+    li {
+      font-size: 16px;
+      margin-bottom: 15px;
+      line-height: 24px;
     }
   }
 }
@@ -602,9 +618,19 @@ body{
     }
   }
   .content{
-    p{
-      line-height: 22px;
+    h2{
+      font-size: 22px;
+    }
+    h4{
+      font-size: 16px;
+    }
+    h5, p{
       font-size: 14px;
+    }
+    ul{
+      li {
+        font-size: 14px;
+      }
     }
   }
 }
