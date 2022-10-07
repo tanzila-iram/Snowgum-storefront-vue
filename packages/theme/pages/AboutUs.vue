@@ -2,7 +2,7 @@
   <div class="cus-content-container">
     <div class="content">
       <div class="img-sec">
-        <img alt="" src="../assets/images/about.gif" />
+        <img alt="" src="~/assets/images/about.gif" />
       </div>
       <h4>About Snowgum</h4>
       <p>
