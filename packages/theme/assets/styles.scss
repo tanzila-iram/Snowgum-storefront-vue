@@ -537,6 +537,9 @@ body{
   }
 }
 @media (max-width: 1023px) {
+  .search__categories {
+    display: none;
+  }
   .sf-sidebar{
     &__aside {
       padding-bottom: 2.75rem;
