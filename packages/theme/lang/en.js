@@ -266,25 +266,25 @@ export default {
       about_us: {
         title: 'Learn More',
         items: [
-          'About Us',
-          'Sizing Guides',
-          'Contact Us',
-          'FAQs'
+          {label: 'About Us', link: "/aboutus"},
+          {label: 'Sizing Guides', link: "/sizingguides"},
+          {label: 'Contact Us', link: "/contactus"},
+          {label: 'FAQs', link: "/faqs"}
         ]
       },
       departments: {
         title: 'Departments',
         items: [
-          'Shop Womens',
-          'Shop Mens'
+          {label: 'Shop Womens', link: "/c/womens"},
+          {label: 'Shop Mens', link: "/c/mens"}
         ]
       },
       help: {
         title: 'Help',
         items: [
-          'Product Returns',
-          'Terms & Conditions',
-          'Privacy Policy'
+          {label: 'Product Returns', link: "/productreturns"},
+          {label: 'Terms & Conditions', link: "/termsandconditions"},
+          {label: 'Privacy Policy', link: "/privacypolicy"}
         ]
       },
       // payment_and_delivery: {

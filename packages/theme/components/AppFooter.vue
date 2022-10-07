@@ -1,15 +1,18 @@
 <template>
   <div>
-    <SfFooter v-if="!menu.isDisabled" :column="parseInt(menuSize)" multiple class="footer">
+    <SfFooter
+      v-if="!menu.isDisabled"
+      :column="parseInt(menuSize)"
+      multiple
+      class="footer"
+    >
       <SfFooterColumn
         v-for="(column, i) in menu && menu.items"
         :key="i"
         :title="column.name"
       >
         <SfList>
-          <SfListItem
-            v-for="(footerItem, j) in column.items"
-            :key="j">
+          <SfListItem v-for="(footerItem, j) in column.items" :key="j">
             <SfMenuItem
               :label="footerItem.name"
               :link="localePath(footerItem.link)"
@@ -23,11 +26,9 @@
         <SfList>
           <SfListItem
             v-for="item in $t('components.app_footer.about_us.items')"
-            :key="item"
-            >
-            <SfMenuItem
-              :label="item"
-            />
+            :key="item.label"
+          >
+            <SfMenuItem :label="item.label" :link="item.link" />
           </SfListItem>
         </SfList>
       </SfFooterColumn>
@@ -35,11 +36,9 @@
         <SfList>
           <SfListItem
             v-for="item in $t('components.app_footer.departments.items')"
-            :key="item"
+            :key="item.label"
           >
-            <SfMenuItem
-              :label="item"
-            />
+            <SfMenuItem :label="item.label" :link="item.link" />
           </SfListItem>
         </SfList>
       </SfFooterColumn>
@@ -47,11 +46,9 @@
         <SfList>
           <SfListItem
             v-for="item in $t('components.app_footer.help.items')"
-            :key="item"
+            :key="item.label"
           >
-            <SfMenuItem
-              :label="item"
-            />
+            <SfMenuItem :label="item.label" :link="item.link" />
           </SfListItem>
         </SfList>
       </SfFooterColumn>
@@ -69,7 +66,15 @@
       </SfFooterColumn>-->
       <SfFooterColumn :title="$t('components.app_footer.social.title')">
         <div class="footer__socials">
-          <SfImage class="footer__social-image" v-for="item in $t('components.app_footer.social.items')" :key="item" :src="'/icons/'+item+'.svg'" :alt="item" width="32" height="32" />
+          <SfImage
+            class="footer__social-image"
+            v-for="item in $t('components.app_footer.social.items')"
+            :key="item"
+            :src="'/icons/' + item + '.svg'"
+            :alt="item"
+            width="32"
+            height="32"
+          />
         </div>
       </SfFooterColumn>
     </SfFooter>
@@ -81,7 +86,7 @@
 
 <script>
 import { SfFooter, SfList, SfImage, SfMenuItem } from '@storefront-ui/vue';
-import { onMounted, ref} from '@nuxtjs/composition-api';
+import { onMounted, ref } from '@nuxtjs/composition-api';
 import { useMenus } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
 
@@ -103,10 +108,14 @@ export default {
     const menuSize = ref({});
     const { locale } = context.root.$i18n;
 
-    onMounted(() => menuSize.value = menu.value?.items?.length || 0);
+    onMounted(() => (menuSize.value = menu.value?.items?.length || 0));
 
     onSSR(async () => {
-      await loadMenu({menuType: 'footer', menuName: 'Footer menu', locale: locale});
+      await loadMenu({
+        menuType: 'footer',
+        menuName: 'Footer menu',
+        locale: locale
+      });
     });
 
     return {
@@ -118,7 +127,6 @@ export default {
 </script>
 
 <style lang="scss">
-
 .footer {
   margin-bottom: 3.75rem;
   @include for-desktop {
@@ -141,9 +149,9 @@ export default {
     height: 32px;
   }
 }
-body{
+body {
   .sf-footer {
-    background: #3F3F3F;
+    background: #3f3f3f;
     border-top: none !important;
     padding-top: 30px;
     @include for-desktop {
@@ -162,13 +170,13 @@ body{
   }
   .sf-footer-column {
     background: transparent;
-    .sf-list{
+    .sf-list {
       &__item {
         margin: var(--spacer-xs) 0;
       }
     }
   }
-  .sf-footer-column__title{
+  .sf-footer-column__title {
     background: transparent;
   }
 }
@@ -178,11 +186,11 @@ body{
     padding: 10px 0;
     margin-bottom: 0;
   }
-  body{
+  body {
     .sf-footer-column__title {
       padding: 12px 0;
     }
-    .sf-footer-column__content{
+    .sf-footer-column__content {
       .sf-list__item {
         margin: 0 0 12px 0;
       }
@@ -190,7 +198,7 @@ body{
   }
 }
 @media (max-width: 767px) {
-  body{
+  body {
     .sf-footer-column__title {
       font-size: 14px;
     }
