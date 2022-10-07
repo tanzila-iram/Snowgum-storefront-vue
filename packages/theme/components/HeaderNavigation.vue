@@ -23,16 +23,6 @@
         :link="localePath(`/c/${category}`)"
       /> -->
     </div>
-    <!-- <div class="sf-header__navigation desktop-only cus-right-menus">
-      <ul>
-        <li>
-          <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
-        </li>
-        <li>
-          <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
-        </li>
-      </ul>
-    </div> -->
 
     <SfModal v-if="isCategoryTreeOrMenuAvailable" :visible="isMobileMenuOpen">
       <SfAccordion open="" :multiple="false" transition="" showChevron>
@@ -71,7 +61,7 @@
             >
           </li>
           <li>
-            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+            <nuxt-link :to="localePath('/giftcards')">GIFT CARDS</nuxt-link>
           </li>
         </ul>
       </div>
@@ -100,7 +90,7 @@
             >
           </li>
           <li>
-            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+            <nuxt-link :to="localePath('/giftcards')">GIFT CARDS</nuxt-link>
           </li>
         </ul>
       </div>

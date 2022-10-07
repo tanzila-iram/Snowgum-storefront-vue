@@ -15,7 +15,7 @@
             <nuxt-link :to="localePath('/')">WEDNESDAY - ONE DAY DEAL</nuxt-link>
           </li>
           <li>
-            <nuxt-link :to="localePath('/')">GIFT CARDS</nuxt-link>
+            <nuxt-link :to="localePath('/giftcards')">GIFT CARDS</nuxt-link>
           </li>
         </ul>
       </div>
