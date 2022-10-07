@@ -26,7 +26,8 @@
             :key="item"
             >
             <SfMenuItem
-              :label="item"
+              :label="item.label"
+              :link="item.link"
             />
           </SfListItem>
         </SfList>
@@ -38,7 +39,8 @@
             :key="item"
           >
             <SfMenuItem
-              :label="item"
+              :label="item.label"
+              :link="item.link"
             />
           </SfListItem>
         </SfList>
@@ -50,7 +52,8 @@
             :key="item"
           >
             <SfMenuItem
-              :label="item"
+              :label="item.label"
+              :link="item.link"
             />
           </SfListItem>
         </SfList>
