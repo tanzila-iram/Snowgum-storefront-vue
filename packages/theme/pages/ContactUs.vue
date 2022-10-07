@@ -5,7 +5,7 @@
 
       <h5>Monday to Friday 9:00am - 5:00pm AEST</h5>
 
-      <p>ABN 79 166 156 289</span></p>
+      <p>ABN 79 166 156 289</p>
 
       <p><strong>Online Order Enquiries</strong></p>
 

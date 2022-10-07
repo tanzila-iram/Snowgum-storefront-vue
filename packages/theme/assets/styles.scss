@@ -462,6 +462,34 @@ body{
   }
 }
 
+.cus-gift-card{
+  .content{
+    ul {
+      padding: 0;
+      li{
+        margin: 0;
+        font-family: var(--font-family--secondary);
+      }
+    }
+    h4 {
+      margin: 0 0 20px;
+      text-align: center;
+    }
+    .img-sec{
+      img {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  }
+  .sf-textarea{
+    padding-top: var(--spacer-lg);
+    textarea{
+      width: 100%;
+      margin-top: var(--spacer-xs);
+    }
+  }
+}
 
 @media (min-width: 601px){
   body{
@@ -636,6 +664,13 @@ body{
     ul{
       li {
         font-size: 14px;
+      }
+    }
+  }
+  .cus-gift-card{
+    .sf-textarea{
+      textarea {
+        max-height: 250px;
       }
     }
   }
