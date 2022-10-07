@@ -6,8 +6,15 @@
       class="search"
     >
       <transition name="sf-fade" mode="out-in">
-        <div v-if="products && products.length > 0" class="search__wrapper-results" key="results">
-          <SfMegaMenuColumn :title="$t('components.search_results.categories')" class="sf-mega-menu-column--pined-content-on-mobile search__categories">
+        <div
+          v-if="products && products.length > 0"
+          class="search__wrapper-results"
+          key="results"
+        >
+          <SfMegaMenuColumn
+            :title="$t('components.search_results.categories')"
+            class="sf-mega-menu-column--pined-content-on-mobile search__categories"
+          >
             <template #title="{title}">
               <SfMenuItem :label="title" @click="megaMenu.changeActive(title)">
                 <template #mobile-nav-icon>
@@ -17,7 +24,10 @@
             </template>
             <SfList>
               <SfListItem v-for="(category, key) in categories" :key="key">
-                <SfMenuItem :label="category.label" :link="localePath(`/c/${category.slug}`)">
+                <SfMenuItem
+                  :label="category.label"
+                  :link="localePath(`/c/${category.slug}`)"
+                >
                   <template #mobile-nav-icon>
                     &#8203;
                   </template>
@@ -25,17 +35,44 @@
               </SfListItem>
             </SfList>
           </SfMegaMenuColumn>
-          <SfMegaMenuColumn :title="$t('components.search_results.product_suggestions')" class="sf-mega-menu-column--pined-content-on-mobile search__results">
+          <SfMegaMenuColumn
+            :title="$t('components.search_results.product_suggestions')"
+            class="sf-mega-menu-column--pined-content-on-mobile search__results"
+          >
             <template #title="{title}">
-              <SfMenuItem :label="title" class="sf-mega-menu-column__header search__header">
+              <SfMenuItem
+                :label="title"
+                class="sf-mega-menu-column__header search__header"
+              >
                 <template #mobile-nav-icon>
                   &#8203;
                 </template>
               </SfMenuItem>
             </template>
-            <SfScrollable class="results--desktop desktop-only" show-text="" hide-text="">
+            <SfScrollable
+              class="results--desktop desktop-only"
+              show-text=""
+              hide-text=""
+            >
               <div class="results-listing">
-                <SfProductCard
+                <div v-for="(product, index) in products" :key="index">
+                  <ProductCard
+                    :data="product"
+                    :title="productGetters.getName(product)"
+                    :image="productGetters.getCoverImage(product)"
+                    :price="
+                      $n(productGetters.getPrice(product).regular, 'currency')
+                    "
+                    :link="
+                      localePath(
+                        `/p/${productGetters.getId(
+                          product
+                        )}/${productGetters.getSlug(product)}`
+                      )
+                    "
+                  />
+                </div>
+                <!-- <SfProductCard
                   v-for="(product, index) in products"
                   :key="index"
                   class="result-card"
@@ -48,11 +85,28 @@
                   :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
                   :is-in-wishlist="isInWishlist({ product })"
                   @click:wishlist="!isInWishlist({ product }) ? addItemToWishlist({ product }) : removeProductFromWishlist(product)"
-                />
+                /> -->
               </div>
             </SfScrollable>
             <div class="results--mobile smartphone-only">
-              <SfProductCard
+              <div v-for="(product, index) in products" :key="index">
+                <ProductCard
+                  :data="product"
+                  :title="productGetters.getName(product)"
+                  :image="productGetters.getCoverImage(product)"
+                  :price="
+                    $n(productGetters.getPrice(product).regular, 'currency')
+                  "
+                  :link="
+                    localePath(
+                      `/p/${productGetters.getId(
+                        product
+                      )}/${productGetters.getSlug(product)}`
+                    )
+                  "
+                />
+              </div>
+              <!-- <SfProductCard
                 v-for="(product, index) in products"
                 :key="index"
                 class="result-card"
@@ -65,23 +119,52 @@
                 :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
                 :is-in-wishlist="isInWishlist({ product })"
                 @click:wishlist="!isInWishlist({ product }) ? addItemToWishlist({ product }) : removeProductFromWishlist(product)"
-              />
+              /> -->
             </div>
           </SfMegaMenuColumn>
           <div class="action-buttons smartphone-only">
-            <SfButton class="action-buttons__button color-light" @click="$emit('close')">{{ $t('components.search_results.cancel') }}</SfButton>
+            <SfButton
+              class="action-buttons__button color-light"
+              @click="$emit('close')"
+              >{{ $t('components.search_results.cancel') }}</SfButton
+            >
           </div>
         </div>
         <div v-else key="no-results" class="before-results">
-          <SfImage src="/error/error.svg" class="before-results__picture" :alt="$t('components.search_results.alt_error')" loading="lazy"/>
+          <SfImage
+            src="/error/error.svg"
+            class="before-results__picture"
+            :alt="$t('components.search_results.alt_error')"
+            loading="lazy"
+          />
           <template v-if="term">
-            <p class="before-results__paragraph">{{ $t('components.search_results.we_havent_found_any_results_for_given_phrase') }}</p>
+            <p class="before-results__paragraph">
+              {{
+                $t(
+                  'components.search_results.we_havent_found_any_results_for_given_phrase'
+                )
+              }}
+            </p>
           </template>
           <template v-else>
-            <p class="before-results__paragraph">{{ $t('components.search_results.you_havent_searched_for_items_yet') }}</p>
-            <p class="before-results__paragraph">{{ $t('components.search_results.lets_start_now_we_will_help_you') }}</p>
+            <p class="before-results__paragraph">
+              {{
+                $t(
+                  'components.search_results.you_havent_searched_for_items_yet'
+                )
+              }}
+            </p>
+            <p class="before-results__paragraph">
+              {{
+                $t('components.search_results.lets_start_now_we_will_help_you')
+              }}
+            </p>
           </template>
-          <SfButton class="before-results__button color-secondary smartphone-only" @click="$emit('close')">{{ $t('components.search_results.go_back') }}</SfButton>
+          <SfButton
+            class="before-results__button color-secondary smartphone-only"
+            @click="$emit('close')"
+            >{{ $t('components.search_results.go_back') }}</SfButton
+          >
         </div>
       </transition>
     </SfMegaMenu>
@@ -92,14 +175,19 @@ import {
   SfMegaMenu,
   SfList,
   SfBanner,
-  SfProductCard,
+  // SfProductCard,
   SfScrollable,
   SfMenuItem,
   SfButton,
   SfImage
 } from '@storefront-ui/vue';
 import { ref, watch, computed } from '@nuxtjs/composition-api';
-import { useWishlist, wishlistGetters, productGetters } from '@vue-storefront/spree';
+import {
+  useWishlist,
+  wishlistGetters,
+  productGetters
+} from '@vue-storefront/spree';
+import ProductCard from './Common/ProductCard.vue';
 
 export default {
   name: 'SearchResults',
@@ -107,11 +195,12 @@ export default {
     SfMegaMenu,
     SfList,
     SfBanner,
-    SfProductCard,
+    // SfProductCard,
     SfScrollable,
     SfMenuItem,
     SfButton,
-    SfImage
+    SfImage,
+    ProductCard
   },
   props: {
     visible: {
@@ -130,21 +219,33 @@ export default {
     const isSearchOpen = ref(props.visible);
     const products = computed(() => props.result?.products);
     const categories = computed(() => props.result?.categories);
-    const { addItem: addItemToWishlist, isInWishlist, removeItem: removeItemFromWishlist, wishlist } = useWishlist();
+    const {
+      addItem: addItemToWishlist,
+      isInWishlist,
+      removeItem: removeItemFromWishlist,
+      wishlist
+    } = useWishlist();
 
-    watch(() => props.visible, (newVal) => {
-      isSearchOpen.value = newVal;
-      if (isSearchOpen.value) {
-        document.body.classList.add('no-scroll');
-      } else {
-        document.body.classList.remove('no-scroll');
-        emit('removeSearchResults');
+    watch(
+      () => props.visible,
+      (newVal) => {
+        isSearchOpen.value = newVal;
+        if (isSearchOpen.value) {
+          document.body.classList.add('no-scroll');
+        } else {
+          document.body.classList.remove('no-scroll');
+          emit('removeSearchResults');
+        }
       }
-    });
+    );
 
     const removeProductFromWishlist = (productItem) => {
-      const productsInWhishlist = computed(() => wishlistGetters.getItems(wishlist.value));
-      const product = productsInWhishlist.value.find(wishlistProduct => wishlistProduct.variant.sku === productItem.sku);
+      const productsInWhishlist = computed(() =>
+        wishlistGetters.getItems(wishlist.value)
+      );
+      const product = productsInWhishlist.value.find(
+        (wishlistProduct) => wishlistProduct.variant.sku === productItem.sku
+      );
       removeItemFromWishlist({ product });
     };
 
@@ -184,7 +285,7 @@ export default {
     flex: 0 0 220px;
   }
   &__results {
-    flex: 1
+    flex: 1;
   }
   &__header {
     margin-left: var(--spacer-sm);
@@ -209,7 +310,7 @@ export default {
     justify-content: space-around;
     background: var(--c-white);
     padding: var(--spacer-base) var(--spacer-sm);
-    --product-card-max-width: 9rem ;
+    --product-card-max-width: 9rem;
   }
 }
 .see-all {
