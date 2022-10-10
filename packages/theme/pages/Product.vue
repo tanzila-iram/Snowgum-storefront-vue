@@ -239,7 +239,7 @@ export default {
       search: searchRelatedProducts,
       loading: relatedLoading
     } = useProduct('relatedProducts');
-    const { addItem, loading } = useCart();
+    const { addItem, loading, error } = useCart();
     const { slug } = route.value.params;
     const product = computed(
       () =>
@@ -302,6 +302,10 @@ export default {
         { duration: 5000 }
       );
     }
+
+    // if (!!errorCart.value && errorCart?.value?.status !== 200) {
+    //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
+    // }
 
     return {
       updateFilter,
