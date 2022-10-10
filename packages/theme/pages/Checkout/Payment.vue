@@ -67,7 +67,7 @@
         <SfCheckbox v-e2e="'terms'" v-model="terms" name="terms" class="summary__terms">
           <template #label>
             <div class="sf-checkbox__label">
-              {{ $t('pages.checkout.payment.i_agree_to') }} <SfLink href="#"> {{ $t('pages.checkout.payment.terms_and_conditions') }}</SfLink>
+              {{ $t('pages.checkout.payment.i_agree_to') }} <SfLink href="/termsandconditions"> {{ $t('pages.checkout.payment.terms_and_conditions') }}</SfLink>
             </div>
           </template>
         </SfCheckbox>
