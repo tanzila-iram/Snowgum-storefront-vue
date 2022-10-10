@@ -498,6 +498,33 @@ body{
     }
   }
 }
+.tooltip{
+  .tooltip-inner{
+    min-width: 80px;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: relative;
+    margin-bottom: 8px;
+    height: 25px;
+    font-size: 12px;
+    font-family: var(--font-family--secondary);
+    margin-left: -12px;
+    &::after {
+      content: "";
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent transparent #000 transparent;
+      transform: rotate(180deg);
+    }
+  }
+}
 
 @media (min-width: 601px){
   body{
