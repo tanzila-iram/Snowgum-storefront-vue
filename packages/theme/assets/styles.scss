@@ -133,6 +133,12 @@ body{
       padding: 16px 12px;
       font-weight: 600;
       font-size: 14px;
+      &:hover{
+        color: #f0652b;
+      }
+      &.nuxt-link-active{
+        color: #f0652b;
+      }
     }
   }
 }
@@ -248,23 +254,21 @@ body{
     transform: none !important;
     --color-size: 1.5rem;
     margin: 0 6px 0 0;
-    // &.is-active{
-      &::after {
-        content: "";
-        border: 2px solid #fff;
-        position: absolute;
-        width: 94%;
-        height: 94%;
-        border-radius: 50%;
-        left: 50%;
-        top: 50%;
-        -ms-transform: translate(-50%, -50%);
-        -webkit-transform: translate(-50%, -50%);
-        -moz-transform: translate(-50%, -50%);
-        -o-transform: translate(-50%, -50%);
-        transform: translate(-50%, -50%);
-      }
-    // }
+    &::after {
+      content: "";
+      border: 2px solid #fff;
+      position: absolute;
+      width: 94%;
+      height: 94%;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      -ms-transform: translate(-50%, -50%);
+      -webkit-transform: translate(-50%, -50%);
+      -moz-transform: translate(-50%, -50%);
+      -o-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
   }
   button[data-testid="Black"] {
     .sf-icon.color-white {
@@ -272,12 +276,14 @@ body{
     }
   }
 }
-.sf-badge {
-  background: transparent;
-}
-.sf-icon.color-white {
-  --icon-color: #000;
-  background: transparent;
+body{
+  .sf-badge {
+    background: transparent;
+  }
+  .sf-icon.color-white {
+    --icon-color: #000;
+    background: transparent;
+  }
 }
 .sf-select__dropdown{
   outline: none;

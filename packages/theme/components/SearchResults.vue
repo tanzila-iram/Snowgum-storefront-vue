@@ -11,7 +11,7 @@
           class="search__wrapper-results"
           key="results"
         >
-          <SfMegaMenuColumn
+          <!-- <SfMegaMenuColumn
             :title="$t('components.search_results.categories')"
             class="sf-mega-menu-column--pined-content-on-mobile search__categories"
           >
@@ -34,7 +34,7 @@
                 </SfMenuItem>
               </SfListItem>
             </SfList>
-          </SfMegaMenuColumn>
+          </SfMegaMenuColumn> -->
           <SfMegaMenuColumn
             :title="$t('components.search_results.product_suggestions')"
             class="sf-mega-menu-column--pined-content-on-mobile search__results"
