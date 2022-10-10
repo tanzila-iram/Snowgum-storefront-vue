@@ -463,6 +463,11 @@ export default {
       font-weight: var(--font-weight--normal);
     }
   }
+  .form{
+    &__select{
+      flex-wrap: initial;
+    }
+  }
   @include for-desktop {
     display: flex;
     flex-wrap: wrap;
