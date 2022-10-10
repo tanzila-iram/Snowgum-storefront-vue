@@ -108,14 +108,16 @@
                 <p class="product__color-label">
                   {{ $t('pages.product.color_label') }}
                 </p>
-                <SfColor
-                  v-for="(color, i) in options.Colour"
-                  :key="i"
-                  :color="color.value"
-                  :selected="color.value === configuration.Colour"
-                  class="product__color"
-                  @click="updateFilter({ Colour: color.value })"
-                />
+                <div v-for="(color, i) in options.Colour" :key="i">
+                  <span v-tooltip="{ content: color.value }">
+                    <SfColor
+                      :color="color.label"
+                      :selected="color.value === configuration.Colour"
+                      class="product__color"
+                      @click="updateFilter({ Colour: color.value })"
+                    />
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -239,7 +241,7 @@ export default {
       search: searchRelatedProducts,
       loading: relatedLoading
     } = useProduct('relatedProducts');
-    const { addItem, loading, error } = useCart();
+    const { addItem, loading, load, error } = useCart();
     const { slug } = route.value.params;
     const product = computed(
       () =>
@@ -274,6 +276,8 @@ export default {
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
+
+    console.log(options, 'currency');
 
     onSSR(async () => {
       await search({ slug });
