@@ -44,7 +44,7 @@ export default {
     ]
   },
   loading: { color: '#fff' },
-  plugins: ['~/plugins/i18n.js'],
+  plugins: ['~/plugins/i18n.js', '~/plugins/v-tooltip'],
   buildModules: [
     // to core
     '@nuxtjs/composition-api/module',

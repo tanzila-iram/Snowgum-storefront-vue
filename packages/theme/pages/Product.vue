@@ -109,14 +109,14 @@
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <Tooltip :label="color.value">
+                  <span v-tooltip="{ content: color.value }">
                     <SfColor
                       :color="color.label"
                       :selected="color.value === configuration.Colour"
                       class="product__color"
                       @click="updateFilter({ Colour: color.value })"
                     />
-                  </Tooltip>
+                  </span>
                 </div>
               </div>
             </div>
@@ -222,7 +222,6 @@ import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
 import cacheControl from './../helpers/cacheControl';
 import { Skeleton } from 'vue-loading-skeleton';
-import Tooltip from '../components/Tooltip.vue';
 
 export default {
   name: 'Product',
@@ -351,8 +350,7 @@ export default {
     InstagramFeed,
     RelatedProducts,
     LazyHydrate,
-    Skeleton,
-    Tooltip
+    Skeleton
   },
   data() {
     return { detailsIsActive: false };
