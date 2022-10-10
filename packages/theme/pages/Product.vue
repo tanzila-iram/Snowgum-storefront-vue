@@ -108,14 +108,16 @@
                 <p class="product__color-label">
                   {{ $t('pages.product.color_label') }}
                 </p>
-                <SfColor
-                  v-for="(color, i) in options.Colour"
-                  :key="i"
-                  :color="color.value"
-                  :selected="color.value === configuration.Colour"
-                  class="product__color"
-                  @click="updateFilter({ Colour: color.value })"
-                />
+                <div v-for="(color, i) in options.Colour" :key="i">
+                  <Tooltip :label="color.value">
+                    <SfColor
+                      :color="color.label"
+                      :selected="color.value === configuration.Colour"
+                      class="product__color"
+                      @click="updateFilter({ Colour: color.value })"
+                    />
+                  </Tooltip>
+                </div>
               </div>
             </div>
           </div>
@@ -220,6 +222,7 @@ import { onSSR } from '@vue-storefront/core';
 import LazyHydrate from 'vue-lazy-hydration';
 import cacheControl from './../helpers/cacheControl';
 import { Skeleton } from 'vue-loading-skeleton';
+import Tooltip from '../components/Tooltip.vue';
 
 export default {
   name: 'Product',
@@ -239,7 +242,7 @@ export default {
       search: searchRelatedProducts,
       loading: relatedLoading
     } = useProduct('relatedProducts');
-    const { addItem, loading } = useCart();
+    const { addItem, loading, load, error } = useCart();
     const { slug } = route.value.params;
     const product = computed(
       () =>
@@ -274,6 +277,8 @@ export default {
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
+
+    console.log(options, 'currency');
 
     onSSR(async () => {
       await search({ slug });
@@ -346,7 +351,8 @@ export default {
     InstagramFeed,
     RelatedProducts,
     LazyHydrate,
-    Skeleton
+    Skeleton,
+    Tooltip
   },
   data() {
     return { detailsIsActive: false };

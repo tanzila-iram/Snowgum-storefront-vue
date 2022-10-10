@@ -187,7 +187,7 @@ import {
   wishlistGetters,
   productGetters
 } from '@vue-storefront/spree';
-import ProductCard from './Common/ProductCard.vue';
+import ProductCard from './Common/ProductCard';
 
 export default {
   name: 'SearchResults',
