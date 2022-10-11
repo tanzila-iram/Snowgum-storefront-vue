@@ -215,7 +215,8 @@ import {
   computed,
   useRoute,
   useRouter,
-  useContext
+  useContext,
+  watch
 } from '@nuxtjs/composition-api';
 import { useProduct, useCart, productGetters } from '@vue-storefront/spree';
 import { onSSR } from '@vue-storefront/core';
@@ -241,7 +242,7 @@ export default {
       search: searchRelatedProducts,
       loading: relatedLoading
     } = useProduct('relatedProducts');
-    const { addItem, loading, load, error } = useCart();
+    const { addItem, loading, error } = useCart();
     const { slug } = route.value.params;
     const product = computed(
       () =>
@@ -278,6 +279,17 @@ export default {
     const productSku = computed(() => productGetters.getSku(product.value));
 
     console.log(options, 'currency');
+
+    watch(error, (error, prevError) => {
+      if (
+        error.value.addItem &&
+        error.value.addItem !== prevError.value.addItem
+      )
+        context?.$toast?.error(
+          'Failed to add to cart',
+          error.value.addItem.message
+        );
+    });
 
     onSSR(async () => {
       await search({ slug });

@@ -133,7 +133,12 @@
 
 <script>
 export default {
-  name: 'ProductReturns'
+  name: 'ProductReturns',
+  head() {
+    return {
+      title: 'Product Returns - Snowgum Shop'
+    };
+  }
 };
 </script>
 <style lang=""></style>
