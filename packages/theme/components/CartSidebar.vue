@@ -35,7 +35,7 @@
                 <template #configuration>
                   <div class="collected-product__properties">
                     <SfProperty
-                      v-for="(attribute, key) in cartGetters.getItemAttributes(product, ['color', 'size'])"
+                      v-for="(attribute, key) in cartGetters.getItemAttributes(product, ['colour', 'size'])"
                       v-if="attribute"
                       :key="key"
                       :name="key"
