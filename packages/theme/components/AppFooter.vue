@@ -134,19 +134,17 @@ export default {
   }
   &__socials {
     display: flex;
-    justify-content: space-between;
-    margin: 0 auto var(--spacer-lg);
-    padding: var(--spacer-base) var(--spacer-xl);
-    @include for-desktop {
-      justify-content: flex-start;
-      padding: var(--spacer-xs) 0;
-      margin: 0 auto;
-    }
+    justify-content: flex-start;
+    padding: var(--spacer-xs) 0;
+    margin: 0 auto;
   }
   &__social-image {
-    margin: 0 var(--spacer-2xs) 0 0;
+    margin: 0 var(--spacer-xs) 0 0;
     width: 32px;
     height: 32px;
+    @include for-desktop {
+      margin: 0 var(--spacer-2xs) 0 0;
+    }
   }
 }
 body {
