@@ -47,6 +47,7 @@ header{
   }
 }
 .sf-menu-item {
+  text-align: left;
   &:hover {
     --menu-item-label-color: #f0652b;
   }
@@ -87,6 +88,7 @@ header{
 }
 
 .cus-related-pro{
+  padding: 0 15px;
   .sf-arrow {
     --icon-color: #000;
     --button-background: transparent;
@@ -423,6 +425,7 @@ body{
   background-color: #3F3F3F;
   text-align: center;
   padding: 0 15px;
+  margin-top: -1px;
   p {
     color: #fff;
     margin: 0 0 var(--spacer-lg) 0;
@@ -553,6 +556,8 @@ body{
 #filters{
   .sf-sidebar{
     &__content{
+      overflow-x: hidden;
+      overflow-y: auto;
       &::-webkit-scrollbar-thumb {
         background-color: #43464e !important;
       }
@@ -642,6 +647,13 @@ body{
   }
 }
 @media (max-width: 1023px) {
+  #category{
+    .main{
+      &.section {
+        min-height: 380px;
+      }
+    }
+  }
   #checkout {
     padding-left: 0;
     padding-right: 0;
@@ -682,6 +694,14 @@ body{
     }
     .sf-hero-item__wrapper{
       min-height: 23.5rem;
+    }
+    .sf-menu-item{
+      padding: var(--spacer-xs) 0;
+    }
+    .sf-modal{
+      &__content{
+        padding-bottom: var(--spacer-2xl);
+      }
     }
   }
   .no-productsfound {
