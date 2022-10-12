@@ -238,7 +238,7 @@ body{
   }
   .sf-select__error-message {
     width: 100%;
-    margin-top: 2px;
+    margin-top: var(--spacer-xs);
   }
 }
 .sf-input__label {
@@ -554,6 +554,7 @@ body{
 
 .sidebar{
   .sf-accordion-item__header{
+    font-size: var(--font-size--md);
     &.is-open {
       --accordion-item-header-color: var(--c-text);
       --chevron-color: var(--c-text);
@@ -591,6 +592,11 @@ body{
   }
 }
 @media (min-width: 1024px){
+  .header-navigation{
+    .sf-modal {
+      display: none;
+    }
+  }
   .cus-related-pro{
     margin-bottom: var(--spacer-lg);
   }
