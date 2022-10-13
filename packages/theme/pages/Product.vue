@@ -364,6 +364,11 @@ export default {
   },
   data() {
     return { detailsIsActive: false };
+  },
+  head() {
+    return {
+      title: this.product.name
+    };
   }
 };
 </script>
