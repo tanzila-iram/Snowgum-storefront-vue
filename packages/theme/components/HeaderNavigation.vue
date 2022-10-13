@@ -189,16 +189,12 @@ export default {
   }
 }
 .sf-header__navigation {
-  // display: inline-block;
-  // width: calc(100% - 480px);
-  // width: 100%;
   padding: 7px 0;
   min-height: 65px;
   --header-navigation-margin: 0 var(--spacer-xl);
   flex-wrap: wrap;
   justify-content: space-between;
   .sf-header-navigation-item {
-    // display: inline-block;
     flex: none;
   }
 }
@@ -235,6 +231,7 @@ export default {
     margin: 0;
     padding-left: 7px;
     padding-right: 7px;
+    justify-content: flex-start;
   }
   .cus-right-menus {
     ul {

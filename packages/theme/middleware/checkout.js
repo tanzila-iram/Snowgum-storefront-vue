@@ -8,6 +8,7 @@ export default async ({ app, $vsf }) => {
   if (!currentPath) return;
 
   const cart = await $vsf.$spree.api.getCart();
+  // let user = await $vsf.$spree.api.getCurrentUser().then(user => { return user }).catch(err => { return err.response.status });
 
   const redirectWithLocalePath = (path) => {
     app.context.redirect(app.localePath(path));

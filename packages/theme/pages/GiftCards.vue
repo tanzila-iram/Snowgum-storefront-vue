@@ -2,7 +2,7 @@
   <div class="cus-content-container">
     <div class="cus-gift-card">
       <div class="content">
-        <h4>Sizing Guides</h4>
+        <h4>Gift Cards</h4>
         <div class="img-sec">
           <img
             class="full-width"
