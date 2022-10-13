@@ -95,7 +95,8 @@ export default {
       steps,
       currentStepIndex,
       isThankYou,
-      stepsRef
+      stepsRef,
+      user
     };
   }
 };
