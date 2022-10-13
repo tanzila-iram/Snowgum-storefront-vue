@@ -237,8 +237,6 @@ export default {
       isSearchOpen.value = false;
     };
 
-    console.log(loading, 'loader');
-
     const handleSearch = debounce(async (paramValue) => {
       if (!paramValue.target) {
         term.value = paramValue;
