@@ -74,12 +74,13 @@ export default {
   z-index: 2;
   background-color: #3F3F3F;
   &__button {
-    margin: 0 0 0 var(--spacer-xs);
+    margin: 0;
   }
 }
 .sf-top-bar__center{
   p {
     font-size: 16px;
+    margin: 0;
   }
 }
 </style>
