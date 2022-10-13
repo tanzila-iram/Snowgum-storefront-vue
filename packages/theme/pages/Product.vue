@@ -278,8 +278,6 @@ export default {
 
     const productSku = computed(() => productGetters.getSku(product.value));
 
-    console.log(options, 'currency');
-
     watch(error, (error, prevError) => {
       if (
         error.value.addItem &&
@@ -366,6 +364,11 @@ export default {
   },
   data() {
     return { detailsIsActive: false };
+  },
+  head() {
+    return {
+      title: this.product.name
+    };
   }
 };
 </script>

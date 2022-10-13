@@ -363,7 +363,7 @@ export default {
     }
     .sf-select__error-message {
       width: 100%;
-      margin-top: 2px;
+      margin-top: var(--spacer-xs);
     }
   }
   @include for-desktop {
