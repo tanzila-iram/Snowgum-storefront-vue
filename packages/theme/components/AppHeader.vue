@@ -40,8 +40,8 @@
           @keydown.enter="handleSearch($event)"
           @focus="openSearch"
           @keydown.esc="closeSearch"
-          v-click-outside="closeSearch"
         >
+          <!-- v-click-outside="closeSearch" -->
           <template #icon>
             <SfButton
               v-if="!!term"
@@ -124,6 +124,7 @@
       :term="term"
       :loading="loading"
       @close="closeSearch"
+      v-click-outside="closeSearch"
       @removeSearchResults="removeSearchResults"
     />
     <template>
@@ -236,8 +237,6 @@ export default {
       term.value = '';
       isSearchOpen.value = false;
     };
-
-    console.log(loading, 'loader');
 
     const handleSearch = debounce(async (paramValue) => {
       if (!paramValue.target) {
