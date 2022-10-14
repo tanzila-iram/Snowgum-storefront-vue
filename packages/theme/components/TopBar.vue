@@ -1,5 +1,5 @@
 <template>
-  <SfTopBar class="topbar">
+  <SfTopBar class="topbar" v-if="!isAuthenticated">
     <!-- <template #left>
       <SfButton class="sf-button--text">{{ $t('components.top_bar.help_and_faqs') }}</SfButton>
     </template> -->
@@ -16,13 +16,13 @@
         >
           Login
         </SfButton>
-        or 
+        or
         <SfButton
           class="sf-button--pure sf-header__action"
           :aria-label="
             $t('components.app_header.aria_label_open_account_button')
           "
-          @click="handleAccountClick"
+          @click="toggleSignupModal"
         >
           Join the Club
         </SfButton>
@@ -48,9 +48,7 @@ export default {
     LocaleSelector
   },
   setup(props, { root }) {
-    const {
-      toggleLoginModal
-    } = useUiState();  
+    const { toggleLoginModal, toggleSignupModal } = useUiState();
     const { isAuthenticated } = useUser();
 
     const handleAccountClick = async () => {
@@ -62,22 +60,23 @@ export default {
       toggleLoginModal();
     };
     return {
-      handleAccountClick
+      handleAccountClick,
+      toggleSignupModal,
+      isAuthenticated
     };
   }
 };
-
 </script>
 <style lang="scss" scoped>
 .topbar {
   position: relative;
   z-index: 2;
-  background-color: #3F3F3F;
+  background-color: #3f3f3f;
   &__button {
     margin: 0;
   }
 }
-.sf-top-bar__center{
+.sf-top-bar__center {
   p {
     font-size: 16px;
     margin: 0;
