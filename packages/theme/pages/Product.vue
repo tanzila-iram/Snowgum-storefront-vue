@@ -371,7 +371,7 @@ export default {
   },
   head() {
     return {
-      title: this.product.name
+      title: this.product?.name
     };
   }
 };
