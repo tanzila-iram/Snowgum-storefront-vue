@@ -31,8 +31,10 @@
         </div>
       </LazyHydrate>
 
-      <LazyHydrate when-visible>
-        <Skeleton v-if="loading" />
+      <LazyHydrate when-visible class="slider-skeleton">
+        <div v-if="loading">
+          <Skeleton :loading="loading" height="300px" width="25%" :count="4" />
+        </div>
         <div v-else>
           <Slider :settings="settings" v-if="products.length > 0">
             <div v-for="(product, i) in products" :key="i">
@@ -236,8 +238,10 @@
         </div>
       </LazyHydrate>
 
-      <LazyHydrate when-visible>
-        <Skeleton v-if="loading" />
+      <LazyHydrate when-visible class="slider-skeleton">
+        <div v-if="loading">
+          <Skeleton :loading="loading" height="300px" width="25%" :count="4" />
+        </div>
         <div v-else>
           <Slider :settings="settings" v-if="products.length > 0">
             <div v-for="(product, i) in products" :key="i">
@@ -351,6 +355,7 @@ import { image } from 'vee-validate/dist/rules';
 import Slider from '~/components/Slider.vue';
 import Product from '~/components/Common/ProductCard.vue';
 import ProductCard from '~/components/Common/ProductCard.vue';
+import { Skeleton } from 'vue-loading-skeleton';
 
 export default {
   name: 'Home',
@@ -374,7 +379,8 @@ export default {
     NewsletterModal,
     LazyHydrate,
     Slider,
-    ProductCard
+    ProductCard,
+    Skeleton
   },
   data() {
     return {
@@ -412,7 +418,7 @@ export default {
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
-    const { search, result, loading } = useFacet('home');
+    const { search, loading, result } = useFacet('home');
     const { isAuthenticated } = useUser();
     const {
       wishlist,

@@ -319,7 +319,7 @@ export default {
       label_menu_icon: 'Menu',
       label_wishlist_icon: 'Wishlist',
       label_account_icon: 'Account',
-      label_basket_icon: 'Basket',
+      label_basket_icon: 'Cart',
       aria_label_add_to_cart: 'Aria label add to cart'
     },
     cart_sidebar: {
