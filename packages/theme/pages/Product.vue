@@ -317,6 +317,10 @@ export default {
       );
     }
 
+    // if (!!errorCart.value && errorCart?.value?.status !== 200) {
+    //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
+    // }
+
     return {
       updateFilter,
       configuration,
@@ -367,7 +371,7 @@ export default {
   },
   head() {
     return {
-      title: this.product.name
+      title: this.product?.name
     };
   }
 };

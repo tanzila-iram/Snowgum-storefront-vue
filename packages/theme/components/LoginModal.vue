@@ -50,7 +50,8 @@
             <div v-if="error.login">
               {{ error.login }}
             </div>
-            <SfButton v-e2e="'login-modal-submit'"
+            <SfButton
+              v-e2e="'login-modal-submit'"
               type="submit"
               class="sf-button--full-width form__button"
               :disabled="loading"
@@ -62,18 +63,23 @@
           </form>
         </ValidationObserver>
         <div class="action">
-          <SfButton class="sf-button--text" @click="setCurrentScreen(SCREEN_FORGOTTEN)">
+          <SfButton
+            class="sf-button--text"
+            @click="setCurrentScreen(SCREEN_FORGOTTEN)"
+          >
             {{ $t('components.login_modal.forgotten_password') }}
           </SfButton>
         </div>
         <div class="bottom">
-          <SfButton 
+          <SfButton
             class="sf-button--full-width form__button form__join-club-btn"
-            @click="setCurrentScreen(SCREEN_REGISTER)"
+            @click="handleSignup()"
           >
             {{ $t('components.login_modal.register_today') }}
           </SfButton>
-          <p class="bottom__paragraph__head">{{ $t('components.login_modal.no_account') }}</p>
+          <p class="bottom__paragraph__head">
+            {{ $t('components.login_modal.no_account') }}
+          </p>
         </div>
       </div>
       <div v-else-if="currentScreen === SCREEN_FORGOTTEN">
@@ -87,7 +93,9 @@
                 :valid="!errors[0]"
                 :errorMessage="errors[0]"
                 name="email"
-                :label="$t('components.login_modal.forgot_password_modal_email')"
+                :label="
+                  $t('components.login_modal.forgot_password_modal_email')
+                "
                 class="form__element"
               />
             </ValidationProvider>
@@ -100,7 +108,10 @@
               class="sf-button--full-width form__button"
               :disabled="forgotPasswordLoading"
             >
-              <SfLoader :class="{ loader: forgotPasswordLoading }" :loading="forgotPasswordLoading">
+              <SfLoader
+                :class="{ loader: forgotPasswordLoading }"
+                :loading="forgotPasswordLoading"
+              >
                 <div>{{ $t('components.login_modal.reset_password') }}</div>
               </SfLoader>
             </SfButton>
@@ -108,12 +119,18 @@
         </ValidationObserver>
       </div>
       <div v-else-if="currentScreen === SCREEN_THANK_YOU" class="thank-you">
-        <i18n tag="p" class="thank-you__paragraph" path="components.login_modal.forgot_password_confirmation">
+        <i18n
+          tag="p"
+          class="thank-you__paragraph"
+          path="components.login_modal.forgot_password_confirmation"
+        >
           <span class="thank-you__paragraph--bold">{{ userEmail }}</span>
         </i18n>
-        <p class="thank-you__paragraph">{{ $t('components.login_modal.thank_you_inbox') }}</p>
+        <p class="thank-you__paragraph">
+          {{ $t('components.login_modal.thank_you_inbox') }}
+        </p>
       </div>
-      <div v-else class="form">
+      <!-- <div v-else class="form">
         <ValidationObserver v-slot="{ handleSubmit }" key="sign-up">
           <form class="form" @submit.prevent="handleSubmit(handleRegister)" autocomplete="off">
             <ValidationProvider rules="required|email" v-slot="{ errors }">
@@ -192,13 +209,21 @@
             {{ $t('components.login_modal.login_in_to_your_account') }}
           </SfButton>
         </div>
-      </div>
+      </div> -->
     </transition>
   </SfModal>
 </template>
 <script>
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
-import { SfModal, SfInput, SfButton, SfCheckbox, SfLoader, SfAlert, SfBar } from '@storefront-ui/vue';
+import {
+  SfModal,
+  SfInput,
+  SfButton,
+  SfCheckbox,
+  SfLoader,
+  SfAlert,
+  SfBar
+} from '@storefront-ui/vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
 import { useUiState } from '~/composables';
@@ -229,37 +254,49 @@ export default {
   },
   setup(_root, context) {
     const SCREEN_LOGIN = 'login';
-    const SCREEN_REGISTER = 'register';
+    // const SCREEN_REGISTER = 'register';
     const SCREEN_THANK_YOU = 'thankYouAfterForgotten';
     const SCREEN_FORGOTTEN = 'forgottenPassword';
 
-    const { isLoginModalOpen, toggleLoginModal } = useUiState();
+    const {
+      isLoginModalOpen,
+      toggleLoginModal,
+      toggleSignupModal
+    } = useUiState();
     const form = ref({});
     const userEmail = ref('');
     const createAccount = ref(false);
     const rememberMe = ref(false);
     const { register, login, loading, error: userError } = useUser();
-    const { request, error: forgotPasswordError, loading: forgotPasswordLoading } = useForgotPassword();
-    const currentScreen = ref(SCREEN_REGISTER);
+    const {
+      request,
+      error: forgotPasswordError,
+      loading: forgotPasswordLoading
+    } = useForgotPassword();
+    const currentScreen = ref(SCREEN_LOGIN);
 
     const error = reactive({
-      login: null,
-      register: null
+      login: null
+      // register: null
     });
 
     const resetErrorValues = () => {
       error.login = null;
-      error.register = null;
+      // error.register = null;
     };
 
     const barTitle = computed(() => {
       switch (currentScreen.value) {
         case SCREEN_LOGIN:
-          return context.root.$i18n.t('components.login_modal.bar_title_screen_login');
-        case SCREEN_REGISTER:
-          return context.root.$i18n.t('components.login_modal.bar_title_screen_register');
+          return context.root.$i18n.t(
+            'components.login_modal.bar_title_screen_login'
+          );
+        // case SCREEN_REGISTER:
+        //   return context.root.$i18n.t('components.login_modal.bar_title_screen_register');
         default:
-          return context.root.$i18n.t('components.login_modal.bar_title_screen_reset_password');
+          return context.root.$i18n.t(
+            'components.login_modal.bar_title_screen_reset_password'
+          );
       }
     });
 
@@ -279,11 +316,12 @@ export default {
       resetErrorValues();
       await fn({ user: form.value });
 
-      const hasUserErrors = userError.value.register || userError.value.login;
+      const hasUserErrors =
+        /*userError.value.register ||*/ userError.value.login;
 
       if (hasUserErrors) {
         error.login = userError.value.login?.message;
-        error.register = userError.value.register?.message;
+        // error.register = userError.value.register?.message;
         return;
       }
       toggleLoginModal();
@@ -295,7 +333,12 @@ export default {
       toggleLoginModal();
     };
 
-    const handleRegister = async () => handleForm(register)();
+    // const handleRegister = async () => handleForm(register)();
+
+    const handleSignup = () => {
+      toggleSignupModal();
+      toggleLoginModal();
+    };
 
     const handleLogin = async () => handleForm(login)();
 
@@ -318,7 +361,8 @@ export default {
       isLoginModalOpen,
       toggleLoginModal,
       handleLogin,
-      handleRegister,
+      // handleRegister,
+      handleSignup,
       forgotPasswordError,
       forgotPasswordLoading,
       handleForgotten,
@@ -328,7 +372,7 @@ export default {
       currentScreen,
       setCurrentScreen,
       SCREEN_LOGIN,
-      SCREEN_REGISTER,
+      // SCREEN_REGISTER,
       SCREEN_THANK_YOU,
       SCREEN_FORGOTTEN
     };
@@ -337,7 +381,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
 .modal {
   --modal-index: 2;
   --overlay-z-index: 2;
@@ -353,7 +396,8 @@ export default {
   align-items: center;
   justify-content: center;
   margin: var(--spacer-xl) 0 var(--spacer-xl) 0;
-  font: var(--font-weight--light) var(--font-size--base) / 1.6 var(--font-family--secondary);
+  font: var(--font-weight--light) var(--font-size--base) / 1.6
+    var(--font-family--secondary);
   & > * {
     margin: 0 0 0 var(--spacer-xs);
   }
@@ -376,14 +420,14 @@ export default {
     @include for-desktop {
       margin: 0;
     }
-    &__head{
+    &__head {
       font-size: var(--font-size--sm);
       font-weight: var(--font-weight--light);
       color: var(--c-secondary);
     }
   }
-  .form{
-    &__join-club-btn{
+  .form {
+    &__join-club-btn {
       background: var(--_c-dark-secondary);
     }
   }
@@ -395,13 +439,13 @@ export default {
     }
   }
 }
-.form{
+.form {
   .form__element {
     margin-bottom: 10px;
   }
   button {
     margin-top: 20px;
-    &:active{
+    &:active {
       text-decoration: none;
     }
   }
@@ -411,7 +455,7 @@ export default {
     }
   }
 }
-.modal{
+.modal {
   .action {
     margin: 15px 0 5px;
   }
@@ -419,12 +463,12 @@ export default {
     margin: 20px 0 5px;
     border-top: 1px solid #eee;
     padding-top: 15px;
-    .bottom__paragraph{
+    .bottom__paragraph {
       font-size: 20px;
     }
   }
-  .sf-modal__content{
-    p{
+  .sf-modal__content {
+    p {
       font-family: var(--font-family--secondary);
     }
   }
