@@ -2,7 +2,7 @@
   <div class="cus-content-container">
     <div class="cus-checkout-type">
       <div class="w-50 border-right">
-        <form class="form">
+        <form class="form" @submit.prevent="handleLogin">
           <SfInput
             v-model="email"
             label="Email"
@@ -38,7 +38,7 @@
         <div class="cus-right-sec">
           <form class="form">
             <div class="action_register">
-              <SfButton type="submit">
+              <SfButton type="submit" @click.prevent="toggleSignupModal()">
                 {{ $t('components.login_modal.register_today') }}
               </SfButton>
               <p>
@@ -47,12 +47,12 @@
             </div>
             <div class="action_guest">
               <SfInput
-                v-model="email"
+                v-model="guestEmail"
                 label="Email"
-                name="email"
+                name="guestEmail"
                 class="form__element form__element--full form__element--full-even"
                 required
-                :valid="emailBlur || validEmail(email)"
+                :valid="emailBlur || validEmail(guestEmail)"
                 error-message="Please enter a valid email address."
                 @blur="emailBlur = false"
               />
@@ -73,10 +73,10 @@ export default {
 };
 </script>
 <script>
-import {
-  SfInput,
-  SfButton
-} from '@storefront-ui/vue';
+import { SfInput, SfButton } from '@storefront-ui/vue';
+import { useUser, useForgotPassword } from '@vue-storefront/spree';
+import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
+import { useUiState } from '~/composables';
 export default {
   name: 'Default',
   components: {
@@ -89,11 +89,11 @@ export default {
       emailBlur: true,
       password: '',
       passwordBlur: true,
-      submitted: false
+      submitted: false,
+      guestEmail: ''
     };
   },
   methods: {
-    
     validEmail(email) {
       const regex = /(.+)@(.+){2,}\.(.+){2,}/;
       return regex.test(email.toLowerCase());
@@ -106,10 +106,48 @@ export default {
         this.submitted = true;
       }
     }
+  },
+  setup() {
+    const { toggleSignupModal } = useUiState();
+    const { register, login, loading, error: userError } = useUser();
+    const form = ref({});
+    const error = reactive({
+      login: null,
+      register: null
+    });
+
+    console.log(useUiState(), 'sdsdsdsdsd');
+
+    const resetErrorValues = () => {
+      error.login = null;
+      error.register = null;
+    };
+
+    const handleForm = (fn) => async () => {
+      resetErrorValues();
+      await fn({ user: form.value });
+
+      const hasUserErrors = userError.value.register || userError.value.login;
+
+      if (hasUserErrors) {
+        error.login = userError.value.login?.message;
+        error.register = userError.value.register?.message;
+        return;
+      }
+    };
+
+    const handleLogin = () => {
+      console.log(this.email, this, password, form, 'dataaaaaaaa');
+    };
+    // const handleLogin = async () => handleForm(login)();
+
+    return {
+      handleLogin,
+      toggleSignupModal,
+      loading
+    };
   }
 };
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
