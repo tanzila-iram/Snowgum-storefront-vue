@@ -1,6 +1,6 @@
 <template>
   <div id="checkout">
-    <div v-if="user">
+    <div v-if="checkoutType">
       <div class="checkout">
         <div class="checkout__main">
           <SfSteps
@@ -47,7 +47,7 @@
 import { SfSteps, SfButton } from '@storefront-ui/vue';
 import CartPreview from '~/components/Checkout/CartPreview';
 import { ref, computed, useRoute, useRouter } from '@nuxtjs/composition-api';
-import { useUser } from '@vue-storefront/spree';
+import { useUser, useGuest } from '@vue-storefront/spree';
 import CheckoutType from './Checkout/CheckoutType.vue';
 const STEP_KEYS = ['shipping', 'billing', 'payment'];
 
@@ -82,7 +82,15 @@ export default {
     );
 
     const { user } = useUser();
-    console.log(user, 'userrrrrrrrrrrrrrrrrrrrr');
+    const { result } = useGuest();
+
+    const checkoutType = computed(() => {
+      if (!!user.value || !!result.value) {
+        return true;
+      } else {
+        return false;
+      }
+    });
 
     const handleStepClick = (stepIndex) => {
       const { key, disabled } = steps.value[stepIndex];
@@ -96,7 +104,7 @@ export default {
       currentStepIndex,
       isThankYou,
       stepsRef,
-      user
+      checkoutType
     };
   }
 };
