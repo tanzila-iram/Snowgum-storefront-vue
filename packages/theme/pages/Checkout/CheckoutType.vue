@@ -40,10 +40,12 @@
             </div>
           </form>
         </ValidationObserver>
-        <div class="action">
-          <SfButton class="sf-button--text" @click="toggleLoginModal">
-            {{ $t('components.login_modal.forgotten_password') }}
-          </SfButton>
+        <div class="form">
+          <div class="action">
+            <SfButton class="sf-button--text" @click="toggleLoginModal">
+              {{ $t('components.login_modal.forgotten_password') }}
+            </SfButton>
+          </div>
         </div>
       </div>
       <div class="w-50">
@@ -79,6 +81,9 @@
               <SfButton type="submit">
                 CHECKOUT AS GUEST
               </SfButton>
+              <p>
+                {{ $t('components.login_modal.note_text') }}
+              </p>
             </div>
           </form>
           <!-- </ValidationObserver> -->
@@ -160,6 +165,7 @@ export default {
     const handleGuest = () => {
       if (!!guestEmail.value && validEmail(guestEmail.value)) {
         setGuestUser(guestEmail.value);
+        window?.sessionStorage.setItem('guest', guestEmail.value);
       } else if (!!guestEmail.value && !validEmail(guestEmail.value)) {
         alert('Please enter a valid email');
       } else {

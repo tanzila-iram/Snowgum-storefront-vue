@@ -67,15 +67,29 @@ export default {
 };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .address-picker {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacer-xs);
-  margin-bottom: var(--spacer-xs);
+  margin-bottom: var(--spacer-lg);
+  p, span{
+    font-family: var(--font-family--secondary);
+  }
+  .sf-address {
+    flex: 1;
+  }
 }
 .disable-input {
   --input-color: var(--c-text-disabled);
   -webkit-text-fill-color: var(--c-text-disabled);
+}
+
+@media (max-width: 767px) {
+  .address-picker {
+    .sf-address {
+      flex: auto;
+    }
+  } 
 }
 </style>
