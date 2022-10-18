@@ -110,6 +110,12 @@ export default {
 }
 .sf-circle-icon{
   --button-background: #f0652b;
+  border-radius: 50% !important;
+  .sf-icon{
+    &.color-white {
+      --icon-color: #fff;
+    }
+  }
 }
 .sf-bottom-navigation-item{
   font-family: var(--font-family--secondary);

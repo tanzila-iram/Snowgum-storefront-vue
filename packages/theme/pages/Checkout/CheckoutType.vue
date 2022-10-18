@@ -81,6 +81,9 @@
               <SfButton type="submit">
                 CHECKOUT AS GUEST
               </SfButton>
+              <p>
+                {{ $t('components.login_modal.note_text') }}
+              </p>
             </div>
           </form>
           <!-- </ValidationObserver> -->

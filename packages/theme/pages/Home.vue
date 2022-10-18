@@ -663,6 +663,7 @@ export default {
           background-color: #d9d9d9;
           color: #000000;
           text-transform: capitalize;
+          border-radius: 5px;
           &:hover,
           &:active {
             background-color: #d9d9d9;

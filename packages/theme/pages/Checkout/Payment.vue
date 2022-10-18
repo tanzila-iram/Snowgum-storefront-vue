@@ -292,4 +292,5 @@ export default {
     font-weight: var(--font-weight--normal);
   }
 }
+
 </style>
