@@ -162,6 +162,7 @@ export default {
     const handleGuest = () => {
       if (!!guestEmail.value && validEmail(guestEmail.value)) {
         setGuestUser(guestEmail.value);
+        window?.sessionStorage.setItem('guest', guestEmail.value);
       } else if (!!guestEmail.value && !validEmail(guestEmail.value)) {
         alert('Please enter a valid email');
       } else {
