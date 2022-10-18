@@ -267,9 +267,7 @@ export default {
         title: 'Learn More',
         items: [
           {label: 'About Us', link: "/aboutus"},
-          {label: 'Sizing Guides', link: "/sizingguides"},
-          {label: 'Contact Us', link: "/contactus"},
-          {label: 'FAQs', link: "/faqs"}
+          {label: 'Sizing Guides', link: "/sizingguides"}
         ]
       },
       departments: {
@@ -283,6 +281,13 @@ export default {
         title: 'Help',
         items: [
           {label: 'Product Returns', link: "/productreturns"},
+          {label: 'Contact Us', link: "/contactus"},
+          {label: 'FAQs', link: "/faqs"}
+        ]
+      },
+      legal: {
+        title: 'legal',
+        items: [
           {label: 'Terms & Conditions', link: "/termsandconditions"},
           {label: 'Privacy Policy', link: "/privacypolicy"}
         ]

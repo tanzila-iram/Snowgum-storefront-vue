@@ -276,6 +276,10 @@ export default {
         title: 'Hilfe',
         items: ['Kundendienst', 'Größentabelle', 'Kontaktiere uns']
       },
+      legal:{
+        title: 'legal',
+        items: ['Kundendienst', 'Größentabelle', 'Kontaktiere uns']
+      },
       payment_and_delivery: {
         title: 'Zahlung & Lieferung',
         items: ['Einkaufsbedingungen', 'Garantie']
