@@ -681,6 +681,7 @@ body{
       flex-direction: column;
       button {
         background-color: transparent;
+        --button-background: transparent;
         border: 2px solid var(--c-primary);
         color: var(--c-primary);
         width: 100%;

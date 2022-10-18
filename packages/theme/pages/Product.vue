@@ -277,6 +277,7 @@ export default {
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
+    console.log(options, 'producttt');
 
     watch(error, (error, prevError) => {
       if (

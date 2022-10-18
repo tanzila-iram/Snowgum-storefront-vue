@@ -2,41 +2,55 @@
   <div class="cus-content-container">
     <div class="cus-checkout-type">
       <div class="w-50 border-right">
-        <form class="form" @submit.prevent="handleLogin">
-          <SfInput
-            v-model="email"
-            label="Email"
-            name="email"
-            class="form__element form__element--full form__element--full-even"
-            required
-            :valid="emailBlur || validEmail(email)"
-            error-message="Please enter a valid email address."
-            @blur="emailBlur = false"
-          />
-          <SfInput
-            v-model="password"
-            label="Password"
-            name="password"
-            type="password"
-            class="form__element form__element--full form__element--full-even"
-            required
-            :valid="passwordBlur || validPassword(password)"
-            error-message="Please enter a valid password."
-            @blur="passwordBlur = false"
-          />
-          <div class="form__action">
-            <SfButton type="submit" @click.prevent="submit">LOGIN</SfButton>
-          </div>
+        <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
+          <form class="form" @submit.prevent="handleSubmit(handleLogin)">
+            <ValidationProvider rules="required|loginemail" v-slot="{ errors }">
+              <SfInput
+                v-model="form.username"
+                label="Email"
+                name="loginemail"
+                class="form__element form__element--full form__element--full-even"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              />
+              <!-- @blur="emailBlur = false" -->
+              <!-- :valid="emailBlur || validEmail(form.username)" -->
+            </ValidationProvider>
+            <ValidationProvider rules="required|password" v-slot="{ errors }">
+              <SfInput
+                v-model="form.password"
+                label="Password"
+                name="password"
+                type="password"
+                class="form__element form__element--full form__element--full-even"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              />
+              <!-- :valid="passwordBlur || validPassword(form.password)" -->
+            </ValidationProvider>
+            <div v-if="error.login">
+              {{ error.login }}
+            </div>
+            <div class="form__action">
+              <SfButton type="submit" :disabled="loading">
+                <SfLoader :class="{ loader: loading }" :loading="loading">
+                  <div>LOGIN</div>
+                </SfLoader>
+              </SfButton>
+            </div>
+          </form>
+        </ValidationObserver>
+        <div class="form">
           <div class="action">
-            <SfButton class="sf-button--text">
+            <SfButton class="sf-button--text" @click="toggleLoginModal">
               {{ $t('components.login_modal.forgotten_password') }}
             </SfButton>
           </div>
-        </form>
+        </div>
       </div>
       <div class="w-50">
         <div class="cus-right-sec">
-          <form class="form">
+          <div class="form">
             <div class="action_register">
               <SfButton type="submit" @click.prevent="toggleSignupModal()">
                 {{ $t('components.login_modal.register_today') }}
@@ -45,22 +59,31 @@
                 {{ $t('components.login_modal.no_account') }}
               </p>
             </div>
-            <div class="action_guest">
-              <SfInput
-                v-model="guestEmail"
-                label="Email"
-                name="guestEmail"
-                class="form__element form__element--full form__element--full-even"
-                required
-                :valid="emailBlur || validEmail(guestEmail)"
-                error-message="Please enter a valid email address."
-                @blur="emailBlur = false"
-              />
-              <SfButton type="submit">
-                CHECKOUT AS GUEST
-              </SfButton>
-            </div>
-          </form>
+          </div>
+          <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
+            <form class="form" @submit.prevent="handleSubmit(handleGuest)">
+              <div class="action_guest">
+                <ValidationProvider
+                  rules="required|guestEmail"
+                  v-slot="{ errors }"
+                >
+                  <SfInput
+                    v-model="guestEmail"
+                    label="Email"
+                    name="guestEmail"
+                    class="form__element form__element--full form__element--full-even"
+                    :valid="!errors[0]"
+                    :errorMessage="errors[0]"
+                  />
+                  <!-- @blur="emailBlur = false" -->
+                </ValidationProvider>
+                <!-- :valid="emailBlur || validEmail(guestEmail)" -->
+                <SfButton type="submit">
+                  CHECKOUT AS GUEST
+                </SfButton>
+              </div>
+            </form>
+          </ValidationObserver>
         </div>
       </div>
     </div>
@@ -73,78 +96,91 @@ export default {
 };
 </script>
 <script>
-import { SfInput, SfButton } from '@storefront-ui/vue';
-import { useUser, useForgotPassword } from '@vue-storefront/spree';
+import { SfInput, SfButton, SfLoader } from '@storefront-ui/vue';
+import { useUser, useForgotPassword, useGuest } from '@vue-storefront/spree';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
+import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 export default {
   name: 'Default',
   components: {
     SfButton,
-    SfInput
+    SfInput,
+    SfLoader,
+    ValidationProvider,
+    ValidationObserver
   },
   data() {
     return {
-      email: '',
+      loginemail: '',
       emailBlur: true,
       password: '',
       passwordBlur: true,
-      submitted: false,
-      guestEmail: ''
+      submitted: false
     };
   },
-  methods: {
-    validEmail(email) {
+  setup() {
+    const { toggleSignupModal, toggleLoginModal } = useUiState();
+    const { login, loading, error: userError } = useUser();
+    const { setGuestUser } = useGuest();
+
+    const form = ref({});
+    const guestEmail = ref('');
+    const error = reactive({
+      login: null
+    });
+    function validEmail(email) {
       const regex = /(.+)@(.+){2,}\.(.+){2,}/;
       return regex.test(email.toLowerCase());
-    },
-    validPassword(password) {
+    }
+    function validPassword(password) {
       return !!password && password.length > 5;
-    },
-    submit() {
+    }
+    function submit() {
       if (this.valid) {
         this.submitted = true;
       }
     }
-  },
-  setup() {
-    const { toggleSignupModal } = useUiState();
-    const { register, login, loading, error: userError } = useUser();
-    const form = ref({});
-    const error = reactive({
-      login: null,
-      register: null
-    });
-
-    console.log(useUiState(), 'sdsdsdsdsd');
-
     const resetErrorValues = () => {
       error.login = null;
-      error.register = null;
     };
 
     const handleForm = (fn) => async () => {
       resetErrorValues();
       await fn({ user: form.value });
 
-      const hasUserErrors = userError.value.register || userError.value.login;
+      const hasUserErrors = userError.value.login;
 
       if (hasUserErrors) {
         error.login = userError.value.login?.message;
-        error.register = userError.value.register?.message;
         return;
       }
     };
 
-    const handleLogin = () => {
-      console.log(this.email, this, password, form, 'dataaaaaaaa');
+    const handleLogin = async () => handleForm(login)();
+
+    const handleGuest = () => {
+      if (!!guestEmail.value) {
+        setGuestUser(guestEmail.value);
+      } else {
+        alert(guestEmail.value);
+      }
     };
-    // const handleLogin = async () => handleForm(login)();
 
     return {
+      form,
+      error,
+      userError,
+      guestEmail,
       handleLogin,
       toggleSignupModal,
-      loading
+      toggleLoginModal,
+      handleForm,
+      loading,
+      validEmail,
+      validPassword,
+      submit,
+      handleGuest
     };
   }
 };

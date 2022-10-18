@@ -64,7 +64,7 @@
           </SfListItem>
         </SfList>
       </SfFooterColumn>-->
-      <SfFooterColumn :title="$t('components.app_footer.social.title')">
+      <!-- <SfFooterColumn :title="$t('components.app_footer.social.title')">
         <div class="footer__socials">
           <SfImage
             class="footer__social-image"
@@ -76,7 +76,7 @@
             height="32"
           />
         </div>
-      </SfFooterColumn>
+      </SfFooterColumn> -->
     </SfFooter>
     <div class="footer-copy-right">
       <p>© 2022 snowgum. All rights reserved.</p>
