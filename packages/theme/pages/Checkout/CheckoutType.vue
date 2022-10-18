@@ -40,10 +40,12 @@
             </div>
           </form>
         </ValidationObserver>
-        <div class="action">
-          <SfButton class="sf-button--text" @click="toggleLoginModal">
-            {{ $t('components.login_modal.forgotten_password') }}
-          </SfButton>
+        <div class="form">
+          <div class="action">
+            <SfButton class="sf-button--text" @click="toggleLoginModal">
+              {{ $t('components.login_modal.forgotten_password') }}
+            </SfButton>
+          </div>
         </div>
       </div>
       <div class="w-50">
