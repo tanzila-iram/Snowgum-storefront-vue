@@ -46,7 +46,13 @@
 <script>
 import { SfSteps, SfButton } from '@storefront-ui/vue';
 import CartPreview from '~/components/Checkout/CartPreview';
-import { ref, computed, useRoute, useRouter } from '@nuxtjs/composition-api';
+import {
+  ref,
+  computed,
+  useRoute,
+  useRouter,
+  onMounted
+} from '@nuxtjs/composition-api';
 import { useUser, useGuest } from '@vue-storefront/spree';
 import CheckoutType from './Checkout/CheckoutType.vue';
 const STEP_KEYS = ['shipping', 'billing', 'payment'];
@@ -82,7 +88,14 @@ export default {
     );
 
     const { user } = useUser();
-    const { result } = useGuest();
+    const { result, setGuestUser } = useGuest();
+
+    onMounted(() => {
+      let guest = window ? window?.sessionStorage.getItem('guest') : null;
+      if (!!guest) {
+        setGuestUser(guest);
+      }
+    });
 
     const checkoutType = computed(() => {
       if (!!user.value || !!result.value) {
@@ -104,7 +117,8 @@ export default {
       currentStepIndex,
       isThankYou,
       stepsRef,
-      checkoutType
+      checkoutType,
+      setGuestUser
     };
   }
 };

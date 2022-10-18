@@ -502,6 +502,9 @@ export default {
     display: flex;
     align-items: center;
     margin-top: var(--spacer-sm);
+    button{
+      border-radius: 50% !important;
+    }
   }
 
   &__select {
