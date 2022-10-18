@@ -32,6 +32,7 @@
           </SfListItem>
         </SfList>
       </SfFooterColumn>
+
       <SfFooterColumn :title="$t('components.app_footer.departments.title')">
         <SfList>
           <SfListItem
@@ -42,6 +43,7 @@
           </SfListItem>
         </SfList>
       </SfFooterColumn>
+
       <SfFooterColumn :title="$t('components.app_footer.help.title')">
         <SfList>
           <SfListItem
@@ -52,6 +54,18 @@
           </SfListItem>
         </SfList>
       </SfFooterColumn>
+
+      <SfFooterColumn :title="$t('components.app_footer.legal.title')">
+        <SfList>
+          <SfListItem
+            v-for="item in $t('components.app_footer.legal.items')"
+            :key="item.label"
+          >
+            <SfMenuItem :label="item.label" :link="item.link" />
+          </SfListItem>
+        </SfList>
+      </SfFooterColumn>
+      
       <!--<SfFooterColumn :title="$t('components.app_footer.payment_and_delivery.title')">
         <SfList>
           <SfListItem
