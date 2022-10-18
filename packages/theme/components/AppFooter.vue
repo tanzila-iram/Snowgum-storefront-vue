@@ -185,6 +185,14 @@ body {
     .sf-list {
       &__item {
         margin: var(--spacer-xs) 0;
+        .sf-menu-item {
+          display: inline-block;
+        }
+        .nuxt-link-exact-active{
+          .sf-menu-item__label {
+            color: #f0652b;
+          }
+        }
       }
     }
   }
@@ -205,6 +213,19 @@ body {
     .sf-footer-column__content {
       .sf-list__item {
         margin: 0 0 12px 0;
+      }
+    }
+    .sf-footer-column{
+      .sf-list__item{
+        .sf-menu-item {
+          display: flex;
+          .sf-icon{
+            svg {
+              color: #fff;
+              --icon-color: #fff;
+            }
+          }
+        }
       }
     }
   }
