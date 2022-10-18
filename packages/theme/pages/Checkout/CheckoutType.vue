@@ -58,30 +58,30 @@
               </p>
             </div>
           </div>
-          <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
-            <form class="form" @submit.prevent="handleSubmit(handleGuest)">
-              <div class="action_guest">
-                <ValidationProvider
+          <!-- <ValidationObserver v-slot="{ handleSubmit }" key="log-in"> -->
+          <form class="form" @submit.prevent="handleGuest">
+            <div class="action_guest">
+              <!-- <ValidationProvider
                   rules="required|guestEmail"
                   v-slot="{ errors }"
-                >
-                  <SfInput
-                    v-model="guestEmail"
-                    label="Email"
-                    name="guestEmail"
-                    class="form__element form__element--full form__element--full-even"
-                    :valid="!errors[0]"
-                    :errorMessage="errors[0]"
-                  />
-                  <!-- @blur="emailBlur = false" -->
-                </ValidationProvider>
-                <!-- :valid="emailBlur || validEmail(guestEmail)" -->
-                <SfButton type="submit">
-                  CHECKOUT AS GUEST
-                </SfButton>
-              </div>
-            </form>
-          </ValidationObserver>
+                > -->
+              <SfInput
+                v-model="guestEmail"
+                label="Email"
+                name="guestEmail"
+                class="form__element form__element--full form__element--full-even"
+                :valid="emailBlur || validEmail(guestEmail)"
+                error-message="Please enter valid email address"
+                @blur="emailBlur = false"
+              />
+              <!-- :valid="!errors[0]" -->
+              <!-- </ValidationProvider> -->
+              <SfButton type="submit">
+                CHECKOUT AS GUEST
+              </SfButton>
+            </div>
+          </form>
+          <!-- </ValidationObserver> -->
         </div>
       </div>
     </div>
@@ -158,10 +158,12 @@ export default {
     const handleLogin = async () => handleForm(login)();
 
     const handleGuest = () => {
-      if (!!guestEmail.value) {
+      if (!!guestEmail.value && validEmail(guestEmail.value)) {
         setGuestUser(guestEmail.value);
+      } else if (!!guestEmail.value && !validEmail(guestEmail.value)) {
+        alert('Please enter a valid email');
       } else {
-        alert(guestEmail.value);
+        alert('Please enter email first');
       }
     };
 
