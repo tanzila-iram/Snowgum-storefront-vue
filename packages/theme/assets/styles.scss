@@ -1032,6 +1032,13 @@ body{
   }
 }
 @media (max-width: 480px) {
+  .sf-gallery{
+    .glide__slide{
+      .sf-gallery__big-image {
+        --image-width: 100% !important;
+      }
+    }
+  }
   .cus-checkout-type{
     .w-50 {
       padding: var(--spacer-lg) var(--spacer-sm);
