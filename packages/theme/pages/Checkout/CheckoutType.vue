@@ -4,7 +4,7 @@
       <div class="w-50 border-right">
         <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
           <form class="form" @submit.prevent="handleSubmit(handleLogin)">
-            <ValidationProvider rules="required|loginemail" v-slot="{ errors }">
+            <ValidationProvider rules="required|email" v-slot="{ errors }">
               <SfInput
                 v-model="form.username"
                 label="Email"
@@ -16,7 +16,7 @@
               <!-- @blur="emailBlur = false" -->
               <!-- :valid="emailBlur || validEmail(form.username)" -->
             </ValidationProvider>
-            <ValidationProvider rules="required|password" v-slot="{ errors }">
+            <ValidationProvider rules="required" v-slot="{ errors }">
               <SfInput
                 v-model="form.password"
                 label="Password"
@@ -28,7 +28,7 @@
               />
               <!-- :valid="passwordBlur || validPassword(form.password)" -->
             </ValidationProvider>
-            <div v-if="error.login">
+            <div class="sf-input__error-message" v-if="error.login">
               {{ error.login }}
             </div>
             <div class="form__action">
@@ -60,33 +60,28 @@
               </p>
             </div>
           </div>
-          <!-- <ValidationObserver v-slot="{ handleSubmit }" key="log-in"> -->
-          <form class="form" @submit.prevent="handleGuest">
-            <div class="action_guest">
-              <!-- <ValidationProvider
-                  rules="required|guestEmail"
-                  v-slot="{ errors }"
-                > -->
-              <SfInput
-                v-model="guestEmail"
-                label="Email"
-                name="guestEmail"
-                class="form__element form__element--full form__element--full-even"
-                :valid="emailBlur || validEmail(guestEmail)"
-                error-message="Please enter valid email address"
-                @blur="emailBlur = false"
-              />
-              <!-- :valid="!errors[0]" -->
-              <!-- </ValidationProvider> -->
-              <SfButton type="submit">
-                CHECKOUT AS GUEST
-              </SfButton>
-              <p>
-                {{ $t('components.login_modal.note_text') }}
-              </p>
-            </div>
-          </form>
-          <!-- </ValidationObserver> -->
+          <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
+            <form class="form" @submit.prevent="handleSubmit(handleGuest)">
+              <div class="action_guest">
+                <ValidationProvider rules="required|email" v-slot="{ errors }">
+                  <SfInput
+                    v-model="guestEmail"
+                    label="Email"
+                    name="guestEmail"
+                    class="form__element form__element--full form__element--full-even"
+                    :valid="!errors[0]"
+                    :errorMessage="errors[0]"
+                  />
+                </ValidationProvider>
+                <SfButton type="submit">
+                  CHECKOUT AS GUEST
+                </SfButton>
+                <p>
+                  {{ $t('components.login_modal.note_text') }}
+                </p>
+              </div>
+            </form>
+          </ValidationObserver>
         </div>
       </div>
     </div>
@@ -163,13 +158,9 @@ export default {
     const handleLogin = async () => handleForm(login)();
 
     const handleGuest = () => {
-      if (!!guestEmail.value && validEmail(guestEmail.value)) {
+      if (!!guestEmail.value) {
         setGuestUser(guestEmail.value);
         window?.sessionStorage.setItem('guest', guestEmail.value);
-      } else if (!!guestEmail.value && !validEmail(guestEmail.value)) {
-        alert('Please enter a valid email');
-      } else {
-        alert('Please enter email first');
       }
     };
 

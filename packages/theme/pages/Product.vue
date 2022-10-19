@@ -116,6 +116,11 @@
                       class="product__color"
                       @click="updateFilter({ Colour: color.value })"
                     />
+                    <img
+                      :src="color.image"
+                      :alt="color.label"
+                      @click="updateFilter({ Colour: color.value })"
+                    />
                   </span>
                 </div>
               </div>
@@ -492,6 +497,16 @@ export default {
 
   &__colors {
     flex-wrap: wrap;
+    .has-tooltip{
+      img {
+        width: 18px;
+        height: 20px;
+        overflow: hidden;
+        display: inline-block;
+        margin: 5px;
+        text-align: center;
+      }
+    }
     @include font(
       --product-color-font,
       var(--font-weight--normal),
@@ -502,7 +517,7 @@ export default {
     display: flex;
     align-items: center;
     margin-top: var(--spacer-sm);
-    button{
+    button {
       border-radius: 50% !important;
     }
   }

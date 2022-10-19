@@ -6,6 +6,9 @@
         :title="$t('components.search_results.search_results')"
         class="search"
       >
+        <SfButton class="search-close" @click="$emit('close')">
+          <SfIcon color="white" size="18px" icon="cross" />
+        </SfButton>
         <transition name="sf-fade" mode="out-in">
           <div
             v-if="products && products.length > 0"
@@ -64,6 +67,7 @@
                       :price="
                         $n(productGetters.getPrice(product).regular, 'currency')
                       "
+                      :clubPrice="product.member_price"
                       :link="
                         localePath(
                           `/p/${productGetters.getId(
@@ -98,6 +102,7 @@
                     :price="
                       $n(productGetters.getPrice(product).regular, 'currency')
                     "
+                    :clubPrice="product.member_price"
                     :link="
                       localePath(
                         `/p/${productGetters.getId(
@@ -184,7 +189,8 @@ import {
   SfMenuItem,
   SfButton,
   SfImage,
-  SfLoader
+  SfLoader,
+  SfIcon
 } from '@storefront-ui/vue';
 import { ref, watch, computed } from '@nuxtjs/composition-api';
 import {
@@ -200,6 +206,7 @@ export default {
     SfMegaMenu,
     SfList,
     SfBanner,
+    SfIcon,
     // SfProductCard,
     SfScrollable,
     SfMenuItem,
@@ -304,12 +311,34 @@ export default {
     display: none;
   }
   ::v-deep .sf-mega-menu-column__header {
-    display: none;
+    display: flex;
+    margin-bottom: 0;
     @include for-desktop {
       display: flex;
     }
   }
+  button{
+    &.search-close {
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50% !important;
+      position: absolute;
+      right: 0;
+      top: 10px;
+      z-index: 2;
+      &::before{
+        content: none;
+      }
+      .sf-icon{
+        &.color-white {
+          --icon-color: #fff;
+        }
+      }
+    }
+  }
 }
+
 .results {
   &--desktop {
     --scrollable-max-height: 35vh;
@@ -378,6 +407,36 @@ export default {
   &__button {
     margin: var(--spacer-xl) auto;
     width: 100%;
+  }
+}
+@media (max-width: 1250px) {
+  .search{
+    button{
+      &.search-close {
+        right: 15px;
+      }
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .search{
+    button{
+      &.search-close {
+        width: 30px;
+        height: 30px;
+        right: 15px;
+        top: 12px;
+      }
+    }
+  }
+  .results--mobile {
+    overflow: auto;
+    max-height: calc(100vh - 200px);
+  }
+  .smartphone-only{
+    .action-buttons__button {
+      display: none;
+    }
   }
 }
 </style>
