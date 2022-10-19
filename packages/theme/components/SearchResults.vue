@@ -6,6 +6,7 @@
         :title="$t('components.search_results.search_results')"
         class="search"
       >
+        <SfButton @click="$emit('close')">Close</SfButton>
         <transition name="sf-fade" mode="out-in">
           <div
             v-if="products && products.length > 0"

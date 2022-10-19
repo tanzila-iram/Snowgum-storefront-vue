@@ -6,6 +6,7 @@ export type OptionValue = {
   name: string;
   position: number;
   presentation: string;
+  image_preview: string;
   optionTypeId: number;
 };
 

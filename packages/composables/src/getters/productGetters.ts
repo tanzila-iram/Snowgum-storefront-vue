@@ -119,7 +119,8 @@ export const getProductAttributes = (products: ProductVariant[] | ProductVariant
     return {
       name: currOptionTypeName,
       value: currOptionValue.presentation,
-      label: currOptionValue.name
+      label: currOptionValue.name,
+      image: currOptionValue.image_preview
     };
   }).filter((option) => filterByAttributeName ? filterByAttributeName.includes(option.name) : true);
 
