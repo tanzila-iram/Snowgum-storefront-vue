@@ -82,7 +82,7 @@
                 class="form__element"
               />
             </ValidationProvider>
-            <div v-if="error.register">
+            <div class="sf-input__error-message" v-if="error.register">
               {{ error.register }}
             </div>
             <SfButton

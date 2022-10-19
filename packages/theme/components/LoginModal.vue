@@ -47,7 +47,7 @@
               :label="$t('components.login_modal.remember_me_modal_label')"
               class="form__element checkbox"
             />
-            <div v-if="error.login">
+            <div class="sf-input__error-message" v-if="error.login">
               {{ error.login }}
             </div>
             <SfButton
