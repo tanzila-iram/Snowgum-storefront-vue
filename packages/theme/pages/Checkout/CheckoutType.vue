@@ -61,7 +61,7 @@
             </div>
           </div>
           <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
-            <form class="form" @submit.prevent="handleGuest">
+            <form class="form" @submit.prevent="handleSubmit(handleGuest)">
               <div class="action_guest">
                 <ValidationProvider rules="required|email" v-slot="{ errors }">
                   <SfInput
@@ -158,13 +158,9 @@ export default {
     const handleLogin = async () => handleForm(login)();
 
     const handleGuest = () => {
-      if (!!guestEmail.value && validEmail(guestEmail.value)) {
+      if (!!guestEmail.value) {
         setGuestUser(guestEmail.value);
         window?.sessionStorage.setItem('guest', guestEmail.value);
-      } else if (!!guestEmail.value && !validEmail(guestEmail.value)) {
-        alert('Please enter a valid email');
-      } else {
-        alert('Please enter email first');
       }
     };
 
