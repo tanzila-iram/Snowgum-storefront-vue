@@ -772,6 +772,12 @@ body{
   }
 }
 
+.search{
+  .sf-mega-menu__menu {
+    position: relative;
+  }
+}
+
 @media (min-width: 601px){
   body{
     .toasted-container{

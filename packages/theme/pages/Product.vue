@@ -116,6 +116,11 @@
                       class="product__color"
                       @click="updateFilter({ Colour: color.value })"
                     />
+                    <img
+                      :src="color.image"
+                      :alt="color.label"
+                      @click="updateFilter({ Colour: color.value })"
+                    />
                   </span>
                 </div>
               </div>

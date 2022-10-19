@@ -6,6 +6,9 @@
         :title="$t('components.search_results.search_results')"
         class="search"
       >
+        <SfButton class="search-close" @click="$emit('close')">
+          <SfIcon color="white" size="18px" icon="cross" />
+        </SfButton>
         <transition name="sf-fade" mode="out-in">
           <div
             v-if="products && products.length > 0"
@@ -186,7 +189,8 @@ import {
   SfMenuItem,
   SfButton,
   SfImage,
-  SfLoader
+  SfLoader,
+  SfIcon
 } from '@storefront-ui/vue';
 import { ref, watch, computed } from '@nuxtjs/composition-api';
 import {
@@ -202,6 +206,7 @@ export default {
     SfMegaMenu,
     SfList,
     SfBanner,
+    SfIcon,
     // SfProductCard,
     SfScrollable,
     SfMenuItem,
@@ -311,7 +316,23 @@ export default {
       display: flex;
     }
   }
+  button{
+    &.search-close {
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50% !important;
+      position: absolute;
+      right: 0;
+      .sf-icon{
+        &.color-white {
+          --icon-color: #fff;
+        }
+      }
+    }
+  }
 }
+
 .results {
   &--desktop {
     --scrollable-max-height: 35vh;
