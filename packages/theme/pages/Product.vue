@@ -497,6 +497,16 @@ export default {
 
   &__colors {
     flex-wrap: wrap;
+    .has-tooltip{
+      img {
+        width: 18px;
+        height: 20px;
+        overflow: hidden;
+        display: inline-block;
+        margin: 5px;
+        text-align: center;
+      }
+    }
     @include font(
       --product-color-font,
       var(--font-weight--normal),

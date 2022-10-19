@@ -28,7 +28,7 @@
               />
               <!-- :valid="passwordBlur || validPassword(form.password)" -->
             </ValidationProvider>
-            <div v-if="error.login">
+            <div class="sf-input__error-message" v-if="error.login">
               {{ error.login }}
             </div>
             <div class="form__action">
