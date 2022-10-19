@@ -6,6 +6,7 @@ export type OptionValue = {
   name: string;
   position: number;
   presentation: string;
+  image_preview: string;
   optionTypeId: number;
 };
 
@@ -53,6 +54,7 @@ export type ProductVariant = {
     original: number;
   }
   displayPrice: string;
+  member_price: string;
 };
 
 export type ProductSearchMetadata = {

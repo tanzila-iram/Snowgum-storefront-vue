@@ -772,6 +772,12 @@ body{
   }
 }
 
+.search{
+  .sf-mega-menu__menu {
+    position: relative;
+  }
+}
+
 @media (min-width: 601px){
   body{
     .toasted-container{
@@ -1032,6 +1038,13 @@ body{
   }
 }
 @media (max-width: 480px) {
+  .sf-gallery{
+    .glide__slide{
+      .sf-gallery__big-image {
+        --image-width: 100% !important;
+      }
+    }
+  }
   .cus-checkout-type{
     .w-50 {
       padding: var(--spacer-lg) var(--spacer-sm);
