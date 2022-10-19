@@ -97,6 +97,7 @@ export default {
 <style lang="scss" scoped>
 .redirect-button {
   width: auto;
+  text-decoration: none !important;
 }
 .right-column {
   display: flex;

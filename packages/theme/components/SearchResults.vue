@@ -311,7 +311,8 @@ export default {
     display: none;
   }
   ::v-deep .sf-mega-menu-column__header {
-    display: none;
+    display: flex;
+    margin-bottom: 0;
     @include for-desktop {
       display: flex;
     }
@@ -324,6 +325,11 @@ export default {
       border-radius: 50% !important;
       position: absolute;
       right: 0;
+      top: 10px;
+      z-index: 2;
+      &::before{
+        content: none;
+      }
       .sf-icon{
         &.color-white {
           --icon-color: #fff;
@@ -401,6 +407,36 @@ export default {
   &__button {
     margin: var(--spacer-xl) auto;
     width: 100%;
+  }
+}
+@media (max-width: 1250px) {
+  .search{
+    button{
+      &.search-close {
+        right: 15px;
+      }
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .search{
+    button{
+      &.search-close {
+        width: 30px;
+        height: 30px;
+        right: 15px;
+        top: 12px;
+      }
+    }
+  }
+  .results--mobile {
+    overflow: auto;
+    max-height: calc(100vh - 200px);
+  }
+  .smartphone-only{
+    .action-buttons__button {
+      display: none;
+    }
   }
 }
 </style>
