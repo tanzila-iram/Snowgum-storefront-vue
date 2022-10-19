@@ -64,6 +64,7 @@
                       :price="
                         $n(productGetters.getPrice(product).regular, 'currency')
                       "
+                      :clubPrice="product.member_price"
                       :link="
                         localePath(
                           `/p/${productGetters.getId(
@@ -98,6 +99,7 @@
                     :price="
                       $n(productGetters.getPrice(product).regular, 'currency')
                     "
+                    :clubPrice="product.member_price"
                     :link="
                       localePath(
                         `/p/${productGetters.getId(

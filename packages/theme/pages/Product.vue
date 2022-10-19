@@ -502,7 +502,7 @@ export default {
     display: flex;
     align-items: center;
     margin-top: var(--spacer-sm);
-    button{
+    button {
       border-radius: 50% !important;
     }
   }
