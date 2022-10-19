@@ -53,6 +53,7 @@ export type ProductVariant = {
     original: number;
   }
   displayPrice: string;
+  member_price: string;
 };
 
 export type ProductSearchMetadata = {

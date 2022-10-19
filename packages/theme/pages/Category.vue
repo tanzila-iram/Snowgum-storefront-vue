@@ -102,6 +102,7 @@
                 :price="
                   $n(productGetters.getPrice(product).regular, 'currency')
                 "
+                :clubPrice="product.member_price"
                 :link="
                   localePath(`/products/${productGetters.getSlug(product)}`)
                 "
@@ -459,7 +460,7 @@ export default {
     @include for-desktop {
       justify-content: flex-start;
     }
-    > div{
+    > div {
       width: 25%;
     }
     .pro-card {
@@ -551,28 +552,28 @@ export default {
   display: block;
 }
 
-@media (max-width: 1023px){
+@media (max-width: 1023px) {
   .products {
     &__grid {
-      > div{
+      > div {
         width: 33.33%;
       }
     }
   }
 }
-@media (max-width: 767px){
+@media (max-width: 767px) {
   .products {
     &__grid {
-      > div{
+      > div {
         width: 50%;
       }
     }
   }
 }
-@media (max-width: 420px){
+@media (max-width: 420px) {
   .products {
     &__grid {
-      > div{
+      > div {
         width: 100%;
       }
     }

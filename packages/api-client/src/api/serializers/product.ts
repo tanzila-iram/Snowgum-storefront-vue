@@ -96,6 +96,7 @@ const deserializeOptionValues = (included, variant): OptionValue[] => {
     name: optionValue.attributes.name,
     position: optionValue.attributes.position,
     presentation: optionValue.attributes.presentation,
+    image_preview: optionValue.attributes.image_preview,
     optionTypeId: parseInt(optionValue.relationships.option_type.data.id, 10)
   }));
 };
@@ -147,7 +148,8 @@ const partialDeserializeProductVariant = (
     original: variant.attributes.price,
     current: variant.attributes.price
   },
-  inStock: variant.attributes.in_stock
+  inStock: variant.attributes.in_stock,
+  member_price: product.attributes.member_price
 });
 
 const maybePrimaryVariantId = (product: ProductAttr): RelationType['id'] | undefined =>
