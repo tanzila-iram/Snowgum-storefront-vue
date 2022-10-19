@@ -4,7 +4,7 @@
       <div class="w-50 border-right">
         <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
           <form class="form" @submit.prevent="handleSubmit(handleLogin)">
-            <ValidationProvider rules="required|loginemail" v-slot="{ errors }">
+            <ValidationProvider rules="required|email" v-slot="{ errors }">
               <SfInput
                 v-model="form.username"
                 label="Email"
@@ -16,7 +16,7 @@
               <!-- @blur="emailBlur = false" -->
               <!-- :valid="emailBlur || validEmail(form.username)" -->
             </ValidationProvider>
-            <ValidationProvider rules="required|password" v-slot="{ errors }">
+            <ValidationProvider rules="required" v-slot="{ errors }">
               <SfInput
                 v-model="form.password"
                 label="Password"
@@ -60,33 +60,28 @@
               </p>
             </div>
           </div>
-          <!-- <ValidationObserver v-slot="{ handleSubmit }" key="log-in"> -->
-          <form class="form" @submit.prevent="handleGuest">
-            <div class="action_guest">
-              <!-- <ValidationProvider
-                  rules="required|guestEmail"
-                  v-slot="{ errors }"
-                > -->
-              <SfInput
-                v-model="guestEmail"
-                label="Email"
-                name="guestEmail"
-                class="form__element form__element--full form__element--full-even"
-                :valid="emailBlur || validEmail(guestEmail)"
-                error-message="Please enter valid email address"
-                @blur="emailBlur = false"
-              />
-              <!-- :valid="!errors[0]" -->
-              <!-- </ValidationProvider> -->
-              <SfButton type="submit">
-                CHECKOUT AS GUEST
-              </SfButton>
-              <p>
-                {{ $t('components.login_modal.note_text') }}
-              </p>
-            </div>
-          </form>
-          <!-- </ValidationObserver> -->
+          <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
+            <form class="form" @submit.prevent="handleGuest">
+              <div class="action_guest">
+                <ValidationProvider rules="required|email" v-slot="{ errors }">
+                  <SfInput
+                    v-model="guestEmail"
+                    label="Email"
+                    name="guestEmail"
+                    class="form__element form__element--full form__element--full-even"
+                    :valid="!errors[0]"
+                    :errorMessage="errors[0]"
+                  />
+                </ValidationProvider>
+                <SfButton type="submit">
+                  CHECKOUT AS GUEST
+                </SfButton>
+                <p>
+                  {{ $t('components.login_modal.note_text') }}
+                </p>
+              </div>
+            </form>
+          </ValidationObserver>
         </div>
       </div>
     </div>
