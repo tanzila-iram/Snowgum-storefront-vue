@@ -9,15 +9,27 @@
     >
       <template #title>
         <div class="heading__wrapper">
-          <SfHeading :level="3" :title="$t('components.wishlist_sidebar.sidebar_title')" class="sf-heading--left"/>
-          <SfButton class="heading__close-button sf-button--pure" :aria-label="$t('components.wishlist_sidebar.aria_label_sidebar_close_button')" @click="toggleWishlistSidebar">
-            <SfIcon icon="cross" size="14px" color="gray-primary"/>
+          <SfHeading
+            :level="3"
+            :title="$t('components.wishlist_sidebar.sidebar_title')"
+            class="sf-heading--left"
+          />
+          <SfButton
+            class="heading__close-button sf-button--pure"
+            :aria-label="
+              $t('components.wishlist_sidebar.aria_label_sidebar_close_button')
+            "
+            @click="toggleWishlistSidebar"
+          >
+            <SfIcon icon="cross" size="14px" color="gray-primary" />
           </SfButton>
         </div>
       </template>
       <transition name="fade" mode="out-in">
         <div v-if="totalItems" class="my-wishlist" key="my-wishlist">
-          <div class="my-wishlist__total-items">Total items: <strong>{{ totalItems }}</strong></div>
+          <div class="my-wishlist__total-items">
+            Total items: <strong>{{ totalItems }}</strong>
+          </div>
           <div class="collected-product-list">
             <transition-group name="fade" tag="div">
               <SfCollectedProduct
@@ -25,8 +37,16 @@
                 :key="wishlistGetters.getItemSku(product)"
                 :image="wishlistGetters.getItemImage(product)"
                 :title="wishlistGetters.getItemName(product)"
-                :regular-price="$n(wishlistGetters.getItemPrice(product).regular, 'currency')"
-                :special-price="wishlistGetters.getItemPrice(product).special && $n(wishlistGetters.getItemPrice(product).special, 'currency')"
+                :regular-price="
+                  $n(wishlistGetters.getItemPrice(product).regular, 'currency')
+                "
+                :special-price="
+                  wishlistGetters.getItemPrice(product).special &&
+                    $n(
+                      wishlistGetters.getItemPrice(product).special,
+                      'currency'
+                    )
+                "
                 :stock="99999"
                 image-width="180"
                 image-height="200"
@@ -35,16 +55,27 @@
               >
                 <template #configuration>
                   <div class="collected-product__properties">
-                    <SfProperty v-for="(attribute, key) in wishlistGetters.getItemAttributes(product, ['color', 'size'])" :key="key" :name="key" :value="attribute"/>
+                    <SfProperty
+                      v-for="(attribute,
+                      key) in wishlistGetters.getItemAttributes(product, [
+                        'colour',
+                        'size'
+                      ])"
+                      :key="key"
+                      :name="key"
+                      :value="attribute"
+                    />
                   </div>
                 </template>
-                <template #actions>{{ }}</template>
+                <template #actions>{{}}</template>
                 <template #input="{}">&nbsp;</template>
               </SfCollectedProduct>
             </transition-group>
           </div>
           <div class="sidebar-bottom">
-            <SfProperty class="sf-property--full-width my-wishlist__total-price">
+            <SfProperty
+              class="sf-property--full-width my-wishlist__total-price"
+            >
               <template #name>
                 <span class="my-wishlist__total-price-label">Total price:</span>
               </template>
@@ -58,14 +89,19 @@
           <div class="empty-wishlist__banner">
             <SfHeading
               :title="$t('components.wishlist_sidebar.empty_wishlist_title')"
-              :description="$t('components.wishlist_sidebar.empty_wishlist_description')"
+              :description="
+                $t('components.wishlist_sidebar.empty_wishlist_description')
+              "
               class="empty-wishlist__label"
             />
           </div>
         </div>
       </transition>
       <template #content-bottom>
-        <SfButton @click="toggleWishlistSidebar" class="sf-button--full-width color-secondary">
+        <SfButton
+          @click="toggleWishlistSidebar"
+          class="sf-button--full-width color-secondary"
+        >
           {{ $t('components.wishlist_sidebar.start_shopping') }}
         </SfButton>
       </template>
@@ -105,7 +141,9 @@ export default {
     const { isAuthenticated } = useUser();
     const products = computed(() => wishlistGetters.getItems(wishlist.value));
     const totals = computed(() => wishlistGetters.getTotals(wishlist.value));
-    const totalItems = computed(() => wishlistGetters.getTotalItems(wishlist.value));
+    const totalItems = computed(() =>
+      wishlistGetters.getTotalItems(wishlist.value)
+    );
 
     return {
       isAuthenticated,
@@ -125,7 +163,8 @@ export default {
 .sidebar {
   --sidebar-z-index: 3;
   --overlay-z-index: 3;
-  --sidebar-top-padding: var(--spacer-lg) var(--spacer-base) 0 var(--spacer-base);
+  --sidebar-top-padding: var(--spacer-lg) var(--spacer-base) 0
+    var(--spacer-base);
   --sidebar-content-padding: var(--spacer-lg) var(--spacer-base);
 }
 
@@ -134,7 +173,8 @@ export default {
   display: flex;
   flex-direction: column;
   &__total-items {
-    font: var(--font-weight--normal) var(--font-size--lg) / 1.6 var(--font-family--secondary);
+    font: var(--font-weight--normal) var(--font-size--lg) / 1.6
+      var(--font-family--secondary);
     color: var(--c-link);
     margin: 0;
   }
@@ -143,7 +183,8 @@ export default {
     --price-font-size: var(--font-size--xl);
     margin: 0 0 var(--spacer-xl) 0;
     &-label {
-      font: var(--font-weight--normal) var(--font-size--2xl) / 1.6 var(--font-family--secondary);
+      font: var(--font-weight--normal) var(--font-size--2xl) / 1.6
+        var(--font-family--secondary);
       color: var(--c-link);
     }
   }
@@ -197,5 +238,4 @@ export default {
     margin: var(--spacer-sm) 0 0 0;
   }
 }
-
 </style>
