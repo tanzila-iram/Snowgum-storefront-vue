@@ -20,7 +20,8 @@ export const getProductSlug = (product: ProductVariant): string => product.slug;
 export const getProductPrice = (product: ProductVariant): AgnosticPrice => {
   return {
     regular: product?.price?.current,
-    special: undefined
+    // special: undefined
+    special: Number(product?.member_price)
   };
 };
 

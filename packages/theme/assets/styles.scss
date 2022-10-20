@@ -687,9 +687,9 @@ body{
       // input:-webkit-autofill:focus ~ *{
       //   top: -8px;
       // }
-      .sf-input__bar{
-        --input-bar-background: transparent;
-      }
+      // .sf-input__bar{
+      //   --input-bar-background: transparent;
+      // }
       // input {
         // border: 1px solid #E3E3E3;
         // padding: var(--spacer-sm);
@@ -777,6 +777,32 @@ body{
     position: relative;
   }
 }
+
+.product{
+  .product__price-and-rating{
+    .sf-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      .sf-price__old, .sf-price__special {
+        position: relative;
+        margin: 0;
+        text-decoration: none;
+      }
+      .sf-price__old{
+        &::before {
+          content: "RRP:";
+        }
+      }
+      .sf-price__special{
+        &::before {
+          content: "Club Price:";
+        }
+      }
+    }
+  }
+}
+
 
 @media (min-width: 601px){
   body{
