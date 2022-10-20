@@ -246,15 +246,13 @@ body{
   }
 }
 
-.modal{
-  .form{
-    button {
-      .loader{
-        height: 20px;
-        width: 20px;
-        .sf-loader__overlay{
-          background: transparent;
-        }
+body{
+  button {
+    .loader{
+      height: 20px;
+      width: 20px;
+      .sf-loader__overlay{
+        background: transparent;
       }
     }
   }
@@ -687,9 +685,9 @@ body{
       // input:-webkit-autofill:focus ~ *{
       //   top: -8px;
       // }
-      .sf-input__bar{
-        --input-bar-background: transparent;
-      }
+      // .sf-input__bar{
+      //   --input-bar-background: transparent;
+      // }
       // input {
         // border: 1px solid #E3E3E3;
         // padding: var(--spacer-sm);
@@ -778,6 +776,32 @@ body{
   }
 }
 
+.product{
+  .product__price-and-rating{
+    .sf-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      .sf-price__old, .sf-price__special {
+        position: relative;
+        margin: 0;
+        text-decoration: none;
+      }
+      .sf-price__old{
+        &::before {
+          content: "RRP:";
+        }
+      }
+      .sf-price__special{
+        &::before {
+          content: "Club Price:";
+        }
+      }
+    }
+  }
+}
+
+
 @media (min-width: 601px){
   body{
     .toasted-container{
@@ -853,6 +877,9 @@ body{
           max-width: 240px;
         }
       }
+    }
+    .sf-hero-item__wrapper {
+      min-height: 22.5rem;
     }
   }
 }
@@ -933,7 +960,7 @@ body{
       }
     }
     .sf-hero-item__wrapper{
-      min-height: 23.5rem;
+      min-height: 20.5rem;
     }
     .sf-menu-item{
       padding: var(--spacer-xs) 0;
@@ -959,6 +986,13 @@ body{
   }
   .content {
     padding-bottom: var(--spacer-lg);
+  }
+}
+@media (max-width: 992px) {
+  body{
+    .sf-hero-item__wrapper{
+      min-height: 18.5rem;
+    }
   }
 }
 @media (max-width: 767px) {
@@ -1036,6 +1070,11 @@ body{
       }
     }
   }
+  body{
+    .sf-hero-item__wrapper {
+      min-height: 12.5rem;
+    }
+  }
 }
 @media (max-width: 480px) {
   .sf-gallery{
@@ -1074,6 +1113,13 @@ body{
   header{
     .sf-header__actions {
       width: 100%;
+    }
+  }
+}
+@media (max-width: 360px) {
+  body{
+    .sf-hero-item__wrapper {
+      min-height: 8rem;
     }
   }
 }
