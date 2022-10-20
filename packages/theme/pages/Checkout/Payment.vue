@@ -110,8 +110,9 @@
           >
             {{ $t('pages.checkout.payment.go_back') }}
           </SfButton>
+          <!-- :disabled="loading || !isPaymentReady || !terms" -->
           <SfButton
-            :disabled="loading || !isPaymentReady || !terms"
+            
             class="summary__action-button"
             @click="processOrder"
           >
