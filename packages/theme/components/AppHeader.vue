@@ -79,7 +79,7 @@
             "
             @click="handleAccountClick"
           >
-            <span v-if="isAuthenticated">{{
+            <span v-if="isAuthenticated" class="first-char">{{
               userEmail.charAt(0).toUpperCase()
             }}</span>
             <!-- <SfIcon
