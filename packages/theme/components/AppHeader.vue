@@ -79,11 +79,14 @@
             "
             @click="handleAccountClick"
           >
+            <span v-if="isAuthenticated" class="first-char">{{
+              userEmail.charAt(0).toUpperCase()
+            }}</span>
             <!-- <SfIcon
               :icon="accountIcon"
               size="1.25rem"
             /> -->
-            <img src="../assets/images/account-icon.svg" />
+            <img v-else src="../assets/images/account-icon.svg" />
           </SfButton>
           <!-- <SfButton
             v-if="!isWishlistDisabled"
@@ -150,7 +153,8 @@ import {
   useUser,
   cartGetters,
   useWishlist,
-  wishlistGetters
+  wishlistGetters,
+  userGetters
 } from '@vue-storefront/spree';
 import {
   computed,
@@ -193,7 +197,7 @@ export default {
       isMobileMenuOpen
     } = useUiState();
     const { setTermForUrl, getFacetsFromURL } = useUiHelpers();
-    const { isAuthenticated } = useUser();
+    const { isAuthenticated, user } = useUser();
     const { result: searchResult, search, loading } = useFacet('searchResults');
     const { cart } = useCart();
     const { wishlist } = useWishlist();
@@ -201,6 +205,8 @@ export default {
     const isSearchOpen = ref(false);
     const searchBarRef = ref(null);
     const isMobile = computed(mapMobileObserver().isMobile);
+
+    const userEmail = computed(() => userGetters.getEmailAddress(user.value));
 
     const result = computed(() => searchResult.value?.data);
     const cartTotalItems = computed(() =>
@@ -298,7 +304,9 @@ export default {
       isMobileMenuOpen,
       removeSearchResults,
       isWishlistDisabled,
-      loading
+      loading,
+      isAuthenticated,
+      userEmail
     };
   }
 };

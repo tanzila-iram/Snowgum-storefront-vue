@@ -80,6 +80,20 @@ header{
           fill: #fff;
         }
       }
+      .first-char {
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 14px;
+        text-transform: capitalize;
+        font-weight: normal;
+        padding: 2px;
+      }
     }
   }
 }
