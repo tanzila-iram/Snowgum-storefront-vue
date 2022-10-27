@@ -91,12 +91,13 @@
           />
         </div>
       </SfFooterColumn> -->
+
       <div class="chat">
         <div class="chat-controls" @click="chatVisible = !chatVisible">
           <a class="open-chat" v-if="!chatVisible"
             ><img src="../assets/images/live_chat.png"
           /></a>
-          <a class="close-chat" v-else>X</a>
+          <a class="close-chat" v-else>CLOSE</a>
         </div>
         <div class="chat-window" v-if="chatVisible">
           <iframe
@@ -107,6 +108,7 @@
         </div>
       </div>
     </SfFooter>
+
     <div class="footer-copy-right">
       <p>© 2022 snowgum. All rights reserved.</p>
     </div>
@@ -174,6 +176,47 @@ export default {
     height: 32px;
     @include for-desktop {
       margin: 0 var(--spacer-2xs) 0 0;
+    }
+  }
+
+  .chat {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    z-index: 100;
+
+    .chat-controls {
+      a {
+        color: white;
+        cursor: pointer;
+      }
+
+      .close-chat {
+        float: right;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-right: 10px;
+      }
+
+      .open-chat {
+        @media (max-width: 768px) {
+          height: 50px;
+          width: 50px;
+        }
+
+        img {
+          height: 100%;
+          padding: 0;
+          width: 100%;
+        }
+      }
+    }
+
+    .chat-window {
+      background: #00aeef;
+      border-radius: 10px;
+      height: 550px;
+      padding: 10px 10px 20px;
     }
   }
 }
