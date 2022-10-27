@@ -110,12 +110,12 @@
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
                   <span v-tooltip="{ content: color.value }">
-                    <SfColor
+                    <!-- <SfColor
                       :color="color.label"
                       :selected="color.value === configuration.Colour"
                       class="product__color"
                       @click="updateFilter({ Colour: color.value })"
-                    />
+                    /> -->
                     <img
                       :src="color.image"
                       :alt="color.label"
@@ -498,13 +498,18 @@ export default {
   &__colors {
     flex-wrap: wrap;
     .has-tooltip{
+      padding: 4px;
+      margin: 0 10px 0 0;
+      background: #f1f2f3;
+      width: 36px;
+      height: 30px;
+      overflow: hidden;
+      display: inline-block;
       img {
-        width: 18px;
-        height: 20px;
-        overflow: hidden;
-        display: inline-block;
-        margin: 5px;
-        text-align: center;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+          cursor: pointer;
       }
     }
     @include font(

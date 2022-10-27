@@ -348,6 +348,53 @@ body{
   p{
     font-family: var(--font-family--secondary) !important;
   }
+  .chat {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    box-sizing: border-box;
+    z-index: 3;
+    .open-chat{
+      padding: 15px;
+      background: #20aeeb;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 10px #065f85;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; 
+      }
+    }
+    .close-chat {
+      background: #20aeeb;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: absolute;
+      right: -10px;
+      top: -15px;
+      width: 30px;
+      height: 30px;
+      font-size: 12px;
+    }
+  }
+  .chat-window {
+    border-radius: 4px;
+    background-color: #eee;
+  }
+  #sc_deny_msgblock {
+    color: red;
+  }
 }
 .sf-select__dropdown{
   outline: none;
@@ -955,6 +1002,10 @@ body{
     }
   }
   body{
+    .chat {
+      bottom: 80px;
+      right: 10px;
+    }
     .sf-bottom-navigation {
       z-index: 3;
     }
@@ -1026,6 +1077,14 @@ body{
     }
   }
   body{
+    .chat {
+      bottom: 110px;
+      .open-chat {
+        padding: 10px;
+        width: 50px;
+        height: 50px;
+      }
+    }
     .sf-header{
       &__logo{
         position: static;
