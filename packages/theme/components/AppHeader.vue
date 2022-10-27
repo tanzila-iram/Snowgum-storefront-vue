@@ -206,7 +206,12 @@ export default {
     const searchBarRef = ref(null);
     const isMobile = computed(mapMobileObserver().isMobile);
 
-    const userEmail = computed(() => userGetters.getEmailAddress(user.value));
+    const userEmail = computed(() =>
+      userGetters
+        .getEmailAddress(user.value)
+        .charAt(0)
+        .toUpperCase()
+    );
 
     const result = computed(() => searchResult.value?.data);
     const cartTotalItems = computed(() =>

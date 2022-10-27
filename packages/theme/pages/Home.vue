@@ -390,6 +390,7 @@ export default {
       settings: {
         slidesToShow: 4,
         slidesToScroll: 1,
+        autoplay: false,
         responsive: [
           {
             breakpoint: 1024,
