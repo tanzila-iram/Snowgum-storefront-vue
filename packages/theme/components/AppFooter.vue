@@ -65,7 +65,7 @@
           </SfListItem>
         </SfList>
       </SfFooterColumn>
-      
+
       <!--<SfFooterColumn :title="$t('components.app_footer.payment_and_delivery.title')">
         <SfList>
           <SfListItem
@@ -91,6 +91,21 @@
           />
         </div>
       </SfFooterColumn> -->
+      <div class="chat">
+        <div class="chat-controls" @click="chatVisible = !chatVisible">
+          <a class="open-chat" v-if="!chatVisible"
+            ><img src="../assets/images/live_chat.png"
+          /></a>
+          <a class="close-chat" v-else>CLOSE</a>
+        </div>
+        <div class="chat-window" v-if="chatVisible">
+          <iframe
+            id="chat-iframe"
+            src="https://risexperience.com.au/symbee-connect-chatclient/chatClient/snowgum/production/MainChat"
+            style="height: 100%; border: none; overflow: hidden;"
+          ></iframe>
+        </div>
+      </div>
     </SfFooter>
     <div class="footer-copy-right">
       <p>© 2022 snowgum. All rights reserved.</p>
@@ -114,7 +129,8 @@ export default {
   data() {
     return {
       isMobile: false,
-      desktopMin: 1024
+      desktopMin: 1024,
+      chatVisible: false
     };
   },
   setup(props, context) {
@@ -188,7 +204,7 @@ body {
         .sf-menu-item {
           display: inline-block;
         }
-        .nuxt-link-exact-active{
+        .nuxt-link-exact-active {
           .sf-menu-item__label {
             color: #f0652b;
           }
@@ -215,11 +231,11 @@ body {
         margin: 0 0 12px 0;
       }
     }
-    .sf-footer-column{
-      .sf-list__item{
+    .sf-footer-column {
+      .sf-list__item {
         .sf-menu-item {
           display: flex;
-          .sf-icon{
+          .sf-icon {
             svg {
               color: #fff;
               --icon-color: #fff;
