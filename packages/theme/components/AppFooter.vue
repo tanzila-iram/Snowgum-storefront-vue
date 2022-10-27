@@ -96,7 +96,7 @@
           <a class="open-chat" v-if="!chatVisible"
             ><img src="../assets/images/live_chat.png"
           /></a>
-          <a class="close-chat" v-else>CLOSE</a>
+          <a class="close-chat" v-else>X</a>
         </div>
         <div class="chat-window" v-if="chatVisible">
           <iframe
