@@ -7,13 +7,16 @@
     />
     <SfTable class="sf-table--bordered table desktop-only">
       <SfTableHeading class="table__row">
-        <SfTableHeader class="table__header table__image">{{ $t('pages.checkout.payment.item') }}</SfTableHeader>
+        <SfTableHeader class="table__header table__image">{{
+          $t('pages.checkout.payment.item')
+        }}</SfTableHeader>
         <SfTableHeader
           v-for="{ key, value } in $t('pages.checkout.payment.table_headers')"
           :key="key"
           class="table__header"
           :class="{ table__description: key === 'description' }"
-        >          {{ value }}
+        >
+          {{ value }}
         </SfTableHeader>
       </SfTableHeading>
       <SfTableRow
@@ -22,23 +25,37 @@
         class="table__row"
       >
         <SfTableData class="table__image">
-          <SfImage :src="cartGetters.getItemImage(product)" :alt="cartGetters.getItemName(product)" />
+          <SfImage
+            :src="cartGetters.getItemImage(product)"
+            :alt="cartGetters.getItemName(product)"
+          />
         </SfTableData>
         <SfTableData class="table__data table__description table__data">
-          <div class="product-title">{{ cartGetters.getItemName(product) }}</div>
+          <div class="product-title">
+            {{ cartGetters.getItemName(product) }}
+          </div>
           <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
         </SfTableData>
         <SfTableData
-          class="table__data" v-for="(value, key) in cartGetters.getItemAttributes(product, ['size', 'color'])"
+          class="table__data"
+          v-for="(value, key) in cartGetters.getItemAttributes(product, [
+            'size',
+            'colour'
+          ])"
           :key="key"
         >
           {{ value }}
         </SfTableData>
-        <SfTableData class="table__data">{{ cartGetters.getItemQty(product) }}</SfTableData>
+        <SfTableData class="table__data">{{
+          cartGetters.getItemQty(product)
+        }}</SfTableData>
         <SfTableData class="table__data price">
           <SfPrice
             :regular="$n(cartGetters.getItemPrice(product).regular, 'currency')"
-            :special="cartGetters.getItemPrice(product).special && $n(cartGetters.getItemPrice(product).special, 'currency')"
+            :special="
+              cartGetters.getItemPrice(product).special &&
+                $n(cartGetters.getItemPrice(product).special, 'currency')
+            "
             class="product-price"
           />
         </SfTableData>
@@ -49,7 +66,12 @@
         <div class="summary__total">
           <SfProperty
             name="Subtotal"
-            :value="$n(totals.special > 0 ? totals.special : totals.subtotal, 'currency')"
+            :value="
+              $n(
+                totals.special > 0 ? totals.special : totals.subtotal,
+                'currency'
+              )
+            "
             class="sf-property--full-width property"
           />
         </div>
@@ -64,10 +86,18 @@
 
         <VsfPaymentProvider @change:payment="handlePaymentChange" />
 
-        <SfCheckbox v-e2e="'terms'" v-model="terms" name="terms" class="summary__terms">
+        <SfCheckbox
+          v-e2e="'terms'"
+          v-model="terms"
+          name="terms"
+          class="summary__terms"
+        >
           <template #label>
             <div class="sf-checkbox__label">
-              {{ $t('pages.checkout.payment.i_agree_to') }} <SfLink href="/termsandconditions"> {{ $t('pages.checkout.payment.terms_and_conditions') }}</SfLink>
+              {{ $t('pages.checkout.payment.i_agree_to') }}
+              <SfLink href="/termsandconditions">
+                {{ $t('pages.checkout.payment.terms_and_conditions') }}</SfLink
+              >
             </div>
           </template>
         </SfCheckbox>
@@ -109,7 +139,12 @@ import {
 } from '@storefront-ui/vue';
 import { onSSR, Logger } from '@vue-storefront/core';
 import { ref, computed, useRouter } from '@nuxtjs/composition-api';
-import { useMakeOrder, useCart, cartGetters, orderGetters } from '@vue-storefront/spree';
+import {
+  useMakeOrder,
+  useCart,
+  cartGetters,
+  orderGetters
+} from '@vue-storefront/spree';
 
 export default {
   name: 'ReviewOrder',
@@ -254,9 +289,9 @@ export default {
       margin: 0 var(--spacer-xl) 0 0;
       width: auto;
     }
-    color:  var(--c-white);
+    color: var(--c-white);
     &:hover {
-      color:  var(--c-white);
+      color: var(--c-white);
     }
   }
   &__property-total {
@@ -292,5 +327,4 @@ export default {
     font-weight: var(--font-weight--normal);
   }
 }
-
 </style>

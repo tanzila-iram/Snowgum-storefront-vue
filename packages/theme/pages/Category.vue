@@ -299,7 +299,11 @@ export default {
     const { locale } = context.app.i18n;
 
     const getRoute = (category) => {
-      const slugBasedRoute = `/c/${category.slug}`;
+      let slug = category.slug.split('/');
+      let index = slug.indexOf('categories');
+
+      slug.splice(index, 1).join('/');
+      const slugBasedRoute = `/c/${slug.join('/')}`;
       if (menu.value.isDisabled) {
         return slugBasedRoute;
       }

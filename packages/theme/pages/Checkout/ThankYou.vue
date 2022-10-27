@@ -4,11 +4,12 @@
       v-e2e="'thank-you-banner'"
       class="banner"
       :title="$t('pages.checkout.thank_you.thank_you_banner_title')"
-      :image="{
+      
+    >
+      <!-- :image="{
         mobile: '/thankyou/bannerM.png',
         desktop: '/thankyou/bannerD.png',
-      }"
-    >
+      }" -->
       <template #description>
         <div class="banner__order-number">
           <span>{{ $t('pages.checkout.thank_you.order_no') }}</span>
@@ -16,7 +17,8 @@
         </div>
       </template>
     </SfCallToAction>
-    <section class="section">
+
+    <!-- <section class="section">
       <div class="order">
         <SfHeading
           :title="$t('pages.checkout.thank_you.your_purchase_title')"
@@ -69,7 +71,8 @@
           >
         </div>
       </div>
-    </section>
+    </section> -->
+
     <SfButton class="back-button color-secondary button-size"
       >{{ $t('pages.checkout.thank_you.go_back_to_shop') }}</SfButton
     >
@@ -134,15 +137,20 @@ export default {
   --call-to-action-color: var(--c-text);
   --call-to-action-title-font-size: var(--h2-font-size);
   --call-to-action-title-font-weight: var(--font-weight--semibold);
-  --call-to-action-text-container-width: 50%;
+  --call-to-action-text-container-width: 100%;
+  justify-content: center;
+  text-align: center;
   @include for-desktop {
-    margin: 0 0 var(--spacer-2xl) 0;
+    margin: 0 0 var(--spacer-lg) 0;
+    padding: var(--spacer-sm);
   }
   &__order-number {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     font: var(--font-weight--light) var(--font-size--sm) / 1.4
-      var(--font-family--primary);
+      var(--font-family--secondary);
+    color: var(--c-primary);
     @include for-desktop {
       flex-direction: row;
       font-size: var(--font-size--normal);
@@ -164,8 +172,7 @@ export default {
   padding-bottom: var(--spacer-sm);
   @include for-desktop {
     width: 100%;
-    padding: var(--spacer-xl) var(--spacer-xl) var(--spacer-2xl)
-      var(--spacer-2xl);
+    padding: var(--spacer-xl);
   }
   &__heading {
     --heading-title-font-weight: var(--font-weight--bold);

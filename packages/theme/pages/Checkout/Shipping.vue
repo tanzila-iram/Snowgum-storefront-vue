@@ -14,245 +14,246 @@
       :saved-address="checkoutShippingAddress"
       :isFormSubmitted="isFormSubmitted"
       @input="getBackToShippingDetails()"
-
     />
-    <form @submit.prevent="handleSubmit(handleFormSubmit)">
-      <div v-if="!selectedSavedAddressId" class="form">
-        <ValidationProvider
-          v-if="!isAuthenticated"
-          name="email"
-          rules="required|email"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-model="form.email"
-            :label="$t('pages.checkout.shipping.email_label')"
+    <SfLoader :loading="loading">
+      <form @submit.prevent="handleSubmit(handleFormSubmit)">
+        <div v-if="!selectedSavedAddressId" class="form">
+          <ValidationProvider
+            v-if="!isAuthenticated"
             name="email"
-            class="form__element"
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="firstName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-e2e="'shipping-firstName'"
-            v-model="form.firstName"
-            :label="$t('pages.checkout.shipping.first_name_label')"
+            rules="required|email"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-model="form.email"
+              :label="$t('pages.checkout.shipping.email_label')"
+              name="email"
+              class="form__element"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
             name="firstName"
-            class="form__element form__element--half"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="lastName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-e2e="'shipping-lastName'"
-            v-model="form.lastName"
-            :label="$t('pages.checkout.shipping.last_name_label')"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-firstName'"
+              v-model="form.firstName"
+              :label="$t('pages.checkout.shipping.first_name_label')"
+              name="firstName"
+              class="form__element form__element--half"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
             name="lastName"
-            class="form__element form__element--half form__element--half-even"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="streetName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-e2e="'shipping-streetName'"
-            v-model="form.addressLine1"
-            :label="$t('pages.checkout.shipping.street_label')"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-lastName'"
+              v-model="form.lastName"
+              :label="$t('pages.checkout.shipping.last_name_label')"
+              name="lastName"
+              class="form__element form__element--half form__element--half-even"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
             name="streetName"
-            class="form__element"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <SfInput
-          v-on:click="getBackToShippingDetails()"
-          :class="{'disable-input': isFormSubmitted}"
-          v-e2e="'shipping-apartment'"
-          v-model="form.addressLine2"
-          :label="$t('pages.checkout.shipping.apartment_label')"
-          name="apartment"
-          class="form__element"
-        />
-        <ValidationProvider
-          name="city"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-streetName'"
+              v-model="form.addressLine1"
+              :label="$t('pages.checkout.shipping.street_label')"
+              name="streetName"
+              class="form__element"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
           <SfInput
             v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-e2e="'shipping-city'"
-            v-model="form.city"
-            :label="$t('pages.checkout.shipping.city_label')"
+            :class="{ 'disable-input': isFormSubmitted }"
+            v-e2e="'shipping-apartment'"
+            v-model="form.addressLine2"
+            :label="$t('pages.checkout.shipping.apartment_label')"
+            name="apartment"
+            class="form__element"
+          />
+          <ValidationProvider
             name="city"
-            class="form__element"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          v-if="states && states.length > 0"
-          v-slot="{ errors }"
-          name="state"
-          rules="required"
-          slim
-        >
-          <SfSelect
-            :class="{'disable-dropdown': isFormSubmitted}"
-            data-cy="shipping-details-input_state"
-            class="form__element form form__select sf-select--underlined"
-            v-model="form.state"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-city'"
+              v-model="form.city"
+              :label="$t('pages.checkout.shipping.city_label')"
+              name="city"
+              class="form__element"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
+            v-if="states && states.length > 0"
+            v-slot="{ errors }"
             name="state"
-            :label="$t('pages.checkout.shipping.state_label')"
-            :required="isStateRequired"
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-            @input="getBackToShippingDetails()"
+            rules="required"
+            slim
           >
-            <SfSelectOption
-              v-for="{ code, name } in states"
-              :key="code"
-              :value="name"
+            <SfSelect
+              :class="{ 'disable-dropdown': isFormSubmitted }"
+              data-cy="shipping-details-input_state"
+              class="form__element form form__select sf-select--underlined"
+              v-model="form.state"
+              name="state"
+              :label="$t('pages.checkout.shipping.state_label')"
+              :required="isStateRequired"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+              @input="getBackToShippingDetails()"
             >
-              {{ name }}
-            </SfSelectOption>
-          </SfSelect>
-        </ValidationProvider>
-        <ValidationProvider
-          name="country"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfSelect
-            :class="{'disable-dropdown': isFormSubmitted}"
-            v-e2e="'shipping-country'"
-            v-model="form.country"
-            :label="$t('pages.checkout.shipping.country_label')"
+              <SfSelectOption
+                v-for="{ code, name } in states"
+                :key="code"
+                :value="name"
+              >
+                {{ name }}
+              </SfSelectOption>
+            </SfSelect>
+          </ValidationProvider>
+          <ValidationProvider
             name="country"
-            class="form__element form__element--half form__select sf-select--underlined"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-            @input="getBackToShippingDetails()"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
           >
-            <SfSelectOption
-              v-for="countryOption in countries"
-              :key="countryOption.key"
-              :value="countryOption.key"
+            <SfSelect
+              :class="{ 'disable-dropdown': isFormSubmitted }"
+              v-e2e="'shipping-country'"
+              v-model="form.country"
+              :label="$t('pages.checkout.shipping.country_label')"
+              name="country"
+              class="form__element form__element--half form__select sf-select--underlined"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+              @input="getBackToShippingDetails()"
             >
-              {{ countryOption.label }}
-            </SfSelectOption>
-          </SfSelect>
-        </ValidationProvider>
-        <ValidationProvider
-          name="zipCode"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-e2e="'shipping-zipcode'"
-            v-model="form.postalCode"
-            :label="$t('pages.checkout.shipping.postal_code_label')"
+              <SfSelectOption
+                v-for="countryOption in countries"
+                :key="countryOption.key"
+                :value="countryOption.key"
+              >
+                {{ countryOption.label }}
+              </SfSelectOption>
+            </SfSelect>
+          </ValidationProvider>
+          <ValidationProvider
             name="zipCode"
-            class="form__element form__element--half form__element--half-even"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="phone"
-          rules="required|digits:9"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{'disable-input': isFormSubmitted}"
-            v-e2e="'shipping-phone'"
-            v-model="form.phone"
-            :label="$t('pages.checkout.shipping.phone_number_label')"
-            name="phone"
-            class="form__element"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <SfCheckbox
-          class="form__save-address"
-          v-if="isAuthenticated && !isFormSubmitted"
-          v-model="isSaveAddressSelected"
-          :label="$t('pages.checkout.shipping.save_address_label')"
-        />
-      </div>
-      <div class="form">
-        <div class="form__action">
-          <SfCheckbox
-            name="shippingToBilling"
-            :label="$t('pages.checkout.shipping.shipping_to_billing_label')"
-            hintMessage=""
-            :required="false"
-            infoMessage=""
-            errorMessage=""
-            valid
-            :disabled="isFormSubmitted"
-            v-model="isCopyToBillingSelected"
-          />
-        </div>
-        <div class="form__action">
-          <SfButton
-            v-if="!isFormSubmitted"
-            :disabled="loading"
-            class="form__action-button"
-            type="submit"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
           >
-            {{ $t('pages.checkout.shipping.select_shipping_method') }}
-          </SfButton>
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-zipcode'"
+              v-model="form.postalCode"
+              :label="$t('pages.checkout.shipping.postal_code_label')"
+              name="zipCode"
+              class="form__element form__element--half form__element--half-even"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
+            name="phone"
+            rules="required|digits:9"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-phone'"
+              v-model="form.phone"
+              :label="$t('pages.checkout.shipping.phone_number_label')"
+              name="phone"
+              class="form__element"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <SfCheckbox
+            class="form__save-address"
+            v-if="isAuthenticated && !isFormSubmitted"
+            v-model="isSaveAddressSelected"
+            :label="$t('pages.checkout.shipping.save_address_label')"
+          />
         </div>
-      </div>
-      <VsfShippingProvider
-        v-if="isFormSubmitted"
-        @submit="routeToBillingOrPayment()"
-        @back="() => isFormSubmitted = !isFormSubmitted"
-        :buttonText="buttonText"
-      />
-    </form>
+        <div class="form">
+          <div class="form__action">
+            <SfCheckbox
+              name="shippingToBilling"
+              :label="$t('pages.checkout.shipping.shipping_to_billing_label')"
+              hintMessage=""
+              :required="false"
+              infoMessage=""
+              errorMessage=""
+              valid
+              :disabled="isFormSubmitted"
+              v-model="isCopyToBillingSelected"
+            />
+          </div>
+          <div class="form__action">
+            <SfButton
+              v-if="!isFormSubmitted"
+              :disabled="loading"
+              class="form__action-button"
+              type="submit"
+            >
+              {{ $t('pages.checkout.shipping.select_shipping_method') }}
+            </SfButton>
+          </div>
+        </div>
+        <VsfShippingProvider
+          v-if="isFormSubmitted"
+          @submit="routeToBillingOrPayment()"
+          @back="() => (isFormSubmitted = !isFormSubmitted)"
+          :buttonText="buttonText"
+        />
+      </form>
+    </SfLoader>
   </ValidationObserver>
 </template>
 
@@ -262,11 +263,24 @@ import {
   SfInput,
   SfButton,
   SfSelect,
-  SfCheckbox
+  SfCheckbox,
+  SfLoader
 } from '@storefront-ui/vue';
-import { ref, watch, computed, onMounted, useRouter } from '@nuxtjs/composition-api';
+import {
+  ref,
+  watch,
+  computed,
+  onMounted,
+  useRouter
+} from '@nuxtjs/composition-api';
 import { onSSR, useVSFContext } from '@vue-storefront/core';
-import { useBilling, useShipping, useCountry, useUser, useUserShipping } from '@vue-storefront/spree';
+import {
+  useBilling,
+  useShipping,
+  useCountry,
+  useUser,
+  useUserShipping
+} from '@vue-storefront/spree';
 import { required, min, digits } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import AddressPicker from '~/components/Checkout/AddressPicker';
@@ -283,7 +297,9 @@ export default {
     AddressPicker,
     ValidationProvider,
     ValidationObserver,
-    VsfShippingProvider: () => import('~/components/Checkout/VsfShippingProvider')
+    SfLoader,
+    VsfShippingProvider: () =>
+      import('~/components/Checkout/VsfShippingProvider')
   },
   created() {
     extend('required', {
@@ -299,15 +315,24 @@ export default {
       message: this.$i18n.t('shared.validation.digits.phone_number')
     });
   },
-  setup () {
+  setup() {
     const router = useRouter();
     const isFormSubmitted = ref(false);
     const isSaveAddressSelected = ref(false);
     const isCopyToBillingSelected = ref(true);
     const buttonText = ref(null);
     const { countries, states, load: loadCountries, loadStates } = useCountry();
-    const { shipping: checkoutShippingAddress, load, save, loading } = useShipping();
-    const { shipping: savedAddresses, load: loadSavedAddresses, addAddress } = useUserShipping();
+    const {
+      shipping: checkoutShippingAddress,
+      load,
+      save,
+      loading
+    } = useShipping();
+    const {
+      shipping: savedAddresses,
+      load: loadSavedAddresses,
+      addAddress
+    } = useUserShipping();
     const { isAuthenticated } = useUser();
     const context = useVSFContext();
     const billing = useBilling();
@@ -331,7 +356,9 @@ export default {
         return undefined;
       }
 
-      return savedAddresses.value.addresses.find(e => e._id === selectedSavedAddressId.value);
+      return savedAddresses.value.addresses.find(
+        (e) => e._id === selectedSavedAddressId.value
+      );
     });
 
     const getBackToShippingDetails = () => {
@@ -340,23 +367,32 @@ export default {
       }
     };
 
-    const isStateRequired = computed(() => form.value.country && countries.value.find(e => e.key === form.value.country).stateRequired);
+    const isStateRequired = computed(
+      () =>
+        form.value.country &&
+        countries.value.find((e) => e.key === form.value.country).stateRequired
+    );
 
     const handleFormSubmit = async () => {
       if (!isAuthenticated.value) {
         await context.$spree.api.saveGuestCheckoutEmail(form.value.email);
       }
 
-      const shippingAddress = isAuthenticated.value && selectedSavedAddress.value
-        ? selectedSavedAddress.value
-        : form.value;
+      const shippingAddress =
+        isAuthenticated.value && selectedSavedAddress.value
+          ? selectedSavedAddress.value
+          : form.value;
 
       await save({ shippingDetails: shippingAddress });
       if (isCopyToBillingSelected.value) {
-        buttonText.value = context.app.i18n.t('pages.checkout.shipping.button_continue_to_payment_label');
+        buttonText.value = context.app.i18n.t(
+          'pages.checkout.shipping.button_continue_to_payment_label'
+        );
         await billing.save({ billingDetails: shippingAddress });
       } else {
-        buttonText.value = context.app.i18n.t('pages.checkout.shipping.button_continue_to_billing_label');
+        buttonText.value = context.app.i18n.t(
+          'pages.checkout.shipping.button_continue_to_billing_label'
+        );
       }
 
       if (isSaveAddressSelected.value) {
@@ -374,7 +410,9 @@ export default {
 
     const populateSelectedAddressId = () => {
       if (checkoutShippingAddress.value && savedAddresses.value?.addresses) {
-        selectedSavedAddressId.value = savedAddresses.value.addresses.find(e => isEqualAddress(e, checkoutShippingAddress.value))?._id;
+        selectedSavedAddressId.value = savedAddresses.value.addresses.find(
+          (e) => isEqualAddress(e, checkoutShippingAddress.value)
+        )?._id;
       }
     };
 
@@ -418,12 +456,15 @@ export default {
       populateSelectedAddressId();
     });
 
-    watch(() => form.value.country, async (newValue, oldValue) => {
-      if (newValue !== oldValue) {
-        form.value.state = null;
-        await loadStates(newValue);
+    watch(
+      () => form.value.country,
+      async (newValue, oldValue) => {
+        if (newValue !== oldValue) {
+          form.value.state = null;
+          await loadStates(newValue);
+        }
       }
-    });
+    );
 
     return {
       router,
@@ -463,8 +504,8 @@ export default {
       font-weight: var(--font-weight--normal);
     }
   }
-  .form{
-    &__select{
+  .form {
+    &__select {
       flex-wrap: initial;
     }
   }
@@ -515,7 +556,7 @@ export default {
   &__back-button {
     margin: var(--spacer-xl) 0 var(--spacer-sm);
     &:hover {
-      color:  var(--c-white);
+      color: var(--c-white);
     }
     @include for-desktop {
       margin: 0 var(--spacer-xl) 0 0;
@@ -541,17 +582,15 @@ export default {
 .title {
   margin: var(--spacer-xl) 0 var(--spacer-base) 0;
 }
-.disable-input{
-    --input-border-color: var(--c-text-disabled);
-    --input-color: var(--c-text-disabled);
-    -webkit-text-fill-color: var(--c-text-disabled);
-
+.disable-input {
+  --input-border-color: var(--c-text-disabled);
+  --input-color: var(--c-text-disabled);
+  -webkit-text-fill-color: var(--c-text-disabled);
 }
-.disable-dropdown{
+.disable-dropdown {
   color: var(--c-text-disabled);
   --select-dropdown-border-color: var(--c-text-disabled);
   --select-label-color: var(--c-text-disabled);
   --select-dropdown-color: var(--c-text-disabled);
 }
-
 </style>

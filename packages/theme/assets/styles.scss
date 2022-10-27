@@ -80,6 +80,20 @@ header{
           fill: #fff;
         }
       }
+      .first-char {
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 14px;
+        text-transform: capitalize;
+        font-weight: normal;
+        padding: 2px;
+      }
     }
   }
 }
@@ -246,15 +260,13 @@ body{
   }
 }
 
-.modal{
-  .form{
-    button {
-      .loader{
-        height: 20px;
-        width: 20px;
-        .sf-loader__overlay{
-          background: transparent;
-        }
+body{
+  button {
+    .loader{
+      height: 20px;
+      width: 20px;
+      .sf-loader__overlay{
+        background: transparent;
       }
     }
   }
@@ -335,6 +347,53 @@ body{
   }
   p{
     font-family: var(--font-family--secondary) !important;
+  }
+  .chat {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    box-sizing: border-box;
+    z-index: 3;
+    .open-chat{
+      padding: 15px;
+      background: #20aeeb;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 10px #065f85;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; 
+      }
+    }
+    .close-chat {
+      background: #20aeeb;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: absolute;
+      right: -10px;
+      top: -15px;
+      width: 30px;
+      height: 30px;
+      font-size: 12px;
+    }
+  }
+  .chat-window {
+    border-radius: 4px;
+    background-color: #eee;
+  }
+  #sc_deny_msgblock {
+    color: red;
   }
 }
 .sf-select__dropdown{
@@ -687,9 +746,9 @@ body{
       // input:-webkit-autofill:focus ~ *{
       //   top: -8px;
       // }
-      .sf-input__bar{
-        --input-bar-background: transparent;
-      }
+      // .sf-input__bar{
+      //   --input-bar-background: transparent;
+      // }
       // input {
         // border: 1px solid #E3E3E3;
         // padding: var(--spacer-sm);
@@ -778,6 +837,32 @@ body{
   }
 }
 
+.product{
+  .product__price-and-rating{
+    .sf-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      .sf-price__old, .sf-price__special {
+        position: relative;
+        margin: 0;
+        text-decoration: none;
+      }
+      .sf-price__old{
+        &::before {
+          content: "RRP:";
+        }
+      }
+      .sf-price__special{
+        &::before {
+          content: "Club Price:";
+        }
+      }
+    }
+  }
+}
+
+
 @media (min-width: 601px){
   body{
     .toasted-container{
@@ -854,6 +939,9 @@ body{
         }
       }
     }
+    .sf-hero-item__wrapper {
+      min-height: 22.5rem;
+    }
   }
 }
 @media (max-width: 1023px) {
@@ -914,6 +1002,10 @@ body{
     }
   }
   body{
+    .chat {
+      bottom: 80px;
+      right: 10px;
+    }
     .sf-bottom-navigation {
       z-index: 3;
     }
@@ -933,7 +1025,7 @@ body{
       }
     }
     .sf-hero-item__wrapper{
-      min-height: 23.5rem;
+      min-height: 20.5rem;
     }
     .sf-menu-item{
       padding: var(--spacer-xs) 0;
@@ -961,6 +1053,13 @@ body{
     padding-bottom: var(--spacer-lg);
   }
 }
+@media (max-width: 992px) {
+  body{
+    .sf-hero-item__wrapper{
+      min-height: 18.5rem;
+    }
+  }
+}
 @media (max-width: 767px) {
   .cus-checkout-type {
     flex-direction: column;
@@ -978,6 +1077,14 @@ body{
     }
   }
   body{
+    .chat {
+      bottom: 110px;
+      .open-chat {
+        padding: 10px;
+        width: 50px;
+        height: 50px;
+      }
+    }
     .sf-header{
       &__logo{
         position: static;
@@ -1036,6 +1143,11 @@ body{
       }
     }
   }
+  body{
+    .sf-hero-item__wrapper {
+      min-height: 12.5rem;
+    }
+  }
 }
 @media (max-width: 480px) {
   .sf-gallery{
@@ -1074,6 +1186,13 @@ body{
   header{
     .sf-header__actions {
       width: 100%;
+    }
+  }
+}
+@media (max-width: 360px) {
+  body{
+    .sf-hero-item__wrapper {
+      min-height: 8rem;
     }
   }
 }
