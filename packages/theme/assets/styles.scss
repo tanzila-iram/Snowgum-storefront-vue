@@ -391,6 +391,9 @@ body{
   .chat-window {
     border-radius: 4px;
     background-color: #eee;
+    iframe{
+      min-height: 420px;
+    }
   }
   #sc_deny_msgblock {
     color: red;
@@ -1005,6 +1008,10 @@ body{
     .chat {
       bottom: 80px;
       right: 10px;
+      .close-chat {
+        right: 0px;
+        top: -5px;
+      }
     }
     .sf-bottom-navigation {
       z-index: 3;
