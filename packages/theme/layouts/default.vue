@@ -16,6 +16,21 @@
       <SignupModal />
       <Notification />
     </div>
+    <div class="chat">
+      <div class="chat-controls" @click="chatVisible = !chatVisible">
+        <a class="open-chat" v-if="!chatVisible"
+          ><img src="../assets/images/live_chat.png"
+        /></a>
+        <a class="close-chat" v-else>X</a>
+      </div>
+      <div class="chat-window" v-if="chatVisible">
+        <iframe
+          id="chat-iframe"
+          src="https://risexperience.com.au/symbee-connect-chatclient/chatClient/snowgum/production/MainChat"
+          style="height: 100%; border: none; overflow: hidden;"
+        ></iframe>
+      </div>
+    </div>
     <LazyHydrate when-visible>
       <AppFooter />
     </LazyHydrate>
@@ -39,7 +54,11 @@ import SignupModal from '~/components/Modals/SignupModal.vue';
 
 export default {
   name: 'DefaultLayout',
-
+  data() {
+    return {
+      chatVisible: false
+    };
+  },
   components: {
     LazyHydrate,
     TopBar,

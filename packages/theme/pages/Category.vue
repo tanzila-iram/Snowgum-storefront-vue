@@ -512,7 +512,7 @@ export default {
     &__pagination {
       display: flex;
       justify-content: flex-start;
-      margin: var(--spacer-xl) 0 0 0;
+      margin: var(--spacer-xl) 0 0 var(--spacer-sm);
     }
     &__product-card-horizontal {
       margin: var(--spacer-lg) 0;
