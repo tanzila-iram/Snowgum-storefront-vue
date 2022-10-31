@@ -91,21 +91,6 @@
           />
         </div>
       </SfFooterColumn> -->
-      <div class="chat">
-        <div class="chat-controls" @click="chatVisible = !chatVisible">
-          <a class="open-chat" v-if="!chatVisible"
-            ><img src="../assets/images/live_chat.png"
-          /></a>
-          <a class="close-chat" v-else>X</a>
-        </div>
-        <div class="chat-window" v-if="chatVisible">
-          <iframe
-            id="chat-iframe"
-            src="https://risexperience.com.au/symbee-connect-chatclient/chatClient/snowgum/production/MainChat"
-            style="height: 100%; border: none; overflow: hidden;"
-          ></iframe>
-        </div>
-      </div>
     </SfFooter>
     <div class="footer-copy-right">
       <p>© 2022 snowgum. All rights reserved.</p>
@@ -129,8 +114,7 @@ export default {
   data() {
     return {
       isMobile: false,
-      desktopMin: 1024,
-      chatVisible: false
+      desktopMin: 1024
     };
   },
   setup(props, context) {

@@ -261,6 +261,11 @@ body{
 }
 
 body{
+  .sf-input{
+    input, select, textarea{
+      font-family: var(--font-family--secondary);
+    }
+  }
   button {
     .loader{
       height: 20px;
@@ -391,6 +396,9 @@ body{
   .chat-window {
     border-radius: 4px;
     background-color: #eee;
+    iframe{
+      min-height: 420px;
+    }
   }
   #sc_deny_msgblock {
     color: red;
@@ -650,7 +658,7 @@ body{
 }
 .tooltip{
   .tooltip-inner{
-    min-width: 80px;
+    min-width: 60px;
     background-color: #000;
     color: #fff;
     text-align: center;
@@ -658,20 +666,20 @@ body{
     padding: 5px;
     position: relative;
     margin-bottom: 8px;
-    height: 25px;
-    font-size: 12px;
+    height: 22px;
+    font-size: 10px;
     font-family: var(--font-family--secondary);
     margin-left: -12px;
+    margin-top: 5px;
     &::after {
       content: "";
       position: absolute;
-      top: 25px;
+      top: -10px;
       left: 50%;
       margin-left: -5px;
       border-width: 5px;
       border-style: solid;
       border-color: transparent transparent #000 transparent;
-      transform: rotate(180deg);
     }
   }
 }
@@ -739,28 +747,6 @@ body{
     }
     .sf-input{
       margin-bottom: var(--spacer-sm);
-      // input:focus ~ *, 
-      // input:placeholder-shown ~ *, 
-      // input:-webkit-autofill ~ *, 
-      // input:-webkit-autofill:hover ~ *, 
-      // input:-webkit-autofill:focus ~ *{
-      //   top: -8px;
-      // }
-      // .sf-input__bar{
-      //   --input-bar-background: transparent;
-      // }
-      // input {
-        // border: 1px solid #E3E3E3;
-        // padding: var(--spacer-sm);
-        // &:focus ~ * {
-        //   top: -8px;
-        //   background-color: #fff;
-        //   --input-bar-background: transparent;
-        // }
-      // }
-      // .sf-input__label{
-      //   left: var(--spacer-sm);
-      // }
     }
   }
   .cus-right-sec{
@@ -1005,6 +991,10 @@ body{
     .chat {
       bottom: 80px;
       right: 10px;
+      .close-chat {
+        right: 0px;
+        top: -5px;
+      }
     }
     .sf-bottom-navigation {
       z-index: 3;

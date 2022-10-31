@@ -109,7 +109,10 @@
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <span v-tooltip="{ content: color.value }">
+                  <span 
+                    v-tooltip.bottom-end="{ content: color.value }"
+                    :selected="color.value === configuration.Colour"
+                  >
                     <!-- <SfColor
                       :color="color.label"
                       :selected="color.value === configuration.Colour"
@@ -510,6 +513,9 @@ export default {
         height: 100%;
         object-fit: cover;
           cursor: pointer;
+      }
+      &[selected="selected"]{
+        background: #f0652b;
       }
     }
     @include font(
