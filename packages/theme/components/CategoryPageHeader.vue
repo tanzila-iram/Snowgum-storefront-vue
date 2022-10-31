@@ -144,7 +144,7 @@ export default {
     padding: 0;
     justify-content: space-between;
     @include for-desktop {
-      padding: var(--spacer-xs) var(--spacer-xl);
+      padding: var(--spacer-xs) var(--spacer-sm);
     }
   }
   &__filters-icon {
