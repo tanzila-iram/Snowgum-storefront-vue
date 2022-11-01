@@ -451,6 +451,7 @@ export default {
     }
     .nuxt-link-exact-active {
       text-decoration: underline;
+      color: #f0652b;
     }
   }
 }
