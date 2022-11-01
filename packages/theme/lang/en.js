@@ -36,7 +36,9 @@ export default {
       sort_price_ascending: 'Price ascending',
       sort_price_descending: 'Price descending',
       sort_updated_at_ascending: 'Updated at ascending',
-      sort_updated_at_descending: 'Updated at descending'
+      sort_updated_at_descending: 'Updated at descending',
+      sort_created_at_ascending: 'Created at ascending',
+      sort_created_at_descending: 'Created at descending'
     }
   },
   pages: {
@@ -266,30 +268,30 @@ export default {
       about_us: {
         title: 'Learn More',
         items: [
-          {label: 'About Us', link: "/aboutus"},
-          {label: 'Sizing Guides', link: "/sizingguides"}
+          { label: 'About Us', link: "/aboutus" },
+          { label: 'Sizing Guides', link: "/sizingguides" }
         ]
       },
       departments: {
         title: 'Departments',
         items: [
-          {label: 'Shop Womens', link: "/c/womens"},
-          {label: 'Shop Mens', link: "/c/mens"}
+          { label: 'Shop Womens', link: "/c/womens" },
+          { label: 'Shop Mens', link: "/c/mens" }
         ]
       },
       help: {
         title: 'Help',
         items: [
-          {label: 'Product Returns', link: "/productreturns"},
-          {label: 'Contact Us', link: "/contactus"},
-          {label: 'FAQs', link: "/faqs"}
+          { label: 'Product Returns', link: "/productreturns" },
+          { label: 'Contact Us', link: "/contactus" },
+          { label: 'FAQs', link: "/faqs" }
         ]
       },
       legal: {
         title: 'legal',
         items: [
-          {label: 'Terms & Conditions', link: "/termsandconditions"},
-          {label: 'Privacy Policy', link: "/privacypolicy"}
+          { label: 'Terms & Conditions', link: "/termsandconditions" },
+          { label: 'Privacy Policy', link: "/privacypolicy" }
         ]
       },
       // payment_and_delivery: {

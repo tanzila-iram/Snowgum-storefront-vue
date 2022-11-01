@@ -57,7 +57,8 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], conf
     displayPrice: lineItem.attributes.display_price,
     displayTotal: lineItem.attributes.display_total,
     qty: lineItem.attributes.quantity,
-    options: formatOptions(lineItem.attributes.options_text)
+    options: formatOptions(lineItem.attributes.options_text),
+    member_price:lineItem.attributes.member_price
   };
 };
 
@@ -79,8 +80,8 @@ const findAddress = (data, included) => {
   };
 };
 
-export const deserializeCart = (apiCart: OrderAttr, included: any[], config: any): Cart => ({
-  _id: parseInt(apiCart.id, 10),
+export const deserializeCart = (apiCart: OrderAttr, included: any[], config: any): Cart => {
+  return{_id: parseInt(apiCart.id, 10),
   email: apiCart.attributes.email,
   number: apiCart.attributes.number,
   state: apiCart.attributes.state,
@@ -96,8 +97,8 @@ export const deserializeCart = (apiCart: OrderAttr, included: any[], config: any
   itemCount: apiCart.attributes.item_count,
   address: findAddress(apiCart, included),
   completedAt: apiCart.attributes.completed_at,
-  token: apiCart.attributes.token
-});
+  token: apiCart.attributes.token}
+};
 
 export const serializeCouponCode = (couponCode: string): CouponCodeAttr => ({
   coupon_code: couponCode
