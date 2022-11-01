@@ -44,7 +44,7 @@
                       >
                         <template #label>
                           <nuxt-link
-                            :to="localePath(getRoute(cat))"
+                            :to="`/c/${cat.slug}`"
                             :class="
                               cat.isCurrent ? 'sidebar--cat-selected' : ''
                             "
