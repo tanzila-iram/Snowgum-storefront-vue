@@ -109,7 +109,7 @@
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <span 
+                  <span
                     v-tooltip.bottom-end="{ content: color.value }"
                     :selected="color.value === configuration.Colour"
                   >
@@ -285,7 +285,6 @@ export default {
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
-    console.log(options, 'producttt');
 
     watch(error, (error, prevError) => {
       if (
@@ -500,7 +499,7 @@ export default {
 
   &__colors {
     flex-wrap: wrap;
-    .has-tooltip{
+    .has-tooltip {
       padding: 4px;
       margin: 0 10px 0 0;
       background: #f1f2f3;
@@ -512,9 +511,9 @@ export default {
         width: 100%;
         height: 100%;
         object-fit: cover;
-          cursor: pointer;
+        cursor: pointer;
       }
-      &[selected="selected"]{
+      &[selected='selected'] {
         background: #f0652b;
       }
     }

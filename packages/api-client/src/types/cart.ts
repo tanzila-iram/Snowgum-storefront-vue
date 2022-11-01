@@ -18,7 +18,8 @@ export type LineItem = {
   qty: number;
   options: {
     [key: string]: string
-  }
+  },
+  member_price: string;
 };
 
 export type Cart = {
