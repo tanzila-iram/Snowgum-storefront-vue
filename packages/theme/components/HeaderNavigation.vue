@@ -13,7 +13,13 @@
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.name"
         :link="localePath(`/c/${category.slug.split('/').pop()}`)"
-      />
+      >
+        <SfList class="sub-cat-menus">
+          <SfListItem v-for="(subcat, i) in category.items" :key="i">
+            <NuxtLink :to="`/c/${subcat.slug}`">{{subcat.name}}</NuxtLink>
+          </SfListItem>
+        </SfList>
+      </SfHeaderNavigationItem>
       <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
         :key="index"
@@ -193,7 +199,7 @@ export default {
   min-height: 65px;
   --header-navigation-margin: 0 var(--spacer-xl);
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-start;
   .sf-header-navigation-item {
     flex: none;
   }

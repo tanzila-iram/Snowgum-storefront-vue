@@ -164,6 +164,47 @@ body{
       }
     }
   }
+  .sf-header{
+    &__navigation {
+      .sf-header-navigation-item{
+        .sf-header-navigation-item{
+          &__item{
+            position: relative;
+            &:hover{
+              .sub-cat-menus {
+                display: block;
+              }
+            }
+            .sub-cat-menus {
+              display: none;
+              position: absolute;
+              top: 50px;
+              left: 0;
+              background: #F5F5F5;
+              z-index: 22;
+              width: 240px;
+              box-shadow: 0px 4px 6px #ccc;
+              padding: 10px 0;
+              text-align: left;
+              li{
+                a {
+                  width: 100%;
+                  display: inline-block;
+                  padding: 10px 15px;
+                  text-transform: capitalize;
+                  color: #3F3F3F;
+                  font-weight: normal;
+                  &:hover{
+                    color: #f0652b;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 .sf-header__logo{
