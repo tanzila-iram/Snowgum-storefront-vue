@@ -199,6 +199,7 @@ body{
                   text-transform: capitalize;
                   color: #3F3F3F;
                   font-weight: normal;
+                  word-wrap: break-word;
                   &:hover, &.nuxt-link-exact-active{
                     color: #f0652b;
                   }
