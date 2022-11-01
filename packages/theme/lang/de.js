@@ -36,7 +36,9 @@ export default {
       sort_price_ascending: 'Preis steigend',
       sort_price_descending: 'Preis absteigend',
       sort_updated_at_ascending: 'Aktualisiert bei aufsteigend',
-      sort_updated_at_descending: 'Aktualisiert beim Absteigen'
+      sort_updated_at_descending: 'Aktualisiert beim Absteigen',
+      sort_created_at_ascending: 'Erstellt beim Aufsteigen',
+      sort_created_at_descending: 'Erstellt beim Abstieg'
     }
   },
   pages: {
@@ -276,7 +278,7 @@ export default {
         title: 'Hilfe',
         items: ['Kundendienst', 'Größentabelle', 'Kontaktiere uns']
       },
-      legal:{
+      legal: {
         title: 'legal',
         items: ['Kundendienst', 'Größentabelle', 'Kontaktiere uns']
       },
