@@ -309,9 +309,8 @@ export default {
       }
       return category.link || slugBasedRoute;
     };
-
     const activeCategory = computed(() => {
-      const items = categoryTree.value.items;
+      const items = categoryTree.value;
 
       if (!items || !items.length) {
         return '';
@@ -321,7 +320,7 @@ export default {
         ({ isCurrent, items }) =>
           isCurrent || items.find(({ isCurrent }) => isCurrent)
       );
-      return category?.label || items[0]?.label;
+      return category?.name || items[0]?.name;
     });
 
     const isWishlistDisabled = computed(() =>

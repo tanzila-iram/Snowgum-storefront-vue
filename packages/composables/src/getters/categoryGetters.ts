@@ -11,9 +11,8 @@ export const getCategoryTree = (categories: any): AgnosticCategoryTree => {
   //   isCurrent: category?.id === current?.id || false
   // });
 
-  const categoryTree = root.filter((el)=>{if(!el.parent && el.items.length){return el}})
-  console.log(categoryTree, 'rootttttttttt')
-
+  const categoryTree = root.filter((el)=>{if(!el.parent){return {...el,isCurrent:el?.id === current?.id || false}}})
+   categoryTree.forEach((el)=>{el.isCurrent =el?.id === current?.id || false})
   return categoryTree;
 };
 

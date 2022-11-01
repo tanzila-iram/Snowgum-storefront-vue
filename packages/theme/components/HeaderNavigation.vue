@@ -12,7 +12,7 @@
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.name"
-        :link="localePath(`/c/${category.slug.split('/').pop()}`)"
+        :link="localePath(`/c/${category.slug}`)"
       >
         <SfList class="sub-cat-menus">
           <SfListItem v-for="(subcat, i) in category.items" :key="i">
