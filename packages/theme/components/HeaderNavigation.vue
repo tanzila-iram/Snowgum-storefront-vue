@@ -16,7 +16,7 @@
       >
         <SfList class="sub-cat-menus">
           <SfListItem v-for="(subcat, i) in category.items" :key="i">
-            <NuxtLink :to="`/c/${subcat.slug}`">{{subcat.name}}</NuxtLink>
+            <NuxtLink :to="`/c/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
           </SfListItem>
         </SfList>
       </SfHeaderNavigationItem>
@@ -34,7 +34,7 @@
       <SfAccordion open="" :multiple="false" transition="" showChevron>
         <SfAccordionItem
           v-for="(cat, i) in (menu && menu.items) ||
-            (categoryTree && categoryTree.items)"
+            (categoryTree && categoryTree)"
           :key="i"
           class="nav-item"
           :header="cat.name || cat.label"
@@ -52,7 +52,7 @@
               <SfMenuItem
                 :label="subCat.name || subCat.label"
                 class="sf-header-navigation-item__menu-item"
-                :link="localePath(getRoute(subCat))"
+                :link="`/c/${subCat.slug}`"
                 @click.native="toggleMobileMenu"
               />
             </SfListItem>
@@ -74,14 +74,14 @@
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
       <SfHeaderNavigationItem
-        v-for="(category, index) in categoryTree.items"
+        v-for="(category, index) in categoryTree"
         :key="index"
         class="nav-item"
-        v-e2e="`app-header-url_${category / slug}`"
+        v-e2e="`app-header-url_${category.slug}`"
       >
         <template #mobile-navigation-item>
           <SfMenuItem
-            :label="category.label"
+            :label="category.name"
             class="sf-header-navigation-item__menu-item"
             :link="localePath(`/c/${category.slug}`)"
             @click.native="toggleMobileMenu"
@@ -148,7 +148,7 @@ export default {
     //   categories.push(categoryTree.value?.items[i].label);
     // }
     const isCategoryTreeOrMenuAvailable = computed(
-      () => categoryTree.value?.items?.length > 0 || !menu.value.isDisabled
+      () => categoryTree.value?.length > 0 || !menu.value.isDisabled
     );
     const { locale } = context.root.$i18n;
     const getRoute = (category) => {
