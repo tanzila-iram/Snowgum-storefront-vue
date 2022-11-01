@@ -199,7 +199,7 @@ body{
                   text-transform: capitalize;
                   color: #3F3F3F;
                   font-weight: normal;
-                  &:hover{
+                  &:hover, &.nuxt-link-exact-active{
                     color: #f0652b;
                   }
                 }
@@ -734,8 +734,9 @@ body{
   .sf-accordion-item__header{
     font-size: var(--font-size--md);
     &.is-open {
-      --accordion-item-header-color: var(--c-text);
-      --chevron-color: var(--c-text);
+      --accordion-item-header-color: #f0652b;
+      --chevron-color: #f0652b;
+      font-weight: 600;
     }
   }
 }
