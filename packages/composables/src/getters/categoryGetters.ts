@@ -3,16 +3,18 @@ import { Category } from '@vue-storefront/spree-api/src/types';
 
 export const getCategoryTree = (categories: any): AgnosticCategoryTree => {
   const { root, current } = categories;
+  // const itemToTree = (category: Category) => ({
+    //   label: category.name,
+    //   slug: category.slug,
+    //   items: category?.items?.map(itemToTree),
+  //   // isCurrent: category.id === current.id
+  //   isCurrent: category?.id === current?.id || false
+  // });
 
-  const itemToTree = (category: Category) => ({
-    label: category.name,
-    slug: category.slug,
-    items: category.items.map(itemToTree),
-    // isCurrent: category.id === current.id
-    isCurrent: category?.id === current?.id || false
-  });
+  const categoryTree = root.filter((el)=>{if(!el.parent && el.items.length){return el}})
+  console.log(categoryTree, 'rootttttttttt')
 
-  return itemToTree(root);
+  return categoryTree;
 };
 
 export const getCategoryBreadcrumbs = (category: Category): AgnosticBreadcrumb[] => {

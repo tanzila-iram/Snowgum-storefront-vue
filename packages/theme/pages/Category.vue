@@ -31,7 +31,7 @@
             >
               <SfAccordionItem
                 v-for="(cat, i) in (menu && menu.items) ||
-                  (categoryTree && categoryTree.items)"
+                  (categoryTree && categoryTree)"
                 :key="i"
                 :header="cat.name || cat.label"
               >
@@ -65,7 +65,7 @@
                       >
                         <template #label="{ label }">
                           <nuxt-link
-                            :to="localePath(getRoute(subCat))"
+                            :to="`/c/${subCat.slug}`"
                             :class="
                               subCat.isCurrent ? 'sidebar--cat-selected' : ''
                             "

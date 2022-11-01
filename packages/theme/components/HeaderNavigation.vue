@@ -7,11 +7,11 @@
       <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
         v-else
-        v-for="(category, index) in categoryTree.items"
+        v-for="(category, index) in categoryTree"
         :key="index"
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
-        :label="category.label"
+        :label="category.name"
         :link="localePath(`/c/${category.slug.split('/').pop()}`)"
       />
       <!-- <SfHeaderNavigationItem
