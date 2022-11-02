@@ -135,7 +135,7 @@ export default {
       //   .then((res) => console.log(res))
       //   .catch((err) => console.log(err));
       // console.log(res, 'resssssssssssss');
-      await search({ categorySlug: 'c/' });
+      await search({ categorySlug: 'last-chance-deals' });
     });
 
     const categoryTree = computed(() =>
