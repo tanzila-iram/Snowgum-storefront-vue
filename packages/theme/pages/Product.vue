@@ -329,6 +329,8 @@ export default {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
     // }
 
+    console.log(product.value, 'product');
+
     return {
       updateFilter,
       configuration,
