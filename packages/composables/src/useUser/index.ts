@@ -56,7 +56,7 @@ const params: UseUserFactoryParams<User, any, any> = {
       const guestCartToken = context.useCart.cart?.value?.token;
       await context.$spree.api.logIn({ username, password, guestCartToken });
 
-      const cart = await context.$spree.api.getCart();
+      const cart = await context.$spree.api.getCart({include:'line_items'});
       context.useCart.setCart(cart);
 
       const wishlist = await context.$spree.api.getWishlist();
