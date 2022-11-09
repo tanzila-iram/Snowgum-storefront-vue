@@ -416,10 +416,11 @@ export default {
   &__sku {
     width: 100%;
     p {
+      margin-top: 0;
       @include font(
         --count-font,
         var(--font-weight--normal),
-        var(--font-size--lg),
+        var(--font-size--xs),
         1.4,
         var(--font-family--secondary)
       );
