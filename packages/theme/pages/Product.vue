@@ -158,6 +158,7 @@
           <SfTab
             :title="$t('pages.product.tab_title_properties')"
             class="product__tab"
+            v-if="properties.length > 0"
           >
             <div v-if="properties.length > 0">
               <SfProperty
