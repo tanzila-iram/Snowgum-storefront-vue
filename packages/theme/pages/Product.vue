@@ -158,6 +158,7 @@
           <SfTab
             :title="$t('pages.product.tab_title_properties')"
             class="product__tab"
+            v-if="properties.length > 0"
           >
             <div v-if="properties.length > 0">
               <SfProperty
@@ -329,6 +330,8 @@ export default {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
     // }
 
+    console.log(product.value, 'product');
+
     return {
       updateFilter,
       configuration,
@@ -414,10 +417,11 @@ export default {
   &__sku {
     width: 100%;
     p {
+      margin-top: 0;
       @include font(
         --count-font,
         var(--font-weight--normal),
-        var(--font-size--lg),
+        var(--font-size--xs),
         1.4,
         var(--font-family--secondary)
       );
