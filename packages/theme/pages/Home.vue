@@ -1,7 +1,7 @@
 <template>
   <div id="home">
     <LazyHydrate when-idle>
-      <SfHero class="hero">
+      <!-- <SfHero class="hero">
         <SfHeroItem
           v-for="(hero, i) in heroes"
           :key="i"
@@ -11,7 +11,14 @@
           :image="hero.image"
           :class="hero.className"
         />
-      </SfHero>
+      </SfHero> -->
+      <Slider>
+        <div 
+          v-for="(hero, i) in heroes" 
+          :key="i">
+          <img v-bind:src="hero.image" />
+        </div>
+      </Slider>
     </LazyHydrate>
 
     <div class="cus-products-container">
