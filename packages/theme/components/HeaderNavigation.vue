@@ -62,7 +62,7 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link :to="localePath('/')"
+            <nuxt-link to="/c/special-events"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>
