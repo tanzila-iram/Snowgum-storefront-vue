@@ -82,7 +82,7 @@ export default {
     onSSR(async () => {
       await Promise.all([loadStores(), loadUser(), loadCart(), loadWishlist()]);
     });
-
+    console.log('version 1.0');
     return {
       route
     };
