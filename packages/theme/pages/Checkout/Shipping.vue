@@ -200,6 +200,7 @@
             :rules="{
               required: { allowFalse: false },
               max: 13,
+              min: 8,
               regex: /^(\+61)[0-9]+$/
             }"
             v-slot="{ errors }"
