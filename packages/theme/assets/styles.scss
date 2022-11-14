@@ -1190,6 +1190,7 @@ body{
     .sf-header{
       &__logo{
         position: static;
+        margin: var(--header-logo-margin,var(--spacer-xs) 0 0);
         img {
           max-width: 140px;
         }
