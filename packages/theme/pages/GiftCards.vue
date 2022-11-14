@@ -46,7 +46,7 @@
           Any questions please contact us at customer.service@snowgum.com.au or
           phone 03 8401 5907 9am-5pm EST Mon-Fri
         </p>
-
+        <ValidationObserver v-slot="{handleForm}">
         <form class="form">
           <SfComponentSelect
             v-model="value"
@@ -71,28 +71,31 @@
               {{ valueOption }}
             </SfComponentSelectOption>
           </SfComponentSelect>
+          <ValidationProvider rules="required|email" v-slot="{errors}">
           <SfInput
-            v-model="email"
+            v-model="form.email"
             label="Email"
             name="email"
             class="form__element form__element--full form__element--full-even"
             required
-            :valid="emailBlur || validEmail(email)"
-            error-message="Please enter a valid email address."
-            @blur="emailBlur = false"
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
           />
+        </ValidationProvider>
+        <ValidationProvider rules="required" v-slot="{errors}">
           <SfInput
-            v-model="recipientName"
+            v-model="form.recipientName"
             label="Recipient name"
             name="RecipientName"
             class="form__element form__element--full form__element--full-even"
             required
-            :valid="recipientNameBlur || validRecipientName(recipientName)"
-            error-message="Please type your Recipient Name"
-            @blur="recipientNameBlur = false"
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
           />
+        </ValidationProvider>
+        <ValidationProvider rules="required" v-slot="{errors}">
           <SfTextarea
-            v-model="message"
+            v-model="form.message"
             class="form__element"
             label="Note"
             name="message"
@@ -103,39 +106,40 @@
             wrap="soft"
             :readonly="true"
             placeholder="type a note"
-            :valid="messageBlur || validMessage(message)"
-            error-message="Please type minimum 10 characters and maximum 100."
-            @blur="messageBlur = false"
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
           >
-          </SfTextarea>
+        </SfTextarea>
+      </ValidationProvider>
           <div class="form__action">
             <SfButton type="submit" @click.prevent="submit">Submit</SfButton>
           </div>
         </form>
+        </ValidationObserver>
       </div>
     </div>
   </div>
 </template>
 <script>
-export default {
-  name: 'SizingGuides'
-};
-</script>
 
-<script>
 import {
   SfInput,
   SfComponentSelect,
   SfButton,
   SfTextarea
 } from '@storefront-ui/vue';
+import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
+import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
+import { required, email } from 'vee-validate/dist/rules';
 export default {
-  name: 'Default',
+  name: 'GiftCards',
   components: {
     SfButton,
     SfInput,
     SfComponentSelect,
-    SfTextarea
+    SfTextarea,
+    ValidationProvider,
+    ValidationObserver
   },
   data() {
     return {
@@ -194,6 +198,31 @@ export default {
         this.submitted = true;
       }
     }
+  },
+  setup(){
+    const form = ref({})
+    const userEmail = ref('')
+    const handleForm = (fn) => async () => {
+      resetErrorValues();
+      await fn({ user: form.value });
+
+      const hasUserErrors =
+        /*userError.value.register ||*/ userError.value.login;
+
+      if (hasUserErrors) {
+        error.login = userError.value.login?.message;
+        // error.register = userError.value.register?.message;
+        return;
+      }
+      toggleLoginModal();
+    };
+
+    return {
+      form,
+      userEmail,
+      handleForm
+    };
+
   }
 };
 </script>
