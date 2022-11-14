@@ -48,53 +48,29 @@
         </p>
         <ValidationObserver v-slot="{ handleSubmit }">
           <form class="form" @submit.prevent="handleSubmit(handleGiftPurchase)">
-            <ValidationProvider
-              rules="required"
-              v-slot="{ errors }"
-              class="
-              form__element
-              form__element--full
-              form__element--full-even
-              form__select
-              sf-component-select--underlined
-            "
-              tag="div"
-            >
-              <!-- <Field v-slot="{ value }" name="valueOption" > -->
-              <SfComponentSelect
-                v-model="form.giftCard"
-                label="Value"
-                :valid="!errors"
-                :errorMessage="errors[0]"
-              >
-                <SfComponentSelectOption
-                  v-for="valueOption in values"
-                  :key="valueOption"
-                  :value="valueOption"
-                >
-                  {{ valueOption }}
-                </SfComponentSelectOption>
-              </SfComponentSelect>
-            </ValidationProvider>
-            <!-- <option v-for="valueOption in values" :key="valueOption" :value="valueOption" :selected="value && value.includes(valueOption)">{{ valueOption }}</option>
-</Field> -->
-
-            <!-- <ValidationProvider rules="required" v-slot="{ errors }" class="
+            <ValidationProvider rules="required" v-slot="{ errors }" class="
               form__element
               form__element--full
               form__element--full-even
               form__select
               sf-component-select--underlined
             "  >
-              <SfComponentSelect v-model="form.value" label="Value"  :valid="!errors" :errorMessage="errors[0]">
-                <SfComponentSelectOption v-for="valueOption in values" :key="valueOption" :value="valueOption">
-                  {{ valueOption }}
-                </SfComponentSelectOption>
-
-
-              </SfComponentSelect>
-            </ValidationProvider> -->
-
+            <SfSelect
+            v-model="form.values"
+            name="value"
+            label="Value"
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
+          >
+          <SfSelectOption
+              v-for="value in values"
+              :key="value"
+              :value="value"
+            >
+              {{ value }}
+            </SfSelectOption>
+          </SfSelect>
+            </ValidationProvider> 
             <ValidationProvider
               rules="required|email"
               v-slot="{ errors }"
@@ -139,7 +115,7 @@
             </SfTextarea>
             <!-- </ValidationProvider> -->
             <div class="form__action">
-              <SfButton type="submit" @click.prevent="submit">Submit</SfButton>
+              <SfButton type="submit" >Submit</SfButton>
             </div>
           </form>
         </ValidationObserver>
@@ -150,7 +126,7 @@
 <script>
 import {
   SfInput,
-  SfComponentSelect,
+  SfSelect,
   SfButton,
   SfTextarea
 } from '@storefront-ui/vue';
@@ -162,7 +138,7 @@ export default {
   components: {
     SfButton,
     SfInput,
-    SfComponentSelect,
+    SfSelect,
     SfTextarea,
     ValidationProvider,
     ValidationObserver
