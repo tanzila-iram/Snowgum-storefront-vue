@@ -4,7 +4,11 @@
       <div class="content">
         <h4>Gift Cards</h4>
         <div class="img-sec">
-          <img class="full-width" alt="" src="~/assets/images/content_gift_card_banner.jpeg" />
+          <img
+            class="full-width"
+            alt=""
+            src="~/assets/images/content_gift_card_banner.jpeg"
+          />
         </div>
 
         <p>Purchase your E-Gift card here.</p>
@@ -42,23 +46,37 @@
           Any questions please contact us at customer.service@snowgum.com.au or
           phone 03 8401 5907 9am-5pm EST Mon-Fri
         </p>
-        <ValidationObserver v-slot="{ handleForm }">
-          <form class="form">
-            <ValidationProvider rules = "required" v-slot="{errors}" class="
+        <ValidationObserver v-slot="{ handleSubmit }">
+          <form class="form" @submit.prevent="handleSubmit(handleGiftPurchase)">
+            <ValidationProvider
+              rules="required"
+              v-slot="{ errors }"
+              class="
               form__element
               form__element--full
               form__element--full-even
               form__select
               sf-component-select--underlined
-            "  >
-            <!-- <Field v-slot="{ value }" name="valueOption" > -->
-              <select>
-                <option v-for="value in values">{{value}}
-
-                </option>
-              </select>
+            "
+              tag="div"
+            >
+              <!-- <Field v-slot="{ value }" name="valueOption" > -->
+              <SfComponentSelect
+                v-model="form.giftCard"
+                label="Value"
+                :valid="!errors"
+                :errorMessage="errors[0]"
+              >
+                <SfComponentSelectOption
+                  v-for="valueOption in values"
+                  :key="valueOption"
+                  :value="valueOption"
+                >
+                  {{ valueOption }}
+                </SfComponentSelectOption>
+              </SfComponentSelect>
             </ValidationProvider>
-  <!-- <option v-for="valueOption in values" :key="valueOption" :value="valueOption" :selected="value && value.includes(valueOption)">{{ valueOption }}</option>
+            <!-- <option v-for="valueOption in values" :key="valueOption" :value="valueOption" :selected="value && value.includes(valueOption)">{{ valueOption }}</option>
 </Field> -->
 
             <!-- <ValidationProvider rules="required" v-slot="{ errors }" class="
@@ -77,22 +95,48 @@
               </SfComponentSelect>
             </ValidationProvider> -->
 
-            <ValidationProvider rules="required|email" v-slot="{ errors }" class="form__element form__element--full form__element--full-even">
-              <SfInput v-model="form.email" label="Email" name="email"
-                  :valid="!errors[0]"
-                :errorMessage="errors[0]" />
+            <ValidationProvider
+              rules="required|email"
+              v-slot="{ errors }"
+              class="form__element form__element--full form__element--full-even"
+            >
+              <SfInput
+                v-model="form.email"
+                label="Email"
+                name="email"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              />
             </ValidationProvider>
-            <ValidationProvider rules="required" v-slot="{ errors }" class="form__element form__element--full form__element--full-even">
-              <SfInput v-model="form.recipientName" label="Recipient name" name="RecipientName"
-                 :valid="!errors[0]"
-                :errorMessage="errors[0]" />
+            <ValidationProvider
+              rules="required"
+              v-slot="{ errors }"
+              class="form__element form__element--full form__element--full-even"
+            >
+              <SfInput
+                v-model="form.recipientName"
+                label="Recipient name"
+                name="RecipientName"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              />
             </ValidationProvider>
             <!-- <ValidationProvider rules="required" v-slot="{ errors }"> -->
-              <SfTextarea v-model="form.message" class="form__element" label="Note" name="message" cols="60" rows="15"
-                maxlength="100" minlength="10" wrap="soft" :readonly="true" placeholder="type a note"
-                >
-                <!-- :valid="!errors[0]" :errorMessage="errors[0]" -->
-              </SfTextarea>
+            <SfTextarea
+              v-model="form.message"
+              class="form__element"
+              label="Note"
+              name="message"
+              cols="60"
+              rows="15"
+              maxlength="100"
+              minlength="10"
+              wrap="soft"
+              :readonly="true"
+              placeholder="type a note"
+            >
+              <!-- :valid="!errors[0]" :errorMessage="errors[0]" -->
+            </SfTextarea>
             <!-- </ValidationProvider> -->
             <div class="form__action">
               <SfButton type="submit" @click.prevent="submit">Submit</SfButton>
@@ -104,7 +148,6 @@
   </div>
 </template>
 <script>
-
 import {
   SfInput,
   SfComponentSelect,
@@ -112,7 +155,7 @@ import {
   SfTextarea
 } from '@storefront-ui/vue';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
-import { ValidationProvider, ValidationObserver, extend   } from 'vee-validate';
+import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
 export default {
   name: 'GiftCards',
@@ -122,12 +165,10 @@ export default {
     SfComponentSelect,
     SfTextarea,
     ValidationProvider,
-    ValidationObserver,
-    
+    ValidationObserver
   },
   data() {
     return {
-
       values: [
         '$10 E-Gift Card',
         '$20 E-Gift Card',
@@ -140,29 +181,28 @@ export default {
     };
   },
   setup() {
-    const form = ref({})
-    const userEmail = ref('')
+    const form = ref({});
+    const userEmail = ref('');
     const handleForm = (fn) => async () => {
       resetErrorValues();
       await fn({ giftCards: form.value });
 
-      const hasUserErrors =
-        /*userError.value.register ||*/ userError.value.login;
+      // const hasUserErrors =
+      //   /*userError.value.register ||*/ userError.value.login;
 
-      if (hasUserErrors) {
-        error.login = userError.value.login?.message;
-        // error.register = userError.value.register?.message;
-        return;
-      }
-      toggleLoginModal();
+      // if (hasUserErrors) {
+      //   error.login = userError.value.login?.message;
+      //   // error.register = userError.value.register?.message;
+      //   return;
+      // }
     };
-
+    const handleGiftPurchase = async () => handleForm()();
     return {
       form,
       userEmail,
-      handleForm
+      handleForm,
+      handleGiftPurchase
     };
-
   }
 };
 </script>
