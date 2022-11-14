@@ -46,107 +46,105 @@
           Any questions please contact us at customer.service@snowgum.com.au or
           phone 03 8401 5907 9am-5pm EST Mon-Fri
         </p>
-
-        <form class="form">
-          <SfComponentSelect
-            v-model="value"
-            label="Value"
-            class="
+        <ValidationObserver v-slot="{ handleSubmit }">
+          <form class="form" @submit.prevent="handleSubmit(handleGiftPurchase)">
+            <ValidationProvider rules="required" v-slot="{ errors }" class="
               form__element
               form__element--full
               form__element--full-even
               form__select
               sf-component-select--underlined
-            "
-            required
-            :valid="valueBlur || validValue(value)"
-            error-message="Please choose your Value."
-            @blur="valueBlur = false"
+            "  >
+            <SfSelect
+            v-model="form.values"
+            name="value"
+            label="Value"
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
           >
-            <SfComponentSelectOption
-              v-for="valueOption in values"
-              :key="valueOption"
-              :value="valueOption"
+          <SfSelectOption
+              v-for="value in values"
+              :key="value"
+              :value="value"
             >
-              {{ valueOption }}
-            </SfComponentSelectOption>
-          </SfComponentSelect>
-          <SfInput
-            v-model="email"
-            label="Email"
-            name="email"
-            class="form__element form__element--full form__element--full-even"
-            required
-            :valid="emailBlur || validEmail(email)"
-            error-message="Please enter a valid email address."
-            @blur="emailBlur = false"
-          />
-          <SfInput
-            v-model="recipientName"
-            label="Recipient name"
-            name="RecipientName"
-            class="form__element form__element--full form__element--full-even"
-            required
-            :valid="recipientNameBlur || validRecipientName(recipientName)"
-            error-message="Please type your Recipient Name"
-            @blur="recipientNameBlur = false"
-          />
-          <SfTextarea
-            v-model="message"
-            class="form__element"
-            label="Note"
-            name="message"
-            cols="60"
-            rows="15"
-            maxlength="100"
-            minlength="10"
-            wrap="soft"
-            :readonly="true"
-            placeholder="type a note"
-            :valid="messageBlur || validMessage(message)"
-            error-message="Please type minimum 10 characters and maximum 100."
-            @blur="messageBlur = false"
-          >
-          </SfTextarea>
-          <div class="form__action">
-            <SfButton type="submit" @click.prevent="submit">Submit</SfButton>
-          </div>
-        </form>
+              {{ value }}
+            </SfSelectOption>
+          </SfSelect>
+            </ValidationProvider> 
+            <ValidationProvider
+              rules="required|email"
+              v-slot="{ errors }"
+              class="form__element form__element--full form__element--full-even"
+            >
+              <SfInput
+                v-model="form.email"
+                label="Email"
+                name="email"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              />
+            </ValidationProvider>
+            <ValidationProvider
+              rules="required"
+              v-slot="{ errors }"
+              class="form__element form__element--full form__element--full-even"
+            >
+              <SfInput
+                v-model="form.recipientName"
+                label="Recipient name"
+                name="RecipientName"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              />
+            </ValidationProvider>
+            <!-- <ValidationProvider rules="required" v-slot="{ errors }"> -->
+            <SfTextarea
+              v-model="form.message"
+              class="form__element"
+              label="Note"
+              name="message"
+              cols="60"
+              rows="15"
+              maxlength="100"
+              minlength="10"
+              wrap="soft"
+              :readonly="true"
+              placeholder="type a note"
+            >
+              <!-- :valid="!errors[0]" :errorMessage="errors[0]" -->
+            </SfTextarea>
+            <!-- </ValidationProvider> -->
+            <div class="form__action">
+              <SfButton type="submit" >Submit</SfButton>
+            </div>
+          </form>
+        </ValidationObserver>
       </div>
     </div>
   </div>
 </template>
 <script>
-export default {
-  name: 'SizingGuides'
-};
-</script>
-
-<script>
 import {
   SfInput,
-  SfComponentSelect,
+  SfSelect,
   SfButton,
   SfTextarea
 } from '@storefront-ui/vue';
+import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
+import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
+import { required, email } from 'vee-validate/dist/rules';
 export default {
-  name: 'Default',
+  name: 'GiftCards',
   components: {
     SfButton,
     SfInput,
-    SfComponentSelect,
-    SfTextarea
+    SfSelect,
+    SfTextarea,
+    ValidationProvider,
+    ValidationObserver
   },
   data() {
     return {
-      valid: false,
-      submitted: false,
-      recipientName: '',
-      recipientNameBlur: true,
-      value: '',
-      valueBlur: true,
-      email: '',
-      emailBlur: true,
       values: [
         '$10 E-Gift Card',
         '$20 E-Gift Card',
@@ -155,45 +153,32 @@ export default {
         '$100 E-Gift Card',
         '$250 E-Gift Card',
         '$500 E-Gift Card'
-      ],
-      message: '',
-      messageBlur: true
+      ]
     };
   },
-  methods: {
-    validate() {
-      this.recipientNameBlur = false;
-      this.valueBlur = false;
-      this.emailBlur = false;
-      this.messageBlur = false;
-      if (
-        this.validEmail(this.email) &&
-        this.validRecipientName(this.recipientName) &&
-        this.validValue(this.value) &&
-        this.validMessage(this.message)
-      ) {
-        this.valid = true;
-      }
-    },
-    validRecipientName(recipientName) {
-      return recipientName.length > 2;
-    },
-    validValue(value) {
-      return !!value;
-    },
-    validEmail(email) {
-      const regex = /(.+)@(.+){2,}\.(.+){2,}/;
-      return regex.test(email.toLowerCase());
-    },
-    validMessage(message) {
-      return !!message && message.length > 10 && message.length <= 400;
-    },
-    submit() {
-      this.validate();
-      if (this.valid) {
-        this.submitted = true;
-      }
-    }
+  setup() {
+    const form = ref({});
+    const userEmail = ref('');
+    const handleForm = (fn) => async () => {
+      resetErrorValues();
+      await fn({ giftCards: form.value });
+
+      // const hasUserErrors =
+      //   /*userError.value.register ||*/ userError.value.login;
+
+      // if (hasUserErrors) {
+      //   error.login = userError.value.login?.message;
+      //   // error.register = userError.value.register?.message;
+      //   return;
+      // }
+    };
+    const handleGiftPurchase = async () => handleForm()();
+    return {
+      form,
+      userEmail,
+      handleForm,
+      handleGiftPurchase
+    };
   }
 };
 </script>
@@ -202,37 +187,46 @@ export default {
 .cus-gift-card {
   box-sizing: border-box;
   padding: 0 var(--spacer-sm);
+
   @include for-desktop {
     padding: 0 var(--spacer-sm);
     max-width: 750px;
     margin: 0 auto;
   }
 }
+
 .form {
   padding: var(--spacer-sm) 0;
+
   &__group {
     display: flex;
     align-items: flex-start;
   }
+
   &__action-button {
     &:first-child {
       margin: var(--spacer-sm) 0 0 0;
     }
+
     &--secondary {
       margin: var(--spacer-sm) 0 var(--spacer-sm) var(--spacer-base);
     }
   }
+
   &__button {
     --button-width: 100%;
   }
+
   .form {
     &__action {
       margin-top: var(--spacer-lg);
+
       button {
         width: 100%;
       }
     }
   }
+
   @include for-mobile {
     #message {
       padding: var(--spacer-sm);
@@ -240,35 +234,44 @@ export default {
       margin: 1rem 0 1rem 0;
       width: 100%;
     }
+
     &__element--range {
       margin: var(--spacer-sm) 0 var(--spacer-2xl);
     }
+
     .sf-button {
       --button-width: auto;
       margin-top: var(--spacer-xs);
     }
   }
+
   @include for-desktop {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
+
     &__element {
       margin: 0 0 var(--spacer-2xs) 0;
       flex: 0 0 100%;
+
       &--half {
         flex: 1 1 50%;
+
         &-even {
           padding: 0 0 0 var(--spacer-xl);
         }
       }
+
       &--range {
         margin: var(--spacer-xl) var(--spacer-base) var(--spacer-2xl);
       }
     }
+
     &__action {
       flex: 0 0 100%;
       display: flex;
     }
+
     &__button {
       --button-width: 100%;
     }
