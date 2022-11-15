@@ -48,29 +48,33 @@
         </p>
         <ValidationObserver v-slot="{ handleSubmit }">
           <form class="form" @submit.prevent="handleSubmit(handleGiftPurchase)">
-            <ValidationProvider rules="required" v-slot="{ errors }" class="
+            <ValidationProvider
+              rules="required"
+              v-slot="{ errors }"
+              class="
               form__element
               form__element--full
               form__element--full-even
               form__select
               sf-component-select--underlined
-            "  >
-            <SfSelect
-            v-model="form.values"
-            name="value"
-            label="Value"
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          >
-          <SfSelectOption
-              v-for="value in values"
-              :key="value"
-              :value="value"
+            "
             >
-              {{ value }}
-            </SfSelectOption>
-          </SfSelect>
-            </ValidationProvider> 
+              <SfSelect
+                v-model="form.values"
+                name="value"
+                label="Value"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+              >
+                <SfSelectOption
+                  v-for="value in giftCards"
+                  :key="value._id"
+                  :value="value._id"
+                >
+                  {{ value.optionValues[0].name }}
+                </SfSelectOption>
+              </SfSelect>
+            </ValidationProvider>
             <ValidationProvider
               rules="required|email"
               v-slot="{ errors }"
@@ -97,7 +101,6 @@
                 :errorMessage="errors[0]"
               />
             </ValidationProvider>
-            <!-- <ValidationProvider rules="required" v-slot="{ errors }"> -->
             <SfTextarea
               v-model="form.message"
               class="form__element"
@@ -115,7 +118,7 @@
             </SfTextarea>
             <!-- </ValidationProvider> -->
             <div class="form__action">
-              <SfButton type="submit" >Submit</SfButton>
+              <SfButton type="submit">Submit</SfButton>
             </div>
           </form>
         </ValidationObserver>
@@ -124,15 +127,12 @@
   </div>
 </template>
 <script>
-import {
-  SfInput,
-  SfSelect,
-  SfButton,
-  SfTextarea
-} from '@storefront-ui/vue';
+import { SfInput, SfSelect, SfButton, SfTextarea } from '@storefront-ui/vue';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
+import { useProduct, useCart, productGetters } from '@vue-storefront/spree';
+import { onSSR } from '@vue-storefront/core';
 export default {
   name: 'GiftCards',
   components: {
@@ -159,9 +159,12 @@ export default {
   setup() {
     const form = ref({});
     const userEmail = ref('');
+    const { products, search, loading: loader } = useProduct('products');
     const handleForm = (fn) => async () => {
       resetErrorValues();
       await fn({ giftCards: form.value });
+
+      console.log(form.value);
 
       // const hasUserErrors =
       //   /*userError.value.register ||*/ userError.value.login;
@@ -173,11 +176,35 @@ export default {
       // }
     };
     const handleGiftPurchase = async () => handleForm()();
+    onSSR(async () => {
+      await search({ slug: 'snowgum-e-gift-card' });
+    });
+    const product = computed(
+      () =>
+        productGetters.getFiltered(products.value, {
+          master: true
+        })[0]
+    );
+    const giftCards = computed(() => products.value);
+    const optionTypes = computed(() =>
+      productGetters.getOptionTypeNames(product.value)
+    );
+    const options = computed(() =>
+      productGetters.getAttributes(products.value, optionTypes.value)
+    );
+    // const configuration = computed(() =>
+    //   productGetters.getAttributes(product.value, optionTypes.value)
+    // );
+
+    console.log(giftCards.value, options, 'dddddddddddd');
+
     return {
       form,
       userEmail,
       handleForm,
-      handleGiftPurchase
+      handleGiftPurchase,
+      giftCards,
+      options
     };
   }
 };
