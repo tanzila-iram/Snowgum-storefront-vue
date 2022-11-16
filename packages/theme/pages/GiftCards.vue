@@ -63,7 +63,7 @@
               "
             >
               <SfSelect
-                v-model="form.values"
+                v-model="form.variant_id"
                 name="value"
                 label="Value"
                 :valid="!errors[0]"
@@ -97,7 +97,7 @@
               class="form__element form__element--full form__element--full-even"
             >
               <SfInput
-                v-model="form.recipientName"
+                v-model="form.name"
                 label="Recipient name"
                 name="RecipientName"
                 :valid="!errors[0]"
@@ -105,10 +105,10 @@
               />
             </ValidationProvider>
             <SfTextarea
-              v-model="form.message"
+              v-model="form.note"
               class="form__element"
               label="Note"
-              name="message"
+              name="note"
               cols="60"
               rows="15"
               maxlength="100"
@@ -134,8 +134,13 @@ import { SfInput, SfSelect, SfButton, SfTextarea } from '@storefront-ui/vue';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
-import { useProduct, useCart, productGetters } from '@vue-storefront/spree';
-import { onSSR } from '@vue-storefront/core';
+import {
+  useProduct,
+  useCart,
+  productGetters,
+  useGiftCard
+} from '@vue-storefront/spree';
+import { onSSR, useVSFContext } from '@vue-storefront/core';
 export default {
   name: 'GiftCards',
   components: {
@@ -146,29 +151,15 @@ export default {
     ValidationProvider,
     ValidationObserver
   },
-  data() {
-    return {
-      values: [
-        '$10 E-Gift Card',
-        '$20 E-Gift Card',
-        '$30 E-Gift Card',
-        '$50 E-Gift Card',
-        '$100 E-Gift Card',
-        '$250 E-Gift Card',
-        '$500 E-Gift Card'
-      ]
-    };
-  },
   setup() {
     const form = ref({});
     const userEmail = ref('');
     const { products, search, loading: loader } = useProduct('products');
+    const context = useVSFContext();
+    const { search: addGift, result, error } = useGiftCard('');
     const handleForm = (fn) => async () => {
       resetErrorValues();
       await fn({ giftCards: form.value });
-
-      console.log(form.value);
-
       // const hasUserErrors =
       //   /*userError.value.register ||*/ userError.value.login;
 
@@ -178,7 +169,20 @@ export default {
       //   return;
       // }
     };
-    const handleGiftPurchase = async () => handleForm()();
+    const handleGiftPurchase = async () => {
+      // const result = await context.$spree.api.buyGiftCard(form.value);
+      const { variant_id, email, name, note = '' } = form.value;
+      const res = await addGift({
+        variant_id,
+        email,
+        name,
+        note
+      });
+      // .then((res) => console.log(res, 'resss'))
+      // .catch((err) => console.log(err, 'errr'));
+
+      console.log(res, 'handleeeeeeeee');
+    };
     onSSR(async () => {
       await search({ slug: 'snowgum-e-gift-card' });
     });
@@ -198,8 +202,6 @@ export default {
     // const configuration = computed(() =>
     //   productGetters.getAttributes(product.value, optionTypes.value)
     // );
-
-    console.log(giftCards.value, options, 'dddddddddddd');
 
     return {
       form,
