@@ -47,17 +47,20 @@
           phone 03 8401 5907 9am-5pm EST Mon-Fri
         </p>
         <ValidationObserver v-slot="{ handleSubmit }">
-          <form class="form" @submit.prevent="handleSubmit(handleGiftPurchase)">
+          <form
+            class="form cus-gift-cards"
+            @submit.prevent="handleSubmit(handleGiftPurchase)"
+          >
             <ValidationProvider
               rules="required"
               v-slot="{ errors }"
               class="
-              form__element
-              form__element--full
-              form__element--full-even
-              form__select
-              sf-component-select--underlined
-            "
+                form__element
+                form__element--full
+                form__element--full-even
+                form__select
+                sf-component-select--underlined
+              "
             >
               <SfSelect
                 v-model="form.values"
