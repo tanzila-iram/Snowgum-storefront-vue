@@ -49,6 +49,7 @@ import updateAddress from './api/updateAddress';
 import updateCurrentUser from './api/updateCurrentUser';
 import updateItemQuantity from './api/updateItemQuantity';
 import getTaxonomies from './api/getTaxonomies';
+import buyGiftCard from './api/buyGiftCard';
 
 const defaultSettings = {
   // backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency',
@@ -135,7 +136,8 @@ const { createApiClient } = apiClientFactory<any, any>({
     deleteAddress,
     getMenus,
     getCMSPage,
-    getTaxonomies
+    getTaxonomies,
+    buyGiftCard
   },
   extensions: [tokenExtension]
 });
