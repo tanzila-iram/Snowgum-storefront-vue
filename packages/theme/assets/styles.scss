@@ -892,7 +892,40 @@ body{
     }
   }
 }
-
+body{
+  .sf-radio__content{
+    .sf-radio__label, p{
+      font-family: var(--font-family--secondary);
+    }
+  }
+  .checkout{
+    .checkout__steps{
+      table{
+        .sf-table__row {
+          padding: var(--spacer-xs) 0;
+          .sf-price__old {
+            color: #215D90;
+            font-size: 14px;
+            text-align: right;
+            margin: 0;
+            width: 100%;
+          }
+          .sf-price__special {
+            color: #F0652B;
+            font-size: 14px;
+            width: 100%;
+            text-align: right;
+            line-height: normal;
+            margin-top: 6px;
+            &::before {
+              content: "Club Price:";
+            }
+          }
+        }
+      }
+    }
+  }
+}
 
 @media (min-width: 601px){
   body{
@@ -904,6 +937,18 @@ body{
   }
 }
 @media (min-width: 1024px){
+  body{
+    .checkout{
+      .checkout__aside {
+        flex: 0 0 22rem;
+        margin: 0 0 0 1.25rem;
+      }
+      .table__image {
+        --image-width: 4.125rem;
+        margin: 0;
+      }
+    }
+  }
   .header-navigation{
     .sf-modal {
       display: none;
