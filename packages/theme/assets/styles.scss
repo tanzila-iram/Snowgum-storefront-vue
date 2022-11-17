@@ -846,6 +846,13 @@ body{
           color: #fff;
         }
       }
+      .products__name{
+        a{
+          &:hover {
+            color: #1d1f22;
+          }
+        }
+      }
     }
   }
   .sf-tabs{
@@ -931,6 +938,19 @@ body{
       }
     }
   }
+  .orders__view{
+    button {
+      text-transform: capitalize;
+    }
+  }
+  .all-orders{
+    text-transform: capitalize;
+  }
+  .highlighted--total{
+    span {
+      text-transform: capitalize;
+    }
+  }
 }
 
 @media (min-width: 601px){
@@ -944,6 +964,9 @@ body{
 }
 @media (min-width: 1024px){
   body{
+    .sf-content-pages {
+      --content-pages-sidebar-flex: 0 0 20.875rem;
+    }
     .checkout{
       .checkout__aside {
         flex: 0 0 22rem;
