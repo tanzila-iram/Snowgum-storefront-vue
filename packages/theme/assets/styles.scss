@@ -134,6 +134,33 @@ header{
       }
     }
   }
+  &__aside{
+    .my-cart{
+      .sf-property__name {
+        text-transform: capitalize;
+      }
+      .sf-price{
+        &__old {
+          width: 100%;
+          display: inline-block;
+          margin: 0;
+          color: #3F3F3F;
+          &::before {
+            content: "RRP:";
+          }
+        }
+        &__special {
+          width: 100%;
+          display: inline-block;
+          margin: 0;
+          color: #F0652B;
+          &::before {
+            content: "Club Price:";
+          }
+        }
+      }
+    }
+  }
 }
 
 .hero .sf-hero__control--right, 
@@ -1299,6 +1326,17 @@ body{
   header{
     .sf-header__actions {
       width: 100%;
+    }
+  }
+  .sf-sidebar{
+    &__aside{
+      .my-cart{
+        .sf-price{
+          &__special {
+            font-size: 14px;
+          }
+        }
+      }
     }
   }
 }
