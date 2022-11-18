@@ -29,6 +29,7 @@ import { ref, onMounted, computed } from '@nuxtjs/composition-api';
 import { useVSFContext } from '@vue-storefront/core';
 import Stripe from '~/components/Checkout/PaymentMethod/Stripe';
 import Check from '~/components/Checkout/PaymentMethod/Check';
+import Paypal from '~/components/Checkout/PaymentMethod/Paypal.vue';
 import { Logger } from '@vue-storefront/core';
 
 export default {
@@ -38,7 +39,8 @@ export default {
     SfButton,
     SfRadio,
     Stripe,
-    Check
+    Check,
+    Paypal
   },
 
   setup(props, { emit }) {
@@ -57,6 +59,8 @@ export default {
           return 'Stripe';
         case 'Spree::PaymentMethod::Check':
           return 'Check';
+        case 'Spree::Gateway::PayPalExpress':
+          return 'Paypal';
       }
     });
 
