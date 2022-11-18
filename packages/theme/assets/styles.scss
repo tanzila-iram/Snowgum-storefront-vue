@@ -785,6 +785,10 @@ body{
     }
     .sf-input__error-message{
       margin-top: 2px;
+      &.user-pass-wrong {
+        margin-top: -15px;
+        margin-bottom: 20px;
+      }
     }
     .sf-input{
       margin-bottom: var(--spacer-sm);
