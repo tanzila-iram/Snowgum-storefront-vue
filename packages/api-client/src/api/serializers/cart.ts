@@ -80,7 +80,7 @@ const findAddress = (data, included) => {
   };
 };
 
-export const deserializeCart = (apiCart: OrderAttr, included: any[], config: any): Cart => {
+export const deserializeCart = (apiCart: any, included: any[], config: any): Cart => {
   return{_id: parseInt(apiCart.id, 10),
   email: apiCart.attributes.email,
   number: apiCart.attributes.number,
