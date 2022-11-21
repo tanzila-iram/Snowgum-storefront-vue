@@ -49,7 +49,9 @@
         <SfTableData class="table__data">{{
           cartGetters.getItemQty(product)
         }}</SfTableData>
-        <SfTableData class="table__data price line-through">
+        <SfTableData
+          :class="`table__data price ${!isAuthenticated && 'line-through'}`"
+        >
           <SfPrice
             :regular="$n(cartGetters.getItemPrice(product).regular, 'currency')"
             :special="
@@ -143,7 +145,8 @@ import {
   useMakeOrder,
   useCart,
   cartGetters,
-  orderGetters
+  orderGetters,
+  useUser
 } from '@vue-storefront/spree';
 
 export default {
@@ -170,6 +173,8 @@ export default {
     const isPaymentReady = ref(false);
     const savePayment = ref(null);
     const terms = ref(false);
+
+    const { isAuthenticated } = useUser();
 
     onSSR(async () => {
       await load();
@@ -206,7 +211,8 @@ export default {
       totals: computed(() => cartGetters.getTotals(cart.value)),
       cartGetters,
       processOrder,
-      handlePaymentChange
+      handlePaymentChange,
+      isAuthenticated
     };
   }
 };

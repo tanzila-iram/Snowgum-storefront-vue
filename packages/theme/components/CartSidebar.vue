@@ -17,7 +17,11 @@
       </template>
       <transition name="sf-fade" mode="out-in">
         <div v-if="totalItems" key="my-cart" class="my-cart">
-          <div class="collected-product-list line-through">
+          <div
+            :class="
+              `collected-product-list ${!isAuthenticated && 'line-through'}`
+            "
+          >
             <transition-group name="sf-fade" tag="div">
               <SfCollectedProduct
                 v-for="product in products"
@@ -173,7 +177,12 @@ import {
   SfQuantitySelector
 } from '@storefront-ui/vue';
 import { computed } from '@nuxtjs/composition-api';
-import { useCart, cartGetters, useWishlist } from '@vue-storefront/spree';
+import {
+  useCart,
+  cartGetters,
+  useWishlist,
+  useUser
+} from '@vue-storefront/spree';
 import { useUiState } from '~/composables';
 import debounce from 'lodash.debounce';
 import { wishlistGetters } from '@vue-storefront/spree';
@@ -198,6 +207,7 @@ export default {
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const taxAmount = computed(() => cartGetters.getCartTaxAmount(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
+    const { isAuthenticated } = useUser();
     const clubPriceSavings = computed(() =>
       cartGetters.clubPriceSavings(cart.value)
     );
@@ -237,7 +247,8 @@ export default {
       isWishlistDisabled,
       isInWishlist,
       taxAmount,
-      clubPriceSavings
+      clubPriceSavings,
+      isAuthenticated
     };
   }
 };
