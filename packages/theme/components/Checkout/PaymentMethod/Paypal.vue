@@ -3,6 +3,7 @@
 </template>
 <script>
 import { onMounted, ref, computed } from '@nuxtjs/composition-api';
+import { useCart, cartGetters, useWishlist } from '@vue-storefront/spree';
 import { useVSFContext } from '@vue-storefront/core';
 import { loadScript } from '@paypal/paypal-js';
 export default {
@@ -12,23 +13,26 @@ export default {
       default: () => {}
     }
   },
-  //   head() {
-  //     return {
-  //       script: [
-  //         {
-  //           src:
-  //             'https://www.paypal.com/sdk/js?client-id=AQd4bpKeKAviFbEBam-CDn3xzv9PAJ9e3OWJCOVoGuUIstWmONH2.HEa'
-  //         }
-  //       ]
-  //     };
-  //   },
   setup(props, { emit }) {
+    const { cart, removeItem, updateItemQty, loading } = useCart();
+    const products = computed(() => cartGetters.getItems(cart.value));
+    const totals = computed(() => cartGetters.getTotals(cart.value));
+    const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
+    const {
+      wishlist,
+      addItem: addItemToWishlist,
+      isInWishlist
+    } = useWishlist();
+    const isWishlistDisabled = computed(() =>
+      wishlistGetters.isWishlistDisabled(wishlist.value)
+    );
     const { $spree } = useVSFContext();
+
+    console.log(totals, 'propsss');
     const paypal = ref(null);
     onMounted(async () => {
       loadScript({
         'client-id': 'test'
-        //   'AeI1xg10duhzAappIz5Y7pTqSNxLFF-CBCb6K-6jtb7XHFCKxyZe50W8Vk2EN8hD2uR5urpv6JTtEWrW'
       })
         .then((paypal) => {
           paypal
@@ -46,7 +50,7 @@ export default {
                   purchase_units: [
                     {
                       amount: {
-                        value: '77.44' // Can also reference a variable or function
+                        value: totals.value.total // Can also reference a variable or function
                       }
                     }
                   ]
