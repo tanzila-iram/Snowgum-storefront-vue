@@ -983,6 +983,16 @@ body{
     }
   }
 }
+.line-through{
+  .sf-price{
+    &__old {
+      text-decoration: none;
+    }
+    &__special {
+      text-decoration: line-through;
+    }
+  }
+}
 
 @media (min-width: 601px){
   body{

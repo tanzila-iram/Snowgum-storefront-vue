@@ -35,9 +35,13 @@ export const getCartTotals = (cart: Cart): AgnosticTotals => {
   return {
     total: cart?.totalAmount || 0,
     subtotal: cart?.itemTotalAmount || 0,
-    special: cart?.itemTotalAmount || 0
+    special: cart?.itemTotalAmount || 0,
+    grandTotal:cart?.total || 0
   };
 };
+
+export const getCartTaxAmount =(cart:Cart):number=>cart?.taxTotalAmount || 0;
+
 
 export const getCartShippingPrice = (cart: Cart): number => cart?.shipTotalAmount;
 
@@ -50,6 +54,8 @@ export const getCoupons = (cart: Cart): AgnosticCoupon[] => [];
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getDiscounts = (cart: Cart): AgnosticDiscount[] => [];
+
+export const clubPriceSavings =(cart:Cart)=>cart.club_price_savings || 0;
 
 const cartGetters: CartGetters<Cart, LineItem> = {
   getTotals: getCartTotals,
@@ -67,7 +73,9 @@ const cartGetters: CartGetters<Cart, LineItem> = {
   getFormattedPrice: getFormattedPrice,
   getTotalItems: getCartTotalItems,
   getCoupons,
-  getDiscounts
+  getDiscounts,
+  getCartTaxAmount,
+  clubPriceSavings
 };
 
 export default cartGetters;
