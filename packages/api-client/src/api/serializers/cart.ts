@@ -97,7 +97,9 @@ export const deserializeCart = (apiCart: OrderAttr, included: any[], config: any
   itemCount: apiCart.attributes.item_count,
   address: findAddress(apiCart, included),
   completedAt: apiCart.attributes.completed_at,
-  token: apiCart.attributes.token}
+  token: apiCart.attributes.token,
+  club_price_savings:parseFloat(apiCart.attributes.club_price_savings)
+  }
 };
 
 export const serializeCouponCode = (couponCode: string): CouponCodeAttr => ({
