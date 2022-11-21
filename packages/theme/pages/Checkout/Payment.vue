@@ -49,7 +49,7 @@
         <SfTableData class="table__data">{{
           cartGetters.getItemQty(product)
         }}</SfTableData>
-        <SfTableData class="table__data price">
+        <SfTableData class="table__data price line-through">
           <SfPrice
             :regular="$n(cartGetters.getItemPrice(product).regular, 'currency')"
             :special="

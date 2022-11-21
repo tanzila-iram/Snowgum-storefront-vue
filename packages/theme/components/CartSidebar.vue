@@ -17,7 +17,7 @@
       </template>
       <transition name="sf-fade" mode="out-in">
         <div v-if="totalItems" key="my-cart" class="my-cart">
-          <div class="collected-product-list">
+          <div class="collected-product-list line-through">
             <transition-group name="sf-fade" tag="div">
               <SfCollectedProduct
                 v-for="product in products"
