@@ -43,6 +43,7 @@ export type Cart = {
     shipping: Address;
     billing: Address;
   };
+  club_price_savings?:number;
 };
 
 export type Order = Cart;
