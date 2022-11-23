@@ -21,7 +21,8 @@ export { default as useStore } from './useStore';
 export { default as useMenus } from './useMenus';
 export { default as useTaxonomies} from './useTaxonomies';
 export {default as useGuest} from './useGuest';
-export { default as useGiftCard } from './useGiftCard'
+export { default as useGiftCard } from './useGiftCard';
+export {default as useBanners} from './useBanners';
 export * from './getters';
 export * from './types';
 
