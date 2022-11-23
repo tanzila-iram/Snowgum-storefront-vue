@@ -12,7 +12,7 @@
           :class="hero.className"
         />
       </SfHero> -->
-      <Slider>
+      <Slider v-if="heroes.length > 0">
         <div v-for="(hero, i) in heroes" :key="i">
           <img v-bind:src="hero" />
         </div>
@@ -448,20 +448,16 @@ export default {
       await getImages();
     });
 
-    // onMounted(async () => {
-    // await search({ categorySlug: 'c/' });
-    // });
     let banner = computed(
       () =>
         banners?.value?.included?.filter((el) => !!el.attributes.image) || []
     );
-    const heroes = (banner?.value || [])?.reduce((acc, cur) => {
-      acc.push(cur.attributes.image);
-      return acc;
-    }, []);
-    // for (let i = 0; i < banner.lengt; i++) {
-    //   ban.push(banner[i].attributes.image);
-    // }
+    const heroes = computed(() =>
+      (banner?.value || [])?.reduce((acc, cur) => {
+        acc.push(cur.attributes.image);
+        return acc;
+      }, [])
+    );
 
     // const heroes = [
     //   {
