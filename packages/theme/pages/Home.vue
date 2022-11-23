@@ -13,10 +13,8 @@
         />
       </SfHero> -->
       <Slider>
-        <div 
-          v-for="(hero, i) in heroes" 
-          :key="i">
-          <img v-bind:src="hero.image" />
+        <div v-for="(hero, i) in heroes" :key="i">
+          <img v-bind:src="hero" />
         </div>
       </Slider>
     </LazyHydrate>
@@ -353,7 +351,8 @@ import {
   productGetters,
   useUser,
   useWishlist,
-  wishlistGetters
+  wishlistGetters,
+  useBanners
 } from '@vue-storefront/spree';
 import InstagramFeed from '~/components/InstagramFeed.vue';
 import NewsletterModal from '~/components/NewsletterModal.vue';
@@ -365,6 +364,7 @@ import Slider from '~/components/Slider.vue';
 import Product from '~/components/Common/ProductCard.vue';
 import ProductCard from '~/components/Common/ProductCard.vue';
 import { Skeleton } from 'vue-loading-skeleton';
+import { onSSR, useVSFContext } from '@vue-storefront/core';
 
 export default {
   name: 'Home',
@@ -429,7 +429,9 @@ export default {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
     const { search, loading, result } = useFacet('home');
+    const { getImages, banners } = useBanners();
     const { isAuthenticated } = useUser();
+    const { $spree } = useVSFContext();
     const {
       wishlist,
       addItem: addItemToWishlist,
@@ -442,42 +444,57 @@ export default {
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
 
-    // onMounted(async () => {
-    //   await search({ categorySlug: 'c/' });
-    // });
+    onSSR(async () => {
+      await getImages();
+    });
 
-    const heroes = [
-      {
-        // title: 'Colorful summer dresses are already in store',
-        // subtitle: 'SUMMER COLLECTION 2019',
-        background: 'transparent',
-        // image: '/homepage/bannerH.webp'
-        image: '/homepage/slider-01.jpeg'
-      },
-      {
-        // title: 'Colorful summer dresses are already in store',
-        // subtitle: 'SUMMER COLLECTION 2019',
-        background: 'transparent',
-        // image: '/homepage/bannerA.webp',
-        image: '/homepage/slider-02.jpeg',
-        className:
-          'sf-hero-item--position-bg-top-left sf-hero-item--align-right'
-      },
-      {
-        // title: 'Colorful summer dresses are already in store',
-        // subtitle: 'SUMMER COLLECTION 2019',
-        background: 'transparent',
-        // image: '/homepage/bannerB.webp'
-        image: '/homepage/slider-03.jpeg'
-      },
-      {
-        // title: 'Colorful summer dresses are already in store',
-        // subtitle: 'SUMMER COLLECTION 2019',
-        background: 'transparent',
-        // image: '/homepage/bannerB.webp'
-        image: '/homepage/slider-04.jpeg'
-      }
-    ];
+    // onMounted(async () => {
+    // await search({ categorySlug: 'c/' });
+    // });
+    let banner = computed(
+      () =>
+        banners?.value?.included?.filter((el) => !!el.attributes.image) || []
+    );
+    const heroes = (banner?.value || [])?.reduce((acc, cur) => {
+      acc.push(cur.attributes.image);
+      return acc;
+    }, []);
+    // for (let i = 0; i < banner.lengt; i++) {
+    //   ban.push(banner[i].attributes.image);
+    // }
+
+    // const heroes = [
+    //   {
+    //     // title: 'Colorful summer dresses are already in store',
+    //     // subtitle: 'SUMMER COLLECTION 2019',
+    //     background: 'transparent',
+    //     // image: '/homepage/bannerH.webp'
+    //     image: '/homepage/slider-01.jpeg'
+    //   },
+    //   {
+    //     // title: 'Colorful summer dresses are already in store',
+    //     // subtitle: 'SUMMER COLLECTION 2019',
+    //     background: 'transparent',
+    //     // image: '/homepage/bannerA.webp',
+    //     image: '/homepage/slider-02.jpeg',
+    //     className:
+    //       'sf-hero-item--position-bg-top-left sf-hero-item--align-right'
+    //   },
+    //   {
+    //     // title: 'Colorful summer dresses are already in store',
+    //     // subtitle: 'SUMMER COLLECTION 2019',
+    //     background: 'transparent',
+    //     // image: '/homepage/bannerB.webp'
+    //     image: '/homepage/slider-03.jpeg'
+    //   },
+    //   {
+    //     // title: 'Colorful summer dresses are already in store',
+    //     // subtitle: 'SUMMER COLLECTION 2019',
+    //     background: 'transparent',
+    //     // image: '/homepage/bannerB.webp'
+    //     image: '/homepage/slider-04.jpeg'
+    //   }
+    // ];
 
     // const banners = [
     //   {
