@@ -98,7 +98,8 @@ export const deserializeCart = (apiCart: any, included: any[], config: any): Car
   address: findAddress(apiCart, included),
   completedAt: apiCart.attributes.completed_at,
   token: apiCart.attributes.token,
-  club_price_savings:parseFloat(apiCart.attributes.club_price_savings)
+  club_price_savings:parseFloat(apiCart.attributes.club_price_savings),
+  currency:apiCart?.attributes.currency,
   }
 };
 

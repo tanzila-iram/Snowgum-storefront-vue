@@ -44,6 +44,7 @@ export type Cart = {
     billing: Address;
   };
   club_price_savings?:number;
+  currency?:string;
 };
 
 export type Order = Cart;
