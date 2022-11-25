@@ -79,9 +79,12 @@
             "
             @click="handleAccountClick"
           >
-            <span v-if="isAuthenticated" class="first-char">{{
+            <span v-if="isAuthenticated" class="first-char">
+              <!-- {{
               userEmail.charAt(0).toUpperCase()
-            }}</span>
+            }} -->
+              <img src="../assets/images/user.png" />
+            </span>
             <!-- <SfIcon
               :icon="accountIcon"
               size="1.25rem"
