@@ -1,9 +1,7 @@
-<template lang="">
-  <div>Version</div>
-</template>
+GIT_OUTPUT=$(git show --summary) echo "<template lang="">
+  <div><code>Version detail \n ${GIT_OUTPUT}</code></div></template
+>
 <script>
-export default {
-  name: '_Version'
-};
+export default { name: '_Version' };
 </script>
-<style lang=""></style>
+<style lang=""></style>" > ./packages/theme/pages/_Version.vue

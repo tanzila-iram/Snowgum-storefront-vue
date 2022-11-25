@@ -13,11 +13,12 @@ export default {
       default: () => {}
     }
   },
-  setup(props, { emit }) {
+  setup(props, { emit }, client, config) {
     const { cart, removeItem, updateItemQty, loading } = useCart();
     const products = computed(() => cartGetters.getItems(cart.value));
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
+    const currency = computed(() => cartGetters.cartCurrency(cart.value));
     const {
       wishlist,
       addItem: addItemToWishlist,
@@ -26,13 +27,12 @@ export default {
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
-    const { $spree } = useVSFContext();
 
-    console.log(totals, 'propsss');
     const paypal = ref(null);
     onMounted(async () => {
       loadScript({
-        'client-id': 'test'
+        'client-id': 'test',
+        currency: currency.value
       })
         .then((paypal) => {
           paypal

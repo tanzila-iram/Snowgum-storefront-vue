@@ -12,7 +12,7 @@ export const getCartItemImage = (lineItem: LineItem): string => lineItem.image;
 export const getCartItemPrice = (lineItem: LineItem): AgnosticPrice => {
   return {
     regular: lineItem.price.current,
-    special: Number(lineItem.member_price)
+    special: Number(lineItem.club_price)
   };
 };
 
@@ -57,6 +57,8 @@ export const getDiscounts = (cart: Cart): AgnosticDiscount[] => [];
 
 export const clubPriceSavings =(cart:Cart)=>cart.club_price_savings || 0;
 
+export const cartCurrency =(cart:Cart)=>cart.currency || 0;
+
 const cartGetters: CartGetters<Cart, LineItem> = {
   getTotals: getCartTotals,
   getShippingPrice: getCartShippingPrice,
@@ -75,7 +77,8 @@ const cartGetters: CartGetters<Cart, LineItem> = {
   getCoupons,
   getDiscounts,
   getCartTaxAmount,
-  clubPriceSavings
+  clubPriceSavings,
+  cartCurrency
 };
 
 export default cartGetters;

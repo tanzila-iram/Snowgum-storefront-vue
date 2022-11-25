@@ -96,6 +96,9 @@ header{
         text-transform: capitalize;
         font-weight: normal;
         padding: 2px;
+        img{
+          width: 22px;
+        }
       }
     }
   }
@@ -497,6 +500,18 @@ body{
           1.4,
           var(--font-family--secondary)
         );
+      }
+    }
+  }
+  &__tab{
+    .sf-tabs{
+      &__content{
+        width: 100%;
+        p{
+          strong{
+            display: inline-block;
+          }
+        }
       }
     }
   }

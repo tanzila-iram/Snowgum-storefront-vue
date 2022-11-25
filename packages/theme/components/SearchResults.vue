@@ -317,7 +317,7 @@ export default {
       display: flex;
     }
   }
-  button{
+  button {
     &.search-close {
       padding: 0;
       width: 40px;
@@ -327,10 +327,10 @@ export default {
       right: 0;
       top: 10px;
       z-index: 2;
-      &::before{
+      &::before {
         content: none;
       }
-      .sf-icon{
+      .sf-icon {
         &.color-white {
           --icon-color: #fff;
         }
@@ -410,8 +410,8 @@ export default {
   }
 }
 @media (max-width: 1250px) {
-  .search{
-    button{
+  .search {
+    button {
       &.search-close {
         right: 15px;
       }
@@ -419,8 +419,8 @@ export default {
   }
 }
 @media (max-width: 1023px) {
-  .search{
-    button{
+  .search {
+    button {
       &.search-close {
         width: 30px;
         height: 30px;
@@ -433,7 +433,7 @@ export default {
     overflow: auto;
     max-height: calc(100vh - 200px);
   }
-  .smartphone-only{
+  .smartphone-only {
     .action-buttons__button {
       display: none;
     }

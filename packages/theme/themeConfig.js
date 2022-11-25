@@ -1,5 +1,5 @@
 export default {
-  defaultCurrency: 'USD',
+  defaultCurrency: 'AUD',
   home: {
     bannerA: {
       link: '/c/categories/women',
