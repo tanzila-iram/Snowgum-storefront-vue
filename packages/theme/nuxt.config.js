@@ -133,7 +133,7 @@ export default {
       }
     ],
     currencies: [
-      { name: 'USD', label: 'Dollar' }
+      { name: 'USD', label: 'Dollar' }, { name: 'AUD', label: 'Australian Dollar' }
     ],
     vueI18n: {
       silentTranslationWarn: false,
@@ -150,9 +150,9 @@ export default {
         en: {
           currency: {
             style: 'currency',
-            currency: 'USD',
+            currency: 'AUD',
             currencyDisplay: 'symbol',
-            currencyDefault: 'USD'
+            currencyDefault: 'AUD'
           }
         }
       }

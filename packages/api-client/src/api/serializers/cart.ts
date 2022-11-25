@@ -58,7 +58,7 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], conf
     displayTotal: lineItem.attributes.display_total,
     qty: lineItem.attributes.quantity,
     options: formatOptions(lineItem.attributes.options_text),
-    member_price:lineItem.attributes.member_price
+    club_price:lineItem.attributes.club_price
   };
 };
 
@@ -81,6 +81,7 @@ const findAddress = (data, included) => {
 };
 
 export const deserializeCart = (apiCart: any, included: any[], config: any): Cart => {
+  console.log(apiCart,"fffffffffffffffffff")
   return{_id: parseInt(apiCart.id, 10),
   email: apiCart.attributes.email,
   number: apiCart.attributes.number,
@@ -98,7 +99,8 @@ export const deserializeCart = (apiCart: any, included: any[], config: any): Car
   address: findAddress(apiCart, included),
   completedAt: apiCart.attributes.completed_at,
   token: apiCart.attributes.token,
-  club_price_savings:parseFloat(apiCart.attributes.club_price_savings)
+  club_price_savings:parseFloat(apiCart.attributes.club_price_savings),
+  currency:apiCart?.attributes.currency,
   }
 };
 

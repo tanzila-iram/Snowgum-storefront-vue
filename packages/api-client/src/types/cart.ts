@@ -19,7 +19,7 @@ export type LineItem = {
   options: {
     [key: string]: string
   },
-  member_price: string;
+  club_price: string;
 };
 
 export type Cart = {
@@ -44,6 +44,7 @@ export type Cart = {
     billing: Address;
   };
   club_price_savings?:number;
+  currency?:string;
 };
 
 export type Order = Cart;
