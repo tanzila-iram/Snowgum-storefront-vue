@@ -96,7 +96,7 @@
                       )
                     }}
                   </p>
-                  <p v-else>{{}}</p>
+                  <!-- <p v-else>{{}}</p> -->
                 </template>
                 <!-- @TODO: remove if https://github.com/vuestorefront/storefront-ui/issues/2022 is done -->
                 <!-- <template #more-actions>{{}}</template> -->
