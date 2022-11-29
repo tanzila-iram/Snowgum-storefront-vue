@@ -138,6 +138,7 @@ header{
     }
   }
   &__aside{
+    z-index: 33;
     .my-cart{
       .sf-property__name {
         text-transform: capitalize;
@@ -246,10 +247,15 @@ body{
   }
 }
 
-.sf-header__logo{
-  position: absolute;
-  left: auto;
-  right: auto;
+.sf-header{
+  &__logo{
+    position: absolute;
+    left: auto;
+    right: auto;
+    img{
+      max-width: 320px;
+    }
+  }
 }
 
 .sf-hero__control--right{
@@ -1185,8 +1191,8 @@ body{
     .sf-header{
       &__logo{
         position: static;
-        img {
-          max-width: 220px;
+        img{
+          margin-top: 5px;
         }
       }
       &__header{
@@ -1266,7 +1272,7 @@ body{
       &__logo{
         position: static;
         img {
-          max-width: 200px;
+          max-width: 180px;
         }
       }
     }
@@ -1341,8 +1347,8 @@ body{
       &__logo{
         position: static;
         margin: var(--header-logo-margin,var(--spacer-xs) 0 0);
-        img {
-          max-width: 180px;
+        img{
+          margin-top: 2px;
         }
       }
       &__header{
