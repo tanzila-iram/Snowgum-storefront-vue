@@ -19,6 +19,11 @@
         :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
       />
       <SfProperty
+        :name="'Tax Included'"
+        :value="$n(taxAmount || 0, 'currency')"
+        :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
+      />
+      <SfProperty
         v-for="discount in discounts"
         :key="discount.id"
         :name="discount.name + (discount.code && ` (${discount.code})`)"
@@ -102,6 +107,7 @@ export default {
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
+    const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
 
     return {
       discounts,
@@ -117,7 +123,8 @@ export default {
       cartGetters,
       applyCoupon,
       hasSpecialPrice: computed(() => totals.value.special > 0 && totals.value.special < totals.value.subtotal),
-      cartError
+      cartError,
+      taxAmount
     };
   }
 };

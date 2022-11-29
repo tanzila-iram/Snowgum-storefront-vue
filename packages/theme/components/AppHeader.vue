@@ -21,8 +21,7 @@
           </ul>
         </div>
         <NuxtLink to="/" class="sf-header__logo">
-          <!-- <SfImage src="/icons/logo.svg" :alt="$t('components.app_header.alt_header_logo')" class="sf-header__logo-image"/> -->
-          <img class="helloworld" src="../assets/images/logo.svg" />
+          <img class="helloworld" src="../assets/images/logo.png" />
         </NuxtLink>
       </template>
 

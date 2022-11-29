@@ -102,7 +102,7 @@
             />
             <div v-else>
               <div
-                v-if="options.Colour && options.Colour.length > 1"
+                v-if="options.Colour && options.Colour.length > 0"
                 class="product__colors"
               >
                 <p class="product__color-label">
