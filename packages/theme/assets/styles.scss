@@ -138,7 +138,7 @@ header{
     }
   }
   &__aside{
-    z-index: 33;
+    z-index: 33 !important;
     .my-cart{
       .sf-property__name {
         text-transform: capitalize;
@@ -974,6 +974,9 @@ body{
             text-align: right;
             margin: 0;
             width: 100%;
+            &::before {
+              content: "RRP:";
+            }
           }
           .sf-price__special {
             color: #F0652B;

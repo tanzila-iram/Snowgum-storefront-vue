@@ -51,8 +51,10 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], conf
     slug: lineItem.attributes.slug,
     image: imageUrl,
     price: {
-      original: lineItem.attributes.price,
-      current: lineItem.attributes.price
+      original: lineItem.attributes.recommended_retail_price,
+      current: lineItem.attributes.recommended_retail_price,
+      // original: lineItem.attributes.price
+      // current: lineItem.attributes.price
     },
     displayPrice: lineItem.attributes.display_price,
     displayTotal: lineItem.attributes.display_total,
@@ -81,7 +83,6 @@ const findAddress = (data, included) => {
 };
 
 export const deserializeCart = (apiCart: any, included: any[], config: any): Cart => {
-  console.log(apiCart,"fffffffffffffffffff")
   return{_id: parseInt(apiCart.id, 10),
   email: apiCart.attributes.email,
   number: apiCart.attributes.number,

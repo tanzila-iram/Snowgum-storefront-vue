@@ -54,7 +54,7 @@
                 class="form__element"
               />
             </ValidationProvider>
-            <ValidationProvider rules="required" v-slot="{ errors }">
+            <ValidationProvider rules="required|password" v-slot="{ errors }">
               <SfInput
                 v-e2e="'login-modal-password'"
                 v-model="form.password"
@@ -143,6 +143,10 @@ export default {
     extend('email', {
       ...email,
       message: this.$i18n.t('shared.validation.email')
+    });
+    extend('password', {
+      validate: value => String(value).length >= 8 && String(value).match(/[A-Za-z]/gi) && String(value).match(/[0-9]/gi),
+      message: this.$i18n.t('shared.validation.password.min_characters_letter_number', { minCharacters: 8 })
     });
   },
   setup(_root, context) {
