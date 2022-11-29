@@ -138,6 +138,7 @@ header{
     }
   }
   &__aside{
+    z-index: 33;
     .my-cart{
       .sf-property__name {
         text-transform: capitalize;
@@ -246,10 +247,15 @@ body{
   }
 }
 
-.sf-header__logo{
-  position: absolute;
-  left: auto;
-  right: auto;
+.sf-header{
+  &__logo{
+    position: absolute;
+    left: auto;
+    right: auto;
+    img{
+      max-width: 320px;
+    }
+  }
 }
 
 .sf-hero__control--right{
@@ -1156,6 +1162,9 @@ body{
     }
   }
   body{
+    .sf-collected-product__more-actions{
+      display: none;
+    }
     .sf-list__item{
       .nuxt-link-exact-active{
         --link-color: #f0652b;
@@ -1182,8 +1191,8 @@ body{
     .sf-header{
       &__logo{
         position: static;
-        img {
-          max-width: 220px;
+        img{
+          margin-top: 5px;
         }
       }
       &__header{
@@ -1253,10 +1262,9 @@ body{
   }
   body{
     .chat {
-      bottom: 110px;
       .open-chat {
-        width: 80px;
-        height: 80px;
+        width: 50px;
+        height: 50px;
         display: inline-block;
       }
     }
@@ -1339,8 +1347,8 @@ body{
       &__logo{
         position: static;
         margin: var(--header-logo-margin,var(--spacer-xs) 0 0);
-        img {
-          max-width: 160px;
+        img{
+          margin-top: 2px;
         }
       }
       &__header{

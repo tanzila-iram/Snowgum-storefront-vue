@@ -77,7 +77,16 @@
             class="sf-property--full-width property"
           />
         </div>
-
+        <SfProperty
+            name="Tax Included"
+            :value="
+              $n(
+                taxAmount || 0,
+                'currency'
+              )
+            "
+            class="sf-property--full-width property"
+          />
         <SfDivider />
 
         <SfProperty
@@ -209,6 +218,7 @@ export default {
       loading,
       products: computed(() => cartGetters.getItems(cart.value)),
       totals: computed(() => cartGetters.getTotals(cart.value)),
+      taxAmount: computed(() => cartGetters.getCartTaxAmount(cart.value)),
       cartGetters,
       processOrder,
       handlePaymentChange,
