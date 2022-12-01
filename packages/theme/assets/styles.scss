@@ -1109,6 +1109,15 @@ body{
 }
 @media (max-width: 1023px) {
   .my-account{
+    table{
+      &.orders{
+        tr{
+          th, td {
+            padding: 0 15px;
+          }
+        }
+      }
+    }
     .sf-content-pages__sidebar{
       .sf-content-pages__category-title {
         margin: 40px 0 10px 0;
@@ -1165,6 +1174,14 @@ body{
     }
   }
   body{
+    .filters__smartphone-slider {
+      margin-bottom: 70px;
+    }
+    .sf-sidebar__content{
+      label, .sf-filter__label {
+        font-family: var(--font-family--secondary);
+      }
+    }
     .sf-collected-product__more-actions{
       display: none;
     }
