@@ -1241,6 +1241,14 @@ body{
       }
     }
     .sf-gallery{
+      &__thumbs {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: 100%;
+        &::-webkit-scrollbar {
+          height: 2px !important;
+        }
+      }
       .glide__slide{
         .sf-gallery__big-image{
           width: 100%;
@@ -1273,6 +1281,22 @@ body{
 .cus-gift-cards{
   select{
     border-bottom: var(--textarea-border-width,1px) var(--textarea-border,var(--textarea-border-style,solid) var(--textarea-border-color,var(--c-link)));
+  }
+  .sf-select{
+    .sf-select{
+      &__label {
+        top: 0;
+        font-size: var(--font-size--xs);
+      }
+    }
+  }
+}
+.cus-select-area{
+  .sf-select{
+    &__label {
+      top: 0;
+      font-size: var(--font-size--md);
+    }
   }
 }
 
