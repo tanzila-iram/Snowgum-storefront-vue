@@ -1181,10 +1181,12 @@ body{
     .products__show-on-page {
       justify-content: center !important;
     }
-    .sf-select.is-selected {
-      margin-top: var(--spacer-sm);
-      padding: 0;
-      height: auto;
+    .sf-select{
+      &.is-selected {
+        margin-top: var(--spacer-sm);
+        padding: 10px 0 0 0;
+        height: auto;
+      }
     }
     .filters__smartphone-slider {
       margin-bottom: 70px;
