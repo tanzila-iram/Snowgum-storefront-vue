@@ -1165,6 +1165,18 @@ body{
     }
   }
   body{
+    .sf-pagination {
+      justify-content: center;
+      margin-top: var(--spacer-lg);
+    }
+    .products__show-on-page {
+      justify-content: center !important;
+    }
+    .sf-select.is-selected {
+      margin-top: var(--spacer-sm);
+      padding: 0;
+      height: auto;
+    }
     .sf-collected-product__more-actions{
       display: none;
     }
