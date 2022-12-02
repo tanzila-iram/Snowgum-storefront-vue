@@ -42,8 +42,10 @@
           />
         </ValidationProvider>
       </div>
-      <SfButton class="form__button">
-        {{ "Change password" }}
+      <SfButton class="form__button" :disabled="loading">
+        <SfLoader  :class="{ loader: loading }" :loading="loading">
+        <div>{{ "Change password" }}</div>
+      </SfLoader>
       </SfButton>
     </form>
   </ValidationObserver>
@@ -53,7 +55,8 @@
 import {
   SfInput,
   SfButton,
-  SfSelect
+  SfSelect,
+  SfLoader
 } from '@storefront-ui/vue';
 import { required, confirmed } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -67,7 +70,8 @@ export default {
     SfButton,
     SfSelect,
     ValidationProvider,
-    ValidationObserver
+    ValidationObserver,
+    SfLoader
   },
   password: {
     type: Object,
@@ -91,7 +95,7 @@ export default {
     });
   },
   setup(password) {
-    const { changePassword} = useUser();
+    const { changePassword, loading } = useUser();
     const form = reactive({
       newPassword: password.newPassword,
       newPasswordConfirmation: password.newPasswordConfirmation
@@ -103,7 +107,8 @@ export default {
 
     return {
       form,
-      submitForm
+      submitForm,
+      loading
     };
   }
 };

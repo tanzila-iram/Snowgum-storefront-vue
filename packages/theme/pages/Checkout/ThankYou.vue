@@ -74,6 +74,7 @@
     </section> -->
 
     <SfButton class="back-button color-secondary button-size"
+    @click="router.push('/')"
       >{{ $t('pages.checkout.thank_you.go_back_to_shop') }}</SfButton
     >
   </div>
@@ -81,7 +82,8 @@
 
 <script>
 import { SfHeading, SfButton, SfCallToAction } from '@storefront-ui/vue';
-import { ref } from '@nuxtjs/composition-api';
+import { ref, computed, useRouter } from '@nuxtjs/composition-api';
+import {useMakeOrder} from '@vue-storefront/spree';
 
 export default {
   components: {
@@ -102,7 +104,8 @@ export default {
 
     return {
       companyDetails,
-      orderNumber
+      orderNumber,
+      router
     };
   }
 };

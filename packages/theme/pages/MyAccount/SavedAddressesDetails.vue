@@ -51,8 +51,10 @@
               </SfButton>
               <SfButton
                 class="color-light address__button address__button--delete desktop-only"
-                @click="removeAddress(address)">
-                {{ $t('pages.my_account.saved_addresses_details.delete') }}
+                @click="removeAddress(address)" :disabled="loading">
+                <SfLoader :class="{ loader: loading }" :loading="loading">
+                  <div>{{ $t('pages.my_account.saved_addresses_details.delete') }}</div>
+                </SfLoader>
               </SfButton>
             </div>
           </div>
@@ -70,7 +72,8 @@
 import {
   SfTabs,
   SfButton,
-  SfIcon
+  SfIcon,
+  SfLoader
 } from '@storefront-ui/vue';
 import UserSavedAddress from '~/components/UserSavedAddress';
 import SavedAddressForm from '~/components/MyAccount/SavedAddressForm';
@@ -85,10 +88,11 @@ export default {
     SfButton,
     SfIcon,
     UserSavedAddress,
-    SavedAddressForm
+    SavedAddressForm,
+    SfLoader
   },
   setup() {
-    const { shipping, load: loadUserSavedAddresses, addAddress, deleteAddress, updateAddress } = useUserShipping();
+    const { shipping, load: loadUserSavedAddresses, loading, addAddress, deleteAddress, updateAddress } = useUserShipping();
     const addresses = computed(() => userShippingGetters.getAddresses(shipping.value));
     const edittingAddress = ref(false);
     const activeAddress = ref(undefined);
@@ -126,7 +130,8 @@ export default {
       addresses,
       edittingAddress,
       activeAddress,
-      isNewAddress
+      isNewAddress,
+      loading
     };
   }
 };
