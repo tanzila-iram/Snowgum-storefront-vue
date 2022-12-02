@@ -69,6 +69,9 @@
                 :valid="!errors[0]"
                 :errorMessage="errors[0]"
               >
+                <SfSelectOption>
+                  Select Value
+                </SfSelectOption>
                 <SfSelectOption
                   v-for="value in giftCards"
                   :key="value._id"

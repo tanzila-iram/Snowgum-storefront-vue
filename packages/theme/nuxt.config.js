@@ -160,7 +160,7 @@ export default {
   },
   pwa: {
     meta: {
-      theme_color: '#5ECE7B'
+      theme_color: '#f0652b'
     }
   },
   googleFonts: {

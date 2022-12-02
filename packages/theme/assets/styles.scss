@@ -1109,6 +1109,15 @@ body{
 }
 @media (max-width: 1023px) {
   .my-account{
+    table{
+      &.orders{
+        tr{
+          th, td {
+            padding: 0 15px;
+          }
+        }
+      }
+    }
     .sf-content-pages__sidebar{
       .sf-content-pages__category-title {
         margin: 40px 0 10px 0;
@@ -1165,6 +1174,26 @@ body{
     }
   }
   body{
+    .sf-pagination {
+      justify-content: center;
+      margin-top: var(--spacer-lg);
+    }
+    .products__show-on-page {
+      justify-content: center !important;
+    }
+    .sf-select.is-selected {
+      margin-top: var(--spacer-sm);
+      padding: 0;
+      height: auto;
+    }
+    .filters__smartphone-slider {
+      margin-bottom: 70px;
+    }
+    .sf-sidebar__content{
+      label, .sf-filter__label {
+        font-family: var(--font-family--secondary);
+      }
+    }
     .sf-collected-product__more-actions{
       display: none;
     }
@@ -1212,6 +1241,14 @@ body{
       }
     }
     .sf-gallery{
+      &__thumbs {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: 100%;
+        &::-webkit-scrollbar {
+          height: 2px !important;
+        }
+      }
       .glide__slide{
         .sf-gallery__big-image{
           width: 100%;
@@ -1244,6 +1281,22 @@ body{
 .cus-gift-cards{
   select{
     border-bottom: var(--textarea-border-width,1px) var(--textarea-border,var(--textarea-border-style,solid) var(--textarea-border-color,var(--c-link)));
+  }
+  .sf-select{
+    .sf-select{
+      &__label {
+        top: 0;
+        font-size: var(--font-size--xs);
+      }
+    }
+  }
+}
+.cus-select-area{
+  .sf-select{
+    &__label {
+      top: 0;
+      font-size: var(--font-size--md);
+    }
   }
 }
 

@@ -164,8 +164,10 @@
         :label="$t('components.my_account.saved_address_form.set_as_default_label')"
         class="form__checkbox-isDefault"
       />
-      <SfButton class="form__button">
-        {{ $t(`components.my_account.saved_address_form.${isNew ? 'button_add_address_label' : 'button_update_address_label'}`) }}
+      <SfButton class="form__button" :disabled="loading">
+        <SfLoader :class="{ loader: loading }" :loading="loading">
+            <div>{{ $t(`components.my_account.saved_address_form.${isNew ? 'button_add_address_label' : 'button_update_address_label'}`) }}</div>
+        </SfLoader>
       </SfButton>
     </form>
   </ValidationObserver>
@@ -176,13 +178,14 @@ import {
   SfInput,
   SfButton,
   SfSelect,
-  SfCheckbox
+  SfCheckbox,
+  SfLoader
 } from '@storefront-ui/vue';
 import { required, min, oneOf } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { reactive, watch, computed, onMounted } from '@nuxtjs/composition-api';
 import { onSSR } from '@vue-storefront/core';
-import { useCountry } from '@vue-storefront/spree';
+import { useCountry, useUserShipping } from '@vue-storefront/spree';
 
 export default {
   name: 'SavedAddressForm',
@@ -192,7 +195,8 @@ export default {
     SfSelect,
     SfCheckbox,
     ValidationProvider,
-    ValidationObserver
+    ValidationObserver,
+    SfLoader
   },
   props: {
     address: {
@@ -245,8 +249,9 @@ export default {
       phone: props.address.phone,
       isDefault: props.address.isDefault
     });
+    const { loading } = useUserShipping();
     const isStateRequired = computed(() => form.country && countries.value.find(e => e.key === form.country).stateRequired);
-
+    
     const submitForm = () => {
       emit('submit', {
         form,
@@ -284,7 +289,8 @@ export default {
       submitForm,
       countries,
       states,
-      isStateRequired
+      isStateRequired,
+      loading
     };
   }
 };

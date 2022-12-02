@@ -3,7 +3,7 @@
     <ShippingRatePicker
       v-for="(shipment, index) in shipments"
       :key="shipment.id"
-      :name="`Shipment #${index}`"
+      :name="`Shipment #${index + 1}`"
       :shipment="shipment"
       class="vsf-shipping-provider__rate-picker"
       @change="shippingRateId => selectShippingRate(shipment.id, shippingRateId)"

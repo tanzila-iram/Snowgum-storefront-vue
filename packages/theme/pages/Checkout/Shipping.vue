@@ -127,6 +127,7 @@
             name="state"
             rules="required"
             slim
+            class="cus-select-area"
           >
             <SfSelect
               :class="{ 'disable-dropdown': isFormSubmitted }"
@@ -140,6 +141,7 @@
               :errorMessage="errors[0]"
               @input="getBackToShippingDetails()"
             >
+              <SfSelectOption>Select State</SfSelectOption>
               <SfSelectOption
                 v-for="{ code, name } in states"
                 :key="code"
@@ -154,6 +156,7 @@
             rules="required|min:2"
             v-slot="{ errors }"
             slim
+            class="cus-select-area"
           >
             <SfSelect
               :class="{ 'disable-dropdown': isFormSubmitted }"
@@ -167,6 +170,7 @@
               :errorMessage="errors[0]"
               @input="getBackToShippingDetails()"
             >
+              <SfSelectOption>Select Country</SfSelectOption>
               <SfSelectOption
                 v-for="countryOption in countries"
                 :key="countryOption.key"
