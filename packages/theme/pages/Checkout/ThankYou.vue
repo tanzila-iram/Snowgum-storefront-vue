@@ -101,6 +101,8 @@ export default {
       email: 'demo@vuestorefront.io'
     });
     const orderNumber = ref('80932031-030-00');
+    const router =useRouter()
+    const {order}=useMakeOrder();
 
     return {
       companyDetails,

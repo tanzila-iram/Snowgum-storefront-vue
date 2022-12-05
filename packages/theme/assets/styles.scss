@@ -77,6 +77,9 @@ header{
   .sf-header__icons{
     margin: 8px 0 15px;
     button{
+      .has-tooltip{
+        padding-left: 8px;
+      }
       svg{
         fill: #fff;
         path{
@@ -744,7 +747,13 @@ body{
     }
   }
 }
+.vue-popover-theme12{
+  display: none !important;
+}
 .tooltip{
+  &.vue-tooltip-theme{
+    z-index: 1;
+  }
   .tooltip-inner{
     min-width: 60px;
     background-color: #000;
