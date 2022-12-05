@@ -670,6 +670,20 @@ body{
   max-width: 1270px;
   margin-left: auto;
   margin-right: auto;
+  h5 {
+    color: #000000;
+    text-align: center;
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 0;
+    span{
+      background-color: #f0652b;
+      color: #ffffff;
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+  }
 }
 .content{
   font-family: var(--font-family--secondary);
@@ -1027,6 +1041,7 @@ body{
   }
 }
 
+
 @media (min-width: 601px){
   body{
     .toasted-container{
@@ -1312,6 +1327,11 @@ body{
 }
 
 @media (max-width: 767px) {
+  .cus-content-container{
+    h5 {
+      font-size: 14px;
+    }
+  }
   .cus-checkout-type {
     flex-direction: column;
     .w-50 {

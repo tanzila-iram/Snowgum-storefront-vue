@@ -1,6 +1,6 @@
 <template lang="">
   <div class="cus-content-container">
-    <p>Login or Join the Club to save {{$n(club_price_savings, 'currency')}} on this order</p>
+    <h5>Login or Join the Club to save <span>{{$n(club_price_savings, 'currency')}}</span> on this order</h5>
     <div class="cus-checkout-type">
       <div class="w-50 border-right">
         <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
