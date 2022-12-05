@@ -1,5 +1,6 @@
 <template lang="">
   <div class="cus-content-container">
+    <p>Login or Join the Club to save {{$n(club_price_savings, 'currency')}} on this order</p>
     <div class="cus-checkout-type">
       <div class="w-50 border-right">
         <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
@@ -95,7 +96,7 @@ export default {
 </script>
 <script>
 import { SfInput, SfButton, SfLoader } from '@storefront-ui/vue';
-import { useUser, useForgotPassword, useGuest } from '@vue-storefront/spree';
+import { useUser, useForgotPassword, useGuest, useCart } from '@vue-storefront/spree';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -121,6 +122,11 @@ export default {
     const { toggleSignupModal, toggleLoginModal } = useUiState();
     const { login, loading, error: userError } = useUser();
     const { setGuestUser } = useGuest();
+    const { cart } = useCart();
+
+    const club_price_savings = computed(()=>cart.value.club_price_savings)
+
+    console.log(cart,"carttttttttttt")
 
     const form = ref({});
     const guestEmail = ref('');
@@ -177,7 +183,8 @@ export default {
       validEmail,
       validPassword,
       submit,
-      handleGuest
+      handleGuest,
+      club_price_savings
     };
   }
 };
