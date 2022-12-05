@@ -78,7 +78,7 @@
           />
         </div>
         <SfProperty
-            name="Tax Included"
+            name="Tax: GST (Included in Price)"
             :value="
               $n(
                 taxAmount || 0,
