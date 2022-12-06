@@ -101,4 +101,15 @@ export default {
         }
     }
 }
+@media (max-width: 767px) {
+    .form {
+        .sf-d-flex{
+            flex-direction: column;
+            .sf-property--half-width {
+                width: 100%;
+                padding: 0;
+            }
+        }
+    }
+}
 </style>
