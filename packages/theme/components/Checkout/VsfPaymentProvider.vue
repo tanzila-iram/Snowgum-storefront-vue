@@ -31,6 +31,7 @@ import Stripe from '~/components/Checkout/PaymentMethod/Stripe';
 import Check from '~/components/Checkout/PaymentMethod/Check';
 import Paypal from '~/components/Checkout/PaymentMethod/Paypal.vue';
 import Eway from '~/components/Checkout/PaymentMethod/Eway.vue';
+import GiftCard from '~/components/Checkout/PaymentMethod/GiftCard.vue';
 import { Logger } from '@vue-storefront/core';
 
 export default {
@@ -42,7 +43,8 @@ export default {
     Stripe,
     Check,
     Paypal,
-    Eway
+    Eway,
+    GiftCard
   },
 
   setup(props, { emit }) {
@@ -65,6 +67,8 @@ export default {
           return 'Paypal';
         case 'Spree::Gateway::Eway':
           return 'Eway';
+        case 'Spree::PaymentMethod::GiftCard':
+          return 'GiftCard';  
       }
     });
 
