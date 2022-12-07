@@ -988,6 +988,16 @@ body{
   }
   .checkout{
     .checkout__steps{
+      .form{
+        .form__select {
+          margin: 0 0 var(--spacer-xs) 0;
+          .sf-select{
+            &__dropdown {
+              height: auto;
+            }
+          }
+        }
+      }
       table{
         .sf-table__row {
           padding: var(--spacer-xs) var(--spacer-2xs);

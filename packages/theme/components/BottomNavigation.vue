@@ -127,5 +127,13 @@ export default {
 .sf-badge--number{
   --badge-background: #3F3F3F;
   background: #3F3F3F;
+  min-width: 26px;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family--secondary);
+  line-height: normal;
+  top: -5px;
 }
 </style>

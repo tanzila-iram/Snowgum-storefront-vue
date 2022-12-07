@@ -356,6 +356,14 @@ export default {
 .sf-badge--number {
   --badge-background: #3f3f3f;
   background: #3f3f3f;
+  min-width: 22px;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family--secondary);
+  line-height: normal;
+  bottom: 60%;
 }
 
 .sf-search-bar {
