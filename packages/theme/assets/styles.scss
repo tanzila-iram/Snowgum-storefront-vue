@@ -11,7 +11,7 @@ body{
 }
 header{
   .sf-header__actions{
-    align-items: end;
+    align-items: flex-end;
     flex-direction: column;
   }
 }
