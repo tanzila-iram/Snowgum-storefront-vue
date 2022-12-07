@@ -259,6 +259,17 @@ body{
       max-width: 320px;
     }
   }
+  &__icons{
+    button{
+      &.cart-button{
+        .has-tooltip {
+          position: relative;
+          top: 3px;
+          right: 3px;
+        }
+      }
+    }
+  }
 }
 
 .sf-hero__control--right{

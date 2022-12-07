@@ -106,7 +106,7 @@
             <SfBadge v-if="wishlistTotalItems > 0" class="sf-badge--number">{{wishlistTotalItems}}</SfBadge>
           </SfButton> -->
           <SfButton
-          class="sf-button--pure sf-header__action"
+          class="sf-button--pure sf-header__action cart-button"
           :aria-label="
               $t('components.app_header.aria_label_toggle_cart_sidebar_button')
               "
