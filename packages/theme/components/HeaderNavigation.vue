@@ -262,11 +262,13 @@ export default {
         width: 100%;
         display: inline-block;
         a {
-          font-size: 16px;
-          color: var(--menu-item-label-color, var(--c-dark-variant));
           width: 100%;
           display: inline-block;
-          font-weight: normal;
+          color: #3F3F3F;
+          padding: 16px 12px;
+          font-weight: 600;
+          font-size: 14px;
+          text-transform: uppercase;
           border: var(
             --header-navigation-item-menu-item-border,
             var(--header-navigation-item-menu-item-border-style, solid)
@@ -279,10 +281,6 @@ export default {
           border-width: var(
             --header-navigation-item-menu-item-border-width,
             0 0 1px 0
-          );
-          padding: var(
-            --header-navigation-item-menu-item-padding,
-            var(--spacer-sm)
           );
         }
       }

@@ -1153,6 +1153,23 @@ body{
   }
 }
 @media (max-width: 1023px) {
+  .header-navigation{
+    .sf-modal{
+      &__container{
+        .sf-accordion-item{
+          &.nav-item{
+            button {
+              color: #3F3F3F;
+              padding: 16px 12px;
+              font-weight: 600;
+              font-size: 14px;
+              text-transform: uppercase;
+            }
+          }
+        }
+      }
+    }
+  }
   .my-account{
     table{
       &.orders{
