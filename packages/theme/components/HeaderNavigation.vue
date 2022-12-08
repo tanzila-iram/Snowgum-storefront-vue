@@ -62,12 +62,12 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link to="/c/special-events"
+            <nuxt-link to="/c/special-events"  @click.native="toggleMobileMenu"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>
           <li>
-            <nuxt-link :to="localePath('/giftcards')">GIFT CARDS</nuxt-link>
+            <nuxt-link :to="localePath('/giftcards')"  @click.native="toggleMobileMenu">GIFT CARDS</nuxt-link>
           </li>
         </ul>
       </div>

@@ -129,6 +129,7 @@
               </div>
             </div>
           </div>
+          <p v-if="!isInStock" class="out-of-stock">Out of Stock</p>
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
             v-model="qty"
@@ -635,6 +636,17 @@ export default {
 
   &__gallery {
     flex: 1;
+  }
+
+  .out-of-stock{
+    width: auto;
+    display: inline-block;
+    background-color: #F0652B;
+    padding: 7px 22px;
+    border-radius: 50px;
+    font-size: 12px;
+    color: #ffffff;
+    font-weight: 600;
   }
 }
 
