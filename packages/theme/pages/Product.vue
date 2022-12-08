@@ -694,6 +694,9 @@ export default {
     &__select-size {
       margin: 0;
     }
+    &__tabs {
+      margin: var(--spacer-lg) auto var(--spacer-xl);
+    }
   }
 }
 </style>

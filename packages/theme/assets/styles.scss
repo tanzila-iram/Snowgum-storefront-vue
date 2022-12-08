@@ -1153,6 +1153,24 @@ body{
   }
 }
 @media (max-width: 1023px) {
+  .cus-product-tabs{
+    .product{
+      &__tabs{
+        .sf-tabs{
+          &__tab{
+            button {
+              --tabs-title-color: var(--c-text);
+              padding-bottom: 0;
+              font-weight: 500;
+              .sf-chevron {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   .header-navigation{
     .sf-modal{
       &__container{
@@ -1333,7 +1351,12 @@ body{
       padding: 0 var(--spacer-sm);
       &__tab{
         p{
-          font-size: 16px;
+          font-size: 14px;
+        }
+        ul{
+          li{
+            font-size: 14px;
+          }
         }
       }
     }
