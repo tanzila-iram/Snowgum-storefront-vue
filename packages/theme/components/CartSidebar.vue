@@ -136,7 +136,7 @@
               </template>
             </SfProperty>
             <SfProperty
-              name="Tax Included"
+              name="Tax: GST (Included in Price)"
               class="sf-property--full-width sf-property--large my-cart__total-price"
             >
               <template #value>

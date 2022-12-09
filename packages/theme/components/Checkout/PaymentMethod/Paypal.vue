@@ -10,7 +10,7 @@ export default {
   props: {
     method: {
       type: Object,
-      default: () => {}
+      default: () => { }
     }
   },
   setup(props, { emit }, client, config) {
@@ -19,6 +19,7 @@ export default {
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const currency = computed(() => cartGetters.cartCurrency(cart.value));
+    const methodId = props.method.id;
     const {
       wishlist,
       addItem: addItemToWishlist,
@@ -28,6 +29,7 @@ export default {
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
 
+    const { $spree } = useVSFContext();
     const paypal = ref(null);
     onMounted(async () => {
       loadScript({
@@ -57,9 +59,18 @@ export default {
                 });
               },
               // Finalize the transaction after payer approval
-              onApprove: (data, actions) => {
-                return actions.order.capture().then(function(orderData) {
+              onApprove: async (data, actions) => {
+                return actions.order.capture().then(function (orderData) {
                   // Successful capture! For dev/demo purposes:
+
+                  const savePayment = async () => {
+                    try {
+                      await $spree.api.savePaymentMethod(methodId, orderData.id, orderData.purchase_units[0]?.amount?.value);
+                    } catch (e) {
+                      Logger.error(e);
+                    }
+
+                  }
                   console.log(
                     'Capture result',
                     orderData,
@@ -70,12 +81,21 @@ export default {
                   alert(
                     `Transaction ${transaction.status}: ${transaction.id}\n\nSee console for all available details`
                   );
+                  const isPaymentReady = true
+                  emit('change:payment', { isPaymentReady, savePayment });
                   // When ready to go live, remove the alert and show a success message within this page. For example:
                   // const element = document.getElementById('paypal-button-container');
                   // element.innerHTML = '<h3>Thank you for your payment!</h3>';
                   // Or go to another URL:  actions.redirect('thank_you.html');
                 });
-              }
+              },
+              onError: function () {
+                return (err) => {
+                  console.error(err)
+                  alert('Failed to complete payment.')
+                  // window.location.href = '/your-error-page-here'
+                }
+              },
             })
             .render('#pay')
             .catch((error) => {

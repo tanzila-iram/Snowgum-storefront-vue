@@ -62,12 +62,12 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link to="/c/special-events"
+            <nuxt-link to="/c/special-events"  @click.native="toggleMobileMenu"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>
           <li>
-            <nuxt-link :to="localePath('/giftcards')">GIFT CARDS</nuxt-link>
+            <nuxt-link :to="localePath('/giftcards')"  @click.native="toggleMobileMenu">GIFT CARDS</nuxt-link>
           </li>
         </ul>
       </div>
@@ -262,11 +262,13 @@ export default {
         width: 100%;
         display: inline-block;
         a {
-          font-size: 16px;
-          color: var(--menu-item-label-color, var(--c-dark-variant));
           width: 100%;
           display: inline-block;
-          font-weight: normal;
+          color: #3F3F3F;
+          padding: 16px 12px;
+          font-weight: 600;
+          font-size: 14px;
+          text-transform: uppercase;
           border: var(
             --header-navigation-item-menu-item-border,
             var(--header-navigation-item-menu-item-border-style, solid)
@@ -279,10 +281,6 @@ export default {
           border-width: var(
             --header-navigation-item-menu-item-border-width,
             0 0 1px 0
-          );
-          padding: var(
-            --header-navigation-item-menu-item-padding,
-            var(--spacer-sm)
           );
         }
       }

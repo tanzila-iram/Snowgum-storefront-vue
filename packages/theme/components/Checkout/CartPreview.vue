@@ -19,7 +19,7 @@
         :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
       />
       <SfProperty
-        :name="'Tax Included'"
+        :name="'Tax: GST (Included in Price)'"
         :value="$n(taxAmount || 0, 'currency')"
         :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
       />

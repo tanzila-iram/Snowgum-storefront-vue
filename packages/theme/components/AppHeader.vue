@@ -78,7 +78,7 @@
             "
             @click="handleAccountClick"
           >
-            <span v-if="isAuthenticated" class="first-char">
+            <span v-if="isAuthenticated" class="first-char" v-tooltip.bottom-end="{ content: 'My Profile' }">
               <!-- {{
               userEmail.charAt(0).toUpperCase()
             }} -->
@@ -88,7 +88,9 @@
               :icon="accountIcon"
               size="1.25rem"
             /> -->
-            <img v-else src="../assets/images/account-icon.svg" />
+            <span v-else v-tooltip.bottom-end="{ content: 'Login/Signup' }">
+            <img src="../assets/images/account-icon.svg"/>
+          </span>
           </SfButton>
           <!-- <SfButton
             v-if="!isWishlistDisabled"
@@ -104,18 +106,20 @@
             <SfBadge v-if="wishlistTotalItems > 0" class="sf-badge--number">{{wishlistTotalItems}}</SfBadge>
           </SfButton> -->
           <SfButton
-            class="sf-button--pure sf-header__action"
-            :aria-label="
+          class="sf-button--pure sf-header__action cart-button"
+          :aria-label="
               $t('components.app_header.aria_label_toggle_cart_sidebar_button')
-            "
+              "
             @click="toggleCartSidebar"
-          >
+            >
+            <span v-tooltip.bottom-end="{ content: 'Cart' }">
             <!-- <SfIcon
               class="sf-header__icon"
               icon="empty_cart"
               size="1.25rem"
             /> -->
             <img src="../assets/images/cart-icon.svg" />
+            </span>
             <SfBadge v-if="cartTotalItems > 0" class="sf-badge--number">{{
               cartTotalItems
             }}</SfBadge>
@@ -352,6 +356,14 @@ export default {
 .sf-badge--number {
   --badge-background: #3f3f3f;
   background: #3f3f3f;
+  min-width: 22px;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family--secondary);
+  line-height: normal;
+  bottom: 60%;
 }
 
 .sf-search-bar {

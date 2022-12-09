@@ -11,7 +11,7 @@ body{
 }
 header{
   .sf-header__actions{
-    align-items: end;
+    align-items: flex-end;
     flex-direction: column;
   }
 }
@@ -77,6 +77,9 @@ header{
   .sf-header__icons{
     margin: 8px 0 15px;
     button{
+      .has-tooltip{
+        padding-left: 8px;
+      }
       svg{
         fill: #fff;
         path{
@@ -254,6 +257,17 @@ body{
     right: auto;
     img{
       max-width: 320px;
+    }
+  }
+  &__icons{
+    button{
+      &.cart-button{
+        .has-tooltip {
+          position: relative;
+          top: 0;
+          right: 3px;
+        }
+      }
     }
   }
 }
@@ -667,6 +681,20 @@ body{
   max-width: 1270px;
   margin-left: auto;
   margin-right: auto;
+  h5 {
+    color: #000000;
+    text-align: center;
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 0;
+    span{
+      background-color: #f0652b;
+      color: #ffffff;
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+  }
 }
 .content{
   font-family: var(--font-family--secondary);
@@ -744,7 +772,13 @@ body{
     }
   }
 }
+.vue-popover-theme12{
+  display: none !important;
+}
 .tooltip{
+  &.vue-tooltip-theme{
+    z-index: 1;
+  }
   .tooltip-inner{
     min-width: 60px;
     background-color: #000;
@@ -965,6 +999,16 @@ body{
   }
   .checkout{
     .checkout__steps{
+      .form{
+        .form__select {
+          margin: 0 0 var(--spacer-xs) 0;
+          .sf-select{
+            &__dropdown {
+              height: auto;
+            }
+          }
+        }
+      }
       table{
         .sf-table__row {
           padding: var(--spacer-xs) var(--spacer-2xs);
@@ -1017,6 +1061,7 @@ body{
     }
   }
 }
+
 
 @media (min-width: 601px){
   body{
@@ -1108,6 +1153,41 @@ body{
   }
 }
 @media (max-width: 1023px) {
+  .cus-product-tabs{
+    .product{
+      &__tabs{
+        .sf-tabs{
+          &__tab{
+            button {
+              --tabs-title-color: var(--c-text);
+              padding-bottom: 0;
+              font-weight: 500;
+              .sf-chevron {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .header-navigation{
+    .sf-modal{
+      &__container{
+        .sf-accordion-item{
+          &.nav-item{
+            button {
+              color: #3F3F3F;
+              padding: 16px 12px;
+              font-weight: 600;
+              font-size: 14px;
+              text-transform: uppercase;
+            }
+          }
+        }
+      }
+    }
+  }
   .my-account{
     table{
       &.orders{
@@ -1181,10 +1261,12 @@ body{
     .products__show-on-page {
       justify-content: center !important;
     }
-    .sf-select.is-selected {
-      margin-top: var(--spacer-sm);
-      padding: 0;
-      height: auto;
+    .sf-select{
+      &.is-selected {
+        margin-top: var(--spacer-sm);
+        padding: 10px 0 0 0;
+        height: auto;
+      }
     }
     .filters__smartphone-slider {
       margin-bottom: 70px;
@@ -1269,7 +1351,12 @@ body{
       padding: 0 var(--spacer-sm);
       &__tab{
         p{
-          font-size: 16px;
+          font-size: 14px;
+        }
+        ul{
+          li{
+            font-size: 14px;
+          }
         }
       }
     }
@@ -1301,6 +1388,11 @@ body{
 }
 
 @media (max-width: 767px) {
+  .cus-content-container{
+    h5 {
+      font-size: 14px;
+    }
+  }
   .cus-checkout-type {
     flex-direction: column;
     .w-50 {
