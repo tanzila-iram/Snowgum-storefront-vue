@@ -211,8 +211,11 @@ export default {
   &__counter {
     font-family: var(--font-family--secondary);
     order: 1;
+    position: absolute;
+    left: auto;
     @include for-desktop {
       order: 0;
+      position: static;
     }
   }
   &__view {

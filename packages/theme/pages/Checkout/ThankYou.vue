@@ -11,7 +11,7 @@
         desktop: '/thankyou/bannerD.png',
       }" -->
       <template #description>
-        <div class="banner__order-number">
+        <div class="banner__order-number"  v-if="orderNumber !== '80932031-030-00'">
           <span>{{ $t('pages.checkout.thank_you.order_no') }}</span>
           <strong>{{ orderNumber }}</strong>
         </div>
@@ -83,7 +83,7 @@
 <script>
 import { SfHeading, SfButton, SfCallToAction } from '@storefront-ui/vue';
 import { ref, computed, useRouter } from '@nuxtjs/composition-api';
-import {useMakeOrder} from '@vue-storefront/spree';
+import { useVSFContext } from '@vue-storefront/core';
 
 export default {
   components: {
@@ -91,7 +91,7 @@ export default {
     SfButton,
     SfCallToAction
   },
-  setup(props, context) {
+   setup(props, context) {
     context.emit('changeStep', 4);
 
     const companyDetails = ref({
@@ -101,6 +101,10 @@ export default {
       email: 'demo@vuestorefront.io'
     });
     const orderNumber = ref('80932031-030-00');
+    const router =useRouter()
+    const { $spree } = useVSFContext();
+
+     $spree.api.getOrder({ orderId:router?.history?.current?.query?.order }).then((res)=>{orderNumber.value=res.number});
 
     return {
       companyDetails,

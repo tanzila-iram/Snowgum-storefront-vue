@@ -78,7 +78,7 @@
           />
         </div>
         <SfProperty
-            name="Tax Included"
+            name="Tax: GST (Included in Price)"
             :value="
               $n(
                 taxAmount || 0,
@@ -97,7 +97,7 @@
 
         <VsfPaymentProvider @change:payment="handlePaymentChange" />
 
-        <SfCheckbox
+        <!-- <SfCheckbox
           v-e2e="'terms'"
           v-model="terms"
           name="terms"
@@ -111,7 +111,7 @@
               >
             </div>
           </template>
-        </SfCheckbox>
+        </SfCheckbox> -->
 
         <div v-e2e="'payment-summary-buttons'" class="summary__action">
           <SfButton
@@ -122,7 +122,7 @@
             {{ $t('pages.checkout.payment.go_back') }}
           </SfButton>
           <SfButton
-            :disabled="loading || !isPaymentReady || !terms"
+            :disabled="loading || !isPaymentReady /*|| !terms*/"
             class="summary__action-button"
             @click="processOrder"
           >
@@ -181,7 +181,7 @@ export default {
 
     const isPaymentReady = ref(false);
     const savePayment = ref(null);
-    const terms = ref(false);
+    // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
 
@@ -214,7 +214,7 @@ export default {
     return {
       router,
       isPaymentReady,
-      terms,
+      // terms,
       loading,
       products: computed(() => cartGetters.getItems(cart.value)),
       totals: computed(() => cartGetters.getTotals(cart.value)),
