@@ -154,6 +154,7 @@
               </button>
             </NuxtLink>
           </div>
+          {{imagess}}
           <div class="cat-slider-sec">
             <Slider>
               <div v-for="(image, i) in images" :key="i">
@@ -352,7 +353,9 @@ import {
   useUser,
   useWishlist,
   wishlistGetters,
-  useBanners
+  useBanners,
+  useCategoryBanners,
+  bannerGetters
 } from '@vue-storefront/spree';
 import InstagramFeed from '~/components/InstagramFeed.vue';
 import NewsletterModal from '~/components/NewsletterModal.vue';
@@ -430,6 +433,7 @@ export default {
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
     const { search, loading, result } = useFacet('home');
     const { getImages, banners } = useBanners();
+    const { getCategoryImages, categoryBanners } = useCategoryBanners();
     const { isAuthenticated } = useUser();
     const { $spree } = useVSFContext();
     const {
@@ -447,7 +451,9 @@ export default {
     onSSR(async () => {
       await getImages();
     });
-
+    onMounted(async ()=>{
+      await getCategoryImages()
+    })
     let banner = computed(
       () =>
         banners?.value?.included?.filter((el) => !!el.attributes.image) || []
@@ -459,6 +465,10 @@ export default {
       }, [])
     );
 
+    let includedData = computed(()=>categoryBanners?.value?.included)
+    
+    const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
+console.log(imagess, "dddddddddd")
     // const heroes = [
     //   {
     //     // title: 'Colorful summer dresses are already in store',
@@ -542,7 +552,8 @@ export default {
       isInWishlist,
       handleWishlistClick,
       isWishlistDisabled,
-      loading
+      loading,
+      imagess
     };
   }
 };

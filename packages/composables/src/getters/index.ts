@@ -12,7 +12,7 @@ import orderGetters from './orderGetters';
 import wishlistGetters from './wishlistGetters';
 import forgotPasswordGetters from './forgotPasswordGetters';
 import contentGetters from './contentGetters';
-
+import  bannerGetters  from './bannerGetters';
 export {
   cartGetters,
   categoryGetters,
@@ -26,5 +26,6 @@ export {
   orderGetters,
   wishlistGetters,
   forgotPasswordGetters,
-  contentGetters
+  contentGetters,
+  bannerGetters
 };
