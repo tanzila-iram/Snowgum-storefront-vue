@@ -52,6 +52,7 @@ import getTaxonomies from './api/getTaxonomies';
 import buyGiftCard from './api/buyGiftCard';
 import getBanners from './api/getBanners';
 import giftCardPayment from './api/giftCardPayment'
+import getCategoryBanners from './api/getCategoryBanners'
 const defaultSettings = {
   // backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency',
   // backendUrl:'http://spree.snowgum-nuxtjs.thcs.in',
@@ -140,7 +141,8 @@ const { createApiClient } = apiClientFactory<any, any>({
     getTaxonomies,
     buyGiftCard,
     getBanners,
-    giftCardPayment
+    giftCardPayment,
+    getCategoryBanners
   },
   extensions: [tokenExtension]
 });

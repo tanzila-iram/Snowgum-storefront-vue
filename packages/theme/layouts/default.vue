@@ -82,7 +82,7 @@ export default {
     onSSR(async () => {
       await Promise.all([loadStores(), loadUser(), loadCart(), loadWishlist()]);
     });
-    console.log('version 1.01');
+    console.log('version 1.03');
     return {
       route
     };
@@ -98,6 +98,7 @@ export default {
   @include for-desktop {
     max-width: 1240px;
     margin: auto;
+    padding: 0 15px;
   }
 }
 

@@ -96,13 +96,4 @@ export default {
     }
   }
 }
-@media (max-width: 420px) {
-  .cus-products-container {
-    .slick-slider{
-      .slick-next {
-        right: 4px;
-      }
-    }
-  }
-}
 </style>

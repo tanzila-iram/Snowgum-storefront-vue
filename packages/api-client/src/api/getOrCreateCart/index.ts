@@ -40,7 +40,7 @@ export default async function getOrCreateCart({ client, config }: ApiContext): P
       const error = result.fail() as SpreeError;
       const serverResponse = error.serverResponse;
 
-      if (serverResponse && serverResponse.status === 404) {
+      if (serverResponse && serverResponse?.status === 404) {
         return await createCart({ client, config }, token);
       } else {
         throw result.fail();

@@ -155,9 +155,9 @@
             </NuxtLink>
           </div>
           <div class="cat-slider-sec">
-            <Slider>
-              <div v-for="(image, i) in images" :key="i">
-                <img v-bind:src="image" /></div
+            <Slider v-if="imagess.length > 0">
+              <div v-for="(image, i) in imagess" :key="i">
+                <img v-bind:src="image.attributes.original_url" /></div
             ></Slider>
           </div>
         </div>
@@ -176,9 +176,9 @@
             </NuxtLink>
           </div>
           <div class="cat-slider-sec">
-            <Slider>
-              <div v-for="(image, i) in images" :key="i">
-                <img v-bind:src="image" />
+            <Slider v-if="imagess.length > 0">
+              <div v-for="(image, i) in imagess" :key="i">
+                <img v-bind:src="image.attributes.original_url" />
               </div>
             </Slider>
           </div>
@@ -352,7 +352,9 @@ import {
   useUser,
   useWishlist,
   wishlistGetters,
-  useBanners
+  useBanners,
+  useCategoryBanners,
+  bannerGetters
 } from '@vue-storefront/spree';
 import InstagramFeed from '~/components/InstagramFeed.vue';
 import NewsletterModal from '~/components/NewsletterModal.vue';
@@ -430,6 +432,7 @@ export default {
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
     const { search, loading, result } = useFacet('home');
     const { getImages, banners } = useBanners();
+    const { getCategoryImages, categoryBanners } = useCategoryBanners();
     const { isAuthenticated } = useUser();
     const { $spree } = useVSFContext();
     const {
@@ -448,6 +451,10 @@ export default {
       await getImages();
     });
 
+    onMounted(async ()=>{
+      await getCategoryImages()
+    })
+    
     let banner = computed(
       () =>
         banners?.value?.included?.filter((el) => !!el.attributes.image) || []
@@ -459,6 +466,9 @@ export default {
       }, [])
     );
 
+    let includedData = computed(()=>categoryBanners?.value?.included)
+    
+    const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
     // const heroes = [
     //   {
     //     // title: 'Colorful summer dresses are already in store',
@@ -542,7 +552,8 @@ export default {
       isInWishlist,
       handleWishlistClick,
       isWishlistDisabled,
-      loading
+      loading,
+      imagess
     };
   }
 };

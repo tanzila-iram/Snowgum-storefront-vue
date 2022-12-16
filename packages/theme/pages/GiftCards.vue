@@ -109,7 +109,7 @@
             </ValidationProvider>
             <SfTextarea
               v-model="form.note"
-              class="form__element"
+              class="form__element cus-note-field"
               label="Note"
               name="note"
               cols="60"
@@ -118,7 +118,7 @@
               minlength="10"
               wrap="soft"
               :readonly="true"
-              placeholder="type a note"
+              placeholder="Type a note"
             >
               <!-- :valid="!errors[0]" :errorMessage="errors[0]" -->
             </SfTextarea>

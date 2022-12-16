@@ -65,7 +65,7 @@ export default {
           return 'Check';
         case 'Spree::Gateway::PayPalExpress':
           return 'Paypal';
-        case 'Spree::Gateway::Eway':
+        case 'Spree::Gateway::EwayRapid':
           return 'Eway';
         case 'Spree::PaymentMethod::GiftCard':
           return 'GiftCard';  

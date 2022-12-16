@@ -73,6 +73,7 @@
       </div>
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
+      <Skeleton :loading="loader" height="40px" width="90%" :count="16" />
       <SfHeaderNavigationItem
         v-for="(category, index) in categoryTree"
         :key="index"
@@ -89,7 +90,7 @@
         </template>
       </SfHeaderNavigationItem>
       <div class="cus-right-menus cus-res-menus">
-        <ul>
+        <ul v-if="!loader">
           <li>
             <nuxt-link :to="localePath('/')"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
@@ -259,8 +260,7 @@ export default {
       align-items: flex-start;
       flex-direction: column;
       li {
-        width: 100%;
-        display: inline-block;
+        display: block;
         a {
           width: 100%;
           display: inline-block;
