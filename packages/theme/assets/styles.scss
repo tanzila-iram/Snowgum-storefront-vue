@@ -143,8 +143,28 @@ header{
   &__aside{
     z-index: 33 !important;
     .my-cart{
-      .sf-property__name {
-        text-transform: capitalize;
+      .sf-property{
+        margin-bottom: var(--spacer-xs);
+        &__name {
+          text-transform: capitalize;
+        }
+        &__value {
+          word-break: break-word;
+        }
+        span{
+          font-size: 14px;
+        }
+      }
+      .sf-collected-product{
+        --collected-product-width: 100%;
+        padding: 0;
+        &__configuration{
+          .sf-property{
+            &__name {
+              min-width: 50px;
+            }
+          }
+        }
       }
       .sf-price{
         &__old {
@@ -1282,6 +1302,7 @@ body{
     }
     .products__show-on-page {
       justify-content: center !important;
+      align-items: center !important;
     }
     .sf-select{
       &.is-selected {

@@ -539,6 +539,7 @@ export default {
   padding: var(--spacer-sm);
   border: 1px solid var(--c-light);
   border-width: 0 1px 0 0;
+  min-height: 300px;
 }
 .loading {
   margin: var(--spacer-3xl) auto;

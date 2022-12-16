@@ -260,8 +260,7 @@ export default {
       align-items: flex-start;
       flex-direction: column;
       li {
-        width: 100%;
-        display: inline-block;
+        display: block;
         a {
           width: 100%;
           display: inline-block;

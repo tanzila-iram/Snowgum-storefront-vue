@@ -98,6 +98,7 @@ export default {
   @include for-desktop {
     max-width: 1240px;
     margin: auto;
+    padding: 0 15px;
   }
 }
 
