@@ -129,7 +129,7 @@
               </div>
             </div>
           </div>
-          <p v-if="!isInStock" class="out-of-stock">Out of Stock</p>
+          <p v-if="!loader && !isInStock" class="out-of-stock">Out of Stock</p>
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
             v-model="qty"
