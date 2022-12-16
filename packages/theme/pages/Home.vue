@@ -465,7 +465,6 @@ export default {
     let includedData = computed(()=>categoryBanners?.value?.included)
     
     const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
-console.log(imagess,includedData,categoryBanners,  "dddddddddd")
     // const heroes = [
     //   {
     //     // title: 'Colorful summer dresses are already in store',
