@@ -154,11 +154,10 @@
               </button>
             </NuxtLink>
           </div>
-          {{imagess}}
           <div class="cat-slider-sec">
-            <Slider>
-              <div v-for="(image, i) in images" :key="i">
-                <img v-bind:src="image" /></div
+            <Slider v-if="imagess.length > 0">
+              <div v-for="(image, i) in imagess" :key="i">
+                <img v-bind:src="image.attributes.original_url" /></div
             ></Slider>
           </div>
         </div>
@@ -177,9 +176,9 @@
             </NuxtLink>
           </div>
           <div class="cat-slider-sec">
-            <Slider>
-              <div v-for="(image, i) in images" :key="i">
-                <img v-bind:src="image" />
+            <Slider v-if="imagess.length > 0">
+              <div v-for="(image, i) in imagess" :key="i">
+                <img v-bind:src="image.attributes.original_url" />
               </div>
             </Slider>
           </div>
@@ -450,10 +449,8 @@ export default {
 
     onSSR(async () => {
       await getImages();
-    });
-    onMounted(async ()=>{
       await getCategoryImages()
-    })
+    });
     let banner = computed(
       () =>
         banners?.value?.included?.filter((el) => !!el.attributes.image) || []
@@ -468,7 +465,7 @@ export default {
     let includedData = computed(()=>categoryBanners?.value?.included)
     
     const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
-console.log(imagess, "dddddddddd")
+console.log(imagess,includedData,categoryBanners,  "dddddddddd")
     // const heroes = [
     //   {
     //     // title: 'Colorful summer dresses are already in store',
