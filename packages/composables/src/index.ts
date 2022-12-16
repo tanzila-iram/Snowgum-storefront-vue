@@ -23,6 +23,7 @@ export { default as useTaxonomies} from './useTaxonomies';
 export {default as useGuest} from './useGuest';
 export { default as useGiftCard } from './useGiftCard';
 export {default as useBanners} from './useBanners';
+export {default as useCategoryBanners} from './useCategoryBanners';
 export * from './getters';
 export * from './types';
 

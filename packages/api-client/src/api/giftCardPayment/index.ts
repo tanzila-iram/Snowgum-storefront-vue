@@ -7,9 +7,8 @@ export default async function giftCardPayment({ client, config }: ApiContext, me
   const token = await getCurrentBearerOrCartToken({ client, config });
   const currency = await config.internationalization.getCurrency();
 
-  let url = "https://admin.snowgum-uat.oz.to/api/v2/storefront/checkout"
-
-  console.log(token,"tokennnnnnnnnnnn")
+  // let url = "https://admin.snowgum-uat.oz.to/api/v2/storefront/checkout"
+  let url = config.backendUrl.concat("/api/v2/storefront/checkout")
 
 //   let data={"order": {
 //     "payments_attributes": [

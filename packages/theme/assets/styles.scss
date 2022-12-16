@@ -143,8 +143,28 @@ header{
   &__aside{
     z-index: 33 !important;
     .my-cart{
-      .sf-property__name {
-        text-transform: capitalize;
+      .sf-property{
+        margin-bottom: var(--spacer-xs);
+        &__name {
+          text-transform: capitalize;
+        }
+        &__value {
+          word-break: break-word;
+        }
+        span{
+          font-size: 14px;
+        }
+      }
+      .sf-collected-product{
+        --collected-product-width: 100%;
+        padding: 0;
+        &__configuration{
+          .sf-property{
+            &__name {
+              min-width: 50px;
+            }
+          }
+        }
       }
       .sf-price{
         &__old {
@@ -538,7 +558,9 @@ body{
 }
 .sf-section{
   &__content{
-    margin: calc(var(--spacer-xs) * 3) 0 0 0;
+    margin: var(--spacer-base) 0;
+    width: 100%;
+    display: inline-block;
   }
 }
 .checkout{
@@ -710,9 +732,11 @@ body{
   }
   h2{
     font-size: 26px;
+    text-align: left;
   }
   h4{
     margin: 0 0 15px;
+    text-align: left;
   }
   &.cus-contact-page{
     h4 {
@@ -722,6 +746,7 @@ body{
   h5{
     font-size: 14px;
     margin: 0 0 15px;
+    text-align: left;
   }
   p{
     margin: 0 0 15px;
@@ -769,6 +794,11 @@ body{
     textarea{
       width: 100%;
       margin-top: var(--spacer-xs);
+    }
+  }
+  .cus-note-field{
+    label{
+      top: 30px;
     }
   }
 }
@@ -1153,6 +1183,14 @@ body{
   }
 }
 @media (max-width: 1023px) {
+  .tooltip{
+    .tooltip-inner{
+      margin-left: 0;
+      &::after {
+        left: 15%;
+      }
+    }
+  }
   .cus-product-tabs{
     .product{
       &__tabs{
@@ -1185,6 +1223,10 @@ body{
             }
           }
         }
+      }
+      .pu-skeleton {
+        width: calc(100% - 30px) !important;
+        margin: 8px 15px;
       }
     }
   }
@@ -1260,6 +1302,7 @@ body{
     }
     .products__show-on-page {
       justify-content: center !important;
+      align-items: center !important;
     }
     .sf-select{
       &.is-selected {

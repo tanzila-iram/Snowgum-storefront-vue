@@ -79,7 +79,7 @@ export default {
                   const transaction =
                     orderData.purchase_units[0].payments.captures[0];
                   alert(
-                    `Transaction ${transaction.status}: ${transaction.id}\n\nSee console for all available details`
+                    `Transaction ${transaction?.status}: ${transaction.id}\n\nSee console for all available details`
                   );
                   const isPaymentReady = true
                   emit('change:payment', { isPaymentReady, savePayment });

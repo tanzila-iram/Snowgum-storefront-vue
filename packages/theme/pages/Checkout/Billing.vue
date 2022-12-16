@@ -158,7 +158,12 @@
         </ValidationProvider>
         <ValidationProvider
           name="phone"
-          rules="required|digits:9"
+          :rules="{
+              required: { allowFalse: false },
+              max: 13,
+              min: 8,
+              regex: /^(\+61)[0-9]+$/
+            }"
           v-slot="{ errors }"
           slim
         >
@@ -208,7 +213,7 @@ import {
 import { ref, watch, computed, onMounted, useRouter } from '@nuxtjs/composition-api';
 import { onSSR } from '@vue-storefront/core';
 import { useBilling, useCountry, useUser, useUserBilling } from '@vue-storefront/spree';
-import { required, min, digits } from 'vee-validate/dist/rules';
+import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import AddressPicker from '~/components/Checkout/AddressPicker';
 import _ from 'lodash';
@@ -235,9 +240,14 @@ export default {
       ...min,
       message: this.$i18n.t('shared.validation.min')
     });
-    extend('digits', {
-      ...digits,
+    extend(/*'digits'*/ 'max', {
+      /*...digits,*/
+      ...max,
       message: this.$i18n.t('shared.validation.digits.phone_number')
+    });
+    extend('regex', {
+      ...regex,
+      message: 'Phone format is not correct'
     });
   },
   setup(_props, { root }) {

@@ -67,6 +67,10 @@ export default {
 .notice {
   font-family: var(--font-family--primary);
   line-height: 1.6;
+  a{
+    color: #f0652b;
+    text-decoration: underline;
+  }
 }
 .message {
   margin: 0 0 var(--spacer-xl) 0;
