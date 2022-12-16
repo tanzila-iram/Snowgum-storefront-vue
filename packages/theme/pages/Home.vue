@@ -449,8 +449,12 @@ export default {
 
     onSSR(async () => {
       await getImages();
-      await getCategoryImages()
     });
+
+    onMounted(async ()=>{
+      await getCategoryImages()
+    })
+    
     let banner = computed(
       () =>
         banners?.value?.included?.filter((el) => !!el.attributes.image) || []
