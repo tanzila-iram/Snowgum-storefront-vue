@@ -703,6 +703,7 @@ body{
   max-width: 1270px;
   margin-left: auto;
   margin-right: auto;
+  min-height: 50vh;
   h5 {
     color: #000000;
     text-align: center;
@@ -1187,7 +1188,7 @@ body{
     .tooltip-inner{
       margin-left: 0;
       &::after {
-        left: 15%;
+        content: none;
       }
     }
   }

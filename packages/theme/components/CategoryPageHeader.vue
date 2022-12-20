@@ -39,7 +39,7 @@
     </div>
 
     <div class="navbar__counter">
-      <span class="navbar__label desktop-only">{{ $t('components.category_page_header.products_found') }}: </span>
+      <span class="navbar__label">{{ $t('components.category_page_header.products_found') }}: </span>
       <span class="desktop-only">{{ pagination.totalItems }}</span>
       <span class="navbar__label smartphone-only">{{ pagination.totalItems }} {{ $t('components.category_page_header.items') }}</span>
     </div>
