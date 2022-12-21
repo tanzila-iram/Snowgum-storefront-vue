@@ -36,7 +36,7 @@
         </SfTableHeading>
         <SfTableRow v-for="(item, i) in orderGetters.getItems(order)" :key="i">
           <SfTableData class="products__name">
-            <nuxt-link :to="`/p/${orderGetters.getItemSku(item)}/${orderGetters.getItemSku(item)}`">
+            <nuxt-link :to="`/p/${orderGetters.getOrderVariantId(item)}/${orderGetters.getItemSlug(item)}`">
               {{orderGetters.getItemName(item)}}
             </nuxt-link>
           </SfTableData>
