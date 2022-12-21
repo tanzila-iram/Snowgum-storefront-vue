@@ -29,6 +29,8 @@ export const getFormattedPrice = (price: number) => String(price);
 
 export const getOrdersTotal = (orders: any): number => orders?.length || 0;
 
+export const getOrderVariantId = (item:any) => item?._variantId || 0;
+
 const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getDate,
   getId,
@@ -42,7 +44,8 @@ const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getItemQty,
   getItemPrice,
   getFormattedPrice,
-  getOrdersTotal
+  getOrdersTotal,
+  getOrderVariantId
 };
 
 export default orderGetters;

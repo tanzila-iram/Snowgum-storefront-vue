@@ -11,9 +11,9 @@
         desktop: '/thankyou/bannerD.png',
       }" -->
       <template #description>
-        <div class="banner__order-number"  v-if="orderNumber !== '80932031-030-00'">
+        <div class="banner__order-number"  v-if="orderId !== '80932031-030-00'">
           <span>{{ $t('pages.checkout.thank_you.order_no') }}</span>
-          <strong>{{ orderNumber }}</strong>
+          <strong>{{ orderId }}</strong>
         </div>
       </template>
     </SfCallToAction>
@@ -103,13 +103,15 @@ export default {
     const orderNumber = ref('80932031-030-00');
     const router =useRouter()
     const { $spree } = useVSFContext();
+    const orderId = computed(()=>router?.history?.current?.query?.order)
 
-     $spree.api.getOrder({ orderId:router?.history?.current?.query?.order }).then((res)=>{orderNumber.value=res.number});
+    //  $spree.api.getOrder({ orderId:router?.history?.current?.query?.order }).then((res)=>{orderNumber.value=res.number});
 
     return {
       companyDetails,
       orderNumber,
-      router
+      router,
+      orderId
     };
   }
 };
