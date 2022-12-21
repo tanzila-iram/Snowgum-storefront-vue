@@ -27,12 +27,12 @@
             :level="2"
           />
           <!-- <h2 class="sf-heading__title h2">New In</h2> -->
-          <nuxt-link
+          <!-- <nuxt-link
             :to="localePath('/c/categories/women')"
             class="smartphone-only"
           >
             {{ $t('pages.home.see_all') }}
-          </nuxt-link>
+          </nuxt-link> -->
         </div>
       </LazyHydrate>
 
@@ -235,12 +235,12 @@
             :level="2"
           />
           <!-- <h2 class="sf-heading__title h2">Sale items</h2> -->
-          <nuxt-link
+          <!-- <nuxt-link
             :to="localePath('/c/categories/women')"
             class="smartphone-only"
           >
             {{ $t('pages.home.see_all') }}
-          </nuxt-link>
+          </nuxt-link> -->
         </div>
       </LazyHydrate>
 
