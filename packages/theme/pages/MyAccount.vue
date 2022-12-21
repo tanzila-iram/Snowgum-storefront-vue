@@ -1,46 +1,26 @@
 <template>
   <div id="my-account">
-    <SfBreadcrumbs
-      class="breadcrumbs desktop-only"
-      :breadcrumbs="breadcrumbs"
-    />
-    <SfContentPages
-      v-e2e="'my-account-content-pages'"
-      :title="$t('pages.my_account.content_page_title_my_account')"
-      :active="activePage.localizedTitle"
-      class="my-account"
-      @click:change="changeActivePage"
-    >
-      <SfContentCategory
-        :title="$t('pages.my_account.content_category_title_personal_details')"
-      >
-        <SfContentPage
-          :title="$t('pages.my_account.content_page_title_my_profile')"
-        >
+    <SfBreadcrumbs class="breadcrumbs desktop-only" :breadcrumbs="breadcrumbs" />
+    <SfContentPages v-e2e="'my-account-content-pages'" :title="$t('pages.my_account.content_page_title_my_account')"
+      :active="activePage.localizedTitle" class="my-account" @click:change="changeActivePage">
+      <SfContentCategory :title="$t('pages.my_account.content_category_title_personal_details')">
+        <SfContentPage :title="$t('pages.my_account.content_page_title_my_profile')">
           <MyProfile />
         </SfContentPage>
 
-        <SfContentPage
-          :title="$t('pages.my_account.content_page_title_saved_addresses')"
-        >
+        <SfContentPage :title="$t('pages.my_account.content_page_title_saved_addresses')">
           <SavedAddressesDetails />
         </SfContentPage>
       </SfContentCategory>
 
-      <SfContentCategory
-        :title="$t('pages.my_account.content_category_title_order_details')"
-      >
-        <SfContentPage
-          :title="$t('pages.my_account.content_page_title_order_history')"
-        >
+      <SfContentCategory :title="$t('pages.my_account.content_category_title_order_details')">
+        <SfContentPage :title="$t('pages.my_account.content_page_title_order_history')">
           <OrderHistory />
         </SfContentPage>
         <OrderDetails v-if="activePage.pageName === 'order-details'" />
       </SfContentCategory>
 
-      <SfContentPage
-        :title="$t('pages.my_account.content_page_title_log_out')"
-      />
+      <SfContentPage :title="$t('pages.my_account.content_page_title_log_out')" />
     </SfContentPages>
   </div>
 </template>
@@ -78,9 +58,9 @@ export default {
   setup(props, context) {
     const route = useRoute();
     const router = useRouter();
-    const { logout } = useUser();
+    const { logout, loading } = useUser();
     const isMobile = computed(mapMobileObserver().isMobile);
-
+    const loader = computed(() => loading.value)
     const handleOpenPage = async ({ pageName }) => {
       const pageRoute = {
         ...route.value,
@@ -90,12 +70,13 @@ export default {
       router.push(pageRoute);
     };
 
-    const handleLogout = async () =>
-      setTimeout(() => {
+    const handleLogout = async () => {
+      !loader?.value && setTimeout(() => {
         logout()
           .then(() => context.root.localePath({ name: 'home' }))
           .then((path) => router.push(path));
-      }, 1000);
+      }, 2000);
+    }
 
     const pages = computed(() =>
       [
@@ -152,7 +133,7 @@ export default {
       unMapMobileObserver();
     });
 
-    return { changeActivePage, activePage };
+    return { changeActivePage, activePage, loader };
   },
 
   data(root) {
@@ -175,23 +156,24 @@ export default {
 <style lang="scss" scoped>
 #my-account {
   box-sizing: border-box;
+
   @include for-desktop {
     max-width: 1240px;
     margin: 0 auto;
   }
 }
+
 .my-account {
   @include for-mobile {
-    --content-pages-sidebar-category-title-font-weight: var(
-      --font-weight--normal
-    );
-    --content-pages-sidebar-category-title-margin: var(--spacer-sm)
-      var(--spacer-sm) var(--spacer-sm) var(--spacer-base);
+    --content-pages-sidebar-category-title-font-weight: var(--font-weight--normal);
+    --content-pages-sidebar-category-title-margin: var(--spacer-sm) var(--spacer-sm) var(--spacer-sm) var(--spacer-base);
   }
+
   @include for-desktop {
     --content-pages-sidebar-category-title-margin: var(--spacer-xl) 0 0 0;
   }
 }
+
 .breadcrumbs {
   margin: var(--spacer-base) 0 var(--spacer-lg);
 }

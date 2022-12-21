@@ -87,18 +87,19 @@ header{
         }
       }
       .first-char {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid #fff;
         border-radius: 50%;
         color: #fff;
         font-size: 14px;
         text-transform: capitalize;
         font-weight: normal;
-        padding: 2px;
+        padding: 1px;
+        margin-top: -4px;
+        background: #fff;
         img{
           width: 22px;
         }
@@ -703,6 +704,7 @@ body{
   max-width: 1270px;
   margin-left: auto;
   margin-right: auto;
+  min-height: 50vh;
   h5 {
     color: #000000;
     text-align: center;
@@ -1187,7 +1189,7 @@ body{
     .tooltip-inner{
       margin-left: 0;
       &::after {
-        left: 15%;
+        content: none;
       }
     }
   }

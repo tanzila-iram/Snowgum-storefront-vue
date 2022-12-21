@@ -155,7 +155,7 @@
           <div v-else>
             <SfButton
               class="sf-button--full-width color-primary"
-              @click="toggleCartSidebar"
+              @click="router.push('/'),toggleCartSidebar()"
               >{{ $t('components.cart_sidebar.go_back_shopping') }}</SfButton
             >
           </div>
@@ -176,7 +176,7 @@ import {
   SfImage,
   SfQuantitySelector
 } from '@storefront-ui/vue';
-import { computed } from '@nuxtjs/composition-api';
+import { computed, useRouter } from '@nuxtjs/composition-api';
 import {
   useCart,
   cartGetters,
@@ -211,6 +211,7 @@ export default {
     const clubPriceSavings = computed(() =>
       cartGetters.clubPriceSavings(cart.value)
     );
+    const router = useRouter();
 
     const {
       wishlist,
@@ -248,7 +249,8 @@ export default {
       isInWishlist,
       taxAmount,
       clubPriceSavings,
-      isAuthenticated
+      isAuthenticated,
+      router
     };
   }
 };
