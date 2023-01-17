@@ -78,19 +78,19 @@
             "
             @click="handleAccountClick"
           >
-            <span v-if="isAuthenticated" class="first-char" v-tooltip.bottom-end="{ content: 'My Profile' }">
+            <span v-if="isAuthenticated" class="first-char">
               <!-- {{
               userEmail.charAt(0).toUpperCase()
             }} -->
-              <img src="../assets/images/user.png" />
+              <img src="../assets/images/user-icon.svg" />
             </span>
             <!-- <SfIcon
               :icon="accountIcon"
               size="1.25rem"
             /> -->
-            <span v-else v-tooltip.bottom-end="{ content: 'Login/Signup' }">
-            <img src="../assets/images/account-icon.svg"/>
-          </span>
+            <span v-else>
+              <img src="../assets/images/account-icon.svg"/>
+            </span>
           </SfButton>
           <!-- <SfButton
             v-if="!isWishlistDisabled"
@@ -112,7 +112,7 @@
               "
             @click="toggleCartSidebar"
             >
-            <span v-tooltip.bottom-end="{ content: 'Cart' }">
+            <span>
             <!-- <SfIcon
               class="sf-header__icon"
               icon="empty_cart"
@@ -251,14 +251,14 @@ export default {
     const closeSearch = () => {
       if (!isSearchOpen.value) return;
 
-      term.value = '';
+      // term.value = '';
       isSearchOpen.value = false;
     };
 
     const handleSearch = debounce(async (paramValue) => {
-      if (!paramValue.target) {
+      if (!paramValue.target && paramValue != "") {
         term.value = paramValue;
-      } else {
+      } else if(paramValue.target.value && paramValue.target.value != ""){
         term.value = paramValue.target.value;
       }
       await search({ term: term.value });
@@ -266,7 +266,9 @@ export default {
 
     const closeOrFocusSearchBar = () => {
       if (isMobile.value) {
-        return closeSearch();
+        // return closeSearch();
+        term.value = '';
+        return searchBarRef.value.$el.children[0].focus();
       } else {
         term.value = '';
         return searchBarRef.value.$el.children[0].focus();

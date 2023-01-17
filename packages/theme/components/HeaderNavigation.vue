@@ -13,6 +13,7 @@
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.name"
         :link="localePath(`/c/${category.slug}`)"
+        @mouseenter="checkEdge($event)" @mouseleave="checkEdge($event)"
       >
         <SfList class="sub-cat-menus">
           <SfListItem v-for="(subcat, i) in category.items" :key="i">
@@ -131,11 +132,8 @@ export default {
     // const { $spree } = useVSFContext();
 
     onMounted(async () => {
-      // let res = await $spree.api
-      //   .testApiMethod()
-      //   .then((res) => console.log(res))
-      //   .catch((err) => console.log(err));
-      // console.log(res, 'resssssssssssss');
+
+
       await search({ categorySlug: 'last-chance-deals' });
     });
 
@@ -165,6 +163,25 @@ export default {
         locale: locale
       });
     });
+
+    const checkEdge =(event) =>{
+      let jQuery = require("jquery");
+     let currentelement=event.target;
+     if (jQuery('ul', currentelement).length) {
+            var elm = jQuery('ul:first', currentelement);
+            var off = elm.offset();
+            var l = off.left;
+            var w = elm.width();
+            var docH = jQuery(".header-navigation").height();
+            var docW = jQuery(".header-navigation").width();
+            var isEntirelyVisible = (l + w <= docW);
+            if (!isEntirelyVisible) {
+              jQuery(currentelement).addClass('edge');
+            } else {
+              jQuery(currentelement).removeClass('edge');
+            }
+        }
+    }
     return {
       isCategoryTreeOrMenuAvailable,
       categoryTree,
@@ -172,7 +189,8 @@ export default {
       toggleMobileMenu,
       menu,
       getRoute,
-      loader
+      loader,
+      checkEdge
     };
   }
 };

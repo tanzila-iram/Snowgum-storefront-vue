@@ -18,8 +18,7 @@ import { sharedRef, useVSFContext, Logger } from '@vue-storefront/core';
 
   // Method to call an API endpoint and update `banners`, `loading` and `error` properties
   const getCategoryImages = async () => {
-    Logger.debug(`useCategoryBanners`);
-
+    // Logger.debug(`useCategoryBanners`);
     try {
       loading.value = true;
       // Change "yourIntegration" to the name of the integration
@@ -28,7 +27,7 @@ import { sharedRef, useVSFContext, Logger } from '@vue-storefront/core';
       error.value.getCategoryImages = null;
     } catch (err) {
       error.value.getCategoryImages = err;
-      Logger.error(`useCategoryBanners`, err);
+      // Logger.error(`useCategoryBanners`, err);
     } finally {
       loading.value = false;
     }

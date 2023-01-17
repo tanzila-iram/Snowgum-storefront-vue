@@ -68,6 +68,8 @@ export default {
   setup (_, { emit }) {
     const setCurrentAddress = $event => emit('setCurrentAddress', $event);
 
+
+
     return {
       setCurrentAddress,
       userShippingGetters

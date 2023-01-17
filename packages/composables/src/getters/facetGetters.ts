@@ -53,7 +53,7 @@ const getPagination = (searchData: FacetSearchResult<SearchData>): AgnosticPagin
   totalPages: searchData.data.productsMeta.totalPages,
   totalItems: searchData.data.productsMeta.totalCount,
   itemsPerPage: searchData.data.itemsPerPage,
-  pageOptions: [10, 20, 40]
+  pageOptions: [12, 24, 48]
 }) : {} as AgnosticPagination;
 
 const getBreadcrumbs = (searchData: FacetSearchResult<SearchData>): AgnosticBreadcrumb[] => {

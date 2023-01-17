@@ -59,7 +59,7 @@
                 hide-text=""
               >
                 <div class="results-listing">
-                  <div v-for="(product, index) in products" :key="index">
+                  <div v-for="(product, index) in products" :key="index" @click="closePopup()">
                     <ProductCard
                       :data="product"
                       :title="productGetters.getName(product)"
@@ -75,6 +75,7 @@
                           )}/${productGetters.getSlug(product)}`
                         )
                       "
+                      
                     />
                   </div>
                   <!-- <SfProductCard
@@ -94,7 +95,7 @@
                 </div>
               </SfScrollable>
               <div class="results--mobile smartphone-only">
-                <div v-for="(product, index) in products" :key="index">
+                <div v-for="(product, index) in products" :key="index"   @click="closePopup()">
                   <ProductCard
                     :data="product"
                     :title="productGetters.getName(product)"
@@ -110,6 +111,7 @@
                         )}/${productGetters.getSlug(product)}`
                       )
                     "
+                   
                   />
                 </div>
                 <!-- <SfProductCard
@@ -266,6 +268,10 @@ export default {
       removeItemFromWishlist({ product });
     };
 
+    const closePopup = () => {
+      emit('close')
+    };
+
     return {
       isSearchOpen,
       productGetters,
@@ -273,7 +279,8 @@ export default {
       categories,
       addItemToWishlist,
       isInWishlist,
-      removeProductFromWishlist
+      removeProductFromWishlist,
+      closePopup
     };
   }
 };

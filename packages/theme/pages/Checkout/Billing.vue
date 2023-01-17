@@ -12,6 +12,7 @@
       :addresses="savedAddresses.addresses"
       :saved-address="checkoutBillingAddress"
     />
+    <SfLoader :loading="continueToPayment" :class="{ loader: continueToPayment }">
     <form @submit.prevent="handleSubmit(handleFormSubmit)">
       <div v-if="!selectedSavedAddressId" class="form">
         <ValidationProvider
@@ -184,7 +185,7 @@
           <SfButton
             class="sf-button color-secondary form__back-button"
             type="button"
-            @click="router.push(localePath({ name: 'shipping' }))"
+            @click="backButton"
           >
             {{ $t('pages.checkout.billing.button_go_back_label') }}
           </SfButton>
@@ -192,12 +193,14 @@
             v-e2e="'continue-to-payment'"
             class="form__action-button"
             type="submit"
+            :disabled="continueToPayment || loadingStates"
           >
             {{ $t('pages.checkout.billing.button_continue_to_payment_label') }}
           </SfButton>
         </div>
       </div>
     </form>
+  </SfLoader>
   </ValidationObserver>
 </template>
 
@@ -208,7 +211,8 @@ import {
   SfButton,
   SfSelect,
   SfRadio,
-  SfCheckbox
+  SfCheckbox,
+  SfLoader
 } from '@storefront-ui/vue';
 import { ref, watch, computed, onMounted, useRouter } from '@nuxtjs/composition-api';
 import { onSSR } from '@vue-storefront/core';
@@ -229,7 +233,8 @@ export default {
     SfCheckbox,
     AddressPicker,
     ValidationProvider,
-    ValidationObserver
+    ValidationObserver,
+    SfLoader
   },
   created() {
     extend('required', {
@@ -257,7 +262,10 @@ export default {
     const { billing: savedAddresses, load: loadSavedAddresses } = useUserBilling();
     const router = useRouter();
 
+    const loadingStates=ref(false);
+
     const selectedSavedAddressId = ref(undefined);
+    const continueToPayment = ref(false);
     const form = ref({
       firstName: '',
       lastName: '',
@@ -279,7 +287,13 @@ export default {
     });
     const isStateRequired = computed(() => form.value.country && countries.value.find(e => e.key === form.value.country).stateRequired);
 
+    const backButton=() =>{
+      continueToPayment.value=true;
+      router.push(root.localePath({ name: 'shipping' }))
+    }
+
     const handleFormSubmit = async () => {
+      continueToPayment.value=true;
       if (isAuthenticated.value && selectedSavedAddress.value) {
         await save({ billingDetails: selectedSavedAddress.value });
       } else {
@@ -306,7 +320,9 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
+        loadingStates.value=true;
         await loadStates(form.value.country);
+        loadingStates.value=false;
       }
 
       if (checkoutBillingAddress.value) {
@@ -322,7 +338,9 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
+        loadingStates.value=true;
         await loadStates(form.value.country);
+        loadingStates.value=false;
       }
 
       if (checkoutBillingAddress.value) {
@@ -334,8 +352,10 @@ export default {
 
     watch(() => form.value.country, async (newValue, oldValue) => {
       if (newValue !== oldValue) {
+        loadingStates.value=true;
         form.value.state = null;
         await loadStates(newValue);
+        loadingStates.value=false;
       }
     });
 
@@ -349,7 +369,10 @@ export default {
       savedAddresses,
       selectedSavedAddressId,
       checkoutBillingAddress,
-      handleFormSubmit
+      handleFormSubmit,
+      continueToPayment,
+      backButton,
+      loadingStates
     };
   }
 };

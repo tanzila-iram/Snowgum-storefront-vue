@@ -2,7 +2,7 @@
 import { ApiContext } from '../../types';
 import getCurrentBearerOrCartToken from '../authentication/getCurrentBearerOrCartToken';
 
-export default async function savePaymentMethod({ client, config }: ApiContext, methodId: number, payload: any): Promise<void> {
+export default async function savePaymentMethod({ client, config }: ApiContext, methodId: number, payload: any): Promise<any> {
   const token = await getCurrentBearerOrCartToken({ client, config });
   const currency = await config.internationalization.getCurrency();
 
@@ -23,4 +23,5 @@ export default async function savePaymentMethod({ client, config }: ApiContext, 
   if (result.isFail()) {
     throw result.fail();
   }
+  return result.success();
 }

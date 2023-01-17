@@ -63,6 +63,7 @@ module.exports = {
       configuration: {
         backendUrl: process.env.BACKEND_URL,
         assetsUrl: process.env.ASSETS_URL,
+        braintreeAuth:process.env.BRAINTREE_AUTHORIZATION,
         spreeFeatures: {
           ...defaultFeatures[process.env.SPREE_VERSION || 'spree43'],
           // Accepted wishlist values:
@@ -78,7 +79,7 @@ module.exports = {
       //     name: 'test',
       //     extendApiMethods: {
       //       testApiMethod: async ({ client, config }) => {
-      //         console.log(token, "tokennnnnnnnnnnnn")
+      
       //         const apiresponse = await axios(config.backendUrl.concat(`/api/v2/platform/taxonomies`), {
       //           method: 'GET',
       //           headers: getAuthorizationHeaders({ bearerToken })

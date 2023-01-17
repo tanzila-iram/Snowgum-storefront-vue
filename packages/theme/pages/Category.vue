@@ -292,6 +292,9 @@ export default {
         .getBreadcrumbs(result.value)
         .map((e) => ({ ...e, link: context.localePath(e.link) }))
     );
+    const currentCategory =computed(() =>{
+        return (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current?.id) || 0;
+      })
     const pagination = computed(() => facetGetters.getPagination(result.value));
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
@@ -315,13 +318,15 @@ export default {
       if (!items || !items.length) {
         return '';
       }
-
+  
       const category = items.find(
         ({ isCurrent, items }) =>
           isCurrent || items.find(({ isCurrent }) => isCurrent)
       );
       return category?.name || items[0]?.name;
     });
+
+ 
 
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
@@ -365,7 +370,8 @@ export default {
       handleWishlistClick,
       isWishlistDisabled,
       getRoute,
-      menu
+      menu,
+      currentCategory
     };
   },
   components: {

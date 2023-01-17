@@ -9,6 +9,8 @@ export default async function getCurrentUser({ client, config }: ApiContext) {
   if (response.isSuccess()) {
     return deserializeUser(response.success().data);
   } else {
+    await config.auth.removeOAuthToken();
+    await config.auth.removeCartToken();
     throw response.fail();
   }
 }

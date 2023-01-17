@@ -138,7 +138,8 @@ const partialDeserializeProductVariant = (
   _categoriesRef: product.relationships.taxons.data.map((taxon) => taxon.id),
   name: product.attributes.name,
   slug: product.attributes.slug,
-  sku: product.attributes.sku,
+  // sku: product.attributes.sku,
+  sku: variant.attributes.sku || product.attributes.sku,
   optionTypes: deserializeOptionTypes(attachments, product),
   optionValues: deserializeOptionValues(attachments, variant),
   breadcrumbs: buildBreadcrumbs(attachments, product),
@@ -181,7 +182,6 @@ export const deserializeSingleProductVariants = (apiProduct: IProduct): ProductV
   return groupedVariants.optionVariants.map(
     (variant) => {
       const images = deserializeImages(attachments, [...groupedVariants.primaryVariants, variant]);
-
       return {
         ...partialDeserializeProductVariant(apiProduct.data, variant, attachments),
         images
@@ -192,6 +192,8 @@ export const deserializeSingleProductVariants = (apiProduct: IProduct): ProductV
 
 export const deserializeLimitedVariants = (apiProducts: IProducts): ProductVariant[] => {
   const attachments = apiProducts.included;
+
+  
 
   return apiProducts.data.map((product) => {
     const productId = product.id;

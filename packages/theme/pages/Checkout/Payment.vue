@@ -5,64 +5,66 @@
       :title="$t('pages.checkout.payment.payment_heading')"
       class="sf-heading--left sf-heading--no-underline title"
     />
-    <SfTable class="sf-table--bordered table desktop-only">
-      <SfTableHeading class="table__row">
-        <SfTableHeader class="table__header table__image">{{
-          $t('pages.checkout.payment.item')
-        }}</SfTableHeader>
-        <SfTableHeader
-          v-for="{ key, value } in $t('pages.checkout.payment.table_headers')"
-          :key="key"
-          class="table__header"
-          :class="{ table__description: key === 'description' }"
-        >
-          {{ value }}
-        </SfTableHeader>
-      </SfTableHeading>
-      <SfTableRow
-        v-for="(product, index) in products"
-        :key="index"
-        class="table__row"
-      >
-        <SfTableData class="table__image">
-          <SfImage
-            :src="cartGetters.getItemImage(product)"
-            :alt="cartGetters.getItemName(product)"
-          />
-        </SfTableData>
-        <SfTableData class="table__data table__description table__data">
-          <div class="product-title">
-            {{ cartGetters.getItemName(product) }}
-          </div>
-          <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
-        </SfTableData>
-        <SfTableData
-          class="table__data"
-          v-for="(value, key) in cartGetters.getItemAttributes(product, [
-            'size',
-            'colour'
-          ])"
-          :key="key"
-        >
-          {{ value }}
-        </SfTableData>
-        <SfTableData class="table__data">{{
-          cartGetters.getItemQty(product)
-        }}</SfTableData>
-        <SfTableData
-          :class="`table__data price ${!isAuthenticated && 'line-through'}`"
-        >
-          <SfPrice
-            :regular="$n(cartGetters.getItemPrice(product).regular, 'currency')"
-            :special="
-              cartGetters.getItemPrice(product).special &&
-                $n(cartGetters.getItemPrice(product).special, 'currency')
-            "
-            class="product-price"
-          />
-        </SfTableData>
-      </SfTableRow>
-    </SfTable>
+    <div class="table-scroll">
+      <SfTable class="sf-table--bordered table desktop-only">
+        <SfTableHeading class="table__row">
+          <SfTableHeader class="table__header table__image">{{
+            $t('pages.checkout.payment.item')
+          }}</SfTableHeader>
+          <SfTableHeader
+            v-for="{ key, value } in $t('pages.checkout.payment.table_headers')"
+            :key="key"
+            class="table__header"
+            :class="{ table__description: key === 'description' }"
+          >
+            {{ value }}
+          </SfTableHeader>
+        </SfTableHeading>
+          <SfTableRow
+            v-for="(product, index) in products"
+            :key="index"
+            class="table__row"
+          >
+            <SfTableData class="table__image">
+              <SfImage
+                :src="cartGetters.getItemImage(product)"
+                :alt="cartGetters.getItemName(product)"
+              />
+            </SfTableData>
+            <SfTableData class="table__data table__description table__data">
+              <div class="product-title">
+                {{ cartGetters.getItemName(product) }}
+              </div>
+              <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
+            </SfTableData>
+            <SfTableData
+              class="table__data"
+              v-for="(value, key) in cartGetters.getItemAttributes(product, [
+                'size',
+                'colour'
+              ])"
+              :key="key"
+            >
+              {{ value }}
+            </SfTableData>
+            <SfTableData class="table__data">{{
+              cartGetters.getItemQty(product)
+            }}</SfTableData>
+            <SfTableData
+              :class="`table__data price ${!isAuthenticated && 'line-through'}`"
+            >
+              <SfPrice
+                :regular="$n(cartGetters.getItemPrice(product).regular, 'currency')"
+                :special="
+                  cartGetters.getItemPrice(product).special &&
+                    $n(cartGetters.getItemPrice(product).special, 'currency')
+                "
+                class="product-price"
+              />
+            </SfTableData>
+          </SfTableRow>
+      </SfTable>
+    </div>
     <div class="summary">
       <div class="summary__group">
         <div class="summary__total">
@@ -95,7 +97,7 @@
           class="sf-property--full-width sf-property--large summary__property-total"
         />
 
-        <VsfPaymentProvider @change:payment="handlePaymentChange" />
+        <VsfPaymentProvider @change:payment="handlePaymentChange" :updateIsLoading="updateIsLoading" />
 
         <!-- <SfCheckbox
           v-e2e="'terms'"
@@ -116,17 +118,21 @@
         <div v-e2e="'payment-summary-buttons'" class="summary__action">
           <SfButton
             type="button"
+            :disabled="isLoading"
             class="sf-button color-secondary summary__back-button"
-            @click="router.push(localePath('/checkout/billing'))"
+            @click="previousPage"
           >
             {{ $t('pages.checkout.payment.go_back') }}
           </SfButton>
           <SfButton
-            :disabled="loading || !isPaymentReady /*|| !terms*/"
-            class="summary__action-button"
-            @click="processOrder"
+          :disabled="isLoading || !isPaymentReady /*|| !terms*/"
+          class="summary__action-button"
+          id="makePayment"
+          @click="processOrder"
           >
-            {{ $t('pages.checkout.payment.make_an_order') }}
+          <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
+            <div>{{ $t('pages.checkout.payment.make_an_order') }}</div>
+          </SfLoader>
           </SfButton>
         </div>
       </div>
@@ -146,9 +152,10 @@ import {
   SfPrice,
   SfProperty,
   SfAccordion,
-  SfLink
+  SfLink,
+  SfLoader
 } from '@storefront-ui/vue';
-import { onSSR, Logger } from '@vue-storefront/core';
+import { onSSR, Logger,useVSFContext } from '@vue-storefront/core';
 import { ref, computed, useRouter } from '@nuxtjs/composition-api';
 import {
   useMakeOrder,
@@ -172,15 +179,18 @@ export default {
     SfProperty,
     SfAccordion,
     SfLink,
+    SfLoader,
     VsfPaymentProvider: () => import('~/components/Checkout/VsfPaymentProvider')
   },
   setup(_props, { root }) {
     const router = useRouter();
     const { cart, load } = useCart();
     const { make, loading, error: makeError } = useMakeOrder();
-
+    const { $toast } = useVSFContext();
     const isPaymentReady = ref(false);
     const savePayment = ref(null);
+    const isLoading=ref(false);
+    const gatewayUsed=ref("");
     // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
@@ -192,37 +202,58 @@ export default {
     const handlePaymentChange = (params) => {
       isPaymentReady.value = params.isPaymentReady;
       savePayment.value = params.savePayment;
+      if(params.gatewayUsed){
+        gatewayUsed.value=params.gatewayUsed;
+      }
     };
 
+    const updateIsLoading=() =>{
+      isLoading.value=false;
+    }
+
+    const previousPage =() =>{
+      isLoading.value=true;
+      router.push(root.localePath('/checkout/billing'))
+    }
+
     const processOrder = async () => {
+      isLoading.value =true;
       const orderId = orderGetters.getId(cart.value);
       try {
-        await savePayment.value();
+           await savePayment.value();
       } catch (e) {
         Logger.error(e);
+        isLoading.value =false;
         return;
       }
-
+      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress"){
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
+        $toast.error(makeError.value.make.message, { duration: 5000 });
+        isLoading.value =false;
         return;
       }
       router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+      }
+    
+      
     };
 
     return {
       router,
       isPaymentReady,
       // terms,
-      loading,
+      isLoading,
       products: computed(() => cartGetters.getItems(cart.value)),
       totals: computed(() => cartGetters.getTotals(cart.value)),
       taxAmount: computed(() => cartGetters.getCartTaxAmount(cart.value)),
       cartGetters,
       processOrder,
       handlePaymentChange,
-      isAuthenticated
+      isAuthenticated,
+      previousPage,
+      updateIsLoading
     };
   }
 };

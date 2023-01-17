@@ -91,7 +91,7 @@ export default {
               },
               onError: function () {
                 return (err) => {
-                  console.error(err)
+                 
                   alert('Failed to complete payment.')
                   // window.location.href = '/your-error-page-here'
                 }
@@ -99,11 +99,11 @@ export default {
             })
             .render('#pay')
             .catch((error) => {
-              console.error('failed to render the PayPal Buttons', error);
+
             });
         })
         .catch((error) => {
-          console.error('failed to load the PayPal JS SDK script', error);
+        
         });
     });
     return {

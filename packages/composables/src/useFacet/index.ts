@@ -6,6 +6,7 @@ import { buildPriceFacet } from './price';
 const factoryParams = {
   search: async (context: Context, params: FacetSearchResult<SearchData>): Promise<SearchData> => {
     const searchParams = params.input as SearchParams;
+
     const categories = await context.$spree.api.getCategory({ categorySlug: searchParams.categorySlug });
 
     const getProductsParams: GetProductsParams = {

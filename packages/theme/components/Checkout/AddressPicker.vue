@@ -77,7 +77,7 @@ export default {
     font-family: var(--font-family--secondary);
   }
   .sf-address {
-    flex: 1;
+    width: calc(50% - 8px);
   }
 }
 .disable-input {
@@ -88,7 +88,7 @@ export default {
 @media (max-width: 767px) {
   .address-picker {
     .sf-address {
-      flex: auto;
+      width: calc(100% - 8px);
     }
   } 
 }

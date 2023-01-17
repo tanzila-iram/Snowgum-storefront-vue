@@ -15,7 +15,7 @@
       :isFormSubmitted="isFormSubmitted"
       @input="getBackToShippingDetails()"
     />
-    <SfLoader :loading="loading">
+    <SfLoader :loading="loading" :class="{ loader: loading }">
       <form @submit.prevent="handleSubmit(handleFormSubmit)">
         <div v-if="!selectedSavedAddressId" class="form">
           <ValidationProvider
@@ -205,7 +205,7 @@
               required: { allowFalse: false },
               max: 13,
               min: 8,
-              regex: /^(\+61)[0-9]+$/
+              regex: /^(\+61)[0-9]+$/,
             }"
             v-slot="{ errors }"
             slim
@@ -248,7 +248,7 @@
           <div class="form__action">
             <SfButton
               v-if="!isFormSubmitted"
-              :disabled="loading"
+              :disabled="loading || loadingStates"
               class="form__action-button"
               type="submit"
             >
@@ -261,6 +261,8 @@
           @submit="routeToBillingOrPayment()"
           @back="() => (isFormSubmitted = !isFormSubmitted)"
           :buttonText="buttonText"
+          :updateBillingStatus="updateBillingStatus"
+          :continueToBilling="continueToBilling"
         />
       </form>
     </SfLoader>
@@ -274,14 +276,14 @@ import {
   SfButton,
   SfSelect,
   SfCheckbox,
-  SfLoader
+  SfLoader,
 } from '@storefront-ui/vue';
 import {
   ref,
   watch,
   computed,
   onMounted,
-  useRouter
+  useRouter,
 } from '@nuxtjs/composition-api';
 import { onSSR, useVSFContext } from '@vue-storefront/core';
 import {
@@ -289,7 +291,8 @@ import {
   useShipping,
   useCountry,
   useUser,
-  useUserShipping
+  useUserShipping,
+  userShippingGetters,
 } from '@vue-storefront/spree';
 import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -309,25 +312,25 @@ export default {
     ValidationObserver,
     SfLoader,
     VsfShippingProvider: () =>
-      import('~/components/Checkout/VsfShippingProvider')
+      import('~/components/Checkout/VsfShippingProvider'),
   },
   created() {
     extend('required', {
       ...required,
-      message: this.$i18n.t('shared.validation.required')
+      message: this.$i18n.t('shared.validation.required'),
     });
     extend('min', {
       ...min,
-      message: this.$i18n.t('shared.validation.min')
+      message: this.$i18n.t('shared.validation.min'),
     });
     extend(/*'digits'*/ 'max', {
       /*...digits,*/
       ...max,
-      message: this.$i18n.t('shared.validation.digits.phone_number')
+      message: this.$i18n.t('shared.validation.digits.phone_number'),
     });
     extend('regex', {
       ...regex,
-      message: 'Phone format is not correct'
+      message: 'Phone format is not correct',
     });
   },
   setup() {
@@ -335,19 +338,27 @@ export default {
     const isFormSubmitted = ref(false);
     const isSaveAddressSelected = ref(false);
     const isCopyToBillingSelected = ref(true);
+    const continueToBilling = ref(false);
+    const loadingStates=ref(false);
+
     const buttonText = ref(null);
+    const { $toast } = useVSFContext();
     const { countries, states, load: loadCountries, loadStates } = useCountry();
     const {
       shipping: checkoutShippingAddress,
       load,
       save,
-      loading
+      loading,
+      error: shippingError,
     } = useShipping();
     const {
       shipping: savedAddresses,
       load: loadSavedAddresses,
-      addAddress
+      addAddress,
     } = useUserShipping();
+    // const savedAddresses = computed(() =>
+    //   userShippingGetters.getAddresses(shippingsavedAddresses.value)
+    // );
     const { isAuthenticated } = useUser();
     const context = useVSFContext();
     const billing = useBilling();
@@ -363,7 +374,7 @@ export default {
       state: '',
       country: '',
       postalCode: '',
-      phone: null
+      phone: null,
     });
 
     const selectedSavedAddress = computed(() => {
@@ -381,7 +392,6 @@ export default {
         isFormSubmitted.value = !isFormSubmitted;
       }
     };
-
     const isStateRequired = computed(
       () =>
         form.value.country &&
@@ -389,16 +399,23 @@ export default {
     );
 
     const handleFormSubmit = async () => {
+      loading.value = true;
       if (!isAuthenticated.value) {
         await context.$spree.api.saveGuestCheckoutEmail(form.value.email);
       }
-
       const shippingAddress =
         isAuthenticated.value && selectedSavedAddress.value
           ? selectedSavedAddress.value
           : form.value;
 
       await save({ shippingDetails: shippingAddress });
+
+      if (shippingError?.value?.save?.message) {
+        let errorMessage = shippingError?.value?.save?.message;
+        $toast.error(errorMessage, { duration: 5000 });
+        shippingError.value.save = null;
+        return false;
+      }
       if (isCopyToBillingSelected.value) {
         buttonText.value = context.app.i18n.t(
           'pages.checkout.shipping.button_continue_to_payment_label'
@@ -430,8 +447,12 @@ export default {
         )?._id;
       }
     };
+    const updateBillingStatus = (status) => {
+      continueToBilling.value = status;
+    };
 
     const routeToBillingOrPayment = () => {
+      continueToBilling.value = true;
       if (isCopyToBillingSelected.value) {
         router.push(context.app.localePath('/checkout/payment'));
       } else {
@@ -445,7 +466,11 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
+        loadingStates.value=true;
+        form.value.state = null;
+        states.value=[];
         await loadStates(form.value.country);
+        loadingStates.value=false;
       }
 
       if (checkoutShippingAddress.value) {
@@ -461,7 +486,11 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
+        loadingStates.value=true;
+        form.value.state = null;
+        states.value=[];
         await loadStates(form.value.country);
+        loadingStates.value=false;
       }
 
       if (checkoutShippingAddress.value) {
@@ -475,8 +504,11 @@ export default {
       () => form.value.country,
       async (newValue, oldValue) => {
         if (newValue !== oldValue) {
+          loadingStates.value=true;
           form.value.state = null;
+          states.value=[];
           await loadStates(newValue);
+          loadingStates.value=false;
         }
       }
     );
@@ -498,20 +530,25 @@ export default {
       isCopyToBillingSelected,
       getBackToShippingDetails,
       routeToBillingOrPayment,
-      buttonText
+      buttonText,
+      continueToBilling,
+      updateBillingStatus,
+      loadingStates
     };
-  }
+  },
 };
 </script>
 
 <style lang="scss" scoped>
 .form {
   --button-width: 100%;
+
   &__select {
     display: flex;
     align-items: center;
     flex-direction: column;
     --select-option-font-size: var(--font-size--lg);
+
     ::v-deep .sf-select__dropdown {
       font-size: var(--font-size--lg);
       margin: 0;
@@ -519,26 +556,32 @@ export default {
       font-weight: var(--font-weight--normal);
     }
   }
+
   .form {
     &__select {
       flex-wrap: initial;
     }
   }
+
   @include for-desktop {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     --button-width: auto;
   }
+
   &__element {
     margin: 0 0 var(--spacer-sm) 0;
+
     @include for-desktop {
       flex: 0 0 100%;
     }
+
     &--half {
       @include for-desktop {
         flex: 1 1 50%;
       }
+
       &-even {
         @include for-desktop {
           padding: 0 0 0 var(--spacer-xl);
@@ -546,12 +589,14 @@ export default {
       }
     }
   }
+
   &__action {
     @include for-desktop {
       flex: 0 0 100%;
       display: flex;
     }
   }
+
   &__action-button {
     &--secondary {
       @include for-desktop {
@@ -559,24 +604,30 @@ export default {
         text-align: left;
       }
     }
+
     &--add-address {
       width: 100%;
       margin: 0;
+
       @include for-desktop {
         margin: 0 0 var(--spacer-lg) 0;
         width: auto;
       }
     }
   }
+
   &__back-button {
     margin: var(--spacer-xl) 0 var(--spacer-sm);
+
     &:hover {
       color: var(--c-white);
     }
+
     @include for-desktop {
       margin: 0 var(--spacer-xl) 0 0;
     }
   }
+
   &__save-address {
     margin: 0 0 var(--spacer-xs) 0;
     --checkbox-font-family: var(--font-family--secondary);
@@ -588,6 +639,7 @@ export default {
     display: flex;
     justify-content: space-between;
   }
+
   &__description {
     --radio-description-margin: 0;
     --radio-description-font-size: var(--font-xs);
@@ -597,11 +649,13 @@ export default {
 .title {
   margin: var(--spacer-xl) 0 var(--spacer-base) 0;
 }
+
 .disable-input {
   --input-border-color: var(--c-text-disabled);
   --input-color: var(--c-text-disabled);
   -webkit-text-fill-color: var(--c-text-disabled);
 }
+
 .disable-dropdown {
   color: var(--c-text-disabled);
   --select-dropdown-border-color: var(--c-text-disabled);

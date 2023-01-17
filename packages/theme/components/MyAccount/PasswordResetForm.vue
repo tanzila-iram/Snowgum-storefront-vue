@@ -1,5 +1,7 @@
 <template>
   <ValidationObserver v-slot="{ handleSubmit }">
+    <div v-if="responseMessage.success == true" class="alert alert-success"  v-html="responseMessage.successMessage"></div>
+    <div v-if="responseMessage.error == true" class="alert alert-alert"  v-html="responseMessage.errorMessage"></div>
     <form
       id="password-reset-form"
       class="form"
@@ -60,11 +62,15 @@ import {
 } from '@storefront-ui/vue';
 import { required, confirmed } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
-import { reactive} from '@nuxtjs/composition-api';
+import { reactive,computed,ref} from '@nuxtjs/composition-api';
 import { useUser } from '@vue-storefront/spree';
+import { useVSFContext } from '@vue-storefront/core';
 
 export default {
   name: 'PasswordResetForm',
+  props:{
+    displayResponseMessage:Function
+  },
   components: {
     SfInput,
     SfButton,
@@ -73,6 +79,7 @@ export default {
     ValidationObserver,
     SfLoader
   },
+
   password: {
     type: Object,
     default: () => ({
@@ -94,21 +101,31 @@ export default {
       message: this.$i18n.t('shared.validation.confirmed.passwords')
     });
   },
-  setup(password) {
-    const { changePassword, loading } = useUser();
+  setup(props,password) {
+    const { changePassword, loading,result,error } = useUser();
+    const responseMessage = ref({error:false,success:false,errorMessage:"",successMessage:""});
+    const { $toast } = useVSFContext();
+    const response = computed(() => result.value);
+     const errorResponse =computed(() => error.value)
     const form = reactive({
       newPassword: password.newPassword,
       newPasswordConfirmation: password.newPasswordConfirmation
     });
 
-    const submitForm = () => {
-      changePassword({current: '', new: form.newPassword });
+    const  submitForm = async () => {
+
+     await changePassword({current: '', new: form.newPassword });
+    //  form.newPassword=""
+    //  form.newPasswordConfirmation=""
+     props.displayResponseMessage(errorResponse);
     };
 
+  
     return {
       form,
       submitForm,
-      loading
+      loading,
+      responseMessage,
     };
   }
 };

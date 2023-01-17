@@ -1,5 +1,6 @@
 <template>
   <div id="cart">
+    <div  v-bind:class = "(loading == true)?'sidebar-overlay on':'sidebar-overlay off'"></div>
     <SfSidebar
       v-e2e="'sidebar-cart'"
       :visible="isCartSidebarOpen"
@@ -15,6 +16,7 @@
           :value="totalItems"
         />
       </template>
+      <SfLoader :class="{ loader: loading }" :loading="loading">
       <transition name="sf-fade" mode="out-in">
         <div v-if="totalItems" key="my-cart" class="my-cart">
           <div
@@ -22,11 +24,12 @@
               `collected-product-list ${!isAuthenticated && 'line-through'}`
             "
           >
+
             <transition-group name="sf-fade" tag="div">
               <SfCollectedProduct
                 v-for="product in products"
                 v-e2e="'collected-product'"
-                :key="cartGetters.getItemSku(product)"
+                :key="generateKey(product)"
                 :image="cartGetters.getItemImage(product)"
                 :title="cartGetters.getItemName(product)"
                 :regular-price="
@@ -44,7 +47,7 @@
                     )}/${cartGetters.getItemSlug(product)}`
                   )
                 "
-                @click:remove="removeItem({ product: { id: product.id } })"
+                @click:remove="removeThisItem({ product: { id: product.id } })"
                 class="collected-product"
               >
                 <template #configuration>
@@ -117,6 +120,7 @@
           </div>
         </div>
       </transition>
+      </SfLoader>
       <template #content-bottom>
         <transition name="sf-fade">
           <div v-if="totalItems">
@@ -161,6 +165,7 @@
           </div>
         </transition>
       </template>
+  
     </SfSidebar>
   </div>
 </template>
@@ -174,9 +179,11 @@ import {
   SfPrice,
   SfCollectedProduct,
   SfImage,
-  SfQuantitySelector
+  SfQuantitySelector,
+  SfLoader
 } from '@storefront-ui/vue';
 import { computed, useRouter } from '@nuxtjs/composition-api';
+import { useVSFContext } from '@vue-storefront/core';
 import {
   useCart,
   cartGetters,
@@ -198,11 +205,12 @@ export default {
     SfPrice,
     SfCollectedProduct,
     SfImage,
-    SfQuantitySelector
+    SfQuantitySelector,
+    SfLoader
   },
   setup() {
     const { isCartSidebarOpen, toggleCartSidebar } = useUiState();
-    const { cart, removeItem, updateItemQty, loading } = useCart();
+    const { cart, removeItem, updateItemQty, loading,error } = useCart();
     const products = computed(() => cartGetters.getItems(cart.value));
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const taxAmount = computed(() => cartGetters.getCartTaxAmount(cart.value));
@@ -212,6 +220,9 @@ export default {
       cartGetters.clubPriceSavings(cart.value)
     );
     const router = useRouter();
+    const { $toast } = useVSFContext();
+
+    const errorResult = computed(() => error.value);
 
     const {
       wishlist,
@@ -223,8 +234,24 @@ export default {
     );
     const updateQuantity = debounce(async ({ product, quantity }) => {
       await updateItemQty({ product, quantity });
+      if(errorResult?.value?.updateItemQty?.message){
+        let errorMes=errorResult.value.updateItemQty.message
+        $toast.error(errorMes,{duration:5000})
+        errorResult.value.updateItemQty=null;
+      }else{
+        $toast.success('Cart updated successfully',{duration:5000})
+      }
     }, 500);
-
+    const removeThisItem=async(data) =>{
+      await removeItem(data);
+      if(errorResult?.value?.removeItem?.message){
+        let errorMes=errorResult.value.removeItem.message
+        $toast.error(errorMes,{duration:5000})
+        errorResult.value.removeItem=null;
+      }else{
+        $toast.success('Item removed from cart successfully',{duration:5000})
+      }
+    }
     const handleSaveForLaterClick = async (product) => {
       if (!isInWishlist({ product })) {
         await Promise.all([
@@ -233,6 +260,11 @@ export default {
         ]);
       }
     };
+
+    const generateKey =(product) =>{
+      var newvalue =product.id+Math.floor(Math.random() * 1000)
+      return newvalue;
+    }
 
     return {
       updateQuantity,
@@ -250,7 +282,9 @@ export default {
       taxAmount,
       clubPriceSavings,
       isAuthenticated,
-      router
+      router,
+      generateKey,
+      removeThisItem
     };
   }
 };

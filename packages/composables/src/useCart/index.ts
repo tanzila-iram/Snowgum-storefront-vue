@@ -3,11 +3,14 @@
 import {
   Context,
   useCartFactory,
-  UseCartFactoryParams
+  UseCartFactoryParams,
 } from '@vue-storefront/core';
 import { Cart, LineItem, ProductVariant } from '../types';
 
-const loadOrCreateCartToken = async (context: Context, currentCart: Cart): Promise<string> => {
+const loadOrCreateCartToken = async (
+  context: Context,
+  currentCart: Cart
+): Promise<string> => {
   if (currentCart && currentCart.token) {
     return currentCart.token;
   }
@@ -22,29 +25,70 @@ const params: UseCartFactoryParams<Cart, LineItem, ProductVariant> = {
     return cart;
   },
 
-  addItem: async (context: Context, { currentCart, product, quantity }) => {
-    const token = await loadOrCreateCartToken(context, currentCart);
-    const cart = await context.$spree.api.addToCart({ variantId: product._variantId, quantity, token });
-    return cart;
+  addItem: async (
+    context: Context,
+    { currentCart, product, quantity }
+  ) => {
+    try {
+      const token = await loadOrCreateCartToken(context, currentCart);
+     const  cart2 = await context.$spree.api.addToCart({
+        variantId: product._variantId,
+        quantity,
+        token,
+      });
+      // const cart = await context.$spree.api.getCart();
+      // return cart;
+      return cart2;
+    }catch (e) {
+        throw e.response?.data?.summary ? new Error(e.response.data.summary) : e;
+      }
   },
 
   removeItem: async (context: Context, { currentCart, product }) => {
+    try {
     const token = await loadOrCreateCartToken(context, currentCart);
-    const cart = await context.$spree.api.removeFromCart({ lineItemId: product.id, token });
+    const cart2 = await context.$spree.api.removeFromCart({
+      lineItemId: product.id,
+      token,
+    });
+    const cart = await context.$spree.api.getCart();
     return cart;
+    // return cart2
+  }catch (e) {
+    throw e.response?.data?.summary ? new Error(e.response.data.summary) : e;
+  }
   },
 
-  updateItemQty: async (context: Context, { currentCart, product, quantity }) => {
+  updateItemQty: async (
+    context: Context,
+    { currentCart, product, quantity }
+  ) => {
+    try{
     const token = await loadOrCreateCartToken(context, currentCart);
-    const cart = await context.$spree.api.updateItemQuantity({ lineItemId: product.id, quantity, token });
-    return cart;
+    const cart2 = await context.$spree.api.updateItemQuantity({
+      lineItemId: product.id,
+      quantity,
+      token,
+    });
+    // const cart = await context.$spree.api.getCart();
+    // return cart;
+    return cart2;
+  }catch (e) {
+    throw e.response?.data?.summary ? new Error(e.response.data.summary) : e;
+  }
   },
 
   clear: async (context: Context, { currentCart }) => {
+    try{
     const token = await loadOrCreateCartToken(context, currentCart);
     await context.$spree.api.clearCart({ token });
-    const cart = await context.$spree.api.getCart();
-    return cart;
+    const cart2 = await context.$spree.api.getCart();
+    // const cart = await context.$spree.api.getCart();
+    // return cart;
+    return cart2;
+  }catch (e) {
+    throw e.response?.data?.summary ? new Error(e.response.data.summary) : e;
+  }
   },
 
   applyCoupon: async (context: Context, { currentCart, couponCode }) => {
@@ -55,14 +99,14 @@ const params: UseCartFactoryParams<Cart, LineItem, ProductVariant> = {
       throw e.response?.data?.summary ? new Error(e.response.data.summary) : e;
     }
     const cart = await context.$spree.api.getCart();
-    return {updatedCart: cart};
+    return { updatedCart: cart };
   },
 
   removeCoupon: async (context: Context, { currentCart, couponCode }) => {
     const token = await loadOrCreateCartToken(context, currentCart);
     await context.$spree.api.removeCoupon({ token, couponCode });
     const cart = await context.$spree.api.getCart();
-    return {updatedCart: cart};
+    return { updatedCart: cart };
   },
 
   isInCart: (_context: Context, { currentCart, product }) => {
@@ -70,8 +114,11 @@ const params: UseCartFactoryParams<Cart, LineItem, ProductVariant> = {
       return false;
     }
 
-    return currentCart.lineItems.find(e => e._variantId === product._variantId) !== undefined;
-  }
+    return (
+      currentCart.lineItems.find((e) => e._variantId === product._variantId) !==
+      undefined
+    );
+  },
 };
 
-export default useCartFactory<Cart, LineItem, ProductVariant>(params);
+export default useCartFactory<Cart, LineItem, ProductVariant, any>(params);

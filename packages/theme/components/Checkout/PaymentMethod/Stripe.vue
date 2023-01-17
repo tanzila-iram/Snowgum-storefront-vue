@@ -40,15 +40,15 @@ export default {
         await $spree.api.savePaymentMethod(methodId, payload);
 
         if (areIntentsEnabled.value) {
-          const threeDSecureData = await $spree.api.getPaymentConfirmationData();
-          const confirmCardPaymentResponse = await stripe.value.confirmCardPayment(threeDSecureData.clientSecret, {});
-          const handlePaymentConfirmationResponse = await $spree.api.handlePaymentConfirmationResponse({
-            confirmationResponse: confirmCardPaymentResponse
-          });
+          // const threeDSecureData = await $spree.api.getPaymentConfirmationData();
+          // const confirmCardPaymentResponse = await stripe.value.confirmCardPayment(threeDSecureData.clientSecret, {});
+          // const handlePaymentConfirmationResponse = await $spree.api.handlePaymentConfirmationResponse({
+          //   confirmationResponse: confirmCardPaymentResponse
+          // });
 
-          if (!handlePaymentConfirmationResponse.success) {
-            throw new Error('Failed to confirm payment');
-          }
+          // if (!handlePaymentConfirmationResponse.success) {
+          //   throw new Error('Failed to confirm payment');
+          // }
         }
       } catch (e) {
         Logger.error(e);
@@ -64,7 +64,7 @@ export default {
       try {
         stripe.value = await loadStripe(publishableKey.value);
         const elements = stripe.value.elements();
-        card.value = elements.create('card');
+        card.value = elements.create('card',{hidePostalCode: true});
         card.value.on('change', handleCardChange);
         card.value.mount(cardRef.value);
       } catch (e) {

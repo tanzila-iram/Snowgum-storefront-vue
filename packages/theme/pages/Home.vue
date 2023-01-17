@@ -344,7 +344,7 @@ import {
   SfArrow,
   SfButton
 } from '@storefront-ui/vue';
-import { computed, onMounted, useContext } from '@nuxtjs/composition-api';
+import { computed, onMounted, useContext,ref } from '@nuxtjs/composition-api';
 import {
   useFacet,
   facetGetters,
@@ -441,6 +441,7 @@ export default {
       isInWishlist,
       removeItem: removeItemFromWishlist
     } = useWishlist();
+    const backendUrl=ref("");
 
     const products = computed(() => facetGetters.getProducts(result.value));
     const isWishlistDisabled = computed(() =>
@@ -452,6 +453,8 @@ export default {
     });
 
     onMounted(async ()=>{
+      let url = await $spree.api.getBackendUrl();
+      backendUrl.value=url;
       await getCategoryImages()
     })
     
@@ -465,10 +468,10 @@ export default {
         return acc;
       }, [])
     );
-
-    let includedData = computed(()=>categoryBanners?.value?.included)
+    // let includedData = computed(()=>categoryBanners?.value?.included)
     
-    const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
+    // const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
+    const imagess = computed(()=>bannerGetters.getCategoryBanners(categoryBanners?.value,backendUrl.value))
     // const heroes = [
     //   {
     //     // title: 'Colorful summer dresses are already in store',

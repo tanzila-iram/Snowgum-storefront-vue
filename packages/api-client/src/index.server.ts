@@ -53,11 +53,14 @@ import buyGiftCard from './api/buyGiftCard';
 import getBanners from './api/getBanners';
 import giftCardPayment from './api/giftCardPayment'
 import getCategoryBanners from './api/getCategoryBanners'
+import getBackendUrl from './api/getBackendUrl'
+import getBrainTreeAuth from './api/getBrainTreeAuth'
 const defaultSettings = {
   // backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency',
   // backendUrl:'http://spree.snowgum-nuxtjs.thcs.in',
   backendUrl: 'https://admin.snowgum-uat.oz.to',
   assetsUrl: null,
+  braintreeAuth:"sandbox_rzxps2v4_nmcd7z7z7btnpyzb",
   spreeFeatures: {
     associateGuestCart: true,
     fetchPrimaryVariant: true
@@ -142,7 +145,9 @@ const { createApiClient } = apiClientFactory<any, any>({
     buyGiftCard,
     getBanners,
     giftCardPayment,
-    getCategoryBanners
+    getCategoryBanners,
+    getBackendUrl,
+    getBrainTreeAuth
   },
   extensions: [tokenExtension]
 });

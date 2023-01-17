@@ -25,18 +25,25 @@
 
 <script>
 import { SfButton, SfRadio } from '@storefront-ui/vue';
-import { ref, onMounted, computed } from '@nuxtjs/composition-api';
+import { ref, onMounted, computed,watch } from '@nuxtjs/composition-api';
 import { useVSFContext } from '@vue-storefront/core';
 import Stripe from '~/components/Checkout/PaymentMethod/Stripe';
 import Check from '~/components/Checkout/PaymentMethod/Check';
 import Paypal from '~/components/Checkout/PaymentMethod/Paypal.vue';
 import Eway from '~/components/Checkout/PaymentMethod/Eway.vue';
 import GiftCard from '~/components/Checkout/PaymentMethod/GiftCard.vue';
+import BrainTree from '~/components/Checkout/PaymentMethod/BrainTree.vue';
 import { Logger } from '@vue-storefront/core';
+import {
+  useCart,
+  cartGetters,
+} from '@vue-storefront/spree';
 
 export default {
   name: 'VsfPaymentProvider',
-
+  props:{
+    updateIsLoading:Function
+  },
   components: {
     SfButton,
     SfRadio,
@@ -44,16 +51,26 @@ export default {
     Check,
     Paypal,
     Eway,
-    GiftCard
+    GiftCard,
+    BrainTree
   },
 
   setup(props, { emit }) {
     const { $spree } = useVSFContext();
     const paymentMethods = ref([]);
     const selectedMethod = ref(null);
+    const { cart, } = useCart();
+    const totals = computed(() => cartGetters.getTotals(cart.value));
+    const totalPayableAmount=computed(() => totals.value.total);
+    watch(() => totals.value.total, async (newValue, oldValue) => {
+      if (newValue !== oldValue) {
+        selectedMethod.value="";
+        emit('change:payment', { isPaymentReady: false, savePayment: () => {} });
+      }
+    });
 
     const selectMethod = (method) => {
-      emit('change:payment', { isPaymentReady: false, savePayment: () => {} });
+      emit('change:payment', { isPaymentReady: false, savePayment: () => {},gatewayUsed:method });
       selectedMethod.value = method;
     };
 
@@ -68,12 +85,18 @@ export default {
         case 'Spree::Gateway::EwayRapid':
           return 'Eway';
         case 'Spree::PaymentMethod::GiftCard':
-          return 'GiftCard';  
+          return 'GiftCard'; 
+        case 'Spree::Gateway::BraintreeVzeroPaypalExpress':
+          return 'BrainTree'
       }
     });
 
     const handlePaymentChange = (params) => {
+      if(params.isLoading){
+        props.updateIsLoading();
+      }else{
       emit('change:payment', params);
+      }
     };
 
     onMounted(async () => {

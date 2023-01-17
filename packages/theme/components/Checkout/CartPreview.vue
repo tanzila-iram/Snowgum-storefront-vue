@@ -52,12 +52,13 @@
         data-cy="cart-preview-input_promoCode"
         v-model="promoCode"
         name="promoCode"
+        v-on:keyup="() => changePromoCode()"
         :label="$t('components.checkout.cart_preview.enter_promo_code')"
         class="sf-input--filled promo-code__input"
       />
-      <SfButton class="promo-code__button" @click="() => applyCoupon({ couponCode: promoCode })">{{ $t('components.checkout.cart_preview.apply') }}</SfButton>
+      <SfButton class="promo-code__button" @click="() => applyForCoupon({ couponCode: promoCode })">{{ $t('components.checkout.cart_preview.apply') }}</SfButton>
     </div>
-    <span class="highlighted coupon-error" v-if="cartError.applyCoupon">{{ cartError.applyCoupon.message }}</span>
+    <span class="highlighted coupon-error" v-if="couponError != ''">{{ couponError }}</span>
     <div class="highlighted">
       <SfCharacteristic
         v-for="{ key, title, description, icon } in $t('components.checkout.cart_preview.characteristics')"
@@ -81,8 +82,9 @@ import {
   SfInput,
   SfCircleIcon
 } from '@storefront-ui/vue';
-import { computed, ref } from '@nuxtjs/composition-api';
+import { computed, ref ,watch} from '@nuxtjs/composition-api';
 import { useCart, cartGetters } from '@vue-storefront/spree';
+// import { watch } from 'less';
 
 export default {
   name: 'CartPreview',
@@ -96,9 +98,10 @@ export default {
     SfCircleIcon
   },
   setup () {
-    const { cart, removeItem, updateItemQty, applyCoupon, error: cartError } = useCart();
+    const { cart, removeItem, updateItemQty, applyCoupon, error:cartError } = useCart();
 
     const listIsHidden = ref(false);
+    const couponError=ref("");
     const promoCode = ref('');
     const showPromoCode = ref(false);
 
@@ -108,6 +111,17 @@ export default {
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
     const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
+
+  const changePromoCode = () => {
+    couponError.value="";
+    };
+    const applyForCoupon = async(data) =>{
+     await applyCoupon(data);
+     if(cartError?.value?.applyCoupon?.message){
+      couponError.value=cartError.value.applyCoupon.message;
+      cartError.value.applyCoupon=null;
+     }
+    }
 
     return {
       discounts,
@@ -123,8 +137,10 @@ export default {
       cartGetters,
       applyCoupon,
       hasSpecialPrice: computed(() => totals.value.special > 0 && totals.value.special < totals.value.subtotal),
-      cartError,
-      taxAmount
+      taxAmount,
+      changePromoCode,
+      applyForCoupon,
+      couponError
     };
   }
 };

@@ -7,31 +7,51 @@
       class="tab-orphan"
     >
       <SfTab
-        :title="$t(`pages.my_account.saved_addresses_details.${isNewAddress ? 'tab_title_new_address' : 'tab_title_old_address'}`)">
+        :title="
+          $t(
+            `pages.my_account.saved_addresses_details.${
+              isNewAddress ? 'tab_title_new_address' : 'tab_title_old_address'
+            }`
+          )
+        "
+      >
         <p class="message">
-          {{ $t('pages.my_account.saved_addresses_details.contact_details_updated') }}
+          {{
+            $t(
+              'pages.my_account.saved_addresses_details.contact_details_updated'
+            )
+          }}
         </p>
 
         <SavedAddressForm
           :address="activeAddress"
           :isNew="isNewAddress"
-          @submit="saveAddress" />
+          @submit="saveAddress"
+        />
       </SfTab>
     </SfTabs>
-    <SfTabs
-      v-else
-      :open-tab="1"
-      key="address-list"
-      class="tab-orphan">
-      <SfTab :title="$t('pages.my_account.saved_addresses_details.tab_title_saved_addresses')" class="saved-addresses">
+    <SfTabs v-else :open-tab="1" key="address-list" class="tab-orphan">
+      <SfTab
+        :title="
+          $t(
+            'pages.my_account.saved_addresses_details.tab_title_saved_addresses'
+          )
+        "
+        class="saved-addresses"
+      >
         <p class="saved-addresses__message">
-          {{ $t('pages.my_account.saved_addresses_details.manage_saved_addresses') }}
+          {{
+            $t(
+              'pages.my_account.saved_addresses_details.manage_saved_addresses'
+            )
+          }}
         </p>
         <transition-group tag="div" name="fade" class="saved-addresses__list">
           <div
             v-for="address in addresses"
             :key="userShippingGetters.getId(address)"
-            class="saved-addresses__address address">
+            class="saved-addresses__address address"
+          >
             <div class="address__content">
               <UserSavedAddress :address="address" />
             </div>
@@ -46,14 +66,19 @@
               />
               <SfButton
                 class="address__button address__button--change"
-                @click="changeAddress(address)">
+                @click="changeAddress(address)"
+              >
                 {{ $t('pages.my_account.saved_addresses_details.change') }}
               </SfButton>
               <SfButton
                 class="color-light address__button address__button--delete desktop-only"
-                @click="removeAddress(address)" :disabled="loading">
+                @click="removeAddress(address)"
+                :disabled="loading"
+              >
                 <SfLoader :class="{ loader: loading }" :loading="loading">
-                  <div>{{ $t('pages.my_account.saved_addresses_details.delete') }}</div>
+                  <div>
+                    {{ $t('pages.my_account.saved_addresses_details.delete') }}
+                  </div>
                 </SfLoader>
               </SfButton>
             </div>
@@ -61,7 +86,8 @@
         </transition-group>
         <SfButton
           class="saved-addresses__button saved-addresses__button--action"
-          @click="changeAddress()">
+          @click="changeAddress()"
+        >
           {{ $t('pages.my_account.saved_addresses_details.add_new_address') }}
         </SfButton>
       </SfTab>
@@ -69,17 +95,12 @@
   </transition>
 </template>
 <script>
-import {
-  SfTabs,
-  SfButton,
-  SfIcon,
-  SfLoader
-} from '@storefront-ui/vue';
+import { SfTabs, SfButton, SfIcon, SfLoader } from '@storefront-ui/vue';
 import UserSavedAddress from '~/components/UserSavedAddress';
 import SavedAddressForm from '~/components/MyAccount/SavedAddressForm';
 import { useUserShipping, userShippingGetters } from '@vue-storefront/spree';
 import { ref, computed } from '@nuxtjs/composition-api';
-import { onSSR } from '@vue-storefront/core';
+import { onSSR, useVSFContext } from '@vue-storefront/core';
 
 export default {
   name: 'SavedAddressesDetails',
@@ -89,11 +110,21 @@ export default {
     SfIcon,
     UserSavedAddress,
     SavedAddressForm,
-    SfLoader
+    SfLoader,
   },
   setup() {
-    const { shipping, load: loadUserSavedAddresses, loading, addAddress, deleteAddress, updateAddress } = useUserShipping();
-    const addresses = computed(() => userShippingGetters.getAddresses(shipping.value));
+    const {
+      shipping,
+      load: loadUserSavedAddresses,
+      loading,
+      addAddress,
+      deleteAddress,
+      updateAddress,
+      error,
+    } = useUserShipping();
+    const addresses = computed(() =>
+      userShippingGetters.getAddresses(shipping.value)
+    );
     const edittingAddress = ref(false);
     const activeAddress = ref(undefined);
     const isNewAddress = computed(() => !activeAddress.value);
@@ -103,7 +134,10 @@ export default {
       edittingAddress.value = true;
     };
 
-    const removeAddress = address => deleteAddress({ address });
+    const { $toast } = useVSFContext();
+    const removeAddress = (address) => deleteAddress({ address });
+
+    const errorResult = computed(() => error.value);
 
     const saveAddress = async ({ form, onComplete, onError }) => {
       try {
@@ -112,6 +146,19 @@ export default {
         edittingAddress.value = false;
         activeAddress.value = undefined;
         await onComplete(data);
+        console.log(errorResult," this is error result ")
+        if (errorResult?.value?.updateAddress?.message) {
+          let errorMes = errorResult.value.updateAddress.message;
+          $toast.error(errorMes, { duration: 5000 });
+          errorResult.value.updateAddress = null;
+        } else if (errorResult?.value?.addAddress?.message) {
+          let errorMes = errorResult.value.addAddress.message;
+          $toast.error(errorMes, { duration: 5000 });
+          errorResult.value.addAddress = null;
+        }
+              else{
+          $toast.success('Address updated successfully',{duration:5000})
+        }
       } catch (error) {
         onError(error);
       }
@@ -131,14 +178,13 @@ export default {
       edittingAddress,
       activeAddress,
       isNewAddress,
-      loading
+      loading,
     };
-  }
+  },
 };
 </script>
 
-<style lang='scss' scoped>
-
+<style lang="scss" scoped>
 .saved-addresses {
   &__message {
     font-family: var(--font-family--primary);

@@ -55,15 +55,17 @@ const params: UseUserFactoryParams<User, any, any> = {
     try {
       const guestCartToken = context.useCart.cart?.value?.token;
       await context.$spree.api.logIn({ username, password, guestCartToken });
+      console.log("login working fine")
 
       const cart = await context.$spree.api.getCart({include:'line_items'});
       context.useCart.setCart(cart);
-
+      console.log("cart working fine")
       const wishlist = await context.$spree.api.getWishlist();
       context.useWishlist.setWishlist(wishlist);
-
+      console.log("wishlist working fine")
       return {};
     } catch (e) {
+      console.log(e," this is login error")
       if (extractApiErrorSummary(e) === 'invalid_grant') {
         throw new Error('Invalid username or password');
       }
@@ -73,9 +75,20 @@ const params: UseUserFactoryParams<User, any, any> = {
   },
 
   changePassword: async (context: Context, { newPassword }) => {
-    await context.$spree.api.changePassword({ newPassword: newPassword });
-    return {};
+    try{
+    const result=await context.$spree.api.changePassword({ newPassword: newPassword });
+    if(result.isPasswordChanged && result.isPasswordChanged == true){
+      return {
+        isPasswordChanged: true
+      };
+    }else{
+      throw new Error('Failed to change password');
+    }
+  
+  }catch(e){
+    throw new Error('Failed to change password');
   }
+}
 };
 
 export default useUserFactory<User, any, any>(params);

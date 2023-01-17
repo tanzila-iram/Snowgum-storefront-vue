@@ -33,8 +33,6 @@ export default {
   ],
   methods: {
     // checkData() {
-    //   console.log({ image: this.image });
-    //   // console.log({title:this.title,image:this.image, price:this.salePrice,cprice:this.clubPrice, price:this.price, link:this.link,data:this.data })
     // },
     // imageURL() {
     //   let imageLink = this.image?.split('/') || [];

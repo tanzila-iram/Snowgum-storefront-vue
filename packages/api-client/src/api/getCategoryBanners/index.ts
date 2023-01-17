@@ -2,14 +2,20 @@ import { Logger } from '@vue-storefront/core';
 import { ApiContext } from '../../types';
 import axios from 'axios';
 export default async function getCategoryBanners({ client, config }: ApiContext,) {
+  
   // const result = await client.taxons.list({ include:'image', fields:{taxon:'name,permalink,children,parent,is_root,featured,image'} });
-const url = config.backendUrl.concat('api/v2/storefront/taxons?include=image&fields=taxons:{name,permalink,children,parent,is_root,featured,image}');
-
+// const url = config.backendUrl.concat('/api/v2/storefront/taxons?include=image&fields=taxons:{name,permalink,children,parent,is_root,featured,image}');
+const url =config.backendUrl.concat('/api/v2/storefront/taxons?include=image&filter[roots]=true');
 const data ={ include:'image', fields:{taxon:'name,permalink,children,parent,is_root,featured,image'} }
+
+
+// const response = await axios.get(url);
+
+// return returnResponse(response)
 
 return new Promise(async (resolve, reject)=>{
   try{
- const response = await axios.get(url);
+ let response = await axios.get(url);
  return resolve(response.data);
 }catch(err){
   return reject(err); 
@@ -33,4 +39,6 @@ return new Promise(async (resolve, reject)=>{
   //   Logger.error(result.fail());
   //   throw result.fail();
   // }
+  
 }
+

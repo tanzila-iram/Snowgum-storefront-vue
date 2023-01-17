@@ -18,7 +18,7 @@
             </ValidationProvider>
             <SfButton
               type="submit"
-              class="sf-button--full-width form__button"
+              class="form__button"
             >
             Pay
               <!-- <SfLoader :class="{ loader: loading }" :loading="loading"> -->
@@ -76,7 +76,7 @@ export default{
         const methodId = props.method.id;
         const payload = {code:val.value.code};
 
-        await $spree.api.giftCardPayment(methodId, payload).then((res)=>{console.log(res,'resss')}).catch(err=>{console.log(err.response,"errr"); $toast.error('Failed to pay',{duration:5000})});
+        await $spree.api.giftCardPayment(methodId, payload).then((res)=>{/*console.log(res,'resss')*/}).catch(err=>{/*console.log(err.response,"errr");*/ $toast.error('Failed to pay',{duration:5000})});
       } catch (e) {
         Logger.error(e);
       }
@@ -103,7 +103,7 @@ export default{
 
     const handlePayment1 = () => async () => {
 
-      console.log(form.value,"formmm")
+   
 
     };
     const handlePayment = async () => handleForm(handlePayment1)();

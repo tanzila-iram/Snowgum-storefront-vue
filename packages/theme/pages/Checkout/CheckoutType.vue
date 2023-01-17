@@ -126,7 +126,7 @@ export default {
 
     const club_price_savings = computed(()=>cart.value.club_price_savings)
 
-    console.log(cart,"carttttttttttt")
+    
 
     const form = ref({});
     const guestEmail = ref('');

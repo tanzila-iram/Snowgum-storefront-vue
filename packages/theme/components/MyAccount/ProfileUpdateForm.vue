@@ -58,7 +58,7 @@ import {
   SfButton,
   SfInput
 } from '@storefront-ui/vue';
-import { onMounted } from '@nuxtjs/composition-api';
+import { onMounted,ref } from '@nuxtjs/composition-api';
 import { computed } from '@nuxtjs/composition-api';
 export default {
   name: 'ProfileUpdateForm',
@@ -71,17 +71,21 @@ export default {
     SfInput
   },
   setup() {
-    const { isAuthenticated, user, load: loadUser } = useUser();
+    const { isAuthenticated, user, load: loadUser,error } = useUser();
     const { shipping, load: loadUserShipping } = useUserShipping();
     const addresses = computed(() =>
       userShippingGetters.getAddresses(shipping.value)
     );
+    const userError=computed(() => error.value);
     const mainAddress = computed(() =>
       addresses.value ? addresses.value[0] : null
     );
     onMounted(async () => {
       await loadUserShipping();
       await loadUser();
+      if((userError?.value?.load)){
+        window.location.reload();
+      }
     });
     return {
       userGetters,

@@ -6,7 +6,7 @@
       icon="home" size="20px" :label="$t('components.bottom_navigation.label_home_icon')"
     /></a>
     <SfBottomNavigationItem icon="menu" size="20px" :label="$t('components.bottom_navigation.label_menu_icon')" @click="toggleMobileMenu" :is-active="isMobileMenuOpen"/>
-    <SfBottomNavigationItem v-if="!isWishlistDisabled" icon="heart" size="20px" :label="$t('components.bottom_navigation.label_wishlist_icon')" @click="toggleWishlistSidebar"/>
+    <!-- <SfBottomNavigationItem v-if="!isWishlistDisabled" icon="heart" size="20px" :label="$t('components.bottom_navigation.label_wishlist_icon')" @click="toggleWishlistSidebar"/> -->
     <SfBottomNavigationItem icon="profile" size="20px" :label="$t('components.bottom_navigation.label_account_icon')" @click="handleAccountClick" :is-active="route.path === '/my-account' && !isMobileMenuOpen"/>
     <!-- TODO: add logic for label - if on Home then Basket, if on PDC then AddToCart etc. -->
     <SfBottomNavigationItem

@@ -50,6 +50,7 @@ export type ApiConfig = {
   internationalization: InternationalizationIntegrationContext;
   backendUrl: string;
   assetsUrl: string;
+  braintreeAuth:string;
   spreeFeatures: {
     associateGuestCart: boolean;
     fetchPrimaryVariant: boolean;

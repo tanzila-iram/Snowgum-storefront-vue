@@ -181,10 +181,8 @@ export default {
         name,
         note
       });
-      // .then((res) => console.log(res, 'resss'))
-      // .catch((err) => console.log(err, 'errr'));
 
-      console.log(res, 'handleeeeeeeee');
+    
     };
     onSSR(async () => {
       await search({ slug: 'snowgum-e-gift-card' });

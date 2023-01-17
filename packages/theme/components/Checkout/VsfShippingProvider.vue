@@ -8,12 +8,14 @@
       class="vsf-shipping-provider__rate-picker"
       @change="shippingRateId => selectShippingRate(shipment.id, shippingRateId)"
     />
+    <SfLoader :loading="continueToBillingVal" :class="{ loader: continueToBillingVal }">
       <div class="form__action">
         <SfButton
           v-e2e="'get-back-to-shipping'"
           class="sf-button color-secondary checkout__button"
           type="button"
           @click="getBackToShippingDetails()"
+          :disabled="continueToBillingVal"
         >
           {{ $t('Change shipping details') }}
         </SfButton>
@@ -23,16 +25,18 @@
           class="checkout__button"
           type="button"
           @click="save"
+          :disabled="continueToBillingVal"
         >
           {{ $t('components.checkout.vsf_shipping_provider.continue_to_billing') }}
         </SfButton>
       </div>
+      </SfLoader>
   </div>
 </template>
 
 <script>
 
-import { SfButton } from '@storefront-ui/vue';
+import { SfButton,SfLoader } from '@storefront-ui/vue';
 import { computed, ref, onMounted } from '@nuxtjs/composition-api';
 import { Logger, useVSFContext } from '@vue-storefront/core';
 import { useCart, useShippingProvider } from '@vue-storefront/spree';
@@ -41,6 +45,8 @@ import ShippingRatePicker from '~/components/Checkout/ShippingRatePicker.vue';
 export default {
   name: 'VsfShippingProvider',
   props: {
+    updateBillingStatus:Function,
+    continueToBilling:Boolean,
     buttonText: {
       type: String,
       required: true
@@ -48,7 +54,8 @@ export default {
   },
   components: {
     SfButton,
-    ShippingRatePicker
+    ShippingRatePicker,
+    SfLoader
   },
 
   setup(_props, { emit }) {
@@ -56,6 +63,9 @@ export default {
     const { setCart } = useCart();
     const { state: shipments, save: saveShipments, load: loadShipments } = useShippingProvider();
     const getBackToShippingDetails = () => emit('back');
+
+    const continueToBillingVal=computed(() =>_props.continueToBilling);
+
 
     const selectedShippingRates = ref({});
 
@@ -74,12 +84,14 @@ export default {
 
     const save = async () => {
       try {
+        _props.updateBillingStatus(true);
         await saveShipments({ shippingMethod: selectedShippingRates.value });
         const updatedCart = await $spree.api.getCart();
         setCart(updatedCart);
 
         emit('submit');
       } catch (e) {
+        _props.updateBillingStatus(false);
         Logger.error('VsfShippingProvider', e);
       }
     };
@@ -89,7 +101,8 @@ export default {
       allShipmentsSelected,
       selectShippingRate,
       save,
-      getBackToShippingDetails
+      getBackToShippingDetails,
+      continueToBillingVal
     };
   }
 };

@@ -16,7 +16,8 @@ async function associateCart(config: ApiConfig, guestCartToken: string, bearerTo
 
 export default async function logIn({ client, config }: ApiContext, params): Promise<void> {
   const { username, password, guestCartToken } = params;
-
+  // await config.auth.removeOAuthToken();
+  // await config.auth.removeCartToken();
   const response = await client.authentication.getToken({ username, password });
 
   if (response.isSuccess()) {

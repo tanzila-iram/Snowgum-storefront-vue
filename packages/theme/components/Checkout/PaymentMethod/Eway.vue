@@ -112,7 +112,7 @@ export default {
         //     "TransactionType": "Purchase"
         // }).then(function (response) {
         //     if (response.get('TransactionStatus')) {
-        //         console.log('Payment successful! ID: ' + response.get('TransactionID'));
+        //   
         //     }
         // });
         return{
