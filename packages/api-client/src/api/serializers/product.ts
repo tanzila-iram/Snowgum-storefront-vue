@@ -4,6 +4,7 @@ import type { RelationType } from '@spree/storefront-api-v2-sdk/types/interfaces
 import type { ApiConfig, ProductVariant, OptionType, OptionValue, Image } from '../../types';
 import { extractRelationships, filterAttachments } from './common';
 
+
 const groupIncluded = <Groups extends keyof any>(included, discriminators): { [key in Groups]: JsonApiDocument[] } => {
   const discriminatorsKeys = Object.keys(discriminators);
 
@@ -104,7 +105,12 @@ const deserializeOptionValues = (included, variant): OptionValue[] => {
 const buildBreadcrumbs = (included, product) => {
   const taxons = extractRelationships(included, 'taxon', 'taxons', product);
   const breadcrumbs = [{ text: 'Home', link: '/' }];
-
+  let current_category = "0";
+  let requiredIndex = 0;
+  if (product?.relationships?.current_category) {
+    current_category = product?.relationships?.current_category
+    current_category = "" + current_category;
+  }
   if (taxons.length > 0) {
     const addTaxonToBreadcrumbs = (item) => {
       const parentId = item.relationships.parent?.data?.id;
@@ -117,7 +123,14 @@ const buildBreadcrumbs = (included, product) => {
       });
     };
 
-    addTaxonToBreadcrumbs(taxons[0]);
+    if (current_category != "0") {
+      taxons.forEach((currentTaxon, index) => {
+        if (currentTaxon.id == current_category) {
+          requiredIndex = index;
+        }
+      });
+    }
+    addTaxonToBreadcrumbs(taxons[requiredIndex]);
   }
 
   breadcrumbs.push({
@@ -193,7 +206,7 @@ export const deserializeSingleProductVariants = (apiProduct: IProduct): ProductV
 export const deserializeLimitedVariants = (apiProducts: IProducts): ProductVariant[] => {
   const attachments = apiProducts.included;
 
-  
+
 
   return apiProducts.data.map((product) => {
     const productId = product.id;

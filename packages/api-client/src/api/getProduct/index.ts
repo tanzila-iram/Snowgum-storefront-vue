@@ -2,7 +2,7 @@ import { Logger } from '@vue-storefront/core';
 import { ApiContext, GetProductParams, ProductVariant } from '../../types';
 import { addHostToProductImages, deserializeSingleProductVariants } from '../serializers/product';
 
-export default async function getProduct({ client, config }: ApiContext, { slug }: GetProductParams): Promise<ProductVariant[]> {
+export default async function getProduct({ client, config }: ApiContext, { slug, categoryId }: GetProductParams): Promise<ProductVariant[]> {
   const currency = await config.internationalization.getCurrency();
 
   let include;
@@ -30,8 +30,18 @@ export default async function getProduct({ client, config }: ApiContext, { slug 
     try {
       const data = result.success();
       const productsData = addHostToProductImages(data, config);
-      const deserializedVariants = deserializeSingleProductVariants(productsData);
-      return deserializedVariants;
+      if (categoryId) {
+        var cusProductsData = productsData;
+        if (cusProductsData?.data.relationships) {
+          var customCategory = { id: categoryId, type: "taxon" };
+          cusProductsData.data.relationships['current_category'] = categoryId;
+        }
+        const deserializedVariants = deserializeSingleProductVariants(cusProductsData);
+        return deserializedVariants;
+      } else {
+        const deserializedVariants = deserializeSingleProductVariants(productsData);
+        return deserializedVariants;
+      }
     } catch (e) {
       Logger.error(e);
     }

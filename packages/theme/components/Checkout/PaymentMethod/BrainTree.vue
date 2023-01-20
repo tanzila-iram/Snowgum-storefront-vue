@@ -45,9 +45,9 @@ export default {
     const proceedPayment = ref(false);
 
     onMounted(async () => {
-      // let authToken = await $spree.api.getBrainTreeAuth();
+      let authToken = await $spree.api.getBrainTreeAuth();
       // test token sandbox_rzxps2v4_nmcd7z7z7btnpyzb
-      let authToken="sandbox_rzxps2v4_nmcd7z7z7btnpyzb";
+      // let authToken="sandbox_rzxps2v4_nmcd7z7z7btnpyzb";
       brainTreeAuth.value=authToken;
       var submitButton = document.querySelector('#makePayment');
      

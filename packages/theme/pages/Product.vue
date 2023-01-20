@@ -4,146 +4,144 @@
       class="breadcrumbs desktop-only"
       :breadcrumbs="breadcrumbs"
     />
-      <div class="product">
-        <LazyHydrate when-idle>
-          <div v-if="loader" class="product__gallery product-loader">
-            <Skeleton :loading="loader" height="380px" width="100%" />
-          </div>
-          <SfGallery v-else :images="productGallery" class="product__gallery" />
-        </LazyHydrate>
-        <div class="product__info">
-          <div class="product__header">
-            <Skeleton
-              v-if="loader"
-              :loading="loader"
-              height="50px"
-              width="280px"
-            />
-            <SfHeading
-              v-else
-              :title="productGetters.getName(product)"
-              :level="3"
-              class="sf-heading--no-underline sf-heading--left"
-            />
-            <!-- <SfIcon
+    <div class="product">
+      <LazyHydrate when-idle>
+        <div v-if="loader" class="product__gallery product-loader">
+          <Skeleton :loading="loader" height="380px" width="100%" />
+        </div>
+        <SfGallery v-else :images="productGallery" class="product__gallery" />
+      </LazyHydrate>
+      <div class="product__info">
+        <div class="product__header">
+          <Skeleton
+            v-if="loader"
+            :loading="loader"
+            height="50px"
+            width="280px"
+          />
+          <SfHeading
+            v-else
+            :title="productGetters.getName(product)"
+            :level="3"
+            class="sf-heading--no-underline sf-heading--left"
+          />
+          <!-- <SfIcon
             icon="drag"
             size="xxl"
             color="var(--c-text-disabled)"
             class="product__drag-icon smartphone-only"
           /> -->
-          </div>
-          <div class="product__sku">
-            <Skeleton
-              v-if="loader"
-              :loading="loader"
-              height="25px"
-              width="180px"
-            />
-            <p v-else-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
-          </div>
-          <div class="product__price-and-rating">
-            <Skeleton
-              v-if="loader"
-              :loading="loader"
-              height="30px"
-              width="160px"
-            />
-            <SfPrice
-              v-else
-              :regular="
-                $n(productGetters.getPrice(product).regular, 'currency')
-              "
-              :special="
-                productGetters.getPrice(product).special &&
-                $n(productGetters.getPrice(product).special, 'currency')
-              "
-            />
-          </div>
+        </div>
+        <div class="product__sku">
+          <Skeleton
+            v-if="loader"
+            :loading="loader"
+            height="25px"
+            width="180px"
+          />
+          <p v-else-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
+        </div>
+        <div class="product__price-and-rating">
+          <Skeleton
+            v-if="loader"
+            :loading="loader"
+            height="30px"
+            width="160px"
+          />
+          <SfPrice
+            v-else
+            :regular="$n(productGetters.getPrice(product).regular, 'currency')"
+            :special="
+              productGetters.getPrice(product).special &&
+              $n(productGetters.getPrice(product).special, 'currency')
+            "
+          />
+        </div>
+        <div>
           <div>
-            <div>
-              <Skeleton
-                v-if="loader"
-                :loading="loader"
-                height="55px"
-                width="240px"
-              />
-              <div v-else>
-                <div class="product__select">
-                  <SfSelect
-                    v-e2e="'size-select'"
-                    v-if="options.Size"
-                    :value="configuration.Size"
-                    @input="(Size) => updateFilter({ Size })"
-                    :label="$t('pages.product.size_select_label')"
-                    class="sf-select--underlined product__select-size"
-                    :required="true"
+            <Skeleton
+              v-if="loader"
+              :loading="loader"
+              height="55px"
+              width="240px"
+            />
+            <div v-else>
+              <div class="product__select">
+                <SfSelect
+                  v-e2e="'size-select'"
+                  v-if="options.Size"
+                  :value="configuration.Size"
+                  @input="(Size) => updateFilter({ Size })"
+                  :label="$t('pages.product.size_select_label')"
+                  class="sf-select--underlined product__select-size"
+                  :required="true"
+                >
+                  <SfSelectOption
+                    v-for="size in options.Size"
+                    :key="size.value"
+                    :value="size.value"
                   >
-                    <SfSelectOption
-                      v-for="size in options.Size"
-                      :key="size.value"
-                      :value="size.value"
-                    >
-                      {{ size.value }}
-                    </SfSelectOption>
-                  </SfSelect>
-                </div>
-                <!-- <SfButton
+                    {{ size.value }}
+                  </SfSelectOption>
+                </SfSelect>
+              </div>
+              <!-- <SfButton
                 v-if="options.Size"
                 class="sf-button--text product__guide"
               >
                 {{ $t('pages.product.button_size_guide_label') }}
               </SfButton> -->
-              </div>
             </div>
-            <div>
-              <Skeleton
-                v-if="loader"
-                :loading="loader"
-                height="60px"
-                width="240px"
-              />
-              <div v-else>
-                <div
-                  v-if="options.Colour && options.Colour.length > 0"
-                  class="product__colors"
-                >
-                  <p class="product__color-label">
-                    {{ $t('pages.product.color_label') }}
-                  </p>
-                  <div v-for="(color, i) in options.Colour" :key="i">
-                    <span
-                      v-tooltip.bottom-end="{ content: color.value }"
-                      :selected="color.value === configuration.Colour"
-                    >
-                      <!-- <SfColor
+          </div>
+          <div>
+            <Skeleton
+              v-if="loader"
+              :loading="loader"
+              height="60px"
+              width="240px"
+            />
+            <div v-else>
+              <div
+                v-if="options.Colour && options.Colour.length > 0"
+                class="product__colors"
+              >
+                <p class="product__color-label">
+                  {{ $t('pages.product.color_label') }}
+                </p>
+                <div v-for="(color, i) in options.Colour" :key="i">
+                  <span
+                    v-tooltip.bottom-end="{ content: color.value }"
+                    :selected="color.value === configuration.Colour"
+                  >
+                    <!-- <SfColor
                       :color="color.label"
                       :selected="color.value === configuration.Colour"
                       class="product__color"
                       @click="updateFilter({ Colour: color.value })"
                     /> -->
-                      <img
-                        :src="color.image"
-                        :alt="color.label"
-                        @click="updateFilter({ Colour: color.value })"
-                      />
-                    </span>
-                  </div>
+                    <img
+                      :src="color.image"
+                      :alt="color.label"
+                      @click="updateFilter({ Colour: color.value })"
+                    />
+                  </span>
                 </div>
               </div>
             </div>
-            <p v-if="!loader && !isInStock" class="out-of-stock">
-              Out of Stock
-            </p>
-            <SfAddToCart
-              v-e2e="'product_add-to-cart'"
-              v-model="qty"
-              :disabled="loading || !isInStock"
-              class="product__add-to-cart"
-              @click="addItemToCart({ product, quantity: parseInt(qty) })"
-            />
           </div>
+          <p v-if="!loader && !isInStock" class="out-of-stock">
+            Out of Stock
+          </p>
+          <SfAddToCart
+            v-e2e="'product_add-to-cart'"
+            v-model="qty"
+            :disabled="loading || !isInStock"
+            class="product__add-to-cart"
+            @click="addItemToCart({ product, quantity: parseInt(qty) })"
+          />
         </div>
       </div>
+    </div>
     <div class="cus-product-tabs">
       <LazyHydrate when-idle>
         <SfTabs :open-tab="1" class="product__tabs">
@@ -260,7 +258,6 @@ export default {
 
     const { addItem, loading, error } = useCart();
     const { slug } = route.value.params;
-
     const product = computed(
       () =>
         productGetters.getFiltered(products.value, {
@@ -284,6 +281,7 @@ export default {
     const categories = computed(() =>
       productGetters.getCategoryIds(product.value)
     );
+
     const properties = computed(() =>
       productGetters.getProperties(product.value)
     );
@@ -311,11 +309,21 @@ export default {
     });
 
     onSSR(async () => {
-      await search({ slug });
-      await searchRelatedProducts({
-        categoryId: [categories.value[0]],
-        limit: 8,
-      });
+     
+      var query = route?.value?.query;
+      if (query?.categoryId) {
+        await search({ slug:slug,categoryId:query.categoryId });
+        await searchRelatedProducts({
+          categoryId: [query.categoryId],
+          limit: 8,
+        });
+      } else {
+        await search({ slug });
+        await searchRelatedProducts({
+          categoryId: [categories.value[0]],
+          limit: 8,
+        });
+      }
     });
 
     const updateFilter = async (filter) => {
@@ -346,10 +354,12 @@ export default {
       // router.push({
       //   path: route.value.path
       // });
+      if(!route.value?.query?.categoryId){
       context?.$toast?.show(
         `No variant available for ${route.value.query.Size} Size in  ${route.value.query.Colour} Color`,
         { duration: 5000 }
       );
+      }
     }
 
     // if (!!errorCart.value && errorCart?.value?.status !== 200) {
@@ -382,8 +392,7 @@ export default {
   components: {
     SfAlert,
     SfColor,
-    //snowgum-nuxtjs.s2.ths.agency/
-    https: SfHeading,
+   SfHeading,
     SfPrice,
     SfRating,
     SfSelect,
@@ -528,7 +537,8 @@ export default {
 
   &__colors {
     flex-wrap: wrap;
-    span, .has-tooltip {
+    span,
+    .has-tooltip {
       padding: 4px;
       margin: 0 10px 0 0;
       background: #f1f2f3;

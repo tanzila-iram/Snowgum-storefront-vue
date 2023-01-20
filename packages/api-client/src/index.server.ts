@@ -58,9 +58,9 @@ import getBrainTreeAuth from './api/getBrainTreeAuth'
 const defaultSettings = {
   // backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency',
   // backendUrl:'http://spree.snowgum-nuxtjs.thcs.in',
-  backendUrl: 'https://admin.snowgum-uat.oz.to',
+  backendUrl: '',
   assetsUrl: null,
-  braintreeAuth:"sandbox_rzxps2v4_nmcd7z7z7btnpyzb",
+  braintreeAuth:"",
   spreeFeatures: {
     associateGuestCart: true,
     fetchPrimaryVariant: true

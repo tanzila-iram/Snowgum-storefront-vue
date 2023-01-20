@@ -79,22 +79,20 @@ export const getProductCoverImage = (product: ProductVariant): string => {
 
 export const getProductFiltered = (products: ProductVariant[], filters: ProductVariantFilters | any = {}): ProductVariant[] => {
   if (!products || products.length === 0) return [];
-
+  if(filters?.attributes?.categoryId){
+    delete filters.attributes.categoryId;
+  }
   const filterAttributes = filters.attributes;
-
   const filterByAttributes = (product: ProductVariant) => {
     if (filterAttributes) {
       return Object.entries(filterAttributes).every(([attrName, attrVal]) => {
         const optionType = product.optionTypes.find((ot) => ot.name === attrName);
         if (!optionType) return false;
-
         return product.optionValues.some((ov) => ov.optionTypeId === optionType.id && ov.presentation === attrVal);
       });
     }
-
     return true;
   };
-
   return products.filter(filterByAttributes);
 };
 

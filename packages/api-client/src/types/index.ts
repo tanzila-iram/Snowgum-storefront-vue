@@ -89,6 +89,7 @@ export type GetProductsParams = {
 
 export type GetProductParams = {
   slug: string;
+  categoryId:any;
 };
 
 export type ResetPasswordParams = {

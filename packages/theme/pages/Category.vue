@@ -104,7 +104,7 @@
                 "
                 :clubPrice="product.member_price"
                 :link="
-                  localePath(`/products/${productGetters.getSlug(product)}`)
+                  localePath(`/products/${productGetters.getSlug(product)}?categoryId=${currentCategory}`)
                 "
               />
             </div>
@@ -292,6 +292,7 @@ export default {
         .getBreadcrumbs(result.value)
         .map((e) => ({ ...e, link: context.localePath(e.link) }))
     );
+
     const currentCategory =computed(() =>{
         return (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current?.id) || 0;
       })
