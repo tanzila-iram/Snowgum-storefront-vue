@@ -102,6 +102,8 @@ export const deserializeCart = (apiCart: any, included: any[], config: any): Car
   token: apiCart.attributes.token,
   club_price_savings:parseFloat(apiCart.attributes.club_price_savings),
   currency:apiCart?.attributes.currency,
+  gift_card:apiCart?.attributes.gift_card,
+  balance:apiCart?.attributes.balance,
   }
 };
 

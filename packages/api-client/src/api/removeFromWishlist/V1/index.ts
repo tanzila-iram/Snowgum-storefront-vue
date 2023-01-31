@@ -7,7 +7,7 @@ export default async function removeFromWishlistV1({ client, config }: ApiContex
   const bearerToken = await getCurrentBearerToken({ client, config });
   if (!bearerToken || !wishlistToken || !wishedProductId) return;
 
-  const url = config.backendUrl.concat(`/api/v2/storefront/wishlists/${wishlistToken}/wished_products/${wishedProductId}`);
+  const url = `${config.backendUrl}/api/v2/storefront/wishlists/${wishlistToken}/wished_products/${wishedProductId}`;
 
   await axios.delete(url, {
     headers: getAuthorizationHeaders({ bearerToken })

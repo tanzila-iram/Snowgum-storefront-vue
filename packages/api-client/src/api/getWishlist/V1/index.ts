@@ -8,7 +8,7 @@ import { emptyWishlist, wishedProductDocumentTypeV1, wishedProductsRelationshipN
 const getWishlistInclude = 'wished_products,wished_products.variant,wished_products.variant.images,wished_products.variant.product';
 
 export default async function getWishlistV1({ client, config }: ApiContext): Promise<Wishlist> {
-  const url = config.backendUrl.concat(`/api/v2/storefront/wishlists/default?include=${getWishlistInclude}`);
+  const url = `${config.backendUrl}/api/v2/storefront/wishlists/default?include=${getWishlistInclude}`;
   const bearerToken = await getCurrentBearerToken({ client, config });
   if (!bearerToken) return emptyWishlist;
 

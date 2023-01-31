@@ -52,6 +52,7 @@ import getTaxonomies from './api/getTaxonomies';
 import buyGiftCard from './api/buyGiftCard';
 import getBanners from './api/getBanners';
 import giftCardPayment from './api/giftCardPayment'
+import removeGiftCard from './api/removeGiftCard'
 import getCategoryBanners from './api/getCategoryBanners'
 import getBackendUrl from './api/getBackendUrl'
 import getBrainTreeAuth from './api/getBrainTreeAuth'
@@ -145,6 +146,7 @@ const { createApiClient } = apiClientFactory<any, any>({
     buyGiftCard,
     getBanners,
     giftCardPayment,
+    removeGiftCard,
     getCategoryBanners,
     getBackendUrl,
     getBrainTreeAuth

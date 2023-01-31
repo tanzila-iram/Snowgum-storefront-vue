@@ -96,6 +96,28 @@
           :value="$n(totals.total, 'currency')"
           class="sf-property--full-width sf-property--large summary__property-total"
         />
+        <SfProperty
+        v-if="(totals.gift_card && totals.gift_card > 0)"
+          name="Gift card"
+          :value="`-${$n(totals.gift_card, 'currency')}`"
+          class="sf-property--full-width sf-property--small summary__property-total"
+        />
+        <SfProperty
+        v-if="(totals.balance && totals.balance > 0 && totals.gift_card && totals.gift_card > 0)"
+          name="Balance"
+          :value="$n(totals.balance, 'currency')"
+          class="sf-property--full-width sf-property--large summary__property-total"
+        />
+        <div v-if="(totals.gift_card && totals.gift_card > 0)">
+          <SfButton
+            type="button"
+            :disabled="isLoading"
+            class="sf-button color-secondary summary__back-button"
+            @click="removeGiftCard"
+          >
+          Remove Gift Card
+          </SfButton>
+        </div>
 
         <VsfPaymentProvider @change:payment="handlePaymentChange" :updateIsLoading="updateIsLoading" />
 
@@ -184,9 +206,9 @@ export default {
   },
   setup(_props, { root }) {
     const router = useRouter();
-    const { cart, load } = useCart();
+    const { cart, load,setCart } = useCart();
     const { make, loading, error: makeError } = useMakeOrder();
-    const { $toast } = useVSFContext();
+    const { $toast,$spree } = useVSFContext();
     const isPaymentReady = ref(false);
     const savePayment = ref(null);
     const isLoading=ref(false);
@@ -194,7 +216,7 @@ export default {
     // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
-
+  
     onSSR(async () => {
       await load();
     });
@@ -216,6 +238,14 @@ export default {
       router.push(root.localePath('/checkout/billing'))
     }
 
+    const removeGiftCard = async() =>{
+      isLoading.value=true;
+      await $spree.api.removeGiftCard();
+      const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+        isLoading.value=false;
+    }
+
     const processOrder = async () => {
       isLoading.value =true;
       const orderId = orderGetters.getId(cart.value);
@@ -226,11 +256,13 @@ export default {
         isLoading.value =false;
         return;
       }
-      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress"){
+      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" ){
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
         $toast.error(makeError.value.make.message, { duration: 5000 });
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
         isLoading.value =false;
         return;
       }
@@ -253,7 +285,8 @@ export default {
       handlePaymentChange,
       isAuthenticated,
       previousPage,
-      updateIsLoading
+      updateIsLoading,
+      removeGiftCard
     };
   }
 };

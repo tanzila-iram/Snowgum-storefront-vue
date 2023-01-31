@@ -83,7 +83,7 @@ import FiltersSidebar from '~/components/FiltersSidebar';
 import {
   SfButton,
   SfIcon,
-  SfSelect
+  SfSelect,
 } from '@storefront-ui/vue';
 import LazyHydrate from 'vue-lazy-hydration';
 

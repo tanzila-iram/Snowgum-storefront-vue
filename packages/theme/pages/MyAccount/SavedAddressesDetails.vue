@@ -146,7 +146,6 @@ export default {
         edittingAddress.value = false;
         activeAddress.value = undefined;
         await onComplete(data);
-        console.log(errorResult," this is error result ")
         if (errorResult?.value?.updateAddress?.message) {
           let errorMes = errorResult.value.updateAddress.message;
           $toast.error(errorMes, { duration: 5000 });

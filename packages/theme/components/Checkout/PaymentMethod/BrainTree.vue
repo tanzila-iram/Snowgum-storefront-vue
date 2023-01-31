@@ -23,12 +23,11 @@ export default {
     },
   },
   setup(props, { emit }, client, config) {
-    const { cart } = useCart();
+    const { cart,setCart } = useCart();
     const totals = computed(() => cartGetters.getTotals(cart.value));
-    const totalPayableAmount=computed(() => totals.value.total);
+    const totalPayableAmount=computed(() => totals.value.balance);
     const brainTreeAuth=ref("");
     const areIntentsEnabled = computed(() => props.method.preferences?.intents);
-    console.log(props.method," this is props ")
     const methodId = props.method.id;
     const { make, error: makeError } = useMakeOrder();
     const {
@@ -149,6 +148,8 @@ if(totalPayableAmount.value > 0){
         $toast.error(makeError.value.make.message, {
           duration: 5000,
         });
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
        let isLoading= true;
        emit('change:payment', { isLoading:true });
         return;

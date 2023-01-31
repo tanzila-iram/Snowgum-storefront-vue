@@ -37,12 +37,12 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible class="slider-skeleton">
-        <div v-if="loading">
-          <Skeleton :loading="loading" height="300px" width="25%" :count="4" />
+        <div v-if="promotionLoading">
+          <Skeleton :loading="promotionLoading" height="300px" width="25%" :count="4" />
         </div>
         <div v-else>
-          <Slider :settings="settings" v-if="products.length > 0">
-            <div v-for="(product, i) in products" :key="i">
+          <Slider :settings="settings" v-if="promotionProducts.length > 0">
+            <div v-for="(product, i) in promotionProducts" :key="i">
               <ProductCard
                 :data="product"
                 :title="productGetters.getName(product)"
@@ -139,10 +139,12 @@
     </LazyHydrate>-->
 
     <div class="cus-categories">
-      <div class="cus-cat-inner">
-        <div class="cat-half">
+      <div class="cus-cat-inner" v-if="imagess.length > 0">
+        <div class="cat-half" v-for="(image, i) in imagess" :key="i">
           <div class="cat-inner">
-            <NuxtLink to="/c/womens">
+            <NuxtLink :to="localePath(`/c/${image.permalink}`)">
+             
+                <img v-bind:src="image.attributes.original_url" />
               <button
                 class="sf-button"
                 :aria-disabled="false"
@@ -150,53 +152,19 @@
                 type="button"
                 aria-label="button"
               >
-                Shop Womens
+                 {{ (image.productName) ? "Shop "+image.productName : "" }}
               </button>
             </NuxtLink>
           </div>
-          <div class="cat-slider-sec">
+          <!-- <div class="cat-slider-sec">
             <Slider v-if="imagess.length > 0">
               <div v-for="(image, i) in imagess" :key="i">
                 <img v-bind:src="image.attributes.original_url" /></div
             ></Slider>
-          </div>
-        </div>
-        <div class="cat-half">
-          <div class="cat-inner">
-            <NuxtLink to="/c/mens">
-              <button
-                class="sf-button"
-                :aria-disabled="false"
-                :link="null"
-                type="button"
-                aria-label="button"
-              >
-                Shop Mens
-              </button>
-            </NuxtLink>
-          </div>
-          <div class="cat-slider-sec">
-            <Slider v-if="imagess.length > 0">
-              <div v-for="(image, i) in imagess" :key="i">
-                <img v-bind:src="image.attributes.original_url" />
-              </div>
-            </Slider>
-          </div>
+          </div> -->
         </div>
       </div>
-      <!-- <div class="cus-cat-sliders">
-        
-        
-      </div> -->
-
-      <!-- <div class="cus-cat-inner">
-        <div class="cat-inner">
-          <img src="/catbanner/banner-cat-01.jpg" />
-        </div>
-        <div class="cat-inner">
-          <img src="/catbanner/banner-cat-02.jpg" />
-        </div>
-      </div> -->
+    
     </div>
 
     <!--<LazyHydrate when-visible>
@@ -234,13 +202,7 @@
             :title="$t('pages.home.sales_products_heading')"
             :level="2"
           />
-          <!-- <h2 class="sf-heading__title h2">Sale items</h2> -->
-          <!-- <nuxt-link
-            :to="localePath('/c/categories/women')"
-            class="smartphone-only"
-          >
-            {{ $t('pages.home.see_all') }}
-          </nuxt-link> -->
+    
         </div>
       </LazyHydrate>
 
@@ -344,7 +306,7 @@ import {
   SfArrow,
   SfButton
 } from '@storefront-ui/vue';
-import { computed, onMounted, useContext,ref } from '@nuxtjs/composition-api';
+import { computed, onMounted, useContext,ref,watch } from '@nuxtjs/composition-api';
 import {
   useFacet,
   facetGetters,
@@ -431,6 +393,7 @@ export default {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
     const { search, loading, result } = useFacet('home');
+    const { search:searchPromotion, loading:promotionLoading, result:promotionResult } = useFacet();
     const { getImages, banners } = useBanners();
     const { getCategoryImages, categoryBanners } = useCategoryBanners();
     const { isAuthenticated } = useUser();
@@ -442,8 +405,11 @@ export default {
       removeItem: removeItemFromWishlist
     } = useWishlist();
     const backendUrl=ref("");
-
+    
     const products = computed(() => facetGetters.getProducts(result.value));
+
+    const promotionProducts =computed(() => facetGetters.getProducts(promotionResult.value));
+
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
@@ -456,6 +422,7 @@ export default {
       let url = await $spree.api.getBackendUrl();
       backendUrl.value=url;
       await getCategoryImages()
+      await searchPromotion({ categorySlug: "promotions" });
     })
     
     let banner = computed(
@@ -468,68 +435,8 @@ export default {
         return acc;
       }, [])
     );
-    // let includedData = computed(()=>categoryBanners?.value?.included)
-    
-    // const imagess = computed(()=>bannerGetters.getCategoryBanners(includedData?.value))
+  
     const imagess = computed(()=>bannerGetters.getCategoryBanners(categoryBanners?.value,backendUrl.value))
-    // const heroes = [
-    //   {
-    //     // title: 'Colorful summer dresses are already in store',
-    //     // subtitle: 'SUMMER COLLECTION 2019',
-    //     background: 'transparent',
-    //     // image: '/homepage/bannerH.webp'
-    //     image: '/homepage/slider-01.jpeg'
-    //   },
-    //   {
-    //     // title: 'Colorful summer dresses are already in store',
-    //     // subtitle: 'SUMMER COLLECTION 2019',
-    //     background: 'transparent',
-    //     // image: '/homepage/bannerA.webp',
-    //     image: '/homepage/slider-02.jpeg',
-    //     className:
-    //       'sf-hero-item--position-bg-top-left sf-hero-item--align-right'
-    //   },
-    //   {
-    //     // title: 'Colorful summer dresses are already in store',
-    //     // subtitle: 'SUMMER COLLECTION 2019',
-    //     background: 'transparent',
-    //     // image: '/homepage/bannerB.webp'
-    //     image: '/homepage/slider-03.jpeg'
-    //   },
-    //   {
-    //     // title: 'Colorful summer dresses are already in store',
-    //     // subtitle: 'SUMMER COLLECTION 2019',
-    //     background: 'transparent',
-    //     // image: '/homepage/bannerB.webp'
-    //     image: '/homepage/slider-04.jpeg'
-    //   }
-    // ];
-
-    // const banners = [
-    //   {
-    //     slot: 'banner-A',
-    //     subtitle: '',
-    //     title: 'Shop Womens',
-    //     description: '',
-    //     buttonText: '',
-    //     image: {
-    //       mobile: $config.theme.home.bannerA.image.mobile,
-    //       desktop: $config.theme.home.bannerA.image.desktop
-    //     },
-    //     class: 'sf-banner--slim desktop-only',
-    //     link: $config.theme.home.bannerA.link
-    //   },
-    //   {
-    //     slot: 'banner-B',
-    //     subtitle: '',
-    //     title: 'Shop Mens',
-    //     description: '',
-    //     buttonText: '',
-    //     image: $config.theme.home.bannerB.image,
-    //     class: 'sf-banner--slim banner-central desktop-only',
-    //     link: $config.theme.home.bannerB.link
-    //   }
-    // ];
 
     const onSubscribe = () => {
       toggleNewsletterModal();
@@ -556,7 +463,9 @@ export default {
       handleWishlistClick,
       isWishlistDisabled,
       loading,
-      imagess
+      imagess,
+      promotionLoading,
+      promotionProducts
     };
   }
 };
@@ -685,22 +594,58 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 5px;
     .cat-half {
-      flex: 1;
+      padding: 5px;
       width: 50%;
       .cat-inner {
         text-align: center;
-        min-height: 250px;
+        height: 300px;
+        min-height: 300px;
+        max-height: 300px;
         width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #f8b59a;
+        overflow: hidden;
+        a {
+          width: 100%;
+          display: inline-block;
+          position: relative;
+          height: 100%;
+          &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+          }
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
         button {
           background-color: #d9d9d9;
           color: #000000;
           text-transform: capitalize;
           border-radius: 5px;
+          position: absolute;
+          z-index: 2;
+          left: 50%;
+          top: 50%;
+          -ms-transform: translate(-50%, -50%);
+          -webkit-transform: translate(-50%, -50%);
+          -moz-transform: translate(-50%, -50%);
+          -o-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
           &:hover,
           &:active {
             background-color: #d9d9d9;
@@ -764,7 +709,9 @@ export default {
     .cus-cat-inner {
       .cat-half {
         .cat-inner {
-          min-height: 180px;
+          height: 200px;
+          min-height: 200px;
+          max-height: 200px;
         }
       }
     }
@@ -788,7 +735,12 @@ export default {
     .cus-cat-inner {
       .cat-half {
         .cat-inner {
+          height: 150px;
           min-height: 150px;
+          max-height: 150px;
+          button {
+            font-size: 14px;
+          }
         }
       }
     }

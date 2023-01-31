@@ -46,6 +46,18 @@
         :value="$n(totals.total, 'currency')"
         class="sf-property--full-width sf-property--large property-total"
       />
+      <SfProperty
+        v-if="(totals.gift_card && totals.gift_card > 0)"
+        :name="$t('components.checkout.cart_preview.gift_card')"
+        :value="`-${$n(totals.gift_card, 'currency')}`"
+        class="sf-property--full-width sf-property--small property-total"
+      />
+      <SfProperty
+        v-if="(totals.balance && totals.balance > 0 && totals.gift_card && totals.gift_card)"
+        :name="$t('components.checkout.cart_preview.balance')"
+        :value="$n(totals.balance, 'currency')"
+        class="sf-property--full-width sf-property--large property-total"
+      />
     </div>
     <div class="highlighted promo-code">
       <SfInput
@@ -56,7 +68,8 @@
         :label="$t('components.checkout.cart_preview.enter_promo_code')"
         class="sf-input--filled promo-code__input"
       />
-      <SfButton class="promo-code__button" @click="() => applyForCoupon({ couponCode: promoCode })">{{ $t('components.checkout.cart_preview.apply') }}</SfButton>
+      <SfButton  class="promo-code__button" @click="() => applyForCoupon({ couponCode: promoCode })">{{ $t('components.checkout.cart_preview.apply') }}</SfButton>
+      
     </div>
     <span class="highlighted coupon-error" v-if="couponError != ''">{{ couponError }}</span>
     <div class="highlighted">
@@ -82,6 +95,7 @@ import {
   SfInput,
   SfCircleIcon
 } from '@storefront-ui/vue';
+import {  useVSFContext } from '@vue-storefront/core';
 import { computed, ref ,watch} from '@nuxtjs/composition-api';
 import { useCart, cartGetters } from '@vue-storefront/spree';
 // import { watch } from 'less';
@@ -98,10 +112,12 @@ export default {
     SfCircleIcon
   },
   setup () {
-    const { cart, removeItem, updateItemQty, applyCoupon, error:cartError } = useCart();
+    const { cart, removeItem, updateItemQty, applyCoupon, error:cartError,removeCoupon } = useCart();
 
     const listIsHidden = ref(false);
     const couponError=ref("");
+    const couponApplied=ref(false);
+    const { $toast } = useVSFContext();
     const promoCode = ref('');
     const showPromoCode = ref(false);
 
@@ -116,12 +132,21 @@ export default {
     couponError.value="";
     };
     const applyForCoupon = async(data) =>{
+      couponError.value="";
+      couponApplied.value =false;
      await applyCoupon(data);
      if(cartError?.value?.applyCoupon?.message){
       couponError.value=cartError.value.applyCoupon.message;
+      $toast.error(couponError.value, { duration: 5000 });
       cartError.value.applyCoupon=null;
+     }else{
+      couponApplied.value =true;
+      $toast.success('Coupon applied successfully', {
+          duration: 5000,
+        });
      }
     }
+ 
 
     return {
       discounts,
@@ -140,7 +165,8 @@ export default {
       taxAmount,
       changePromoCode,
       applyForCoupon,
-      couponError
+      couponError,
+      couponApplied,
     };
   }
 };

@@ -7,7 +7,7 @@ import { Logger } from '@vue-storefront/core';
 export default async function handlePaymentConfirmationResponse({ client, config }: ApiContext, { confirmationResponse }) {
   try {
     const token = await getCurrentBearerOrCartToken({ client, config });
-    const endpoint = config.backendUrl.concat('/api/v2/storefront/intents/handle_response');
+    const endpoint = `${config.backendUrl}/api/v2/storefront/intents/handle_response`;
     const response = await axios.post(
       endpoint,
       { response: confirmationResponse },

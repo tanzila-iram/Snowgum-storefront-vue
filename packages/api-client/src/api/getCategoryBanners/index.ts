@@ -4,8 +4,8 @@ import axios from 'axios';
 export default async function getCategoryBanners({ client, config }: ApiContext,) {
   
   // const result = await client.taxons.list({ include:'image', fields:{taxon:'name,permalink,children,parent,is_root,featured,image'} });
-// const url = config.backendUrl.concat('/api/v2/storefront/taxons?include=image&fields=taxons:{name,permalink,children,parent,is_root,featured,image}');
-const url =config.backendUrl.concat('/api/v2/storefront/taxons?include=image&filter[roots]=true');
+// const url = `${config.backendUrl}/api/v2/storefront/taxons?include=image&fields=taxons:{name,permalink,children,parent,is_root,featured,image}`;
+const url =`${config.backendUrl}/api/v2/storefront/taxons?include=image&filter[roots]=true`;
 const data ={ include:'image', fields:{taxon:'name,permalink,children,parent,is_root,featured,image'} }
 
 

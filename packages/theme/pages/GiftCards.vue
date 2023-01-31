@@ -54,13 +54,7 @@
             <ValidationProvider
               rules="required"
               v-slot="{ errors }"
-              class="
-                form__element
-                form__element--full
-                form__element--full-even
-                form__select
-                sf-component-select--underlined
-              "
+              class="form__element form__element--full form__element--full-even form__select sf-component-select--underlined"
             >
               <SfSelect
                 v-model="form.variant_id"
@@ -123,9 +117,16 @@
               <!-- :valid="!errors[0]" :errorMessage="errors[0]" -->
             </SfTextarea>
             <!-- </ValidationProvider> -->
-            <div class="form__action">
-              <SfButton type="submit">Submit</SfButton>
-            </div>
+            <SfLoader
+              :class="{ loader: giftCardLoader }"
+              :loading="giftCardLoader"
+            >
+              <div class="form__action">
+                <SfButton :disabled="giftCardLoader" type="submit"
+                  >Submit</SfButton
+                >
+              </div>
+            </SfLoader>
           </form>
         </ValidationObserver>
       </div>
@@ -133,7 +134,13 @@
   </div>
 </template>
 <script>
-import { SfInput, SfSelect, SfButton, SfTextarea } from '@storefront-ui/vue';
+import {
+  SfInput,
+  SfSelect,
+  SfButton,
+  SfTextarea,
+  SfLoader,
+} from '@storefront-ui/vue';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
@@ -141,7 +148,7 @@ import {
   useProduct,
   useCart,
   productGetters,
-  useGiftCard
+  useGiftCard,
 } from '@vue-storefront/spree';
 import { onSSR, useVSFContext } from '@vue-storefront/core';
 export default {
@@ -152,37 +159,45 @@ export default {
     SfSelect,
     SfTextarea,
     ValidationProvider,
-    ValidationObserver
+    ValidationObserver,
+    SfLoader,
   },
   setup() {
     const form = ref({});
     const userEmail = ref('');
     const { products, search, loading: loader } = useProduct('products');
-    const context = useVSFContext();
-    const { search: addGift, result, error } = useGiftCard('');
+    const { setCart } = useCart();
+    // const context = useVSFContext();
+    const { $toast, context,$spree } = useVSFContext();
+    const { search: addGift, result, error: giftCardError } = useGiftCard('');
+    const giftCardLoader = ref(false);
     const handleForm = (fn) => async () => {
       resetErrorValues();
       await fn({ giftCards: form.value });
-      // const hasUserErrors =
-      //   /*userError.value.register ||*/ userError.value.login;
-
-      // if (hasUserErrors) {
-      //   error.login = userError.value.login?.message;
-      //   // error.register = userError.value.register?.message;
-      //   return;
-      // }
     };
     const handleGiftPurchase = async () => {
       // const result = await context.$spree.api.buyGiftCard(form.value);
+      giftCardLoader.value = true;
       const { variant_id, email, name, note = '' } = form.value;
       const res = await addGift({
         variant_id,
         email,
         name,
-        note
+        note,
       });
-
-    
+      const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+      if (giftCardError?.value?.search?.message) {
+        let errorMes = giftCardError.value.search.message;
+        $toast.error(errorMes, { duration: 5000 });
+        giftCardError.value.search = null;
+        giftCardLoader.value = false;
+      } else {
+        $toast.success('Gift card successfully added to cart', {
+          duration: 5000,
+        });
+        giftCardLoader.value = false;
+      }
     };
     onSSR(async () => {
       await search({ slug: 'snowgum-e-gift-card' });
@@ -190,7 +205,7 @@ export default {
     const product = computed(
       () =>
         productGetters.getFiltered(products.value, {
-          master: true
+          master: true,
         })[0]
     );
     const giftCards = computed(() => products.value);
@@ -210,9 +225,10 @@ export default {
       handleForm,
       handleGiftPurchase,
       giftCards,
-      options
+      options,
+      giftCardLoader,
     };
-  }
+  },
 };
 </script>
 

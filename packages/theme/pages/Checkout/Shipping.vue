@@ -293,6 +293,7 @@ import {
   useUser,
   useUserShipping,
   userShippingGetters,
+  useShippingProvider
 } from '@vue-storefront/spree';
 import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -328,9 +329,13 @@ export default {
       ...max,
       message: this.$i18n.t('shared.validation.digits.phone_number'),
     });
+    // extend('regex', {
+    //   ...regex,
+    //   message: 'Phone format is not correct',
+    // });
     extend('regex', {
-      ...regex,
-      message: 'Phone format is not correct',
+      ...required,
+      message: 'Phone number is required',
     });
   },
   setup() {
@@ -344,6 +349,7 @@ export default {
     const buttonText = ref(null);
     const { $toast } = useVSFContext();
     const { countries, states, load: loadCountries, loadStates } = useCountry();
+    const {load: loadShipments } = useShippingProvider();
     const {
       shipping: checkoutShippingAddress,
       load,
@@ -461,9 +467,11 @@ export default {
     };
 
     onMounted(async () => {
+      continueToBilling.value=true;
       await load();
       await loadSavedAddresses();
       await loadCountries();
+      await loadShipments();
 
       if (form.value.country) {
         loadingStates.value=true;
@@ -478,6 +486,7 @@ export default {
       }
 
       populateSelectedAddressId();
+      continueToBilling.value=false;
     });
 
     onSSR(async () => {

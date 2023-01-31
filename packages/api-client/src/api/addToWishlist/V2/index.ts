@@ -7,7 +7,7 @@ export default async function addToWishlistV2({ client, config }: ApiContext, { 
   const bearerToken = await getCurrentBearerToken({ client, config });
   if (!bearerToken || !wishlistToken) return;
 
-  const url = config.backendUrl.concat(`/api/v2/storefront/wishlists/${wishlistToken}/add_item`);
+  const url = `${config.backendUrl}/api/v2/storefront/wishlists/${wishlistToken}/add_item`;
   await axios.post(url, {
     variant_id: product._variantId,
     quantity: 1

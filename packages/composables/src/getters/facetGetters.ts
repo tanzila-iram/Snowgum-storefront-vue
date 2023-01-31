@@ -27,12 +27,15 @@ const getSortOptions = (searchData: FacetSearchResult<SearchData>): AgnosticSort
 
   const { sort } = searchData.input;
   const options = [
-    {type: 'sort', id: 'price', value: 'composables.facet_getters.sort_price_ascending'},
-    {type: 'sort', id: '-price', value: 'composables.facet_getters.sort_price_descending'},
-    {type: 'sort', id: 'updated_at', value: 'composables.facet_getters.sort_updated_at_ascending'},
-    {type: 'sort', id: '-updated_at', value: 'composables.facet_getters.sort_updated_at_descending'},
-    {type: 'sort', id: 'created_at', value: 'composables.facet_getters.sort_created_at_ascending'},
-    {type: 'sort', id: '-created_at', value: 'composables.facet_getters.sort_created_at_descending'}
+    // {type: 'sort', id: 'price', value: 'composables.facet_getters.sort_price_ascending'},
+    // {type: 'sort', id: '-price', value: 'composables.facet_getters.sort_price_descending'},
+    {type: 'sort', id: 'member_price', value: 'composables.facet_getters.sort_price_ascending'},
+    {type: 'sort', id: '-member_price', value: 'composables.facet_getters.sort_price_descending'},
+    {type: 'sort', id: 'name', value: 'composables.facet_getters.sort_name_ascending'},
+    {type: 'sort', id: '-name', value: 'composables.facet_getters.sort_name_descending'},
+    // {type: 'sort', id: 'updated_at', value: 'composables.facet_getters.sort_updated_at_ascending'},
+    // {type: 'sort', id: '-updated_at', value: 'composables.facet_getters.sort_updated_at_descending'},
+
   ];
 
   const selectedOption = options.find(option => option.id === sort);

@@ -8,7 +8,7 @@ export default async function getBanners({ client, config }: ApiContext) {
   // const bearerToken = await getCurrentBearerToken({ client, config });
   try{
 
-    const url = config.backendUrl.concat(`/api/v2/storefront/stores/spree?include=slides`);
+    const url = `${config.backendUrl}/api/v2/storefront/stores/spree?include=slides`;
   
     const response = await axios({url,method:'GET'})
     return response.data

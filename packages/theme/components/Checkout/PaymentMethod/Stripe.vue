@@ -52,6 +52,7 @@ export default {
         }
       } catch (e) {
         Logger.error(e);
+        
       }
     };
 

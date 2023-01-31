@@ -7,7 +7,7 @@ export default async function getTaxonomies({ client, config }: ApiContext,param
   const bearerToken = await getCurrentBearerToken({ client, config });
   if (!bearerToken) return;
 
-  const url = config.backendUrl.concat(`/api/v2/storefront/taxonomies`);
+  const url = `${config.backendUrl}/api/v2/storefront/taxonomies`;
 
   await axios(url, {
     method:'GET',

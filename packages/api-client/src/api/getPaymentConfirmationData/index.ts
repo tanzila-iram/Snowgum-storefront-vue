@@ -8,7 +8,7 @@ export default async function getPaymentConfirmationData({ client, config }: Api
   try {
     const token = await getCurrentBearerOrCartToken({ client, config });
     const currency = await config.internationalization.getCurrency();
-    const endpoint = config.backendUrl.concat('/api/v2/storefront/intents/payment_confirmation_data');
+    const endpoint = `${config.backendUrl}/api/v2/storefront/intents/payment_confirmation_data`;
     const response = await axios.post(
       endpoint,
       {

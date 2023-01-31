@@ -15,7 +15,7 @@
         :link="localePath(`/c/${category.slug}`)"
         @mouseenter="checkEdge($event)" @mouseleave="checkEdge($event)"
       >
-        <SfList class="sub-cat-menus">
+        <SfList class="sub-cat-menus" v-if="category.items.length > 0">
           <SfListItem v-for="(subcat, i) in category.items" :key="i">
             <NuxtLink :to="`/c/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
           </SfListItem>

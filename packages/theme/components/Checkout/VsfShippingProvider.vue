@@ -65,18 +65,16 @@ export default {
     const getBackToShippingDetails = () => emit('back');
 
     const continueToBillingVal=computed(() =>_props.continueToBilling);
-
-
     const selectedShippingRates = ref({});
 
-    const allShipmentsSelected = computed(() => {
-      const shippingCodes = Object.values(selectedShippingRates.value);
-      return shippingCodes.length && shippingCodes.every(e => e !== null);
-    });
+    // const allShipmentsSelected = computed(() => {
+    //   const shippingCodes = Object.values(selectedShippingRates.value);
+    //   return shippingCodes.length && shippingCodes.every(e => e !== null);
+    // });
 
-    onMounted(async () => {
-      await loadShipments();
-    });
+    // onMounted(async () => {
+      // await loadShipments();
+    // });
 
     const selectShippingRate = (shipmentId, shippingRateId) => {
       selectedShippingRates.value = { ...selectedShippingRates.value, [shipmentId]: shippingRateId };
@@ -98,7 +96,7 @@ export default {
 
     return {
       shipments,
-      allShipmentsSelected,
+      // allShipmentsSelected,
       selectShippingRate,
       save,
       getBackToShippingDetails,

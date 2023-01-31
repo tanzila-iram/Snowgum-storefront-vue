@@ -3,7 +3,7 @@ import { IOAuthToken } from '@spree/storefront-api-v2-sdk/types/interfaces/Token
 import { ApiConfig, ApiContext } from '../../types';
 
 async function associateCart(config: ApiConfig, guestCartToken: string, bearerToken: IOAuthToken) {
-  await axios.patch(
+ return await axios.patch(
     `${config.backendUrl}/api/v2/storefront/cart/associate?guest_order_token=${guestCartToken}`,
     {},
     {
@@ -11,7 +11,12 @@ async function associateCart(config: ApiConfig, guestCartToken: string, bearerTo
         Authorization: `Bearer ${bearerToken.access_token}`
       }
     }
-  );
+  ).then((response) =>{
+    return response.data;
+  }).catch((e) =>{
+    let cusError = JSON.stringify(e.response.data);
+    return Promise.reject(cusError);
+  });
 }
 
 export default async function logIn({ client, config }: ApiContext, params): Promise<void> {
@@ -25,7 +30,7 @@ export default async function logIn({ client, config }: ApiContext, params): Pro
     await config.auth.changeOAuthToken(bearerToken);
 
     if (config.spreeFeatures.associateGuestCart && guestCartToken) {
-      await associateCart(config, guestCartToken, bearerToken);
+     const customCart= await associateCart(config, guestCartToken, bearerToken);
     }
   } else {
     throw response.fail();

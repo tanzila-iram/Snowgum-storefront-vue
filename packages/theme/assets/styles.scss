@@ -143,6 +143,24 @@ header{
   }
   &__aside{
     z-index: 33 !important;
+    .sf-sidebar__aside .sf-collected-product__aside .sf-quantity-selector {
+      height: 2.25rem;
+  }
+    .sf-collected-product{
+      &__aside{
+        .sf-collected-product{
+          &__image {
+            height: calc(100% - 64px);
+            .sf-image {
+              height: 100%;
+            }
+          }
+        }
+        .sf-quantity-selector{
+          height: 2rem;
+        }
+      }
+    }
     .my-cart{
       .sf-property{
         margin-bottom: var(--spacer-xs);

@@ -8,7 +8,7 @@ const factoryParams = {
     const searchParams = params.input as SearchParams;
 
     const categories = await context.$spree.api.getCategory({ categorySlug: searchParams.categorySlug });
-
+    
     const getProductsParams: GetProductsParams = {
       categoryId: categories.current?.id,
       term: searchParams.term,

@@ -14,17 +14,19 @@
                 name="Coupon Code"
                 :label="'Coupon Code'"
                 class="form__element"
+                :disabled="(totals.gift_card && totals.gift_card > 0) ? true : false"
               />
             </ValidationProvider>
             <SfButton
+              :disabled="loading || (totals.gift_card && totals.gift_card > 0)"
               type="submit"
               class="form__button"
             >
-            Pay
-              <!-- <SfLoader :class="{ loader: loading }" :loading="loading"> -->
-                <!-- <div>{{ $t('components.login_modal.create_an_account') }}</div> -->
-              <!-- </SfLoader> -->
-            </SfButton>
+           {{ (totals.gift_card && totals.gift_card > 0) ? "Applied" : "Apply" }}
+            </SfButton> 
+            <SfLoader :class="{ loader: loading }" :loading="loading"> 
+                 <div></div> 
+              </SfLoader> 
             </form>
         </ValidationObserver>
     </div>
@@ -34,11 +36,16 @@ import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import {
   SfInput,
   SfButton,
+  SfLoader
 } from '@storefront-ui/vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
 import { onMounted } from '@nuxtjs/composition-api';
 import { useVSFContext, Logger } from '@vue-storefront/core';
+import {
+  useCart,
+  cartGetters
+} from '@vue-storefront/spree';
 
 export default{
     name:'GiftCard',
@@ -52,7 +59,8 @@ export default{
     SfInput,
     SfButton,
     ValidationProvider,
-    ValidationObserver
+    ValidationObserver,
+    SfLoader
   },
   created() {
     extend('required', {
@@ -62,7 +70,9 @@ export default{
   },
   setup(props, { emit }) {
     const form = ref({});
+    const loading = ref(false)
     const { $spree, $toast } = useVSFContext();
+    const { setCart,cart } = useCart();
     const error = reactive({
       giftCard: null
     });
@@ -70,15 +80,24 @@ export default{
     const resetErrorValues = () => {
       error.giftCard = null;
     };
+    const savePayment =async() =>{
 
-    const savePayment = async (val) => {
+    }
+    const applyGiftCard = async (val) => {
       try {
+        loading.value =true;
         const methodId = props.method.id;
         const payload = {code:val.value.code};
-
-        await $spree.api.giftCardPayment(methodId, payload).then((res)=>{/*console.log(res,'resss')*/}).catch(err=>{/*console.log(err.response,"errr");*/ $toast.error('Failed to pay',{duration:5000})});
+        // form.value.code="";
+        await $spree.api.giftCardPayment(methodId, payload);
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+        loading.value=false;
+        return true;
       } catch (e) {
+        loading.value=false;
         Logger.error(e);
+        return false;
       }
     };
 
@@ -88,9 +107,9 @@ export default{
 
     const handleForm = (fn) => async () => {
       resetErrorValues();
-      await fn({ user: form.value });
+       await fn({ user: form.value });
 
-      await savePayment(form)
+      await applyGiftCard(form)
 
     //   const hasUserErrors = userError.value.giftCard;
 
@@ -101,18 +120,15 @@ export default{
     //   toggleSignupModal();
     };
 
-    const handlePayment1 = () => async () => {
-
-   
-
-    };
+    const handlePayment1 = () => async () => {};
     const handlePayment = async () => handleForm(handlePayment1)();
-
 
 
     return {
         form,
         handlePayment,
+        loading,
+        totals: computed(() => cartGetters.getTotals(cart.value)),
     };
   }
 }

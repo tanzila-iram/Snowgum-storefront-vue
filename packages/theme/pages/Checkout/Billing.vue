@@ -250,10 +250,15 @@ export default {
       ...max,
       message: this.$i18n.t('shared.validation.digits.phone_number')
     });
-    extend('regex', {
-      ...regex,
-      message: 'Phone format is not correct'
-    });
+    // extend('regex', {
+    //   ...regex,
+    //   message: 'Phone format is not correct'
+    // });
+     extend('regex', {
+      ...required,
+       message: 'Phone number is required'
+     });
+    
   },
   setup(_props, { root }) {
     const { billing: checkoutBillingAddress, load, save } = useBilling();

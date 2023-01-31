@@ -58,7 +58,7 @@ const useUiHelpers = () => {
       term: query.term || '',
       page: parseInt(query.page, 10) || 1,
       itemsPerPage: parseInt(query.itemsPerPage, 12) || 12,
-      sort: query.sort || 'updated_at'
+      sort: query.sort || 'member_price'
     };
   };
 

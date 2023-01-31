@@ -45,6 +45,8 @@ export type Cart = {
   };
   club_price_savings?:number;
   currency?:string;
+  gift_card?:number;
+  balance?:number;
 };
 
 export type Order = Cart;

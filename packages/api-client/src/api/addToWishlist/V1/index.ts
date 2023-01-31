@@ -8,7 +8,7 @@ export default async function addToWishlistV1({ client, config }: ApiContext, { 
   const bearerToken = await getCurrentBearerToken({ client, config });
   if (!bearerToken || !wishlistToken) return;
 
-  const url = config.backendUrl.concat(`/api/v2/storefront/wishlists/${wishlistToken}/wished_products`);
+  const url = `${config.backendUrl}/api/v2/storefront/wishlists/${wishlistToken}/wished_products`;
   await axios.post(url, {
     wished_product: serializeWishedProduct(product)
   },

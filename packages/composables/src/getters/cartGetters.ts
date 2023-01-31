@@ -36,7 +36,9 @@ export const getCartTotals = (cart: Cart): AgnosticTotals => {
     total: cart?.totalAmount || 0,
     subtotal: cart?.itemTotalAmount || 0,
     special: cart?.itemTotalAmount || 0,
-    grandTotal:cart?.total || 0
+    grandTotal:cart?.total || 0,
+    gift_card:cart?.gift_card || 0,
+    balance:cart?.balance || 0
   };
 };
 

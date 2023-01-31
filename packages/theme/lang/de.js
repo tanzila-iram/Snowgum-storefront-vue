@@ -38,7 +38,9 @@ export default {
       sort_updated_at_ascending: 'Aktualisiert bei aufsteigend',
       sort_updated_at_descending: 'Aktualisiert beim Absteigen',
       sort_created_at_ascending: 'Erstellt beim Aufsteigen',
-      sort_created_at_descending: 'Erstellt beim Abstieg'
+      sort_created_at_descending: 'Erstellt beim Abstieg',
+      sort_name_ascending: 'Name ascending',
+      sort_name_descending: 'Name descending',
     }
   },
   pages: {
@@ -204,8 +206,11 @@ export default {
         subtotal: 'Zwischensumme',
         shipping: 'Versand',
         total: 'Gesamt',
+        gift_card:"Gift card",
+        balance:"Balance",
         enter_promo_code: 'Aktionscode eingeben',
         apply: 'Anwenden',
+        removeCoupon:"Remove",
         characteristics: [
           {
             key: 'characteristic-safety',

@@ -17,7 +17,7 @@ export default async function getMenus({ config }: ApiContext, { menuType: menuT
     return {isDisabled: true, ...emptyMenu};
   }
 
-  const url = config.backendUrl.concat('/api/v2/storefront/menus');
+  const url = `${config.backendUrl}/api/v2/storefront/menus`;
   const result = await axios.get(url, { params: {
     include: getMenuInclude,
     'filter[location]': menuType,

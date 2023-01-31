@@ -75,6 +75,7 @@ export default {
         logout()
           .then(() => context.root.localePath({ name: 'home' }))
           .then((path) => router.push(path));
+        
       }, 2000);
     }
 

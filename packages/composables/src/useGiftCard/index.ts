@@ -1,7 +1,10 @@
 import { computed } from '@nuxtjs/composition-api';
 import { sharedRef, useVSFContext, Logger } from '@vue-storefront/core';
 
+
  const useGiftCard = () => {
+  
+  // const useCart=useCart();
   // Loads context used to call API endpoint
   const context = useVSFContext();
 
@@ -23,8 +26,14 @@ import { sharedRef, useVSFContext, Logger } from '@vue-storefront/core';
     try {
       loading.value = true;
       // Change "yourIntegration" to the name of the integration
+      result.value={};
       result.value = await context.$spree.api.buyGiftCard(data);
-      error.value.search = null;
+      if(result?.value?.error){
+        throw new Error(result.value.error);
+      }
+      if(result?.value == false){
+        throw new Error("Please login in to add gift card")
+      }
     } catch (err) {
       error.value.search = err;
       Logger.error(`useGiftCard`, err);
