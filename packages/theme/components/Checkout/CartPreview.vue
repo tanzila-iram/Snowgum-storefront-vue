@@ -53,7 +53,7 @@
         class="sf-property--full-width sf-property--small property-total"
       />
       <SfProperty
-        v-if="(totals.balance && totals.balance > 0 && totals.gift_card && totals.gift_card)"
+        v-if="(totals.gift_card && totals.gift_card)"
         :name="$t('components.checkout.cart_preview.balance')"
         :value="$n(totals.balance, 'currency')"
         class="sf-property--full-width sf-property--large property-total"

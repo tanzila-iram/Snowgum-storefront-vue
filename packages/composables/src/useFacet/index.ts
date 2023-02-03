@@ -8,9 +8,35 @@ const factoryParams = {
     const searchParams = params.input as SearchParams;
 
     const categories = await context.$spree.api.getCategory({ categorySlug: searchParams.categorySlug });
-    
+    let CategoryId = "";
+    CategoryId = "" + categories.current?.id;
+    if (searchParams?.categoryShowOnly && searchParams.categoryShowOnly.length > 0) {
+      let categoryShowOnly = searchParams?.categoryShowOnly;
+
+      if (categories.current?.items) {
+        CategoryId = "";
+        let totalAdded = 0;
+        categories.current.items.map((obj, index) => {
+
+          categoryShowOnly.map((val, key) => {
+
+            if (obj?.id && obj?.slug && obj.slug == val) {
+              if (totalAdded == 0) {
+                CategoryId = "" + obj.id;
+              } else {
+                CategoryId += "," + obj.id;
+              }
+              totalAdded++;
+            }
+          })
+        })
+      }
+    }
+
+
+
     const getProductsParams: GetProductsParams = {
-      categoryId: categories.current?.id,
+      categoryId: CategoryId,
       term: searchParams.term,
       optionTypeFilters: searchParams.selectedOptionTypeFilters,
       productPropertyFilters: searchParams.selectedProductPropertyFilters,

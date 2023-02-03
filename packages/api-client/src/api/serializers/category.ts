@@ -6,15 +6,15 @@ const findParent = (taxon, apiTaxons) => {
 
   const parentRelationship = taxon.relationships.parent;
   if(!parentRelationship){
-    return undefined;
+    return {};
   }
   const parentId = parentRelationship.data.id;
   if(!parentId){
-    return undefined;
+    return {};
   }
   const parent = apiTaxons.find(taxon => taxon.id === parentId);
   if(!parent){
-    return undefined;
+    return {};
   }
 
   return {

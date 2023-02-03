@@ -409,6 +409,7 @@ export default {
     const products = computed(() => facetGetters.getProducts(result.value));
 
     const promotionProducts =computed(() => facetGetters.getProducts(promotionResult.value));
+  
 
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
@@ -422,7 +423,7 @@ export default {
       let url = await $spree.api.getBackendUrl();
       backendUrl.value=url;
       await getCategoryImages()
-      await searchPromotion({ categorySlug: "promotions" });
+      await searchPromotion({ categorySlug: "promotions",categoryShowOnly:["promotions/promoted","promotions/new-products"] });
     })
     
     let banner = computed(

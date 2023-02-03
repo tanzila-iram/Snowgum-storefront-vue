@@ -83,6 +83,8 @@ export type SearchParams = {
   page?: number;
   itemsPerPage?: number;
   sort?: string;
+  categoryNotIn:any;
+  categoryShowOnly:any;
 };
 
 export type SearchData = {
