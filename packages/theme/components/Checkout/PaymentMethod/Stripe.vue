@@ -30,6 +30,7 @@ export default {
 
         const payload = {
           // eslint-disable-next-line camelcase
+          payment_method_id:methodId,
           gateway_payment_profile_id: token.id,
           number: token.card.last4,
           month: token.card.exp_month,

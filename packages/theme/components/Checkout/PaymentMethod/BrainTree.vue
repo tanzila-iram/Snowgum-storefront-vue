@@ -5,7 +5,7 @@
   </div>
 </template>
 <script>
-import { onMounted, ref, computed } from '@nuxtjs/composition-api';
+import { onMounted, ref, computed,useRouter } from '@nuxtjs/composition-api';
 import {
   useCart,
   cartGetters,
@@ -22,8 +22,9 @@ export default {
       default: () => {},
     },
   },
-  setup(props, { emit }, client, config) {
+  setup(props, { emit,root }, client, config) {
     const { cart,setCart } = useCart();
+    const router = useRouter();
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalPayableAmount=computed(() => totals.value.balance);
     const brainTreeAuth=ref("");
@@ -54,6 +55,7 @@ if(totalPayableAmount.value > 0){
       braintree.dropin.create(
         {
           authorization: brainTreeAuth.value,
+          paymentOptionPriority: ['paypal'],
           paypal: {
             flow: 'vault',
             amount: totalPayableAmount.value,
@@ -82,16 +84,22 @@ if(totalPayableAmount.value > 0){
 
                   if (proceedPayment.value == true) {
                     const methodId = props.method.id;
+                    // const requiredPayload = {
+                    //   gateway_payment_profile_id: payload.nonce,
+                    //   number: payload.details.lastFour,
+                    //   month: payload.details.expirationMonth,
+                    //   year: payload.details.expirationYear,
+                    //   name: payload.details.cardholderName,
+                    // };
                     const requiredPayload = {
-                      gateway_payment_profile_id: payload.nonce,
-                      number: payload.details.lastFour,
-                      month: payload.details.expirationMonth,
-                      year: payload.details.expirationYear,
-                      name: payload.details.cardholderName,
-                    };
+                      payment_method_id: methodId,        
+                      braintree_nonce: payload.nonce  
+                    }
+                    
                     const results = await $spree.api.savePaymentMethod(
                       methodId,
-                      requiredPayload
+                      requiredPayload,
+                      "brainTree"
                     );
                   }
                 } catch (e) {

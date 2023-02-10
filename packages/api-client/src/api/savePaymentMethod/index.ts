@@ -7,18 +7,26 @@ export default async function savePaymentMethod({ client, config }: ApiContext, 
   const currency = await config.internationalization.getCurrency();
 
   const result = await client.checkout.orderUpdate(token, {
-    order: {
-      payments_attributes: [
-        {
-          payment_method_id: methodId.toString()
-        }
-      ]
-    },
-    currency,
-    payment_source: {
-      [methodId]: payload
-    }
-  });
+  //   order: {
+  //     payments_attributes: [
+  //       {
+  //         payment_method_id: methodId.toString()
+  //       }
+  //     ]
+  //   },
+  //   currency,
+  //   payment_source: {
+  //     [methodId]: payload
+  //   }
+  // });
+  order: {
+        payments_attributes: [payload]
+      },
+      currency,
+      payment_source: {
+        [methodId]: payload
+      }
+    });
 
   if (result.isFail()) {
     throw result.fail();

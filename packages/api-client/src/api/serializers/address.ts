@@ -1,14 +1,16 @@
-import { AccountAddressAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/Account';
-import { IAddress } from '@spree/storefront-api-v2-sdk/types/interfaces/attributes/Address';
-import { Address } from '../../types';
+// import { AccountAddressAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/Account';
+// import { IAddress } from '@spree/storefront-api-v2-sdk/types/interfaces/attributes/Address';
+import { Address,IAddressBilling,IAddress } from '../../types';
+import { JsonApiDocument } from '@spree/storefront-api-v2-sdk/types/interfaces/JsonApi';
 
+// /var/www/html/projects/vue/gum2/snowgum-frontend/node_modules/@spree/storefront-api-v2-sdk/types/interfaces/JsonApi.d.ts
 export const deserializeAddress = (apiAddress: AccountAddressAttr): Address => ({
   _id: apiAddress.id,
   firstName: apiAddress.attributes.firstname,
   lastName: apiAddress.attributes.lastname,
   company: apiAddress.attributes.company,
-  addressLine1: apiAddress.attributes.address1,
-  addressLine2: apiAddress.attributes.address2,
+  addressLine1: apiAddress.attributes.business_name,
+  addressLine2: apiAddress.attributes.address1,
   postalCode: apiAddress.attributes.zipcode,
   city: apiAddress.attributes.city,
   state: apiAddress.attributes.state_name,
@@ -20,11 +22,28 @@ export const serializeAddress = (address: Address): IAddress => ({
   firstname: address.firstName,
   lastname: address.lastName,
   company: address.company,
-  address1: address.addressLine1,
-  address2: address.addressLine2,
+  business_name: address.addressLine1,
+  address1: address.addressLine2,
   zipcode: address.postalCode,
   city: address.city,
   state_name: address.state,
   country_iso: address.country,
   phone: address.phone
 });
+export const serializeBillingAddress = (address: Address): IAddressBilling => ({
+  firstname: address.firstName,
+  lastname: address.lastName,
+  company: address.company,
+  business_name: address.addressLine1,
+  address1: address.addressLine2,
+  zipcode: address.postalCode,
+  city: address.city,
+  state_name: address.state,
+  country_iso: address.country,
+  phone: address.phone,
+  authority_to_leave:1,        
+});
+
+export interface AccountAddressAttr extends JsonApiDocument {
+  attributes: IAddress;
+}

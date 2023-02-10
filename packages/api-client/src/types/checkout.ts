@@ -28,3 +28,30 @@ export type Shipment = {
   id: string;
   availableShippingRates: ShippingRate[];
 }
+export interface IAddressBilling {
+  firstname: string;
+  lastname: string;
+  address1: string;
+  business_name?: string;
+  city: string;
+  zipcode: string;
+  state_name: string;
+  country_iso: string;
+  phone?: string;
+  company?: string;
+  authority_to_leave:number;
+}
+
+export interface IAddress {
+  firstname: string;
+  lastname: string;
+  address1: string;
+  business_name?: string;
+  city: string;
+  zipcode: string;
+  state_name: string;
+  country_iso: string;
+  phone?: string;
+  company?: string;
+}
+

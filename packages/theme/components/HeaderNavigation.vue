@@ -109,7 +109,7 @@
 <script>
 import { SfMenuItem, SfModal, SfAccordion, SfList } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
-import { computed, onMounted } from '@nuxtjs/composition-api';
+import { computed, onMounted,useRoute,useRouter } from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR, useVSFContext } from '@vue-storefront/core';
 import { Skeleton } from 'vue-loading-skeleton';
@@ -128,8 +128,9 @@ export default {
     const { search, result, loading: loader } = useFacet('home');
     const { isMobileMenuOpen, toggleMobileMenu } = useUiState();
     const { menu, loadMenu } = useMenus('header');
-
-    // const { $spree } = useVSFContext();
+    const route = useRoute();
+    const router = useRouter();
+    const { $spree } = useVSFContext();
 
     onMounted(async () => {
 
@@ -157,11 +158,21 @@ export default {
       return category.link;
     };
     onSSR(async () => {
+      var query = route?.value?.query;
       await loadMenu({
         menuType: 'header',
         menuName: 'Main menu',
         locale: locale
       });
+      if(query?.ac){
+       let result= await $spree.api.affiliateCode(query.ac);
+        delete query.ac;
+        await router.push({
+        path: route.value.path,
+        query:{query}
+      });
+        // await router.replace({ query });
+      }
     });
 
     const checkEdge =(event) =>{

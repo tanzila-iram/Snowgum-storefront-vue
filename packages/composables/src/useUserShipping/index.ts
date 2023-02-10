@@ -8,10 +8,14 @@ import {
 const sortAddress = async(context: Context) =>{
   let addresses = await context.$spree.api.getAddresses();
   addresses.sort(function(a, b) {
+    if(a.addresLine1 && b.addressLine1){
     var nameA = a.addressLine1.toLowerCase().trim(), nameB = b.addressLine1.toLowerCase().trim();
       if(nameA < nameB) { return -1; }
        if(nameA > nameB) { return 1; }
        return 0;
+    }else{
+      return 1;
+    }
    });
    return addresses;
 }

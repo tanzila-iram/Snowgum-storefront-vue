@@ -56,6 +56,7 @@ import removeGiftCard from './api/removeGiftCard'
 import getCategoryBanners from './api/getCategoryBanners'
 import getBackendUrl from './api/getBackendUrl'
 import getBrainTreeAuth from './api/getBrainTreeAuth'
+import affiliateCode from './api/affiliateCode'
 const defaultSettings = {
   // backendUrl: 'http://spree.snowgum-nuxtjs.s2.ths.agency',
   // backendUrl:'http://spree.snowgum-nuxtjs.thcs.in',
@@ -149,7 +150,8 @@ const { createApiClient } = apiClientFactory<any, any>({
     removeGiftCard,
     getCategoryBanners,
     getBackendUrl,
-    getBrainTreeAuth
+    getBrainTreeAuth,
+    affiliateCode
   },
   extensions: [tokenExtension]
 });
