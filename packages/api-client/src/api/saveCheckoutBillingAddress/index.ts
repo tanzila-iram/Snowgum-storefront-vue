@@ -1,8 +1,8 @@
-import { Address, ApiContext } from '../../types';
+import { Address,BillingAddress, ApiContext } from '../../types';
 import getCurrentBearerOrCartToken from '../authentication/getCurrentBearerOrCartToken';
 import { serializeAddress,serializeBillingAddress } from '../serializers/address';
 
-export default async function saveCheckoutBillingAddress({ client, config }: ApiContext, { billingAddress }: { billingAddress: Address }) {
+export default async function saveCheckoutBillingAddress({ client, config }: ApiContext, { billingAddress }: { billingAddress: BillingAddress }) {
   const token = await getCurrentBearerOrCartToken({ client, config });
   const currency = await config.internationalization.getCurrency();
   var ddss=serializeBillingAddress(billingAddress);

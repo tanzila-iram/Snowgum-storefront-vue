@@ -1,6 +1,6 @@
 // import { AccountAddressAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/Account';
 // import { IAddress } from '@spree/storefront-api-v2-sdk/types/interfaces/attributes/Address';
-import { Address,IAddressBilling,IAddress } from '../../types';
+import { Address,BillingAddress,IAddressBilling,IAddress } from '../../types';
 import { JsonApiDocument } from '@spree/storefront-api-v2-sdk/types/interfaces/JsonApi';
 
 // /var/www/html/projects/vue/gum2/snowgum-frontend/node_modules/@spree/storefront-api-v2-sdk/types/interfaces/JsonApi.d.ts
@@ -30,7 +30,7 @@ export const serializeAddress = (address: Address): IAddress => ({
   country_iso: address.country,
   phone: address.phone
 });
-export const serializeBillingAddress = (address: Address): IAddressBilling => ({
+export const serializeBillingAddress = (address: BillingAddress): IAddressBilling => ({
   firstname: address.firstName,
   lastname: address.lastName,
   company: address.company,
@@ -41,7 +41,7 @@ export const serializeBillingAddress = (address: Address): IAddressBilling => ({
   state_name: address.state,
   country_iso: address.country,
   phone: address.phone,
-  authority_to_leave:1,        
+  authority_to_leave:(address.authority_to_leave || 0),        
 });
 
 export interface AccountAddressAttr extends JsonApiDocument {

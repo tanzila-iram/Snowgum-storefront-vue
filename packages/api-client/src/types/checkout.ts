@@ -12,6 +12,21 @@ export type Address = {
   phone: string;
 };
 
+export type BillingAddress = {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  company: string;
+  addressLine1: string;
+  addressLine2: string;
+  postalCode: string;
+  city: string;
+  state: string;
+  country: string;
+  phone: string;
+  authority_to_leave:any;
+};
+
 export type AddressWithEmail = Address & {
   email: string | undefined;
 }
@@ -39,7 +54,7 @@ export interface IAddressBilling {
   country_iso: string;
   phone?: string;
   company?: string;
-  authority_to_leave:number;
+  authority_to_leave:any;
 }
 
 export interface IAddress {

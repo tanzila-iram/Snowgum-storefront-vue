@@ -21,13 +21,13 @@ export default {
       email: 'Email',
       first_name: 'First Name',
       last_name: 'Last Name',
-      street: 'Business Name / Street Name',
+      street: 'Business Name (If Applicable)',
       apartment: `Street Address (cont'd)`,
       city: 'City',
       state: 'State/Province',
       country: 'Country',
-      postal_code: 'Zip-code',
-      phone_number: 'Phone number',
+      postal_code: 'Postcode',
+      phone_number: 'Phone',
       save_address: 'Save address'
     }
   },
@@ -89,6 +89,8 @@ export default {
         phone_number_label: '@:shared.form.phone_number',
         save_address_label: '@:shared.form.save_address',
         shipping_to_billing_label: 'Use the same details for billing',
+        authority_to_leave: 'Authority to leave parcel at this address when unattended (At my own risk)',
+        authority_to_leave_disable: 'Do not leave at this address if unattended. (A calling card will be left allowing you to collect from the depot)',
         button_go_back_label: 'Go back',
         button_continue_to_payment_label: 'Continue to payment',
         button_continue_to_billing_label: 'Continue to billing'

@@ -16,6 +16,23 @@
     <form @submit.prevent="handleSubmit(handleFormSubmit)">
       <div v-if="!selectedSavedAddressId" class="form">
         <ValidationProvider
+          name="streetName"
+          rules="required|min:2"
+          v-slot="{ errors }"
+          slim
+        >
+          <SfInput
+            v-e2e="'billing-streetName'"
+            v-model="form.addressLine1"
+            :label="$t('pages.checkout.billing.street_label')"
+            name="streetName"
+            class="form__element"
+            required
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
+          />
+        </ValidationProvider>
+        <ValidationProvider
           name="firstName"
           rules="required|min:2"
           v-slot="{ errors }"
@@ -49,23 +66,7 @@
             :errorMessage="errors[0]"
           />
         </ValidationProvider>
-        <ValidationProvider
-          name="streetName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-e2e="'billing-streetName'"
-            v-model="form.addressLine1"
-            :label="$t('pages.checkout.billing.street_label')"
-            name="streetName"
-            class="form__element"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
+        
         <SfInput
           v-e2e="'billing-apartment'"
           v-model="form.addressLine2"
@@ -179,6 +180,29 @@
             :errorMessage="errors[0]"
           />
         </ValidationProvider>
+
+      </div>
+      <div class="form">
+        <SfRadio
+        v-e2e="'payment-method'"
+        :key="0"
+        :label="$t('pages.checkout.shipping.authority_to_leave')"
+        name="authorityToLeave"
+        class="form__radio"
+        value="trueValue"
+        :selected="authorityToLeave"
+        @input="authorityToLeaveChanged('trueValue')"
+      />
+      <SfRadio
+        v-e2e="'payment-method'"
+        :key="1"
+        :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
+        name="authorityToLeave"
+        class="form__radio"
+        value="falseValue"
+        :selected="authorityToLeave"
+        @input="authorityToLeaveChanged('falseValue')"
+      />
       </div>
       <div class="form">
         <div class="form__action">
@@ -266,6 +290,7 @@ export default {
     const { isAuthenticated } = useUser();
     const { billing: savedAddresses, load: loadSavedAddresses } = useUserBilling();
     const router = useRouter();
+    const authorityToLeave = ref(null);
 
     const loadingStates=ref(false);
 
@@ -280,7 +305,8 @@ export default {
       state: '',
       country: '',
       postalCode: '',
-      phone: null
+      phone: null,
+      authority_to_leave:false
     });
 
     const selectedSavedAddress = computed(() => {
@@ -292,6 +318,15 @@ export default {
     });
     const isStateRequired = computed(() => form.value.country && countries.value.find(e => e.key === form.value.country).stateRequired);
 
+    const authorityToLeaveChanged = ((value)=>{
+      authorityToLeave.value=value;
+      if(authorityToLeave.value =="falseValue"){
+        form.value.authority_to_leave=false;
+      }else{
+      form.value.authority_to_leave=true;
+      }
+    });
+
     const backButton=() =>{
       continueToPayment.value=true;
       router.push(root.localePath({ name: 'shipping' }))
@@ -300,7 +335,9 @@ export default {
     const handleFormSubmit = async () => {
       continueToPayment.value=true;
       if (isAuthenticated.value && selectedSavedAddress.value) {
-        await save({ billingDetails: selectedSavedAddress.value });
+        let shippingAddress = selectedSavedAddress.value
+        shippingAddress.authority_to_leave=form.value.authority_to_leave;
+        await save({ billingDetails: shippingAddress });
       } else {
         await save({ billingDetails: form.value });
       }
@@ -335,6 +372,7 @@ export default {
       }
 
       populateSelectedAddressId();
+      authorityToLeaveChanged("falseValue");
     });
 
     onSSR(async () => {
@@ -377,7 +415,9 @@ export default {
       handleFormSubmit,
       continueToPayment,
       backButton,
-      loadingStates
+      loadingStates,
+      authorityToLeaveChanged,
+      authorityToLeave
     };
   }
 };

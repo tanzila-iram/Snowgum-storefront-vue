@@ -19,6 +19,25 @@
       <form @submit.prevent="handleSubmit(handleFormSubmit)">
         <div v-if="!selectedSavedAddressId" class="form">
           <ValidationProvider
+            name="streetName"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-streetName'"
+              v-model="form.addressLine1"
+              :label="$t('pages.checkout.shipping.street_label')"
+              name="streetName"
+              class="form__element"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
             v-if="!isAuthenticated"
             name="email"
             rules="required|email"
@@ -74,25 +93,7 @@
               :errorMessage="errors[0]"
             />
           </ValidationProvider>
-          <ValidationProvider
-            name="streetName"
-            rules="required|min:2"
-            v-slot="{ errors }"
-            slim
-          >
-            <SfInput
-              v-on:click="getBackToShippingDetails()"
-              :class="{ 'disable-input': isFormSubmitted }"
-              v-e2e="'shipping-streetName'"
-              v-model="form.addressLine1"
-              :label="$t('pages.checkout.shipping.street_label')"
-              name="streetName"
-              class="form__element"
-              required
-              :valid="!errors[0]"
-              :errorMessage="errors[0]"
-            />
-          </ValidationProvider>
+         
           <SfInput
             v-on:click="getBackToShippingDetails()"
             :class="{ 'disable-input': isFormSubmitted }"
@@ -181,7 +182,7 @@
             </SfSelect>
           </ValidationProvider>
           <ValidationProvider
-            name="zipCode"
+            name="postcode"
             rules="required|min:2"
             v-slot="{ errors }"
             slim
@@ -230,7 +231,9 @@
             v-model="isSaveAddressSelected"
             :label="$t('pages.checkout.shipping.save_address_label')"
           />
+        
         </div>
+
         <div class="form">
           <div class="form__action">
             <SfCheckbox
@@ -243,7 +246,31 @@
               valid
               :disabled="isFormSubmitted"
               v-model="isCopyToBillingSelected"
+              @change="sameBillingAddress"
             />
+          </div>
+          <div class="form__action" v-if="isCopyToBillingSelected" >
+ 
+            <SfRadio
+        v-e2e="'payment-method'"
+        :key="0"
+        :label="$t('pages.checkout.shipping.authority_to_leave')"
+        name="authorityToLeave"
+        class="form__radio"
+        value="trueValue"
+        :selected="authorityToLeave"
+        @input="authorityToLeaveChanged('trueValue')"
+      />
+      <SfRadio
+        v-e2e="'payment-method'"
+        :key="1"
+        :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
+        name="authorityToLeave"
+        class="form__radio"
+        value="falseValue"
+        :selected="authorityToLeave"
+        @input="authorityToLeaveChanged('falseValue')"
+      />
           </div>
           <div class="form__action">
             <SfButton
@@ -277,6 +304,7 @@ import {
   SfSelect,
   SfCheckbox,
   SfLoader,
+  SfRadio,
 } from '@storefront-ui/vue';
 import {
   ref,
@@ -312,6 +340,7 @@ export default {
     ValidationProvider,
     ValidationObserver,
     SfLoader,
+    SfRadio,
     VsfShippingProvider: () =>
       import('~/components/Checkout/VsfShippingProvider'),
   },
@@ -343,6 +372,7 @@ export default {
     const isFormSubmitted = ref(false);
     const isSaveAddressSelected = ref(false);
     const isCopyToBillingSelected = ref(true);
+    const authorityToLeave = ref(null);
     const continueToBilling = ref(false);
     const loadingStates=ref(false);
 
@@ -381,7 +411,23 @@ export default {
       country: '',
       postalCode: '',
       phone: null,
+      authority_to_leave:false
     });
+
+    const authorityToLeaveChanged = ((value)=>{
+      authorityToLeave.value=value;
+      if(authorityToLeave.value =="falseValue"){
+        form.value.authority_to_leave=false;
+      }else{
+      form.value.authority_to_leave=true;
+      }
+    });
+
+    const sameBillingAddress = computed(()=>{
+      if(isCopyToBillingSelected.value == false){
+        authorityToLeaveChanged("falseValue");
+      }
+    })
 
     const selectedSavedAddress = computed(() => {
       if (!selectedSavedAddressId.value) {
@@ -409,10 +455,13 @@ export default {
       if (!isAuthenticated.value) {
         await context.$spree.api.saveGuestCheckoutEmail(form.value.email);
       }
-      const shippingAddress =
+
+      let shippingAddress =
         isAuthenticated.value && selectedSavedAddress.value
           ? selectedSavedAddress.value
           : form.value;
+
+          shippingAddress.authority_to_leave=form.value.authority_to_leave;
 
       await save({ shippingDetails: shippingAddress });
 
@@ -487,6 +536,7 @@ export default {
 
       populateSelectedAddressId();
       continueToBilling.value=false;
+      authorityToLeaveChanged("falseValue");
     });
 
     onSSR(async () => {
@@ -542,7 +592,10 @@ export default {
       buttonText,
       continueToBilling,
       updateBillingStatus,
-      loadingStates
+      loadingStates,
+      authorityToLeave,
+      authorityToLeaveChanged,
+      sameBillingAddress
     };
   },
 };
@@ -600,6 +653,10 @@ export default {
   }
 
   &__action {
+    margin-bottom: var(--spacer-sm);
+    &:last-child{
+      margin-bottom: 0;
+    }
     @include for-desktop {
       flex: 0 0 100%;
       display: flex;
@@ -638,7 +695,7 @@ export default {
   }
 
   &__save-address {
-    margin: 0 0 var(--spacer-xs) 0;
+    margin: 0 0 var(--spacer-sm) 0;
     --checkbox-font-family: var(--font-family--secondary);
   }
 }

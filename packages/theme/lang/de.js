@@ -89,6 +89,8 @@ export default {
         phone_number_label: '@:shared.form.phone_number',
         save_address_label: '@:shared.form.save_address',
         shipping_to_billing_label: 'Verwenden Sie dieselben Details für die Abrechnung',
+        authority_to_leave: 'Authority to leave parcel at this address when unattended (At my own risk)',
+        authority_to_leave_disable: 'Do not leave at this address if unattended. (A calling card will be left allowing you to collect from the depot)',
         button_go_back_label: 'Geh zurück',
         button_continue_to_payment_label: 'Weiter zur Zahlung'
       },
