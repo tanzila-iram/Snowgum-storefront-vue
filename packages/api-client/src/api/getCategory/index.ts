@@ -4,8 +4,13 @@ import { deserializeCategories } from '../serializers/category';
 
 const findCategory = (categories: Category[], slug: string) => categories.find(e => e.slug === slug);
 
-export default async function getCategory({ client }: ApiContext, { categorySlug }: GetCategoryParams): Promise<CategorySearchResult> {
-  const result = await client.taxons.list({ fields: { taxon: 'name,permalink,children,parent,is_root' }, per_page: 500,filter:{nav_menu:"true"} });
+export default async function getCategory({ client }: ApiContext, { categorySlug,disableFilterNav }: GetCategoryParams): Promise<CategorySearchResult> {
+  let result;
+  if(disableFilterNav == true){
+    result= await client.taxons.list({ fields: { taxon: 'name,permalink,children,parent,is_root' }, per_page: 500 });
+  }else{
+    result= await client.taxons.list({ fields: { taxon: 'name,permalink,children,parent,is_root' }, per_page: 500,filter:{nav_menu:"true"} });
+  }
 
   if (result.isSuccess()) {
     try {

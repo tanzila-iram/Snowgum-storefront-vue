@@ -85,6 +85,8 @@ export type SearchParams = {
   sort?: string;
   categoryNotIn:any;
   categoryShowOnly:any;
+  disableFilterNav:any;
+  category_Id:any;
 };
 
 export type SearchData = {
@@ -96,6 +98,7 @@ export type SearchData = {
   };
   facets: AgnosticGroupedFacet[];
   itemsPerPage: number;
+  currentCategory:any;
 };
 
 export type PasswordResetResult = {

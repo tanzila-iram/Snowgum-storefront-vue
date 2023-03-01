@@ -248,7 +248,7 @@ import {
   SfColor,
   SfProperty
 } from '@storefront-ui/vue';
-import { computed, onMounted, useContext } from '@nuxtjs/composition-api';
+import { computed, onMounted, useContext,watch,useRouter } from '@nuxtjs/composition-api';
 import {
   useCart,
   useWishlist,
@@ -272,12 +272,13 @@ export default {
     'max-age': 60,
     'stale-when-revalidate': 5
   }),
-  setup() {
+  setup( {root }) {
     const th = useUiHelpers();
     const uiState = useUiState();
     const context = useContext();
     const { addItem: addItemToCart, isInCart } = useCart();
     const { result, search, loading, error } = useFacet();
+    const router = useRouter();
     const {
       wishlist,
       addItem: addItemToWishlist,
@@ -294,7 +295,11 @@ export default {
     );
 
     const currentCategory =computed(() =>{
-        return (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current?.id) || 0;
+        let myCategoryValue= (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current?.id) || 0;
+        if(typeof myCategoryValue === 'undefined' || myCategoryValue === null || myCategoryValue == 0) {
+        return router.push(`/`);
+        }
+        return myCategoryValue;
       })
     const pagination = computed(() => facetGetters.getPagination(result.value));
     const categoryTree = computed(() =>
@@ -352,7 +357,14 @@ export default {
     });
 
     onSSR(async () => {
-      await search(th.getFacetsFromURL());
+      let customParams=th.getFacetsFromURL();
+      let categorySlug=customParams.categorySlug;
+       categorySlug = categorySlug.replace('/','')
+       if(categorySlug =="special-eventsone-day-deal"){
+        customParams['disableFilterNav']=true;
+       }
+
+      await search(customParams);
       if (error?.value?.search) context.app.nuxt.error({ statusCode: 404 });
     });
     return {

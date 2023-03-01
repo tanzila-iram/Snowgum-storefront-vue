@@ -63,7 +63,7 @@
       <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link to="/c/special-events"  @click.native="toggleMobileMenu"
+            <nuxt-link to="/c/special-events/one-day-deal"  @click.native="toggleMobileMenu"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>
@@ -93,7 +93,7 @@
       <div class="cus-right-menus cus-res-menus">
         <ul v-if="!loader">
           <li>
-            <nuxt-link :to="localePath('/')"
+            <nuxt-link to="/c/special-events/one-day-deal"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>

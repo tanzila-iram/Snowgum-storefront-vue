@@ -11,7 +11,7 @@
         <div class="desktop-only cus-right-menus">
           <ul>
             <li>
-              <nuxt-link to="/c/special-events"
+              <nuxt-link to="/c/special-events/one-day-deal"
                 >WEDNESDAY - ONE DAY DEAL</nuxt-link
               >
             </li>

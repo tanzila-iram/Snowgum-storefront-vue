@@ -24,6 +24,10 @@ export default async function getProducts({ client, config }: ApiContext, params
         [filter.productPropertyName]: [...resultedValues, filter.productPropertyValue].join(separator)
       };
     }, {});
+    let customItemsPerPage;
+    if(typeof categoryId === 'undefined' || categoryId === null || !categoryId) {
+      customItemsPerPage=false;
+    }
 
     const result = await client.products.list(
       undefined,

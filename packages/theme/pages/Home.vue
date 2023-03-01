@@ -423,7 +423,7 @@ export default {
       let url = await $spree.api.getBackendUrl();
       backendUrl.value=url;
       await getCategoryImages()
-      await searchPromotion({ categorySlug: "promotions",categoryShowOnly:["promotions/promoted","promotions/new-products"] });
+      await searchPromotion({ categorySlug: "promotions",categoryShowOnly:["promotions/promoted","promotions/new-products"],itemsPerPage:20 });
     })
     
     let banner = computed(

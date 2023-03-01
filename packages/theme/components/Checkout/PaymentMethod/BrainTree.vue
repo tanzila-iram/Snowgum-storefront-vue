@@ -137,7 +137,7 @@ if(totalPayableAmount.value > 0){
           // This could happen if there is a network error or if the authorization
           // is invalid.
 
-          console.log(clientInstance, 'lllllllllllllll');
+          // console.log(clientInstance, '');
           if (clientErr) {
             console.error('Error creating client:', clientErr);
             return;

@@ -7,7 +7,13 @@ const factoryParams = {
   search: async (context: Context, params: FacetSearchResult<SearchData>): Promise<SearchData> => {
     const searchParams = params.input as SearchParams;
 
-    const categories = await context.$spree.api.getCategory({ categorySlug: searchParams.categorySlug });
+    let categories;
+    if(searchParams.disableFilterNav && searchParams.disableFilterNav == true){
+      categories = await context.$spree.api.getCategory({ categorySlug: searchParams.categorySlug,disableFilterNav:true });
+    }else{
+      categories = await context.$spree.api.getCategory({ categorySlug: searchParams.categorySlug,disableFilterNav:false });
+    }
+   
     let CategoryId = "";
     CategoryId = "" + categories.current?.id;
     if (searchParams?.categoryShowOnly && searchParams.categoryShowOnly.length > 0) {
@@ -31,10 +37,9 @@ const factoryParams = {
           })
         })
       }
+    }else if(searchParams?.category_Id){
+      CategoryId=searchParams.category_Id;
     }
-
-
-
     const getProductsParams: GetProductsParams = {
       categoryId: CategoryId,
       term: searchParams.term,
@@ -45,6 +50,7 @@ const factoryParams = {
       itemsPerPage: searchParams.itemsPerPage,
       sort: searchParams.sort
     };
+
     const productsResponse = await context.$spree.api.getProducts(getProductsParams);
 
     const { data: products, meta: productsMeta } = productsResponse;
@@ -57,7 +63,8 @@ const factoryParams = {
       products,
       productsMeta,
       facets,
-      itemsPerPage: searchParams.itemsPerPage
+      itemsPerPage: searchParams.itemsPerPage,
+      currentCategory:CategoryId
     };
   }
 };
