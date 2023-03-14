@@ -91,22 +91,6 @@
                 : '<p>No Description Found</p>'
             " class="product__description"></div>
 
-            <script>
-              var acc = document.getElementsByTagName("h2");
-              var i;
-
-              for (i = 0; i < acc.length; i++) {
-                acc[i].addEventListener("click", function() {
-                  this.classList.toggle("active");
-                  var panel = this.nextElementSibling;
-                  if (panel.style.maxHeight) {
-                    panel.style.maxHeight = null;
-                  } else {
-                    panel.style.maxHeight = panel.scrollHeight + "px";
-                  }
-                });
-              }
-            </script>
           </SfTab>
           <SfTab :title="$t('pages.product.tab_title_properties')" class="product__tab" v-if="properties.length > 0">
             <div v-if="properties.length > 0">
@@ -137,6 +121,8 @@
     </LazyHydrate> -->
   </div>
 </template>
+
+
 <script>
 import {
   SfProperty,
@@ -167,6 +153,8 @@ import {
   useRouter,
   useContext,
   watch,
+  onMounted,
+  onUpdated
 } from '@nuxtjs/composition-api';
 import {
   useProduct,
@@ -189,6 +177,7 @@ export default {
     'stale-when-revalidate': 5,
   }),
   setup() {
+    console.log("setup is called")
     const qty = ref(1);
     const route = useRoute();
     const router = useRouter();
@@ -261,6 +250,33 @@ export default {
       return requiredValue;
     });
 
+    const customizeDescription = () => {
+      let jQuery = require("jquery");
+      var ell = jQuery('body .cus-product-tabs .product__description');
+      if (ell && ell.length) {
+        var acc = jQuery("body .cus-product-tabs .product__description h2")
+        var i;
+        for (i = 0; i < acc.length; i++) {
+          if (jQuery(acc[i]) && jQuery(acc[i]).next()) {
+            jQuery(acc[i]).removeClass("active");
+            jQuery(acc[i]).next().css("display","none");
+                jQuery(acc[i]).unbind('click').bind("click",function(){
+                jQuery(this).toggleClass("active");
+                var content = jQuery(this).next();
+                if(jQuery(this).hasClass("active")){
+                  jQuery(content).slideDown();
+                }else{
+                  jQuery(content).slideUp();
+                }
+              // jQuery(content).slideToggle();
+              }); 
+          }
+        }
+      }
+
+    }
+
+
     const get_query = () => {
       var fullPath = route.value.fullPath;
       var url = fullPath;
@@ -302,6 +318,10 @@ export default {
         await search({ slug, itemsPerPage: 20 });
       }
     });
+
+    onUpdated(() => {
+      customizeDescription();
+    })
 
     const updateFilter = async (filter) => {
       var results = get_query();
@@ -371,7 +391,7 @@ export default {
       properties,
       breadcrumbs,
       productSku,
-      addItemToCart,
+      addItemToCart
     };
   },
   components: {
