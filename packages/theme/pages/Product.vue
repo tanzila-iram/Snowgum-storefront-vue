@@ -84,13 +84,13 @@
     <div class="cus-product-tabs">
       <LazyHydrate when-idle>
         <SfTabs :open-tab="1" class="product__tabs">
-          <SfTab :title="$t('pages.product.tab_title_description')" style="padding: 0; margin: 0;">
+          <!-- :title="$t('pages.product.tab_title_description')" -->
+          <SfTab style="padding: 0; margin: 0;">
             <div v-html="
-              !!productGetters.getDescription(product)
-                ? productGetters.getDescription(product)
+              !!productDescription
+                ? productDescription
                 : '<p>No Description Found</p>'
-            " class="product__description"></div>
-
+            " class="product__description"   @click="checkDescription($event)"></div>
           </SfTab>
           <SfTab :title="$t('pages.product.tab_title_properties')" class="product__tab" v-if="properties.length > 0">
             <div v-if="properties.length > 0">
@@ -121,7 +121,6 @@
     </LazyHydrate> -->
   </div>
 </template>
-
 
 <script>
 import {
@@ -154,7 +153,7 @@ import {
   useContext,
   watch,
   onMounted,
-  onUpdated
+  onUpdated,
 } from '@nuxtjs/composition-api';
 import {
   useProduct,
@@ -177,7 +176,6 @@ export default {
     'stale-when-revalidate': 5,
   }),
   setup() {
-    console.log("setup is called")
     const qty = ref(1);
     const route = useRoute();
     const router = useRouter();
@@ -250,7 +248,12 @@ export default {
       return requiredValue;
     });
 
+    const productDescription = computed(() =>{
+     var requiredValue= productGetters.getDescription(product.value)
+     return requiredValue;
+  });
     const customizeDescription = () => {
+      setTimeout(function(){
       let jQuery = require("jquery");
       var ell = jQuery('body .cus-product-tabs .product__description');
       if (ell && ell.length) {
@@ -260,22 +263,35 @@ export default {
           if (jQuery(acc[i]) && jQuery(acc[i]).next()) {
             jQuery(acc[i]).removeClass("active");
             jQuery(acc[i]).next().css("display","none");
-                jQuery(acc[i]).unbind('click').bind("click",function(){
-                jQuery(this).toggleClass("active");
-                var content = jQuery(this).next();
-                if(jQuery(this).hasClass("active")){
-                  jQuery(content).slideDown();
-                }else{
-                  jQuery(content).slideUp();
-                }
-              // jQuery(content).slideToggle();
-              }); 
           }
         }
       }
+    },2500);
+    };
+
+    const checkDescription=(event)=>{
+      let jQuery = require("jquery");
+     let currentelement=event.target;
+     var parent=jQuery(currentelement).closest("h2");
+     var tagName=jQuery(parent).prop("tagName");
+     if(tagName == "H2"){
+      jQuery(parent).toggleClass("active");
+      var content = jQuery(parent).next();
+        if(jQuery(parent).hasClass("active")){
+          jQuery(content).slideDown();
+        }else{
+          jQuery(content).slideUp();
+        }
+      // jQuery(content).slideToggle();
+     }
 
     }
+    onMounted(()=>{
+      customizeDescription();
+    })
 
+
+    
 
     const get_query = () => {
       var fullPath = route.value.fullPath;
@@ -307,6 +323,7 @@ export default {
     });
 
     onSSR(async () => {
+      
       var query = route?.value?.query;
       if (query?.categoryId) {
         await search({
@@ -318,10 +335,6 @@ export default {
         await search({ slug, itemsPerPage: 20 });
       }
     });
-
-    onUpdated(() => {
-      customizeDescription();
-    })
 
     const updateFilter = async (filter) => {
       var results = get_query();
@@ -336,7 +349,7 @@ export default {
         query: {
           ...configuration.value,
           ...filter,
-          categoryId: CategoryId
+          categoryId: CategoryId,
         },
       });
     };
@@ -391,7 +404,9 @@ export default {
       properties,
       breadcrumbs,
       productSku,
-      addItemToCart
+      addItemToCart,
+      productDescription,
+      checkDescription
     };
   },
   components: {
