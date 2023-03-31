@@ -22,7 +22,7 @@ export default {
       first_name: 'First Name',
       last_name: 'Last Name',
       street: 'Business Name (If Applicable)',
-      apartment: `Street Address (cont'd)`,
+      apartment: `Street Address`,
       city: 'City',
       state: 'State/Province',
       country: 'Country',
@@ -102,7 +102,7 @@ export default {
         info_after_order: 'You can log to your account using e-mail and password defined earlier. On your account you can edit your profile data, check history of transactions, edit subscription to newsletter.',
         feedback: 'Your feedback is important to us. Let us know what we could improve.',
         send_my_feedback: 'Send my feedback',
-        go_back_to_shop: 'Go back to shop',
+        go_back_to_shop: 'Continue shopping',
         thank_you_banner_title: 'Thank you for your order!',
         your_purchase_title: 'Your Purchase',
         questions_contacts_title: 'Primary contacts for any questions',
@@ -111,26 +111,26 @@ export default {
       }
     },
     my_account: {
-      tab_title_personal_data: 'Personal data',
-      tab_title_password_change: 'Password change',
+      tab_title_personal_data: 'Personal details',
+      tab_title_password_change: 'Change password',
       content_page_title_my_account: 'My Account',
       content_category_title_personal_details: 'Personal details',
-      content_page_title_my_profile: 'My profile',
+      content_page_title_my_profile: 'My details',
       content_page_title_saved_addresses: 'Saved addresses',
       content_category_title_order_details: 'Order details',
       content_page_title_order_history: 'Order history',
       content_page_title_order_details: 'Order details',
       content_page_title_log_out: 'Log out',
       my_profile: {
-        tab_title_personal_data: 'Personal data',
-        tab_title_password_change: 'Password change',
-        feel_free_to_edit: 'Feel free to edit any of your details below so your account is always up to date',
+        tab_title_personal_data: 'Personal details',
+        tab_title_password_change: 'Change password',
+        feel_free_to_edit: 'Edit any of your details below to ensure your account is up to date',
         use_your_personal_data: 'At Brand name, we attach great importance to privacy issues and are committed to protecting the personal data of our users. Learn more about how we care and use your personal data in the',
         privacy_policy: 'Privacy Policy',
         change_password_your_account: 'If you want to change the password to access your account, enter the following information'
       },
       order_history: {
-        details_and_status_orders: 'Check the details and status of your orders in the online store. You can also cancel your order or request a return.',
+        details_and_status_orders: 'Check the details and status of your orders below.',
         you_currently_have_no_orders: 'You currently have no orders',
         start_shopping: 'Start shopping',
         view_details: 'View details',
@@ -158,7 +158,7 @@ export default {
       saved_addresses_details: {
         tab_title_saved_addresses: 'Saved addresses',
         contact_details_updated: 'Keep your addresses and contact details updated.',
-        manage_saved_addresses: 'Manage all the saved addresses you want (work place, home address...). This way you won"t have to enter an address manually with each order.',
+        manage_saved_addresses: 'Add or manage your saves address below',
         change: 'Change',
         delete: 'Delete',
         add_new_address: 'Add new address',
@@ -185,7 +185,7 @@ export default {
     product: {
       size_select_label: 'Size',
       button_size_guide_label: 'Size guide',
-      color_label: 'Color',
+      color_label: 'Colour',
       tab_title_description: 'Description',
       tab_title_properties: 'Properties',
       related_products_title: 'Look for Similar Items'
@@ -207,11 +207,11 @@ export default {
         subtotal: 'Subtotal',
         shipping: 'Shipping',
         total: 'Total',
-        gift_card:"Gift card",
-        balance:"Balance",
+        gift_card: "Gift card",
+        balance: "Balance",
         enter_promo_code: 'Enter promo code',
         apply: 'Apply',
-        removeCoupon:"Remove",
+        removeCoupon: "Remove",
         characteristics: [
           {
             key: 'characteristic-safety',
@@ -267,7 +267,7 @@ export default {
         country_label: '@:shared.form.country',
         phone_number_label: '@:shared.form.phone_number',
         set_as_default_label: 'Set as default',
-        button_add_address_label: 'Add the address',
+        button_add_address_label: 'Add address',
         button_update_address_label: 'Update the address'
       }
     },
@@ -339,8 +339,8 @@ export default {
     cart_sidebar: {
       product_already_in_your_wishlist: 'Product already in your wishlist',
       go_to_checkout: 'Go to checkout',
-      go_back_shopping: 'Go back shopping',
-      my_cart: 'My Cart',
+      go_back_shopping: 'Continue Shopping',
+      my_cart: 'Your Cart',
       total_items: 'Total items',
       your_cart_is_empty_title: 'Your cart is empty',
       your_cart_is_empty_description: 'Looks like you haven’t added any items to the bag yet. Start shopping to fill it in.',
@@ -375,11 +375,11 @@ export default {
     login_modal: {
       login: 'Login',
       forgotten_password: 'Forgot Password?',
-      no_account: 'Join the club for year round discounts and advertised promotions',
+      no_account: 'Join the club for FREE - 30-70% OFF ALL Snowgum Branded Product plus more club exclusives.',
       note_text: 'Note that discounts and promotions will not apply',
       register_today: 'Join the club',
       forgot_password_confirmation: 'Thanks! If there is an account registered with the {0} email, you will find message with a password reset link in your inbox.',
-      forgot_password: 'Please enter your email below',
+      forgot_password: 'Please enter the email address you use to login, and we’ll send you an email with instructions to reset your password.',
       forgot_password_modal_email: 'Enter your email',
       reset_password: 'Reset Password',
       thank_you_inbox: 'If the message is not arriving in your inbox, try another email address you might’ve used to register.',

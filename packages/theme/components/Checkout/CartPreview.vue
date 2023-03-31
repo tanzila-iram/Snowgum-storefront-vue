@@ -72,7 +72,7 @@
       
     </div>
     <span class="highlighted coupon-error" v-if="couponError != ''">{{ couponError }}</span>
-    <div class="highlighted">
+    <!-- <div class="highlighted">
       <SfCharacteristic
         v-for="{ key, title, description, icon } in $t('components.checkout.cart_preview.characteristics')"
         :key="key"
@@ -81,7 +81,7 @@
         :icon="icon"
         class="characteristic"
       />
-    </div>
+    </div> -->
   </div>
 </template>
 <script>

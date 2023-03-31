@@ -151,7 +151,7 @@ export default {
           currency: {
             style: 'currency',
             currency: 'EUR',
-            currencyDisplay: 'symbol',
+            currencyDisplay: 'narrowSymbol',
             currencyDefault: 'EUR'
           }
         },
@@ -159,7 +159,7 @@ export default {
           currency: {
             style: 'currency',
             currency: 'AUD',
-            currencyDisplay: 'symbol',
+            currencyDisplay: 'narrowSymbol',
             currencyDefault: 'AUD'
           }
         }

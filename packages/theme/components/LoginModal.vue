@@ -100,7 +100,7 @@
               />
             </ValidationProvider>
             <div v-if="forgotPasswordError.request">
-              {{ forgotPasswordError.request.message }}
+              {{ fogotError }}
             </div>
             <SfButton
               v-e2e="'forgot-modal-submit'"
@@ -126,9 +126,9 @@
         >
           <span class="thank-you__paragraph--bold">{{ userEmail }}</span>
         </i18n>
-        <p class="thank-you__paragraph">
+        <!-- <p class="thank-you__paragraph">
           {{ $t('components.login_modal.thank_you_inbox') }}
-        </p>
+        </p> -->
       </div>
       <!-- <div v-else class="form">
         <ValidationObserver v-slot="{ handleSubmit }" key="sign-up">
@@ -222,7 +222,7 @@ import {
   SfCheckbox,
   SfLoader,
   SfAlert,
-  SfBar
+  SfBar,
 } from '@storefront-ui/vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
@@ -240,16 +240,16 @@ export default {
     SfAlert,
     ValidationProvider,
     ValidationObserver,
-    SfBar
+    SfBar,
   },
   created() {
     extend('required', {
       ...required,
-      message: this.$i18n.t('shared.validation.required')
+      message: this.$i18n.t('shared.validation.required'),
     });
     extend('email', {
       ...email,
-      message: this.$i18n.t('shared.validation.email')
+      message: this.$i18n.t('shared.validation.email'),
     });
   },
   setup(_root, context) {
@@ -258,25 +258,23 @@ export default {
     const SCREEN_THANK_YOU = 'thankYouAfterForgotten';
     const SCREEN_FORGOTTEN = 'forgottenPassword';
 
-    const {
-      isLoginModalOpen,
-      toggleLoginModal,
-      toggleSignupModal
-    } = useUiState();
+    const { isLoginModalOpen, toggleLoginModal, toggleSignupModal } =
+      useUiState();
     const form = ref({});
     const userEmail = ref('');
     const createAccount = ref(false);
     const rememberMe = ref(false);
-    const { register, login, loading, error: userError } = useUser();
+    const fogotError = ref({});
+    const { register, login, loading, error: userError,load:loadUser } = useUser();
     const {
       request,
       error: forgotPasswordError,
-      loading: forgotPasswordLoading
+      loading: forgotPasswordLoading,
     } = useForgotPassword();
     const currentScreen = ref(SCREEN_LOGIN);
 
     const error = reactive({
-      login: null
+      login: null,
       // register: null
     });
 
@@ -324,6 +322,7 @@ export default {
         // error.register = userError.value.register?.message;
         return;
       }
+      await loadUser();
       toggleLoginModal();
     };
 
@@ -345,9 +344,15 @@ export default {
     const handleForgotten = async () => {
       userEmail.value = form.value.username;
       await request({ email: userEmail.value });
-
       if (!forgotPasswordError.value.request) {
         setCurrentScreen(SCREEN_THANK_YOU);
+        fogotError.value="";
+      }else if(forgotPasswordError?.value?.request ){
+        if(forgotPasswordError.value.request.message == "Request failed with status code 404"){
+        fogotError.value="No user registerd from this email address.";
+        }else{
+          fogotError.value=forgotPasswordError.value.request.message;
+        }
       }
     };
 
@@ -374,9 +379,10 @@ export default {
       SCREEN_LOGIN,
       // SCREEN_REGISTER,
       SCREEN_THANK_YOU,
-      SCREEN_FORGOTTEN
+      SCREEN_FORGOTTEN,
+      fogotError
     };
-  }
+  },
 };
 </script>
 

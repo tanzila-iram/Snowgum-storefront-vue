@@ -44,13 +44,22 @@ export default {
     const paypal = ref(null);
     const proceedPayment = ref(false);
 
+    function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+}
+
     onMounted(async () => {
       let authToken = await $spree.api.getBrainTreeAuth();
       // test token sandbox_rzxps2v4_nmcd7z7z7btnpyzb
       // let authToken="sandbox_rzxps2v4_nmcd7z7z7btnpyzb";
       brainTreeAuth.value=authToken;
       var submitButton = document.querySelector('#makePayment');
-     
+      var currencyValue=getCookie("vsf-spree-currency");
+     if(!currencyValue){
+      currencyValue="AUD";
+     }
 if(totalPayableAmount.value > 0){
       braintree.dropin.create(
         {
@@ -59,7 +68,7 @@ if(totalPayableAmount.value > 0){
           paypal: {
             flow: 'vault',
             amount: totalPayableAmount.value,
-            currency: 'AUD',
+            currency: currencyValue,
             buttonStyle: {
               layout: 'horizontal',
               color: 'gold',

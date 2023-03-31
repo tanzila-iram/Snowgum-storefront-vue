@@ -12,219 +12,222 @@
       :addresses="savedAddresses.addresses"
       :saved-address="checkoutBillingAddress"
     />
-    <SfLoader :loading="continueToPayment" :class="{ loader: continueToPayment }">
-    <form @submit.prevent="handleSubmit(handleFormSubmit)">
-      <div v-if="!selectedSavedAddressId" class="form">
-        <ValidationProvider
-          name="streetName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-e2e="'billing-streetName'"
-            v-model="form.addressLine1"
-            :label="$t('pages.checkout.billing.street_label')"
+    <SfLoader
+      :loading="continueToPayment"
+      :class="{ loader: continueToPayment }"
+    >
+      <form @submit.prevent="handleSubmit(handleFormSubmit)">
+        <div v-if="!selectedSavedAddressId" class="form">
+          <ValidationProvider
             name="streetName"
-            class="form__element"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="firstName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-e2e="'billing-firstName'"
-            v-model="form.firstName"
-            :label="$t('pages.checkout.billing.first_name_label')"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-e2e="'billing-streetName'"
+              v-model="form.addressLine1"
+              :label="$t('pages.checkout.billing.street_label')"
+              name="streetName"
+              class="form__element"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
             name="firstName"
-            class="form__element form__element--half"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="lastName"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-e2e="'billing-lastName'"
-            v-model="form.lastName"
-            :label="$t('pages.checkout.billing.last_name_label')"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-e2e="'billing-firstName'"
+              v-model="form.firstName"
+              :label="$t('pages.checkout.billing.first_name_label')"
+              name="firstName"
+              class="form__element form__element--half"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
             name="lastName"
-            class="form__element form__element--half form__element--half-even"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        
-        <SfInput
-          v-e2e="'billing-apartment'"
-          v-model="form.addressLine2"
-          :label="$t('pages.checkout.billing.apartment_label')"
-          name="apartment"
-          class="form__element"
-        />
-        <ValidationProvider
-          name="city"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-e2e="'billing-lastName'"
+              v-model="form.lastName"
+              :label="$t('pages.checkout.billing.last_name_label')"
+              name="lastName"
+              class="form__element form__element--half form__element--half-even"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+
           <SfInput
-            v-e2e="'billing-city'"
-            v-model="form.city"
-            :label="$t('pages.checkout.billing.city_label')"
-            name="city"
+            v-e2e="'billing-apartment'"
+            v-model="form.addressLine2"
+            :label="$t('pages.checkout.billing.apartment_label')"
+            name="apartment"
             class="form__element"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
           />
-        </ValidationProvider>
-        <ValidationProvider
-          v-if="states && states.length > 0"
-          v-slot="{ errors }"
-          name="state"
-          rules="required"
-          slim
-        >
-          <SfSelect
-            class="form__element form form__select sf-select--underlined"
-            v-model="form.state"
+          <ValidationProvider
+            name="city"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-e2e="'billing-city'"
+              v-model="form.city"
+              :label="$t('pages.checkout.billing.city_label')"
+              name="city"
+              class="form__element"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
+            v-if="states && states.length > 0"
+            v-slot="{ errors }"
             name="state"
-            :label="$t('pages.checkout.billing.state_label')"
-            :required="isStateRequired"
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
+            rules="required"
+            slim
           >
-            <SfSelectOption
-              v-for="{ code, name } in states"
-              :key="code"
-              :value="code"
+            <SfSelect
+              class="form__element form form__select sf-select--underlined"
+              v-model="form.state"
+              name="state"
+              :label="$t('pages.checkout.billing.state_label')"
+              :required="isStateRequired"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
             >
-              {{ name }}
-            </SfSelectOption>
-          </SfSelect>
-        </ValidationProvider>
-        <ValidationProvider
-          name="country"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfSelect
-            v-e2e="'billing-country'"
-            v-model="form.country"
-            :label="$t('pages.checkout.billing.country_label')"
+              <SfSelectOption
+                v-for="{ code, name } in states"
+                :key="code"
+                :value="code"
+              >
+                {{ name }}
+              </SfSelectOption>
+            </SfSelect>
+          </ValidationProvider>
+          <ValidationProvider
             name="country"
-            class="form__element form__element--half form__select sf-select--underlined"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
           >
-            <SfSelectOption
-              v-for="countryOption in countries"
-              :key="countryOption.key"
-              :value="countryOption.key"
+            <SfSelect
+              v-e2e="'billing-country'"
+              v-model="form.country"
+              :label="$t('pages.checkout.billing.country_label')"
+              name="country"
+              class="form__element form__element--half form__select sf-select--underlined"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
             >
-              {{ countryOption.label }}
-            </SfSelectOption>
-          </SfSelect>
-        </ValidationProvider>
-        <ValidationProvider
-          name="zipCode"
-          rules="required|min:2"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-e2e="'billing-zipcode'"
-            v-model="form.postalCode"
-            :label="$t('pages.checkout.billing.postal_code_label')"
+              <SfSelectOption
+                v-for="countryOption in countries"
+                :key="countryOption.key"
+                :value="countryOption.key"
+              >
+                {{ countryOption.label }}
+              </SfSelectOption>
+            </SfSelect>
+          </ValidationProvider>
+          <ValidationProvider
             name="zipCode"
-            class="form__element form__element--half form__element--half-even"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-        <ValidationProvider
-          name="phone"
-          :rules="{
+            rules="required|min:2"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-e2e="'billing-zipcode'"
+              v-model="form.postalCode"
+              :label="$t('pages.checkout.billing.postal_code_label')"
+              name="zipCode"
+              class="form__element form__element--half form__element--half-even"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
+          <ValidationProvider
+            name="phone"
+            :rules="{
               required: { allowFalse: false },
               max: 13,
               min: 8,
-              regex: /^(\+61)[0-9]+$/
+              regex: /^(\+61)[0-9]+$/,
             }"
-          v-slot="{ errors }"
-          slim
-        >
-          <SfInput
-            v-e2e="'billing-phone'"
-            v-model="form.phone"
-            :label="$t('pages.checkout.billing.phone_number_label')"
-            name="phone"
-            class="form__element form__element--half"
-            required
-            :valid="!errors[0]"
-            :errorMessage="errors[0]"
-          />
-        </ValidationProvider>
-
-      </div>
-      <div class="form">
-        <SfRadio
-        v-e2e="'payment-method'"
-        :key="0"
-        :label="$t('pages.checkout.shipping.authority_to_leave')"
-        name="authorityToLeave"
-        class="form__radio"
-        value="trueValue"
-        :selected="authorityToLeave"
-        @input="authorityToLeaveChanged('trueValue')"
-      />
-      <SfRadio
-        v-e2e="'payment-method'"
-        :key="1"
-        :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
-        name="authorityToLeave"
-        class="form__radio"
-        value="falseValue"
-        :selected="authorityToLeave"
-        @input="authorityToLeaveChanged('falseValue')"
-      />
-      </div>
-      <div class="form">
-        <div class="form__action">
-          <SfButton
-            class="sf-button color-secondary form__back-button"
-            type="button"
-            @click="backButton"
+            v-slot="{ errors }"
+            slim
           >
-            {{ $t('pages.checkout.billing.button_go_back_label') }}
-          </SfButton>
-          <SfButton
-            v-e2e="'continue-to-payment'"
-            class="form__action-button"
-            type="submit"
-            :disabled="continueToPayment || loadingStates"
-          >
-            {{ $t('pages.checkout.billing.button_continue_to_payment_label') }}
-          </SfButton>
+            <SfInput
+              v-e2e="'billing-phone'"
+              v-model="form.phone"
+              :label="$t('pages.checkout.billing.phone_number_label')"
+              name="phone"
+              class="form__element form__element--half"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
         </div>
-      </div>
-    </form>
-  </SfLoader>
+        <div class="form">
+          <SfRadio
+            v-e2e="'payment-method'"
+            :key="0"
+            :label="$t('pages.checkout.shipping.authority_to_leave')"
+            name="authorityToLeave"
+            class="form__radio"
+            value="trueValue"
+            :selected="authorityToLeave"
+            @input="authorityToLeaveChanged('trueValue')"
+          />
+          <SfRadio
+            v-e2e="'payment-method'"
+            :key="1"
+            :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
+            name="authorityToLeave"
+            class="form__radio"
+            value="falseValue"
+            :selected="authorityToLeave"
+            @input="authorityToLeaveChanged('falseValue')"
+          />
+        </div>
+        <div class="form">
+          <div class="form__action">
+            <SfButton
+              class="sf-button color-secondary form__back-button"
+              type="button"
+              @click="backButton"
+            >
+              {{ $t('pages.checkout.billing.button_go_back_label') }}
+            </SfButton>
+            <SfButton
+              v-e2e="'continue-to-payment'"
+              class="form__action-button"
+              type="submit"
+              :disabled="continueToPayment || loadingStates"
+            >
+              {{
+                $t('pages.checkout.billing.button_continue_to_payment_label')
+              }}
+            </SfButton>
+          </div>
+        </div>
+      </form>
+    </SfLoader>
   </ValidationObserver>
 </template>
 
@@ -236,11 +239,22 @@ import {
   SfSelect,
   SfRadio,
   SfCheckbox,
-  SfLoader
+  SfLoader,
 } from '@storefront-ui/vue';
-import { ref, watch, computed, onMounted, useRouter } from '@nuxtjs/composition-api';
+import {
+  ref,
+  watch,
+  computed,
+  onMounted,
+  useRouter,
+} from '@nuxtjs/composition-api';
 import { onSSR } from '@vue-storefront/core';
-import { useBilling, useCountry, useUser, useUserBilling } from '@vue-storefront/spree';
+import {
+  useBilling,
+  useCountry,
+  useUser,
+  useUserBilling,
+} from '@vue-storefront/spree';
 import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import AddressPicker from '~/components/Checkout/AddressPicker';
@@ -258,41 +272,41 @@ export default {
     AddressPicker,
     ValidationProvider,
     ValidationObserver,
-    SfLoader
+    SfLoader,
   },
   created() {
     extend('required', {
       ...required,
-      message: this.$i18n.t('shared.validation.required')
+      message: this.$i18n.t('shared.validation.required'),
     });
     extend('min', {
       ...min,
-      message: this.$i18n.t('shared.validation.min')
+      message: this.$i18n.t('shared.validation.min'),
     });
     extend(/*'digits'*/ 'max', {
       /*...digits,*/
       ...max,
-      message: this.$i18n.t('shared.validation.digits.phone_number')
+      message: this.$i18n.t('shared.validation.digits.phone_number'),
     });
     // extend('regex', {
     //   ...regex,
     //   message: 'Phone format is not correct'
     // });
-     extend('regex', {
+    extend('regex', {
       ...required,
-       message: 'Phone number is required'
-     });
-    
+      message: 'Phone number is required',
+    });
   },
   setup(_props, { root }) {
     const { billing: checkoutBillingAddress, load, save } = useBilling();
     const { countries, states, load: loadCountries, loadStates } = useCountry();
     const { isAuthenticated } = useUser();
-    const { billing: savedAddresses, load: loadSavedAddresses } = useUserBilling();
+    const { billing: savedAddresses, load: loadSavedAddresses } =
+      useUserBilling();
     const router = useRouter();
     const authorityToLeave = ref(null);
 
-    const loadingStates=ref(false);
+    const loadingStates = ref(false);
 
     const selectedSavedAddressId = ref(undefined);
     const continueToPayment = ref(false);
@@ -306,7 +320,7 @@ export default {
       country: '',
       postalCode: '',
       phone: null,
-      authority_to_leave:false
+      authority_to_leave: false,
     });
 
     const selectedSavedAddress = computed(() => {
@@ -314,29 +328,35 @@ export default {
         return undefined;
       }
 
-      return savedAddresses.value.addresses.find(e => e._id === selectedSavedAddressId.value);
+      return savedAddresses.value.addresses.find(
+        (e) => e._id === selectedSavedAddressId.value
+      );
     });
-    const isStateRequired = computed(() => form.value.country && countries.value.find(e => e.key === form.value.country).stateRequired);
+    const isStateRequired = computed(
+      () =>
+        form.value.country &&
+        countries.value.find((e) => e.key === form.value.country).stateRequired
+    );
 
-    const authorityToLeaveChanged = ((value)=>{
-      authorityToLeave.value=value;
-      if(authorityToLeave.value =="falseValue"){
-        form.value.authority_to_leave=false;
-      }else{
-      form.value.authority_to_leave=true;
+    const authorityToLeaveChanged = (value) => {
+      authorityToLeave.value = value;
+      if (authorityToLeave.value == 'falseValue') {
+        form.value.authority_to_leave = false;
+      } else {
+        form.value.authority_to_leave = true;
       }
-    });
+    };
 
-    const backButton=() =>{
-      continueToPayment.value=true;
-      router.push(root.localePath({ name: 'shipping' }))
-    }
+    const backButton = () => {
+      continueToPayment.value = true;
+      router.push(root.localePath({ name: 'shipping' }));
+    };
 
     const handleFormSubmit = async () => {
-      continueToPayment.value=true;
+      continueToPayment.value = true;
       if (isAuthenticated.value && selectedSavedAddress.value) {
-        let shippingAddress = selectedSavedAddress.value
-        shippingAddress.authority_to_leave=form.value.authority_to_leave;
+        let shippingAddress = selectedSavedAddress.value;
+        shippingAddress.authority_to_leave = form.value.authority_to_leave;
         await save({ billingDetails: shippingAddress });
       } else {
         await save({ billingDetails: form.value });
@@ -352,7 +372,9 @@ export default {
 
     const populateSelectedAddressId = () => {
       if (checkoutBillingAddress.value && savedAddresses.value?.addresses) {
-        selectedSavedAddressId.value = savedAddresses.value.addresses.find(e => isEqualAddress(e, checkoutBillingAddress.value))?._id;
+        selectedSavedAddressId.value = savedAddresses.value.addresses.find(
+          (e) => isEqualAddress(e, checkoutBillingAddress.value)
+        )?._id;
       }
     };
 
@@ -362,9 +384,9 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
-        loadingStates.value=true;
+        loadingStates.value = true;
         await loadStates(form.value.country);
-        loadingStates.value=false;
+        loadingStates.value = false;
       }
 
       if (checkoutBillingAddress.value) {
@@ -372,7 +394,7 @@ export default {
       }
 
       populateSelectedAddressId();
-      authorityToLeaveChanged("falseValue");
+      authorityToLeaveChanged('falseValue');
     });
 
     onSSR(async () => {
@@ -381,9 +403,9 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
-        loadingStates.value=true;
+        loadingStates.value = true;
         await loadStates(form.value.country);
-        loadingStates.value=false;
+        loadingStates.value = false;
       }
 
       if (checkoutBillingAddress.value) {
@@ -393,14 +415,17 @@ export default {
       populateSelectedAddressId();
     });
 
-    watch(() => form.value.country, async (newValue, oldValue) => {
-      if (newValue !== oldValue) {
-        loadingStates.value=true;
-        form.value.state = null;
-        await loadStates(newValue);
-        loadingStates.value=false;
+    watch(
+      () => form.value.country,
+      async (newValue, oldValue) => {
+        if (newValue !== oldValue) {
+          loadingStates.value = true;
+          form.value.state = null;
+          await loadStates(newValue);
+          loadingStates.value = false;
+        }
       }
-    });
+    );
 
     return {
       router,
@@ -417,9 +442,9 @@ export default {
       backButton,
       loadingStates,
       authorityToLeaveChanged,
-      authorityToLeave
+      authorityToLeave,
     };
-  }
+  },
 };
 </script>
 <style lang="scss" scoped>
@@ -475,7 +500,8 @@ export default {
       display: flex;
     }
   }
-  &__action-button, &__back-button {
+  &__action-button,
+  &__back-button {
     --button-width: 100%;
     @include for-desktop {
       --button-width: auto;
@@ -489,7 +515,7 @@ export default {
         text-align: left;
       }
     }
-     &--add-address {
+    &--add-address {
       width: 100%;
       margin: 0;
       @include for-desktop {
@@ -501,7 +527,7 @@ export default {
   &__back-button {
     margin: var(--spacer-xl) 0 var(--spacer-sm);
     &:hover {
-      color:  white;
+      color: white;
     }
     @include for-desktop {
       margin: 0 var(--spacer-xl) 0 0;

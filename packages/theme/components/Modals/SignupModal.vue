@@ -66,7 +66,7 @@
                 class="form__element"
               />
             </ValidationProvider>
-            <ValidationProvider
+            <!-- <ValidationProvider
               :rules="{ required: { allowFalse: false } }"
               v-slot="{ errors }"
             >
@@ -80,8 +80,8 @@
                   $t('components.login_modal.create_an_account_modal_label')
                 "
                 class="form__element"
-              />
-            </ValidationProvider>
+              /> 
+            </ValidationProvider> -->
             <div class="sf-input__error-message" v-if="error.register">
               {{ error.register }}
             </div>
@@ -158,7 +158,7 @@ export default {
     const form = ref({});
     const userEmail = ref('');
     const createAccount = ref(false);
-    const { register, loading, error: userError } = useUser();
+    const { register, loading, error: userError,load:loadUser } = useUser();
 
     const error = reactive({
       register: null
@@ -191,6 +191,7 @@ export default {
         error.register = userError.value.register?.message;
         return;
       }
+     await loadUser();
       toggleSignupModal();
     };
 

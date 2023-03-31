@@ -1,8 +1,15 @@
 <template>
   <div>
-    <div v-if="responseMessage.success == true" class="alert alert-success" v-html="responseMessage.successMessage">
-    </div>
-    <div v-if="responseMessage.error == true" class="alert alert-alert" v-html="responseMessage.errorMessage"></div>
+    <div
+      v-if="responseMessage.success == true"
+      class="alert alert-success"
+      v-html="responseMessage.successMessage"
+    ></div>
+    <div
+      v-if="responseMessage.error == true"
+      class="alert alert-alert"
+      v-html="responseMessage.errorMessage"
+    ></div>
     <SfTabs :open-tab="1">
       <!-- Personal data update -->
       <SfTab :title="$t('pages.my_account.my_profile.tab_title_personal_data')">
@@ -12,16 +19,20 @@
 
         <ProfileUpdateForm @submit="updatePersonalData" />
 
-        <p class="notice">
+        <!-- <p class="notice">
           {{ $t('pages.my_account.my_profile.use_your_personal_data') }}
-          <a href="/privacypolicy">{{ $t('pages.my_account.my_profile.privacy_policy') }}</a>
-        </p>
+          <a href="/privacypolicy">{{
+            $t('pages.my_account.my_profile.privacy_policy')
+          }}</a>
+        </p> -->
       </SfTab>
       <!-- Password reset -->
-      <SfTab :title="$t('pages.my_account.my_profile.tab_title_password_change')">
+      <SfTab
+        :title="$t('pages.my_account.my_profile.tab_title_password_change')"
+      >
         <p class="message">
           {{
-              $t('pages.my_account.my_profile.change_password_your_account')
+            $t('pages.my_account.my_profile.change_password_your_account')
           }}:<br />
         </p>
         <PasswordResetForm :displayResponseMessage="displayResponseMessage" />
@@ -70,7 +81,7 @@ export default {
       if (errorResponse?.value?.changePassword) {
         responseMessage.value.error = true;
         responseMessage.value.errorMessage =
-          errorResponse.value.changePassword={};
+          errorResponse.value.changePassword = {};
       } else {
         responseMessage.value.success = true;
         responseMessage.value.successMessage = 'Password changed successfully';

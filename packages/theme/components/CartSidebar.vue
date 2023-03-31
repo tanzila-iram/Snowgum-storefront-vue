@@ -1,6 +1,10 @@
 <template>
   <div id="cart">
-    <div  v-bind:class = "(loading == true)?'sidebar-overlay on':'sidebar-overlay off'"></div>
+    <div
+      v-bind:class="
+        loading == true ? 'sidebar-overlay on' : 'sidebar-overlay off'
+      "
+    ></div>
     <SfSidebar
       v-e2e="'sidebar-cart'"
       :visible="isCartSidebarOpen"
@@ -17,109 +21,114 @@
         />
       </template>
       <SfLoader :class="{ loader: loading }" :loading="loading">
-      <transition name="sf-fade" mode="out-in">
-        <div v-if="totalItems" key="my-cart" class="my-cart">
-          <div
-            :class="
-              `collected-product-list ${!isAuthenticated && 'line-through'}`
-            "
-          >
-
-            <transition-group name="sf-fade" tag="div">
-              <SfCollectedProduct
-                v-for="product in products"
-                v-e2e="'collected-product'"
-                :key="generateKey(product)"
-                :image="cartGetters.getItemImage(product)"
-                :title="cartGetters.getItemName(product)"
-                :regular-price="
-                  $n(cartGetters.getItemPrice(product).regular, 'currency')
-                "
-                :special-price="
-                  cartGetters.getItemPrice(product).special &&
+        <transition name="sf-fade" mode="out-in">
+          <div v-if="totalItems" key="my-cart" class="my-cart">
+            <div
+              :class="`collected-product-list ${
+                !isAuthenticated && 'line-through'
+              }`"
+            >
+              <transition-group name="sf-fade" tag="div">
+                <SfCollectedProduct
+                  v-for="product in products"
+                  v-e2e="'collected-product'"
+                  :key="generateKey(product)"
+                  :image="cartGetters.getItemImage(product)"
+                  :title="cartGetters.getItemName(product)"
+                  :regular-price="
+                    $n(cartGetters.getItemPrice(product).regular, 'currency')
+                  "
+                  :special-price="
+                    cartGetters.getItemPrice(product).special &&
                     $n(cartGetters.getItemPrice(product).special, 'currency')
-                "
-                :stock="99999"
-                :link="
-                  localePath(
-                    `/p/${cartGetters.getItemVariantId(
-                      product
-                    )}/${cartGetters.getItemSlug(product)}`
-                  )
-                "
-                @click:remove="removeThisItem({ product: { id: product.id } })"
-                class="collected-product"
-              >
-                <template #configuration>
-                  <div class="collected-product__properties">
-                    <SfProperty
-                      v-for="(attribute,
-                      key) in cartGetters.getItemAttributes(product, [
-                        'colour',
-                        'size'
-                      ])"
-                      v-if="attribute"
-                      :key="key"
-                      :name="key"
-                      :value="attribute"
-                    />
-                  </div>
-                </template>
-                <template #input>
-                  <div class="sf-collected-product__quantity-wrapper">
-                    <SfQuantitySelector
-                      :disabled="loading"
-                      :qty="cartGetters.getItemQty(product)"
-                      :min="1"
-                      class="sf-collected-product__quantity-selector"
-                      @input="
-                        updateQuantity({
-                          product: { id: product.id },
-                          quantity: Number($event)
-                        })
-                      "
-                    />
-                  </div>
-                </template>
-                <template #actions>
-                  <SfButton
-                    v-if="!isInWishlist({ product }) && !isWishlistDisabled"
-                    class="sf-button--text desktop-only"
-                    @click="handleSaveForLaterClick(product)"
-                  >
-                    Save for later
-                  </SfButton>
-                  <p
-                    v-else-if="!isWishlistDisabled"
-                    class="wishlist__text desktop-only"
-                  >
-                    {{
-                      $t(
-                        'components.cart_sidebar.product_already_in_your_wishlist'
-                      )
-                    }}
-                  </p>
-                  <!-- <p v-else>{{}}</p> -->
-                </template>
-                <!-- @TODO: remove if https://github.com/vuestorefront/storefront-ui/issues/2022 is done -->
-                <!-- <template #more-actions>{{}}</template> -->
-              </SfCollectedProduct>
-            </transition-group>
+                  "
+                  :stock="99999"
+                  :link="
+                    localePath(
+                      `/p/${cartGetters.getItemVariantId(
+                        product
+                      )}/${cartGetters.getItemSlug(product)}`
+                    )
+                  "
+                  @click:remove="
+                    removeThisItem({ product: { id: product.id } })
+                  "
+                  class="collected-product"
+                >
+                  <template #configuration>
+                    <div class="collected-product__properties">
+                      <SfProperty
+                        v-for="(
+                          attribute, key
+                        ) in cartGetters.getItemAttributes(product, [
+                          'colour',
+                          'size',
+                        ])"
+                        v-if="attribute"
+                        :key="key"
+                        :name="key"
+                        :value="attribute"
+                      />
+                    </div>
+                  </template>
+                  <template #input>
+                    <div class="sf-collected-product__quantity-wrapper">
+                      <SfQuantitySelector
+                        :disabled="loading"
+                        :qty="cartGetters.getItemQty(product)"
+                        :min="1"
+                        class="sf-collected-product__quantity-selector"
+                        @input="
+                          updateQuantity({
+                            product: { id: product.id },
+                            quantity: Number($event),
+                          })
+                        "
+                      />
+                    </div>
+                  </template>
+                  <template #actions>
+                    <SfButton
+                      v-if="!isInWishlist({ product }) && !isWishlistDisabled"
+                      class="sf-button--text desktop-only"
+                      @click="handleSaveForLaterClick(product)"
+                    >
+                      Save for later
+                    </SfButton>
+                    <p
+                      v-else-if="!isWishlistDisabled"
+                      class="wishlist__text desktop-only"
+                    >
+                      {{
+                        $t(
+                          'components.cart_sidebar.product_already_in_your_wishlist'
+                        )
+                      }}
+                    </p>
+                    <!-- <p v-else>{{}}</p> -->
+                  </template>
+                  <!-- @TODO: remove if https://github.com/vuestorefront/storefront-ui/issues/2022 is done -->
+                  <!-- <template #more-actions>{{}}</template> -->
+                </SfCollectedProduct>
+              </transition-group>
+            </div>
           </div>
-        </div>
-        <div v-else key="empty-cart" class="empty-cart">
-          <div class="empty-cart__banner">
-            <SfHeading
-              :title="$t('components.cart_sidebar.your_cart_is_empty_title')"
-              :level="2"
-              class="empty-cart__heading"
-              :description="
-                $t('components.cart_sidebar.your_cart_is_empty_description')
-              "
-            />
+          <div v-else key="empty-cart" class="empty-cart">
+            <div class="empty-cart__banner">
+              <!-- <SfHeading
+                :title="$t('components.cart_sidebar.go_back_shopping')"
+                :level="2" class="empty-cart__heading" :description="
+                $t('components.cart_sidebar.your_cart_is_empty_description') " /> -->
+              <SfHeading
+                :level="2"
+                class="empty-cart__heading"
+                :description="
+                  $t('components.cart_sidebar.your_cart_is_empty_description')
+                "
+              />
+            </div>
           </div>
-        </div>
-      </transition>
+        </transition>
       </SfLoader>
       <template #content-bottom>
         <transition name="sf-fade">
@@ -159,13 +168,12 @@
           <div v-else>
             <SfButton
               class="sf-button--full-width color-primary"
-              @click="router.push('/'),toggleCartSidebar()"
+              @click="router.push('/'), toggleCartSidebar()"
               >{{ $t('components.cart_sidebar.go_back_shopping') }}</SfButton
             >
           </div>
         </transition>
       </template>
-  
     </SfSidebar>
   </div>
 </template>
@@ -180,7 +188,7 @@ import {
   SfCollectedProduct,
   SfImage,
   SfQuantitySelector,
-  SfLoader
+  SfLoader,
 } from '@storefront-ui/vue';
 import { computed, useRouter } from '@nuxtjs/composition-api';
 import { useVSFContext } from '@vue-storefront/core';
@@ -188,7 +196,7 @@ import {
   useCart,
   cartGetters,
   useWishlist,
-  useUser
+  useUser,
 } from '@vue-storefront/spree';
 import { useUiState } from '~/composables';
 import debounce from 'lodash.debounce';
@@ -206,11 +214,11 @@ export default {
     SfCollectedProduct,
     SfImage,
     SfQuantitySelector,
-    SfLoader
+    SfLoader,
   },
   setup() {
     const { isCartSidebarOpen, toggleCartSidebar } = useUiState();
-    const { cart, removeItem, updateItemQty, loading,error } = useCart();
+    const { cart, removeItem, updateItemQty, loading, error } = useCart();
     const products = computed(() => cartGetters.getItems(cart.value));
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const taxAmount = computed(() => cartGetters.getCartTaxAmount(cart.value));
@@ -227,44 +235,46 @@ export default {
     const {
       wishlist,
       addItem: addItemToWishlist,
-      isInWishlist
+      isInWishlist,
     } = useWishlist();
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
     const updateQuantity = debounce(async ({ product, quantity }) => {
       await updateItemQty({ product, quantity });
-      if(errorResult?.value?.updateItemQty?.message){
-        let errorMes=errorResult.value.updateItemQty.message
-        $toast.error(errorMes,{duration:5000})
-        errorResult.value.updateItemQty=null;
-      }else{
-        $toast.success('Cart updated successfully',{duration:5000})
+      if (errorResult?.value?.updateItemQty?.message) {
+        let errorMes = errorResult.value.updateItemQty.message;
+        $toast.error(errorMes, { duration: 5000 });
+        errorResult.value.updateItemQty = null;
+      } else {
+        $toast.success('Cart updated successfully', { duration: 5000 });
       }
     }, 500);
-    const removeThisItem=async(data) =>{
+    const removeThisItem = async (data) => {
       await removeItem(data);
-      if(errorResult?.value?.removeItem?.message){
-        let errorMes=errorResult.value.removeItem.message
-        $toast.error(errorMes,{duration:5000})
-        errorResult.value.removeItem=null;
-      }else{
-        $toast.success('Item removed from cart successfully',{duration:5000})
+      if (errorResult?.value?.removeItem?.message) {
+        let errorMes = errorResult.value.removeItem.message;
+        $toast.error(errorMes, { duration: 5000 });
+        errorResult.value.removeItem = null;
+      } else {
+        $toast.success('Item removed from cart successfully', {
+          duration: 5000,
+        });
       }
-    }
+    };
     const handleSaveForLaterClick = async (product) => {
       if (!isInWishlist({ product })) {
         await Promise.all([
           addItemToWishlist({ product }),
-          removeItem({ product })
+          removeItem({ product }),
         ]);
       }
     };
 
-    const generateKey =(product) =>{
-      var newvalue =product.id+Math.floor(Math.random() * 1000)
+    const generateKey = (product) => {
+      var newvalue = product.id + Math.floor(Math.random() * 1000);
       return newvalue;
-    }
+    };
 
     return {
       updateQuantity,
@@ -284,9 +294,9 @@ export default {
       isAuthenticated,
       router,
       generateKey,
-      removeThisItem
+      removeThisItem,
     };
-  }
+  },
 };
 </script>
 

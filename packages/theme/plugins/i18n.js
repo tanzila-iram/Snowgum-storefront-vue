@@ -18,7 +18,7 @@ export default ({ app, $config }) => {
     currency: {
       style: 'currency',
       currency: currency,
-      currencyDisplay: 'symbol',
+      currencyDisplay: 'narrowSymbol',
       currencyDefault: app.i18n.numberFormats[locale].currency.currencyDefault
     }
   });

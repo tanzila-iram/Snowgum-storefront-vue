@@ -32,7 +32,6 @@
               :label="$t('pages.checkout.shipping.street_label')"
               name="streetName"
               class="form__element"
-              required
               :valid="!errors[0]"
               :errorMessage="errors[0]"
             />
@@ -93,7 +92,7 @@
               :errorMessage="errors[0]"
             />
           </ValidationProvider>
-         
+
           <SfInput
             v-on:click="getBackToShippingDetails()"
             :class="{ 'disable-input': isFormSubmitted }"
@@ -231,7 +230,6 @@
             v-model="isSaveAddressSelected"
             :label="$t('pages.checkout.shipping.save_address_label')"
           />
-        
         </div>
 
         <div class="form">
@@ -249,28 +247,27 @@
               @change="sameBillingAddress"
             />
           </div>
-          <div class="form__action" v-if="isCopyToBillingSelected" >
- 
+          <div class="form__action" v-if="isCopyToBillingSelected">
             <SfRadio
-        v-e2e="'payment-method'"
-        :key="0"
-        :label="$t('pages.checkout.shipping.authority_to_leave')"
-        name="authorityToLeave"
-        class="form__radio"
-        value="trueValue"
-        :selected="authorityToLeave"
-        @input="authorityToLeaveChanged('trueValue')"
-      />
-      <SfRadio
-        v-e2e="'payment-method'"
-        :key="1"
-        :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
-        name="authorityToLeave"
-        class="form__radio"
-        value="falseValue"
-        :selected="authorityToLeave"
-        @input="authorityToLeaveChanged('falseValue')"
-      />
+              v-e2e="'payment-method'"
+              :key="0"
+              :label="$t('pages.checkout.shipping.authority_to_leave')"
+              name="authorityToLeave"
+              class="form__radio"
+              value="trueValue"
+              :selected="authorityToLeave"
+              @input="authorityToLeaveChanged('trueValue')"
+            />
+            <SfRadio
+              v-e2e="'payment-method'"
+              :key="1"
+              :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
+              name="authorityToLeave"
+              class="form__radio"
+              value="falseValue"
+              :selected="authorityToLeave"
+              @input="authorityToLeaveChanged('falseValue')"
+            />
           </div>
           <div class="form__action">
             <SfButton
@@ -321,7 +318,7 @@ import {
   useUser,
   useUserShipping,
   userShippingGetters,
-  useShippingProvider
+  useShippingProvider,
 } from '@vue-storefront/spree';
 import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -374,12 +371,12 @@ export default {
     const isCopyToBillingSelected = ref(true);
     const authorityToLeave = ref(null);
     const continueToBilling = ref(false);
-    const loadingStates=ref(false);
+    const loadingStates = ref(false);
 
     const buttonText = ref(null);
     const { $toast } = useVSFContext();
     const { countries, states, load: loadCountries, loadStates } = useCountry();
-    const {load: loadShipments } = useShippingProvider();
+    const { load: loadShipments } = useShippingProvider();
     const {
       shipping: checkoutShippingAddress,
       load,
@@ -411,23 +408,23 @@ export default {
       country: '',
       postalCode: '',
       phone: null,
-      authority_to_leave:false
+      authority_to_leave: false,
     });
 
-    const authorityToLeaveChanged = ((value)=>{
-      authorityToLeave.value=value;
-      if(authorityToLeave.value =="falseValue"){
-        form.value.authority_to_leave=false;
-      }else{
-      form.value.authority_to_leave=true;
+    const authorityToLeaveChanged = (value) => {
+      authorityToLeave.value = value;
+      if (authorityToLeave.value == 'falseValue') {
+        form.value.authority_to_leave = false;
+      } else {
+        form.value.authority_to_leave = true;
+      }
+    };
+
+    const sameBillingAddress = computed(() => {
+      if (isCopyToBillingSelected.value == false) {
+        authorityToLeaveChanged('falseValue');
       }
     });
-
-    const sameBillingAddress = computed(()=>{
-      if(isCopyToBillingSelected.value == false){
-        authorityToLeaveChanged("falseValue");
-      }
-    })
 
     const selectedSavedAddress = computed(() => {
       if (!selectedSavedAddressId.value) {
@@ -461,7 +458,7 @@ export default {
           ? selectedSavedAddress.value
           : form.value;
 
-          shippingAddress.authority_to_leave=form.value.authority_to_leave;
+      shippingAddress.authority_to_leave = form.value.authority_to_leave;
 
       await save({ shippingDetails: shippingAddress });
 
@@ -516,18 +513,18 @@ export default {
     };
 
     onMounted(async () => {
-      continueToBilling.value=true;
+      continueToBilling.value = true;
       await load();
       await loadSavedAddresses();
       await loadCountries();
       await loadShipments();
 
       if (form.value.country) {
-        loadingStates.value=true;
+        loadingStates.value = true;
         form.value.state = null;
-        states.value=[];
+        states.value = [];
         await loadStates(form.value.country);
-        loadingStates.value=false;
+        loadingStates.value = false;
       }
 
       if (checkoutShippingAddress.value) {
@@ -535,8 +532,8 @@ export default {
       }
 
       populateSelectedAddressId();
-      continueToBilling.value=false;
-      authorityToLeaveChanged("falseValue");
+      continueToBilling.value = false;
+      authorityToLeaveChanged('falseValue');
     });
 
     onSSR(async () => {
@@ -545,11 +542,11 @@ export default {
       await loadCountries();
 
       if (form.value.country) {
-        loadingStates.value=true;
+        loadingStates.value = true;
         form.value.state = null;
-        states.value=[];
+        states.value = [];
         await loadStates(form.value.country);
-        loadingStates.value=false;
+        loadingStates.value = false;
       }
 
       if (checkoutShippingAddress.value) {
@@ -563,11 +560,11 @@ export default {
       () => form.value.country,
       async (newValue, oldValue) => {
         if (newValue !== oldValue) {
-          loadingStates.value=true;
+          loadingStates.value = true;
           form.value.state = null;
-          states.value=[];
+          states.value = [];
           await loadStates(newValue);
-          loadingStates.value=false;
+          loadingStates.value = false;
         }
       }
     );
@@ -595,7 +592,7 @@ export default {
       loadingStates,
       authorityToLeave,
       authorityToLeaveChanged,
-      sameBillingAddress
+      sameBillingAddress,
     };
   },
 };
@@ -654,7 +651,7 @@ export default {
 
   &__action {
     margin-bottom: var(--spacer-sm);
-    &:last-child{
+    &:last-child {
       margin-bottom: 0;
     }
     @include for-desktop {

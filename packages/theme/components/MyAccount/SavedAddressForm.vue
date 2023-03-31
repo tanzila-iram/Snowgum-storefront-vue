@@ -5,7 +5,7 @@
       class="form"
       @submit.prevent="handleSubmit(submitForm)"
     >
-    <ValidationProvider
+      <ValidationProvider
         rules="required|min:2"
         v-slot="{ errors }"
         class="form__element"
@@ -15,7 +15,6 @@
           v-model="form.addressLine1"
           name="streetName"
           :label="$t('components.my_account.saved_address_form.street_label')"
-          required
           :valid="!errors[0]"
           :errorMessage="errors[0]"
         />
@@ -30,7 +29,9 @@
             data-cy="savedAddress-details-input_firstName"
             v-model="form.firstName"
             name="firstName"
-            :label="$t('components.my_account.saved_address_form.first_name_label')"
+            :label="
+              $t('components.my_account.saved_address_form.first_name_label')
+            "
             required
             :valid="!errors[0]"
             :errorMessage="errors[0]"
@@ -45,14 +46,16 @@
             data-cy="savedAddress-details-input_lastName"
             v-model="form.lastName"
             name="lastName"
-            :label="$t('components.my_account.saved_address_form.last_name_label')"
+            :label="
+              $t('components.my_account.saved_address_form.last_name_label')
+            "
             required
             :valid="!errors[0]"
             :errorMessage="errors[0]"
           />
         </ValidationProvider>
       </div>
-     
+
       <SfInput
         data-cy="savedAddress-details-input_apartment"
         v-model="form.addressLine2"
@@ -77,7 +80,7 @@
           />
         </ValidationProvider>
         <ValidationProvider
-          :rules="`required|oneOf:${states.map(s => s.name).join(',')}`"
+          :rules="`required|oneOf:${states.map((s) => s.name).join(',')}`"
           v-if="states && states.length > 0"
           v-slot="{ errors }"
           class="form__element"
@@ -112,7 +115,9 @@
             data-cy="savedAddress-details-input_zipCode"
             v-model="form.postalCode"
             name="zipCode"
-            :label="$t('components.my_account.saved_address_form.postal_code_label')"
+            :label="
+              $t('components.my_account.saved_address_form.postal_code_label')
+            "
             required
             :valid="!errors[0]"
             :errorMessage="errors[0]"
@@ -120,7 +125,7 @@
         </ValidationProvider>
         <ValidationProvider
           v-if="countries"
-          :rules="`required|oneOf:${countries.map(c => c.key).join(',')}`"
+          :rules="`required|oneOf:${countries.map((c) => c.key).join(',')}`"
           v-slot="{ errors }"
           class="form__element"
         >
@@ -129,7 +134,9 @@
             class="form__select sf-select--underlined"
             v-model="form.country"
             name="country"
-            :label="$t('components.my_account.saved_address_form.country_label')"
+            :label="
+              $t('components.my_account.saved_address_form.country_label')
+            "
             required
             :valid="!errors[0]"
             :errorMessage="errors[0]"
@@ -153,7 +160,9 @@
           data-cy="savedAddress-details-input_phoneNumber"
           v-model="form.phone"
           name="phone"
-          :label="$t('components.my_account.saved_address_form.phone_number_label')"
+          :label="
+            $t('components.my_account.saved_address_form.phone_number_label')
+          "
           required
           :valid="!errors[0]"
           :errorMessage="errors[0]"
@@ -162,12 +171,24 @@
       <SfCheckbox
         v-model="form.isDefault"
         name="isDefault"
-        :label="$t('components.my_account.saved_address_form.set_as_default_label')"
+        :label="
+          $t('components.my_account.saved_address_form.set_as_default_label')
+        "
         class="form__checkbox-isDefault"
       />
       <SfButton class="form__button" :disabled="loading">
         <SfLoader :class="{ loader: loading }" :loading="loading">
-            <div>{{ $t(`components.my_account.saved_address_form.${isNew ? 'button_add_address_label' : 'button_update_address_label'}`) }}</div>
+          <div>
+            {{
+              $t(
+                `components.my_account.saved_address_form.${
+                  isNew
+                    ? 'button_add_address_label'
+                    : 'button_update_address_label'
+                }`
+              )
+            }}
+          </div>
         </SfLoader>
       </SfButton>
     </form>
@@ -180,7 +201,7 @@ import {
   SfButton,
   SfSelect,
   SfCheckbox,
-  SfLoader
+  SfLoader,
 } from '@storefront-ui/vue';
 import { required, min, oneOf } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -197,7 +218,7 @@ export default {
     SfCheckbox,
     ValidationProvider,
     ValidationObserver,
-    SfLoader
+    SfLoader,
   },
   props: {
     address: {
@@ -213,26 +234,26 @@ export default {
         postalCode: '',
         country: '',
         phone: '',
-        isDefault: false
-      })
+        isDefault: false,
+      }),
     },
     isNew: {
       type: Boolean,
-      required: true
-    }
+      required: true,
+    },
   },
   created() {
     extend('required', {
       ...required,
-      message: this.$i18n.t('shared.validation.required')
+      message: this.$i18n.t('shared.validation.required'),
     });
     extend('min', {
       ...min,
-      message: this.$i18n.t('shared.validation.min')
+      message: this.$i18n.t('shared.validation.min'),
     });
     extend('oneOf', {
       ...oneOf,
-      message: this.$i18n.t('shared.validation.one_of.country')
+      message: this.$i18n.t('shared.validation.one_of.country'),
     });
   },
   setup(props, { emit }) {
@@ -248,17 +269,21 @@ export default {
       postalCode: props.address.postalCode,
       country: props.address.country,
       phone: props.address.phone,
-      isDefault: props.address.isDefault
+      isDefault: props.address.isDefault,
     });
     const { loading } = useUserShipping();
-    const isStateRequired = computed(() => form.country && countries.value.find(e => e.key === form.country).stateRequired);
-    
+    const isStateRequired = computed(
+      () =>
+        form.country &&
+        countries.value.find((e) => e.key === form.country).stateRequired
+    );
+
     const submitForm = () => {
       emit('submit', {
         form,
         onComplete: () => {},
         // TODO: Handle Error
-        onError: () => {}
+        onError: () => {},
       });
     };
 
@@ -278,12 +303,15 @@ export default {
       }
     });
 
-    watch(() => form.country, async (newValue, oldValue) => {
-      if (newValue !== oldValue) {
-        form.state = null;
-        await loadStates(newValue);
+    watch(
+      () => form.country,
+      async (newValue, oldValue) => {
+        if (newValue !== oldValue) {
+          form.state = null;
+          await loadStates(newValue);
+        }
       }
-    });
+    );
 
     return {
       form,
@@ -291,9 +319,9 @@ export default {
       countries,
       states,
       isStateRequired,
-      loading
+      loading,
     };
-  }
+  },
 };
 </script>
 

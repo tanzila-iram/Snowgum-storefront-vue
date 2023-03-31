@@ -1,5 +1,5 @@
 <template>
-  <div class="header">
+  <div class="header" id="snowgum-header">
     <SfOverlay :visible="isSearchOpen" />
     <SfHeader
       class="sf-header--has-mobile-search"
@@ -82,6 +82,7 @@
               <!-- {{
               userEmail.charAt(0).toUpperCase()
             }} -->
+              <span class="user-name">Hi {{ userFirstName }} </span>
               <img src="../assets/images/user-icon.svg" />
             </span>
             <!-- <SfIcon
@@ -89,7 +90,7 @@
               size="1.25rem"
             /> -->
             <span v-else>
-              <img src="../assets/images/account-icon.svg"/>
+              <img src="../assets/images/account-icon.svg" />
             </span>
           </SfButton>
           <!-- <SfButton
@@ -106,19 +107,19 @@
             <SfBadge v-if="wishlistTotalItems > 0" class="sf-badge--number">{{wishlistTotalItems}}</SfBadge>
           </SfButton> -->
           <SfButton
-          class="sf-button--pure sf-header__action cart-button"
-          :aria-label="
+            class="sf-button--pure sf-header__action cart-button"
+            :aria-label="
               $t('components.app_header.aria_label_toggle_cart_sidebar_button')
-              "
+            "
             @click="toggleCartSidebar"
-            >
+          >
             <span>
-            <!-- <SfIcon
+              <!-- <SfIcon
               class="sf-header__icon"
               icon="empty_cart"
               size="1.25rem"
             /> -->
-            <img src="../assets/images/cart-icon.svg" />
+              <img src="../assets/images/cart-icon.svg" />
             </span>
             <SfBadge v-if="cartTotalItems > 0" class="sf-badge--number">{{
               cartTotalItems
@@ -150,7 +151,7 @@ import {
   SfButton,
   SfBadge,
   SfSearchBar,
-  SfOverlay
+  SfOverlay,
 } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
 import {
@@ -160,14 +161,15 @@ import {
   cartGetters,
   useWishlist,
   wishlistGetters,
-  userGetters
+  userGetters,
 } from '@vue-storefront/spree';
 import {
   computed,
   ref,
   watch,
   onBeforeUnmount,
-  useRouter
+  useRouter,
+  onMounted,
 } from '@nuxtjs/composition-api';
 import { useUiHelpers } from '~/composables';
 import LocaleSelector from './LocaleSelector';
@@ -176,7 +178,7 @@ import HeaderNavigation from './HeaderNavigation';
 import { clickOutside } from '@storefront-ui/vue/src/utilities/directives/click-outside/click-outside-directive.js';
 import {
   mapMobileObserver,
-  unMapMobileObserver
+  unMapMobileObserver,
 } from '@storefront-ui/vue/src/utilities/mobile-observer.js';
 import debounce from 'lodash.debounce';
 
@@ -191,7 +193,7 @@ export default {
     SfSearchBar,
     SearchResults,
     SfOverlay,
-    HeaderNavigation
+    HeaderNavigation,
   },
   directives: { clickOutside },
   setup(props, { root }) {
@@ -200,7 +202,7 @@ export default {
       toggleCartSidebar,
       toggleWishlistSidebar,
       toggleLoginModal,
-      isMobileMenuOpen
+      isMobileMenuOpen,
     } = useUiState();
     const { setTermForUrl, getFacetsFromURL } = useUiHelpers();
     const { isAuthenticated, user } = useUser();
@@ -213,11 +215,19 @@ export default {
     const isMobile = computed(mapMobileObserver().isMobile);
 
     const userEmail = computed(() =>
-      userGetters
-        .getEmailAddress(user.value)
-        .charAt(0)
-        .toUpperCase()
+      userGetters.getEmailAddress(user.value).charAt(10).toUpperCase()
     );
+    // const userEmail=computed(()=>{
+    //   var email=userGetters.getEmailAddress(user.value);
+    //   if(email){
+    //   var word = '@';
+    //   var index = email.indexOf(word);
+    //   var splitEmail = email.slice(0, index);
+    //     return splitEmail;
+    //   }
+    //   return email;
+    // })
+    const userFirstName = computed(() => user.value.firstName);
 
     const result = computed(() => searchResult.value?.data);
     const cartTotalItems = computed(() =>
@@ -256,9 +266,9 @@ export default {
     };
 
     const handleSearch = debounce(async (paramValue) => {
-      if (!paramValue.target && paramValue != "") {
+      if (!paramValue.target && paramValue != '') {
         term.value = paramValue;
-      } else if(paramValue.target.value && paramValue.target.value != ""){
+      } else if (paramValue.target.value && paramValue.target.value != '') {
         term.value = paramValue.target.value;
       }
       await search({ term: term.value });
@@ -291,10 +301,23 @@ export default {
       }
     );
 
-    const removeSearchResults = () => {};
+    const handleScroll = () => {
+      let element = document.getElementById('snowgum-header');
 
+      if (window.pageYOffset >= 165) {
+        if (element) element.classList.add('sticky-header');
+      } else {
+        if (element) element.classList.remove('sticky-header');
+      }
+    };
+
+    const removeSearchResults = () => {};
+    onMounted(() => {
+      window.addEventListener('scroll', handleScroll);
+    });
     onBeforeUnmount(() => {
       unMapMobileObserver();
+      window.addEventListener('scroll', handleScroll);
     });
 
     return {
@@ -319,9 +342,10 @@ export default {
       isWishlistDisabled,
       loading,
       isAuthenticated,
-      userEmail
+      userEmail,
+      userFirstName,
     };
-  }
+  },
 };
 </script>
 
