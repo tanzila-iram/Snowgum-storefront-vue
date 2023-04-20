@@ -21,10 +21,10 @@
       <LazyHydrate on-interaction>
         <SfSelect
           :value="sortBy.selected"
-          :placeholder="$t('components.category_page_header.select_sorting')"
           class="navbar__select"
           @input="th.changeSorting"
         >
+        <!-- :placeholder="$t('components.category_page_header.select_sorting')" -->
           <SfSelectOption
             v-for="option in sortBy.options"
             :key="option.id"

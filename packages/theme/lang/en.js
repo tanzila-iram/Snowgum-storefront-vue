@@ -10,6 +10,7 @@ export default {
         passwords: 'Passwords don\'t match'
       },
       min: 'This field should have at least {length} characters',
+      max: 'This field can have at max {length} characters',
       one_of: {
         country: 'Invalid country'
       },
@@ -363,7 +364,8 @@ export default {
     filters_sidebar: {
       done: 'Done',
       clear_all: 'Clear all',
-      filters: 'Filters'
+      filters: 'Filters',
+      filter:"Filter"
     },
     header_navigation: {
       all: 'All'

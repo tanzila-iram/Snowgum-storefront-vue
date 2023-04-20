@@ -1268,6 +1268,18 @@ nav{
   }
 }
 .cus-product-tabs{
+  .product{
+    &__tabs{
+      flex-direction: column;
+      .sf-tabs{
+        &__content{
+          &__tab {
+            font-family: var(--font-family--secondary);
+          }
+        }
+      }
+    }
+  }
   .sf-tabs{
     .sf-tabs{
       &__tab{
@@ -1390,6 +1402,16 @@ nav{
     }
   }
 }
+.payment-method-details{
+  .form{
+    .sf-input{
+      &__label {
+        top: 0;
+        transform: none;
+      }
+    }
+  }
+}
 
 @media (min-width: 601px){
   body{
@@ -1495,6 +1517,21 @@ nav{
   }
 }
 @media (max-width: 1023px) {
+  #savedAddress-details-form{
+    .form{
+      &__element{
+        .form{
+          &__select{
+            .sf-select{
+              &__label {
+                font-size: 16px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   #thank-you{
     .back-button {
       width: auto;
@@ -1708,10 +1745,10 @@ nav{
       }
     }
     .sf-bottom-navigation {
-      z-index: 3;
+      z-index: 4;
     }
     .sf-modal__container {
-      z-index: 2;
+      z-index: 3;
     }
     .sf-header{
       &__logo{

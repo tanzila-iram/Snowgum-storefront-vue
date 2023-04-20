@@ -363,7 +363,7 @@ export default {
        if(categorySlug =="special-eventsone-day-deal"){
         customParams['disableFilterNav']=true;
        }
-
+       
       await search(customParams);
       if (error?.value?.search) context.app.nuxt.error({ statusCode: 404 });
     });

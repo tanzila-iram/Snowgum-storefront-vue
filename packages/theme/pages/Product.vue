@@ -126,6 +126,28 @@
                 </SfSelect>
               </div> 
 
+              <!-- <div
+                v-if="options.Size && options.Size.length > 0"
+                class="product__size"
+              >
+                <p class="product__size-label">
+                  {{ $t('pages.product.size_select_label') }}
+                </p>
+                <div
+                  class="size-rep"
+                  v-for="(size, i) in options.Size"
+                  :key="i"
+                >
+                  <span
+                    v-tooltip.bottom-end="{ content: size.value }"
+                    :selected="size.value === configuration.Size"
+                    @click="updateFilter({ Size: size.value })"
+                    :key="i"
+                  >
+                    {{ size.value }}
+                  </span>
+                </div>
+              </div> -->
 
               <!-- <SfButton
                 v-if="options.Size"
@@ -149,8 +171,10 @@
     <div class="cus-product-tabs">
       <LazyHydrate when-idle>
         <SfTabs :open-tab="1" class="product__tabs">
-          <!-- :title="$t('pages.product.tab_title_description')" -->
-          <SfTab style="padding: 0; margin: 0">
+          
+          <SfTab style="padding: 0; margin: 0"
+          :title="$t('pages.product.tab_title_description')" 
+          >
             <div
               v-html="
                 !!productDescription
@@ -167,7 +191,7 @@
             v-if="properties.length > 0"
           >
             <div v-if="properties.length > 0">
-              <SfProperty
+             <!-- <SfProperty
                 v-for="(property, i) in properties"
                 :key="i"
                 :name="property.name"
@@ -179,7 +203,17 @@
                     {{ property.value }}
                   </SfButton>
                 </template>
-              </SfProperty>
+              </SfProperty> -->
+              <div
+              v-for="(property, i) in properties"
+                :key="i"
+                :name="property.name"
+                :value="property.value"
+                class="sf-property--full-width product__property"
+                >
+                {{property.name}} : {{ property.value }}
+
+              </div>
             </div>
             <div v-else>
               <p>No Properties Found</p>

@@ -10,6 +10,7 @@ export default {
         passwords: 'Passwörter stimmen nicht überein'
       },
       min: 'Dieses Feld sollte mindestens {length} Zeichen haben',
+      max: 'This field can have at max {length} characters',
       one_of: {
         country: 'Ungültiges Land'
       },
@@ -343,7 +344,8 @@ export default {
     filters_sidebar: {
       done: 'Erledigt',
       clear_all: 'Alles löschen',
-      filters: 'Filter'
+      filters: 'Filter',
+      filter:"Filter"
     },
     header_navigation: {
       all: 'Alles'

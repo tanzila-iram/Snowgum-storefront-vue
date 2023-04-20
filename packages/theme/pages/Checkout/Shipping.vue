@@ -20,8 +20,6 @@
         <div v-if="!selectedSavedAddressId" class="form">
           <ValidationProvider
             name="streetName"
-            rules="required|min:2"
-            v-slot="{ errors }"
             slim
           >
             <SfInput
@@ -32,8 +30,6 @@
               :label="$t('pages.checkout.shipping.street_label')"
               name="streetName"
               class="form__element"
-              :valid="!errors[0]"
-              :errorMessage="errors[0]"
             />
           </ValidationProvider>
           <ValidationProvider
@@ -224,6 +220,25 @@
               :errorMessage="errors[0]"
             />
           </ValidationProvider>
+
+          <ValidationProvider
+          name="special_instructions"
+          :rules="{
+            required:false,
+            max:60}"
+          v-slot="{ errors }"
+          slim
+          >
+            <SfInput
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-model="specialInstructions.special_instructions"
+              label="Shipping Instructions (Optional)"
+              name="special_instructions"
+              class="form__element"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+          </ValidationProvider>
           <SfCheckbox
             class="form__save-address"
             v-if="isAuthenticated && !isFormSubmitted"
@@ -233,6 +248,26 @@
         </div>
 
         <div class="form">
+          <div v-if="selectedSavedAddressId" class="form__action">
+            <ValidationProvider
+          name="special_instructions"
+          :rules="{
+            required:false,
+            max:60}"
+          v-slot="{ errors }"
+          slim
+          >
+            <SfInput
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-model="specialInstructions.special_instructions"
+              label="Shipping Instructions (Optional)"
+              name="special_instructions"
+              class="form__element"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+            />
+            </ValidationProvider>
+            </div>
           <div class="form__action">
             <SfCheckbox
               name="shippingToBilling"
@@ -302,6 +337,7 @@ import {
   SfCheckbox,
   SfLoader,
   SfRadio,
+  SfTextarea,
 } from '@storefront-ui/vue';
 import {
   ref,
@@ -338,6 +374,7 @@ export default {
     ValidationObserver,
     SfLoader,
     SfRadio,
+    SfTextarea,
     VsfShippingProvider: () =>
       import('~/components/Checkout/VsfShippingProvider'),
   },
@@ -353,7 +390,7 @@ export default {
     extend(/*'digits'*/ 'max', {
       /*...digits,*/
       ...max,
-      message: this.$i18n.t('shared.validation.digits.phone_number'),
+      message: this.$i18n.t('shared.validation.max'),
     });
     // extend('regex', {
     //   ...regex,
@@ -411,6 +448,8 @@ export default {
       authority_to_leave: false,
     });
 
+    const specialInstructions=ref({special_instructions:""});
+
     const authorityToLeaveChanged = (value) => {
       authorityToLeave.value = value;
       if (authorityToLeave.value == 'falseValue') {
@@ -461,6 +500,13 @@ export default {
       shippingAddress.authority_to_leave = form.value.authority_to_leave;
 
       await save({ shippingDetails: shippingAddress });
+      if(specialInstructions.value.special_instructions != ""){
+       let instructionResponse= await context.$spree.api.saveShippingInstructions(specialInstructions.value);
+       if(instructionResponse && instructionResponse.summary){
+        $toast.error(instructionResponse.summary, { duration: 5000 });
+        return true;
+       }
+      }
 
       if (shippingError?.value?.save?.message) {
         let errorMessage = shippingError?.value?.save?.message;
@@ -593,6 +639,7 @@ export default {
       authorityToLeave,
       authorityToLeaveChanged,
       sameBillingAddress,
+      specialInstructions
     };
   },
 };

@@ -88,7 +88,7 @@
             class="sf-button--full-width"
             @click="applyFilters"
           >
-            {{ $t('components.filters_sidebar.done') }}
+            {{ $t('components.filters_sidebar.filter') }}
           </SfButton
           >
           <SfButton
@@ -137,7 +137,7 @@ export default {
     const { result } = useFacet();
     const selectedPrice = ref({});
     const localCurrency = ref(context.root.$cookies.get(VSF_SPREE_CURRENCY_COOKIE));
-    let range = [0, 300];
+    let range = [0, 1000];
     let isPriceDefaultValue = true;
     const urlPriceRange = getSearchPriceFromUrl();
     if (typeof urlPriceRange !== 'undefined') {
@@ -160,7 +160,7 @@ export default {
 
     const priceRangeConfig = ref({
       start: range,
-      range: {min: 0, max: 300},
+      range: {min: 0, max: 1000},
       step: 1,
       connect: true,
       direction: 'ltr',

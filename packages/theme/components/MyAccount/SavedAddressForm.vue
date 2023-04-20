@@ -330,6 +330,16 @@ export default {
   &__element {
     display: block;
     margin-bottom: var(--spacer-base);
+    .form {
+      &__select {
+        .sf-select {
+          &__label {
+            font-size: 16px;
+            height: auto;
+          }
+        }
+      }
+    }
   }
   &__select {
     display: flex;
@@ -337,7 +347,7 @@ export default {
     --select-option-font-size: var(--font-size--lg);
     ::v-deep .sf-select__dropdown {
       font-size: var(--font-size--lg);
-      margin: 0;
+      margin: 6px 0 0 0;
       font-family: var(--font-family--secondary);
       font-weight: var(--font-weight--normal);
     }

@@ -20,8 +20,6 @@
         <div v-if="!selectedSavedAddressId" class="form">
           <ValidationProvider
             name="streetName"
-            rules="required|min:2"
-            v-slot="{ errors }"
             slim
           >
             <SfInput
@@ -30,8 +28,6 @@
               :label="$t('pages.checkout.billing.street_label')"
               name="streetName"
               class="form__element"
-              :valid="!errors[0]"
-              :errorMessage="errors[0]"
             />
           </ValidationProvider>
           <ValidationProvider
