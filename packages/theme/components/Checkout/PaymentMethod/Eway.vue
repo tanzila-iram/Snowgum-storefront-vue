@@ -7,17 +7,19 @@
                     placeholder="" />
             </div>
             <div class="sf-property--full-width">
-                <SfInput value="" label="Card Number *" name="name" type="text" valid errorMessage="Error message here."
+                <SfInput value="" label="Card Number *" name="card_number" type="text" valid
+                         errorMessage="Error message here."
                     :required="false" :disabled="false" :hasShowPassword="false" placeholder="" />
             </div>
             <div class="sf-property--full-width sf-d-flex">
                 <div class="sf-property--half-width">
-                    <SfInput value="" label="Expiration Date *" name="name" type="text" valid
+                    <SfInput value="" label="Expiration Date *" name="exp_date" type="text" valid
                         errorMessage="Error message here." :required="false" :disabled="false" :hasShowPassword="false"
                         placeholder="" />
                 </div>
                 <div class="sf-property--half-width">
-                    <SfInput value="" label="CVV *" name="name" type="text" valid errorMessage="Error message here."
+                    <SfInput value="" label="CVV *" name="cvv" type="text" valid
+                             errorMessage="Error message here."
                         :required="false" :disabled="false" :hasShowPassword="false" placeholder="" />
                 </div>
             </div>
@@ -112,7 +114,7 @@ export default {
         //     "TransactionType": "Purchase"
         // }).then(function (response) {
         //     if (response.get('TransactionStatus')) {
-        //   
+        //
         //     }
         // });
         return{
