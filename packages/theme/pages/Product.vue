@@ -7,13 +7,20 @@
     <div class="product">
       <LazyHydrate when-idle>
         <div v-if="loader" class="product__gallery product-loader">
-          <Skeleton :loading="loader" height="380px" width="100%" />
+          <!-- <div class="product__gallery__Skeleton">
+            <div class="Skeleton__left">
+              <Skeleton :loading="loader" height="120px" width="100%" />
+              <Skeleton :loading="loader" height="120px" width="100%" />
+              <Skeleton :loading="loader" height="120px" width="100%" />
+              <Skeleton :loading="loader" height="120px" width="100%" />
+            </div>
+            <div class="Skeleton__right">
+              <Skeleton :loading="loader" height="515px" width="100%" />
+            </div>
+          </div> -->
+          <img class="helloworld" src="../assets/images/pro-loader.gif" />
         </div>
-        <SfGallery
-          v-else
-          :images="productGallery"
-          class="product__gallery"
-        />
+        <SfGallery v-else :images="productGallery" class="product__gallery" />
       </LazyHydrate>
       <div class="product__info">
         <div class="product__header">
@@ -124,7 +131,7 @@
                     {{ size.value }}
                   </SfSelectOption>
                 </SfSelect>
-              </div> 
+              </div>
 
               <!-- <div
                 v-if="options.Size && options.Size.length > 0"
@@ -171,9 +178,9 @@
     <div class="cus-product-tabs">
       <LazyHydrate when-idle>
         <SfTabs :open-tab="1" class="product__tabs">
-          
-          <SfTab style="padding: 0; margin: 0"
-          :title="$t('pages.product.tab_title_description')" 
+          <SfTab
+            style="padding: 0; margin: 0"
+            :title="$t('pages.product.tab_title_description')"
           >
             <div
               v-html="
@@ -191,7 +198,7 @@
             v-if="properties.length > 0"
           >
             <div v-if="properties.length > 0">
-             <!-- <SfProperty
+              <!-- <SfProperty
                 v-for="(property, i) in properties"
                 :key="i"
                 :name="property.name"
@@ -205,14 +212,13 @@
                 </template>
               </SfProperty> -->
               <div
-              v-for="(property, i) in properties"
+                v-for="(property, i) in properties"
                 :key="i"
                 :name="property.name"
                 :value="property.value"
                 class="sf-property--full-width product__property"
-                >
-                {{property.name}} : {{ property.value }}
-
+              >
+                {{ property.name }} : {{ property.value }}
               </div>
             </div>
             <div v-else>
@@ -479,7 +485,6 @@ export default {
     };
 
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
-      
       if (!route.value?.query?.categoryId) {
         context?.$toast?.show(
           `No variant available for ${route.value.query.Size} Size in  ${route.value.query.Colour} Color`,
@@ -487,17 +492,17 @@ export default {
         );
         var results = get_query();
         var CategoryId = categories.value[0];
-      if (results && results?.categoryId) {
-        CategoryId = results.categoryId;
-      } else {
-        CategoryId = categories.value[0];
-      }
-         router.push({
-        path: route.value.path,
-        query:{
-          categoryId: CategoryId,
+        if (results && results?.categoryId) {
+          CategoryId = results.categoryId;
+        } else {
+          CategoryId = categories.value[0];
         }
-      });
+        router.push({
+          path: route.value.path,
+          query: {
+            categoryId: CategoryId,
+          },
+        });
       }
     }
 
@@ -748,11 +753,11 @@ export default {
 
     span,
     .has-tooltip {
-      padding: 4px;
+      padding: 5px;
       margin: 0 10px 0 0;
       background: #f1f2f3;
-      width: 36px;
-      height: 30px;
+      width: 56px;
+      height: 45px;
       overflow: hidden;
       display: inline-block;
 
@@ -972,6 +977,18 @@ export default {
 
     &__tabs {
       margin: var(--spacer-lg) auto var(--spacer-xl);
+    }
+  }
+}
+@media (max-width: 575px) {
+  .product {
+    &__colors {
+      span,
+      .has-tooltip {
+        padding: 4px;
+        width: 46px;
+        height: 40px;
+      }
     }
   }
 }

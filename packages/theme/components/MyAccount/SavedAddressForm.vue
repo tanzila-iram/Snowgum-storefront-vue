@@ -6,8 +6,6 @@
       @submit.prevent="handleSubmit(submitForm)"
     >
       <ValidationProvider
-        rules="required|min:2"
-        v-slot="{ errors }"
         class="form__element"
       >
         <SfInput
@@ -15,8 +13,6 @@
           v-model="form.addressLine1"
           name="streetName"
           :label="$t('components.my_account.saved_address_form.street_label')"
-          :valid="!errors[0]"
-          :errorMessage="errors[0]"
         />
       </ValidationProvider>
       <div class="form__horizontal">

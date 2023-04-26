@@ -13,7 +13,16 @@ const params: UseUserOrderFactoryParams<OrdersResponse, OrderSearchParams> = {
     if (orderId) {
       return await context.$spree.api.getOrder({ orderId });
     }
-    return await context.$spree.api.getOrders();
+  let userOrders= await context.$spree.api.getOrders();
+    if(userOrders?.length){
+      userOrders.sort(function(a, b) {
+      var nameA = a._id, nameB = b._id;
+        if(nameA > nameB) { return -1; }
+         if(nameA < nameB) { return 1; }
+         return 0;
+     });
+    }
+    return userOrders;
   }
 };
 

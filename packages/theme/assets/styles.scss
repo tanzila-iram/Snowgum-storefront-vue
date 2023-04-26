@@ -912,7 +912,7 @@ body{
     position: relative;
     margin-bottom: 8px;
     height: 22px;
-    font-size: 10px;
+    font-size: var(--font-size--xs);
     font-family: var(--font-family--secondary);
     margin-left: -12px;
     margin-top: 5px;
@@ -1132,6 +1132,28 @@ body{
           content: "Club Price:";
         }
       }
+    }
+  }
+  .pu-skeleton {
+    // background: #fecbb6 !important;
+  }
+  .product__gallery__Skeleton {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    .Skeleton__left {
+      width: 160px;
+      margin-right: 10px;
+      > span{
+        margin-bottom: 10px;
+        display: inherit;
+        &.pu-skeleton{
+          margin: 0;
+        }
+      }
+    }
+    .Skeleton__right{
+      width: calc(100% - 170px);
     }
   }
 }
@@ -1413,6 +1435,45 @@ nav{
   }
 }
 
+.product{
+  .product__gallery{
+    .sf-gallery__stage {
+      margin: 0 auto;
+    }
+    &.product-loader{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      img {
+        max-width: 100px;
+      }
+    }
+  }
+  &__info{
+    .product{
+      &__select{
+        .product{
+          &__select-size{
+            .sf-select{
+              &__label{
+                &::after{
+                  content: none;
+                }
+              }
+            }
+            .sf-select{
+              &__dropdown {
+                font-size: var(--font-size--lg);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
 @media (min-width: 601px){
   body{
     .toasted-container{
@@ -1474,6 +1535,28 @@ nav{
     display: none;
   }
 }
+@media (min-width: 1200px){
+  .product{
+    .product__gallery{
+      .sf-gallery__stage {
+        max-width: var(--gallery-stage-width, 40.625rem);
+        // .glide__slides {
+        //   .glide__slide {
+        //     display: flex;
+        //   }
+        // }
+        .sf-image--wrapper{
+          --image-width: 100% !important;
+          --image-height: 870px !important;
+        }
+      }
+    }
+    .product__info {
+      max-width: 24rem !important;
+      margin: 0 0 0 2rem !important;
+    }
+  }
+}
 @media (max-width: 1798px){
   .header{
     &.sticky-header{
@@ -1517,6 +1600,36 @@ nav{
   }
 }
 @media (max-width: 1023px) {
+  .product{
+    .product__gallery__Skeleton {
+      flex-direction: column-reverse;
+      .Skeleton__left {
+        width: 100%;
+        margin-right: 0;
+        display: flex;
+        align-items: flex-start;
+        margin-top: 10px;
+        > span {
+          flex: 1;
+          margin-bottom: 0;
+          margin-right: 10px;
+          &:last-child{
+            margin-right: 0;
+          }
+        }
+        .pu-skeleton{
+          height: auto !important;
+          min-height: 100px;
+        }
+      }
+      .Skeleton__right {
+        width: 100%;
+        .pu-skeleton {
+          height: 400px !important;
+        }
+      }
+    }
+  }
   #savedAddress-details-form{
     .form{
       &__element{
@@ -1780,9 +1893,13 @@ nav{
         }
       }
       .glide__slide{
+        width: 100% !important;
         .sf-gallery__big-image{
+          --image-width: 100% !important;
+          --image-height: 100% !important;
           width: 100%;
           display: inline-block;
+          text-align: center;
           img{
             width: 100%;
             display: inline-block;
@@ -1820,6 +1937,11 @@ nav{
       }
     }
   }
+  // .product{
+  //   .sf-gallery__stage{
+  //     max-width: 100%;
+  //   }
+  // }
   .content {
     padding-bottom: var(--spacer-lg);
   }
@@ -1956,15 +2078,31 @@ nav{
       }
     }
   }
-}
-@media (max-width: 480px) {
-  .sf-gallery{
-    .glide__slide{
-      .sf-gallery__big-image {
-        --image-width: 100% !important;
+  .product{
+    .product__gallery{
+      .sf-gallery__stage {
+        .sf-image--wrapper{
+          width: auto;
+          img {
+            max-width: calc(100% - 5rem);
+          }
+        }
       }
     }
   }
+}
+@media (max-width: 575px) {
+  .product{
+    .product__gallery__Skeleton {
+      .Skeleton__right {
+        .pu-skeleton {
+          height: 300px !important;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 480px) {
   .cus-checkout-type{
     .w-50 {
       padding: var(--spacer-lg) var(--spacer-sm);
