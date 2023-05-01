@@ -84,6 +84,13 @@ export const getProductFiltered = (products: ProductVariant[], filters: ProductV
   }
   const filterAttributes = filters.attributes;
   const filterByAttributes = (product: ProductVariant) => {
+    if(product.discontinue_on){
+      var d1 = new Date();
+      var d2= new Date(product.discontinue_on)
+      if(d2.getTime() < d1.getTime()){
+       return false;
+      }
+    }
     if (filterAttributes) {
       return Object.entries(filterAttributes).every(([attrName, attrVal]) => {
         const optionType = product.optionTypes.find((ot) => ot.name === attrName);

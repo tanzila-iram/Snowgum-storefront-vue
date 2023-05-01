@@ -148,6 +148,7 @@ const partialDeserializeProductVariant = (
   _productId: product.id,
   _variantId: variant.id,
   description: variant.attributes.description || product.attributes.description,
+  discontinue_on:variant.attributes.discontinue_on || product.attributes.discontinue_on,
   _categoriesRef: product.relationships.taxons.data.map((taxon) => taxon.id),
   name: product.attributes.name,
   slug: product.attributes.slug,

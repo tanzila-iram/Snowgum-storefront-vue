@@ -7,6 +7,7 @@
     <div class="product">
       <LazyHydrate when-idle>
         <div v-if="loader" class="product__gallery product-loader">
+          <Skeleton :loading="loader" height="380px" width="100%" />
           <!-- <div class="product__gallery__Skeleton">
             <div class="Skeleton__left">
               <Skeleton :loading="loader" height="120px" width="100%" />
@@ -18,7 +19,7 @@
               <Skeleton :loading="loader" height="515px" width="100%" />
             </div>
           </div> -->
-          <img class="helloworld" src="../assets/images/pro-loader.gif" />
+          <!-- <img class="helloworld" src="../assets/images/pro-loader.gif" /> -->
         </div>
         <SfGallery v-else :images="productGallery" class="product__gallery" />
       </LazyHydrate>
@@ -486,10 +487,21 @@ export default {
 
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
+        var errorMessage="No variant available for";
+        if(route.value.query.Size && typeof route.value.query.Size !== 'undefined'){
+          errorMessage+=" "+route.value.query.Size+" Size";
+        }
+        if(route.value.query.Colour && typeof route.value.query.Colour !== 'undefined' ){
+          errorMessage+=" in "+route.value.query.Colour+" Colour";
+        }
         context?.$toast?.show(
-          `No variant available for ${route.value.query.Size} Size in  ${route.value.query.Colour} Color`,
+          errorMessage,
           { duration: 5000 }
         );
+        // context?.$toast?.show(
+        //   `No variant available for ${route.value.query.Size} Size in  ${route.value.query.Colour} Color`,
+        //   { duration: 5000 }
+        // );
         var results = get_query();
         var CategoryId = categories.value[0];
         if (results && results?.categoryId) {
@@ -637,13 +649,13 @@ export default {
   }
 
   &__price-and-rating {
-    margin: 0 var(--spacer-sm) var(--spacer-base);
+    margin: var(--spacer-base) 0;
     align-items: center;
 
     @include for-desktop {
       display: flex;
       justify-content: space-between;
-      margin: var(--spacer-sm) 0 var(--spacer-lg) 0;
+      margin: var(--spacer-lg) 0;
     }
   }
 

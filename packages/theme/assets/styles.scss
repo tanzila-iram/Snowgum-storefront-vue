@@ -903,7 +903,7 @@ body{
     z-index: 1;
   }
   .tooltip-inner{
-    min-width: 60px;
+    min-width: 80px;
     background-color: #000;
     color: #fff;
     text-align: center;
@@ -911,8 +911,8 @@ body{
     padding: 5px;
     position: relative;
     margin-bottom: 8px;
-    height: 22px;
-    font-size: var(--font-size--xs);
+    height: 28px;
+    font-size: var(--font-size--base);
     font-family: var(--font-family--secondary);
     margin-left: -12px;
     margin-top: 5px;
@@ -1120,42 +1120,43 @@ body{
       }
       .sf-price__old{
         color: #3F3F3F;
-        font-size: 14px;
-        margin-bottom: var(--spacer-sm);
+        font-size: 18px;
+        margin-bottom: 0;
         &::before {
           content: "RRP:";
         }
       }
       .sf-price__special{
         color: #F0652B;
+        font-size: 30px;
         &::before {
           content: "Club Price:";
         }
       }
     }
   }
-  .pu-skeleton {
-    // background: #fecbb6 !important;
-  }
-  .product__gallery__Skeleton {
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-    .Skeleton__left {
-      width: 160px;
-      margin-right: 10px;
-      > span{
-        margin-bottom: 10px;
-        display: inherit;
-        &.pu-skeleton{
-          margin: 0;
-        }
-      }
-    }
-    .Skeleton__right{
-      width: calc(100% - 170px);
-    }
-  }
+  // .pu-skeleton {
+  //   background: #fecbb6 !important;
+  // }
+  // .product__gallery__Skeleton {
+  //   width: 100%;
+  //   display: flex;
+  //   align-items: flex-start;
+  //   .Skeleton__left {
+  //     width: 160px;
+  //     margin-right: 10px;
+  //     > span{
+  //       margin-bottom: 10px;
+  //       display: inherit;
+  //       &.pu-skeleton{
+  //         margin: 0;
+  //       }
+  //     }
+  //   }
+  //   .Skeleton__right{
+  //     width: calc(100% - 170px);
+  //   }
+  // }
 }
 body{
   .sf-select__dropdown{
@@ -1440,14 +1441,14 @@ nav{
     .sf-gallery__stage {
       margin: 0 auto;
     }
-    &.product-loader{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      img {
-        max-width: 100px;
-      }
-    }
+    // &.product-loader{
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: center;
+    //   img {
+    //     max-width: 100px;
+    //   }
+    // }
   }
   &__info{
     .product{
@@ -1600,36 +1601,36 @@ nav{
   }
 }
 @media (max-width: 1023px) {
-  .product{
-    .product__gallery__Skeleton {
-      flex-direction: column-reverse;
-      .Skeleton__left {
-        width: 100%;
-        margin-right: 0;
-        display: flex;
-        align-items: flex-start;
-        margin-top: 10px;
-        > span {
-          flex: 1;
-          margin-bottom: 0;
-          margin-right: 10px;
-          &:last-child{
-            margin-right: 0;
-          }
-        }
-        .pu-skeleton{
-          height: auto !important;
-          min-height: 100px;
-        }
-      }
-      .Skeleton__right {
-        width: 100%;
-        .pu-skeleton {
-          height: 400px !important;
-        }
-      }
-    }
-  }
+  // .product{
+  //   .product__gallery__Skeleton {
+  //     flex-direction: column-reverse;
+  //     .Skeleton__left {
+  //       width: 100%;
+  //       margin-right: 0;
+  //       display: flex;
+  //       align-items: flex-start;
+  //       margin-top: 10px;
+  //       > span {
+  //         flex: 1;
+  //         margin-bottom: 0;
+  //         margin-right: 10px;
+  //         &:last-child{
+  //           margin-right: 0;
+  //         }
+  //       }
+  //       .pu-skeleton{
+  //         height: auto !important;
+  //         min-height: 100px;
+  //       }
+  //     }
+  //     .Skeleton__right {
+  //       width: 100%;
+  //       .pu-skeleton {
+  //         height: 400px !important;
+  //       }
+  //     }
+  //   }
+  // }
   #savedAddress-details-form{
     .form{
       &__element{
@@ -1981,11 +1982,11 @@ nav{
       border-bottom: 1px solid #E3E3E3;
     }
   }
-  .product-loader{
-    .pu-skeleton {
-      height: 340px !important;
-    }
-  }
+  // .product-loader{
+  //   .pu-skeleton {
+  //     height: 340px !important;
+  //   }
+  // }
   body{
     .chat {
       .open-chat {
@@ -2068,6 +2069,13 @@ nav{
       }
     }
   }
+  .tooltip{
+    .tooltip-inner{
+      min-width: 60px;
+      height: 24px;
+      font-size: var(--font-size--xs);
+    }
+  }
 }
 @media (max-width: 600px) {
   .cus-products-container{
@@ -2092,11 +2100,24 @@ nav{
   }
 }
 @media (max-width: 575px) {
+  // .product{
+  //   .product__gallery__Skeleton {
+  //     .Skeleton__right {
+  //       .pu-skeleton {
+  //         height: 300px !important;
+  //       }
+  //     }
+  //   }
+  // }
   .product{
-    .product__gallery__Skeleton {
-      .Skeleton__right {
-        .pu-skeleton {
-          height: 300px !important;
+    .product{
+      &__price-and-rating{
+        .sf-price{
+          .sf-price{
+            &__special {
+              font-size: 26px;
+            }
+          }
         }
       }
     }
@@ -2108,11 +2129,11 @@ nav{
       padding: var(--spacer-lg) var(--spacer-sm);
     }
   }
-  .product-loader{
-    .pu-skeleton {
-      height: 300px !important;
-    }
-  }
+  // .product-loader{
+  //   .pu-skeleton {
+  //     height: 300px !important;
+  //   }
+  // }
   body{
     .sf-header{
       &__logo{
