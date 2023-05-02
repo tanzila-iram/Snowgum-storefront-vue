@@ -48,7 +48,10 @@ export default async function getProducts({ client, config }: ApiContext, params
         page,
         sort,
         per_page: itemsPerPage,
-        currency
+        currency,
+        image_transformation:{
+          size:"650x870",
+        },
       }
     );
 

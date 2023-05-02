@@ -487,17 +487,20 @@ export default {
 
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
-        var errorMessage="No variant available for";
-        if(route.value.query.Size && typeof route.value.query.Size !== 'undefined'){
-          errorMessage+=" "+route.value.query.Size+" Size";
+        var errorMessage = 'No variant available for';
+        if (
+          route.value.query.Size &&
+          typeof route.value.query.Size !== 'undefined'
+        ) {
+          errorMessage += ' ' + route.value.query.Size + ' Size';
         }
-        if(route.value.query.Colour && typeof route.value.query.Colour !== 'undefined' ){
-          errorMessage+=" in "+route.value.query.Colour+" Colour";
+        if (
+          route.value.query.Colour &&
+          typeof route.value.query.Colour !== 'undefined'
+        ) {
+          errorMessage += ' in ' + route.value.query.Colour + ' Colour';
         }
-        context?.$toast?.show(
-          errorMessage,
-          { duration: 5000 }
-        );
+        context?.$toast?.show(errorMessage, { duration: 5000 });
         // context?.$toast?.show(
         //   `No variant available for ${route.value.query.Size} Size in  ${route.value.query.Colour} Color`,
         //   { duration: 5000 }
@@ -615,7 +618,7 @@ export default {
       @include font(
         --count-font,
         var(--font-weight--normal),
-        var(--font-size--xs),
+        var(--font-size--md),
         1.4,
         var(--font-family--secondary)
       );

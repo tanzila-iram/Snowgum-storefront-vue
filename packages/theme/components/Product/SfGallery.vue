@@ -16,7 +16,7 @@
                 ref="sfGalleryBigImage"
                 class="sf-gallery__big-image"
                 :class="{ 'sf-gallery__big-image--has-zoom': enableZoom }"
-                :src="picture.desktop.url"
+                :src="picture.big.url"
                 :alt="picture.alt"
                 :width="imageWidth"
                 :height="imageHeight"
@@ -55,11 +55,12 @@
         >
           <SfImage
             class="sf-gallery__thumb"
-            :src="image.mobile.url"
+            :src="image.desktop.url"
             :alt="image.alt"
             :width="thumbWidth"
             :height="thumbHeight"
           />
+          <!-- available option image.desktop.url  image.mobile.url image.big.url -->
         </SfButton>
       </slot>
     </div>

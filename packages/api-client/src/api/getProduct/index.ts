@@ -22,7 +22,10 @@ export default async function getProduct({ client, config }: ApiContext, { slug,
         variant: 'sku,price,display_price,in_stock,product,images,option_values,is_master,attributes,discontinue_on,not_discontinued'
       },
       include,
-      currency
+      currency,
+      image_transformation:{
+        size:"650x870",
+      },
     }
   );
 
