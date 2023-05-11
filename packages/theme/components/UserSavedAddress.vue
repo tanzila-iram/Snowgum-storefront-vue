@@ -5,8 +5,8 @@
     <p>{{ address.addressLine1 }}</p>
     <p v-if="address.addressLine2">{{ address.addressLine2 }}</p>
     <p>{{ city }}</p>
-    <p>{{ address.countryName }}</p>
-    <p>{{ address.phone }}</p>
+    <!-- <p>{{ address.countryName }}</p>
+    <p>{{ address.phone }}</p> -->
   </div>
 </template>
 
@@ -24,10 +24,10 @@ export default {
   computed: {
     city() {
       if (this.address.state) {
-        return `${this.address.postalCode} ${this.address.city}, ${this.address.state}`;
+        return `${this.address.city}, ${this.address.state} ${this.address.postalCode}`;
       }
 
-      return `${this.address.postalCode} ${this.address.city}`;
+      return `${this.address.city} ${this.address.postalCode}`;
     }
   }
 };

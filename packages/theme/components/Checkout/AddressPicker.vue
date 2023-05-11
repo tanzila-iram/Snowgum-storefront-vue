@@ -14,10 +14,10 @@
       <span>{{ address.firstName }} {{ address.lastName }}</span>
       <span>{{ address.addressLine1 }}</span>
       <span>{{ address.addressLine2 }}</span>
-      <span>{{ address.postalCode }}</span>
       <span>{{ address.city }}, {{ address.state }}</span>
-      <span>{{ address.country }}</span>
-      <span>{{ address.phone }}</span>
+      <span>{{ address.postalCode }}</span>
+      <!-- <span>{{ address.country }}</span>
+      <span>{{ address.phone }}</span> -->
     </SfAddress>
     <SfAddress>
       <span>Other address</span>

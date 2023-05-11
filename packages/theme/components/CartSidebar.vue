@@ -123,7 +123,7 @@
                 :level="2"
                 class="empty-cart__heading"
                 :description="
-                  $t('components.cart_sidebar.your_cart_is_empty_description')
+                  $t('components.cart_sidebar.your_cart_is_empty_title')
                 "
               />
             </div>

@@ -91,6 +91,12 @@ export const getProductFiltered = (products: ProductVariant[], filters: ProductV
        return false;
       }
     }
+    if(product.inStock == false){
+      return false;
+    }
+    // if(product.is_master == true){
+    //   return false;
+    // }
     if (filterAttributes) {
       return Object.entries(filterAttributes).every(([attrName, attrVal]) => {
         const optionType = product.optionTypes.find((ot) => ot.name === attrName);
@@ -115,26 +121,58 @@ export const getProductAttributes = (products: ProductVariant[] | ProductVariant
 
   const findOptionTypeName = (optionValue) => {
     const optionType = optionTypes.find((optionType) => optionType.id === optionValue.optionTypeId);
-
     return optionType ? optionType.name : undefined;
   };
 
   const options = optionValues.map((currOptionValue) => {
     const currOptionTypeName = findOptionTypeName(currOptionValue);
-
     return {
+      obj:currOptionValue,
+      id:currOptionValue.id,
       name: currOptionTypeName,
       value: currOptionValue.presentation,
       label: currOptionValue.name,
-      image: currOptionValue.image_preview
+      image: currOptionValue.image_preview,
+      is_available:true
     };
   }).filter((option) => filterByAttributeName ? filterByAttributeName.includes(option.name) : true);
+
+  let indexValues=[];
+  if(options && options.length > 0){
+  productList.map(function(obj,i){
+      var d1 = new Date();
+      if(obj.discontinue_on){
+      var d2= new Date(obj.discontinue_on)
+  
+      if(d2.getTime() < d1.getTime()){
+        obj.optionValues.map(function(obj1,i1){
+  
+          var foundIndex= options.findIndex(x => x.id == obj1.id);
+            indexValues.push(foundIndex)
+        })
+      }
+    }
+    if(obj.inStock == false){
+      obj.optionValues.map(function(obj1,i1){
+
+        var foundIndex= options.findIndex(x => x.id == obj1.id);
+          indexValues.push(foundIndex)
+      })
+    }
+    })
+  }
+  if(indexValues && indexValues.length > 0 ){
+    indexValues.map(function(obj,i){
+      options[obj].is_available = false;
+    })
+    }
 
   return options.reduce((acc, currAttr) => ({
     ...acc,
     [currAttr.name]: isSingleProduct ? currAttr.value : (acc[currAttr.name] || []).concat([currAttr])
   }), {});
 };
+
 
 export const getProductOptionTypeNames = (product: ProductVariant): string[] => product
   ? product.optionTypes.map((optionType) => optionType.name)
@@ -158,8 +196,9 @@ export const getProductProperties = (product: ProductVariant) => product ? produ
 
 export const getProductBreadcrumbs = (product: ProductVariant) => product ? product.breadcrumbs : [];
 
-export const getProductInStock = (product: ProductVariant): boolean => product?.inStock || false;
+export const getProductInStock = (product: ProductVariant): boolean => ((product?.is_master == true) || (product?.inStock)) || false;
 export const getProductSku=(product: ProductVariant)=> product?.sku || null;
+export const getProductMasterDetails=(product: ProductVariant)=> product?.is_master || false;
 
 const productGetters: ProductGetters<ProductVariant, ProductVariantFilters> = {
   getName: getProductName,
@@ -179,7 +218,8 @@ const productGetters: ProductGetters<ProductVariant, ProductVariantFilters> = {
   getProperties: getProductProperties,
   getBreadcrumbs: getProductBreadcrumbs,
   getInStock: getProductInStock,
-  getSku: getProductSku
+  getSku: getProductSku,
+  getMasterDetails:getProductMasterDetails,
 };
 
 export default productGetters;

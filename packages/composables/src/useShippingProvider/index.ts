@@ -28,9 +28,11 @@ const params: UseShippingProviderParams<Shipment[], ShippingMethod> = {
     return shipments;
   },
 
-  save: async (context: Context, { shippingMethod }) => {
+  save: async (context: Context, { shippingMethod ,customQuery}) => {
     let shipments = await context.$spree.api.saveShippingMethod({
-      selectedShippingRates: shippingMethod
+      selectedShippingRates: shippingMethod,
+      billingAddress:customQuery.billingAddress,
+      specialInstructions:customQuery.specialInstructions
     });
     if(shipments[0]?.availableShippingRates?.length){
       shipments[0].availableShippingRates.sort(function(a, b) {

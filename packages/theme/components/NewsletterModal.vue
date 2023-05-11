@@ -1,9 +1,5 @@
 <template>
-  <SfModal
-    :visible="isNewsletterModalOpen"
-    class="modal"
-    @close="closeModal"
-  >
+  <SfModal :visible="isNewsletterModalOpen" class="modal" @close="closeModal">
     <template #modal-bar>
       <SfBar
         class="modal__title smartphone-only"
@@ -31,19 +27,34 @@
           </SfButton>
         </form>
         <SfHeading
-          :description="$t('components.newsletter_modal.you_can_unsubscribe_at_any_time')"
+          :description="
+            $t('components.newsletter_modal.you_can_unsubscribe_at_any_time')
+          "
           :level="3"
         />
-        <SfScrollable maxContentHeight="3.75rem" :class="{ 'is-open': !isHidden }">
-          <i18n tag="p" class="modal__content" path="components.newsletter_modal.subscribe_to_newsletter_modal_content">
-            <SfLink link="https://www.vuestorefront.io/privacy-policy">{{ $t('components.newsletter_modal.privacy_policy') }}</SfLink>
+        <SfScrollable
+          maxContentHeight="3.75rem"
+          :class="{ 'is-open': !isHidden }"
+        >
+          <i18n
+            tag="p"
+            class="modal__content"
+            path="components.newsletter_modal.subscribe_to_newsletter_modal_content"
+          >
+            <SfLink link="https://www.vuestorefront.io/privacy-policy">{{
+              $t('components.newsletter_modal.privacy_policy')
+            }}</SfLink>
           </i18n>
           <template #view-all>
             <SfButton
               class="sf-button--text sf-scrollable__view-all desktop-only"
               @click="isHidden = !isHidden"
             >
-              <span>{{ isHidden ? $t('components.newsletter_modal.show_more') : $t('components.newsletter_modal.hide') }}</span>
+              <span>{{
+                isHidden
+                  ? $t('components.newsletter_modal.show_more')
+                  : $t('components.newsletter_modal.hide')
+              }}</span>
             </SfButton>
           </template>
         </SfScrollable>
@@ -52,7 +63,15 @@
   </SfModal>
 </template>
 <script>
-import { SfModal, SfHeading, SfInput, SfButton, SfScrollable, SfBar, SfLink } from '@storefront-ui/vue';
+import {
+  SfModal,
+  SfHeading,
+  SfInput,
+  SfButton,
+  SfScrollable,
+  SfBar,
+  SfLink,
+} from '@storefront-ui/vue';
 import { ref } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
 
@@ -65,7 +84,7 @@ export default {
     SfButton,
     SfScrollable,
     SfBar,
-    SfLink
+    SfLink,
   },
   setup() {
     const { isNewsletterModalOpen, toggleNewsletterModal } = useUiState();
@@ -82,19 +101,18 @@ export default {
       toggleNewsletterModal,
       isHidden,
       emailAddress,
-      closeModal
+      closeModal,
     };
-  }
+  },
 };
 </script>
 
 <style lang="scss" scoped>
-
 .modal {
   display: flex;
   justify-content: center;
-  --modal-index: 2;
-  --overlay-z-index: 2;
+  --modal-index: 3;
+  --overlay-z-index: 3;
   --modal-content-padding: var(--spacer-xl);
   &__input,
   .sf-input__label {
@@ -112,5 +130,4 @@ export default {
     font-weight: var(--font-weight--light);
   }
 }
-
 </style>

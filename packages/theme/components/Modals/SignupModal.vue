@@ -115,7 +115,7 @@ import {
   SfCheckbox,
   SfLoader,
   SfAlert,
-  SfBar
+  SfBar,
 } from '@storefront-ui/vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
@@ -133,35 +133,38 @@ export default {
     SfAlert,
     ValidationProvider,
     ValidationObserver,
-    SfBar
+    SfBar,
   },
   created() {
     extend('required', {
       ...required,
-      message: this.$i18n.t('shared.validation.required')
+      message: this.$i18n.t('shared.validation.required'),
     });
     extend('email', {
       ...email,
-      message: this.$i18n.t('shared.validation.email')
+      message: this.$i18n.t('shared.validation.email'),
     });
     extend('password', {
-      validate: value => String(value).length >= 8 && String(value).match(/[A-Za-z]/gi) && String(value).match(/[0-9]/gi),
-      message: this.$i18n.t('shared.validation.password.min_characters_letter_number', { minCharacters: 8 })
+      validate: (value) =>
+        String(value).length >= 8 &&
+        String(value).match(/[A-Za-z]/gi) &&
+        String(value).match(/[0-9]/gi),
+      message: this.$i18n.t(
+        'shared.validation.password.min_characters_letter_number',
+        { minCharacters: 8 }
+      ),
     });
   },
   setup(_root, context) {
-    const {
-      isSignupModalOpen,
-      toggleSignupModal,
-      toggleLoginModal
-    } = useUiState();
+    const { isSignupModalOpen, toggleSignupModal, toggleLoginModal } =
+      useUiState();
     const form = ref({});
     const userEmail = ref('');
     const createAccount = ref(false);
-    const { register, loading, error: userError,load:loadUser } = useUser();
+    const { register, loading, error: userError, load: loadUser } = useUser();
 
     const error = reactive({
-      register: null
+      register: null,
     });
 
     const resetErrorValues = () => {
@@ -191,7 +194,7 @@ export default {
         error.register = userError.value.register?.message;
         return;
       }
-     await loadUser();
+      await loadUser();
       toggleSignupModal();
     };
 
@@ -219,16 +222,16 @@ export default {
       closeModal,
       userEmail,
       barTitle,
-      handleLoginClick
+      handleLoginClick,
     };
-  }
+  },
 };
 </script>
 
 <style lang="scss" scoped>
 .modal {
-  --modal-index: 2;
-  --overlay-z-index: 2;
+  --modal-index: 3;
+  --overlay-z-index: 3;
 }
 .form {
   margin-top: var(--spacer-sm);

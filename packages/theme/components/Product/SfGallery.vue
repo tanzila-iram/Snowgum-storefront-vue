@@ -45,33 +45,46 @@
       </transition>
     </div>
     <div class="sf-gallery__thumbs">
-      <slot name="thumbs" v-bind="{ images, active: activeIndex, go }">
-        <SfButton
-          v-for="(image, index) in images"
-          :key="'img-' + index"
-          class="sf-button--pure sf-gallery__item"
-          :class="{ 'sf-gallery__item--selected': index === activeIndex }"
-          @click="go(index)"
-        >
-          <SfImage
-            class="sf-gallery__thumb"
-            :src="image.desktop.url"
-            :alt="image.alt"
-            :width="thumbWidth"
-            :height="thumbHeight"
-          />
-          <!-- available option image.desktop.url  image.mobile.url image.big.url -->
-        </SfButton>
-      </slot>
+      <div class="sf-gallery__thumbs__inner">
+        <slot name="thumbs" v-bind="{ images, active: activeIndex, go }">
+          <SfButton
+            v-for="(image, index) in images"
+            :key="'img-' + index"
+            class="sf-button--pure sf-gallery__item"
+            :class="{ 'sf-gallery__item--selected': index === activeIndex }"
+            @click="go(index)"
+          >
+            <SfImage
+              class="sf-gallery__thumb"
+              :src="image.desktop.url"
+              :alt="image.alt"
+              :width="thumbWidth"
+              :height="thumbHeight"
+            />
+            <!-- available option image.desktop.url  image.mobile.url image.big.url -->
+          </SfButton>
+        </slot>
+      </div>
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow"></div>
     </div>
   </div>
 </template>
 <script>
-import Glide from "@glidejs/glide";
-import {SfImage,SfButton}  from '@storefront-ui/vue';
+import Glide from '@glidejs/glide';
+import { SfImage, SfButton } from '@storefront-ui/vue';
+import {
+  mapMobileObserver,
+  unMapMobileObserver,
+} from '@storefront-ui/vue/src/utilities/mobile-observer.js';
+
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+} from '@nuxtjs/composition-api';
 
 export default {
-  name: "SfGallery",
+  name: 'SfGallery',
   components: {
     SfImage,
     SfButton,
@@ -80,6 +93,7 @@ export default {
     /**
      * Images list
      */
+    
     images: {
       type: Array,
       default: () => [],
@@ -126,7 +140,7 @@ export default {
       type: Object,
       default() {
         return {
-          type: "slider",
+          type: 'slider',
           autoplay: false,
           rewind: false,
           gap: 0,
@@ -152,13 +166,17 @@ export default {
     return {
       positionStatic: {},
       eventHover: {},
-      pictureSelected: { alt: "" },
+      pictureSelected: { alt: '' },
       glide: null,
       activeIndex: this.current - 1,
-      style: "",
+      style: '',
+      thumbs_arrow:false,
     };
   },
   computed: {
+     checkisMobile (){
+     return computed(mapMobileObserver().isMobile);
+     },
     mapPictures() {
       // map images to handle picture tags with SfImage
       return this.images.map(({ desktop, big }) => ({
@@ -172,7 +190,7 @@ export default {
     pictureSelectedUrl() {
       const { zoom, big, desktop } = this.pictureSelected;
       const definedPicture = zoom || big || desktop;
-      return definedPicture ? definedPicture.url : "";
+      return definedPicture ? definedPicture.url : '';
     },
   },
   mounted() {
@@ -181,19 +199,61 @@ export default {
       // https://glidejs.com/docs/
       if (this.images.length < 1) return;
       const glide = new Glide(this.$refs.glide, this.updatedSliderOptions);
-      glide.on("run", () => {
+      glide.on('run', () => {
         this.go(glide.index);
       });
       glide.mount();
       this.glide = glide;
     });
+    window.addEventListener('resize', this.showThumbArrow);
+    this.showThumbArrow();
   },
   beforeDestroy() {
     if (this.glide) {
       this.glide.destroy();
     }
+    window.addEventListener('resize', this.showThumbArrow);
   },
+
+
   methods: {
+    
+
+    showThumbArrow() {
+      var showThumbValue=this.thumbs_arrow;
+    var isMobile=  this.checkisMobile;
+    var imageLength= this.images.length;
+    if(isMobile.value ==false){
+      if(imageLength >= 4){
+        showThumbValue= true
+      }else{
+        showThumbValue= false;
+      }
+    }else{
+      let jQuery = require("jquery");
+      var windowWidth=jQuery("html").width();
+      if(windowWidth <= 320 && imageLength >=2){
+        showThumbValue= true;
+      }
+      else if(windowWidth <= 480 && imageLength >=3){
+        showThumbValue= true;
+      }
+      else if(windowWidth <= 680 && imageLength >=4){
+        showThumbValue= true;
+      }
+      else if(windowWidth <= 850 && imageLength >=6){
+        showThumbValue= true;
+      }
+      else if((windowWidth <= 985 || windowWidth >= 985) && imageLength >=7){
+        showThumbValue= true;
+      }
+      else{
+        showThumbValue= false
+      }
+     
+    }
+    this.thumbs_arrow=showThumbValue
+    },
     positionObject(index) {
       if (this.$refs.sfGalleryBigImage) {
         if (this.outsideZoom) {
@@ -204,7 +264,7 @@ export default {
           ].$el.getBoundingClientRect();
         }
       }
-      return "";
+      return '';
     },
     go(index) {
       if (!this.glide) return;
@@ -213,7 +273,7 @@ export default {
        * Event for current image change (`v-model`)
        * @type {Event}
        */
-      this.$emit("click", index + 1);
+      this.$emit('click', index + 1);
       if (this.glide) {
         this.glide.go(`=${index}`);
       }
@@ -229,14 +289,14 @@ export default {
         if (this.outsideZoom) {
           this.positionStatic = this.positionObject(index);
           this.$refs.imgZoom.$el.children[0].style.cssText =
-            "top: 0; transform: scale(2);";
+            'top: 0; transform: scale(2);';
           this.$refs.imgZoom.$el.children[0].style.transformOrigin = `${
             $event.clientX - this.positionStatic.x
           }px ${$event.clientY - this.positionStatic.y}px`;
         } else {
           this.positionStatic = this.positionObject(index);
           this.$refs.sfGalleryBigImage[index].$el.children[0].style.cssText =
-            "top: 0; transform: scale(2);";
+            'top: 0; transform: scale(2);';
           this.$refs.sfGalleryBigImage[
             index
           ].$el.children[0].style.transformOrigin = `${
@@ -247,15 +307,15 @@ export default {
     },
     removeZoom(index) {
       if (this.enableZoom) {
-        this.pictureSelected = "";
+        this.pictureSelected = '';
         if (this.outsideZoom) return;
         this.$refs.sfGalleryBigImage[index].$el.children[0].style.transform =
-          "scale(1)";
+          'scale(1)';
       }
     },
   },
 };
 </script>
 <style lang="scss">
-@import "~@storefront-ui/shared/styles/components/molecules/SfGallery.scss";
+@import '~@storefront-ui/shared/styles/components/molecules/SfGallery.scss';
 </style>

@@ -301,23 +301,23 @@ export default {
       }
     );
 
-    const handleScroll = () => {
-      let element = document.getElementById('snowgum-header');
+    // const handleScroll = () => {
+    //   let element = document.getElementById('snowgum-header');
 
-      if (window.pageYOffset >= 165) {
-        if (element) element.classList.add('sticky-header');
-      } else {
-        if (element) element.classList.remove('sticky-header');
-      }
-    };
+    //   if (window.pageYOffset >= 165) {
+    //     if (element) element.classList.add('sticky-header');
+    //   } else {
+    //     if (element) element.classList.remove('sticky-header');
+    //   }
+    // };
 
     const removeSearchResults = () => {};
     onMounted(() => {
-      window.addEventListener('scroll', handleScroll);
+      // window.addEventListener('scroll', handleScroll);
     });
     onBeforeUnmount(() => {
       unMapMobileObserver();
-      window.addEventListener('scroll', handleScroll);
+      // window.addEventListener('scroll', handleScroll);
     });
 
     return {

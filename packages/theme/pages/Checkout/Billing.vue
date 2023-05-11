@@ -179,7 +179,7 @@
             />
           </ValidationProvider>
         </div>
-        <div class="form">
+        <!-- <div class="form">
           <SfRadio
             v-e2e="'payment-method'"
             :key="0"
@@ -200,7 +200,7 @@
             :selected="authorityToLeave"
             @input="authorityToLeaveChanged('falseValue')"
           />
-        </div>
+        </div> -->
         <div class="form">
           <div class="form__action">
             <SfButton
@@ -300,7 +300,7 @@ export default {
     const { billing: savedAddresses, load: loadSavedAddresses } =
       useUserBilling();
     const router = useRouter();
-    const authorityToLeave = ref(null);
+    // const authorityToLeave = ref(null);
 
     const loadingStates = ref(false);
 
@@ -334,14 +334,14 @@ export default {
         countries.value.find((e) => e.key === form.value.country).stateRequired
     );
 
-    const authorityToLeaveChanged = (value) => {
-      authorityToLeave.value = value;
-      if (authorityToLeave.value == 'falseValue') {
-        form.value.authority_to_leave = false;
-      } else {
-        form.value.authority_to_leave = true;
-      }
-    };
+    // const authorityToLeaveChanged = (value) => {
+    //   authorityToLeave.value = value;
+    //   if (authorityToLeave.value == 'falseValue') {
+    //     form.value.authority_to_leave = false;
+    //   } else {
+    //     form.value.authority_to_leave = true;
+    //   }
+    // };
 
     const backButton = () => {
       continueToPayment.value = true;
@@ -350,11 +350,18 @@ export default {
 
     const handleFormSubmit = async () => {
       continueToPayment.value = true;
+      let authority=sessionStorage.getItem("authority_to_leave")
+        if(authority == "true" || authority == true){
+          authority=true;
+        }else{
+          authority=false; 
+        }
       if (isAuthenticated.value && selectedSavedAddress.value) {
         let shippingAddress = selectedSavedAddress.value;
-        shippingAddress.authority_to_leave = form.value.authority_to_leave;
+        shippingAddress.authority_to_leave = authority;
         await save({ billingDetails: shippingAddress });
       } else {
+        form.value.authority_to_leave=authority;
         await save({ billingDetails: form.value });
       }
       router.push(root.localePath('/checkout/payment'));
@@ -390,7 +397,7 @@ export default {
       }
 
       populateSelectedAddressId();
-      authorityToLeaveChanged('falseValue');
+      // authorityToLeaveChanged('falseValue');
     });
 
     onSSR(async () => {
@@ -437,8 +444,8 @@ export default {
       continueToPayment,
       backButton,
       loadingStates,
-      authorityToLeaveChanged,
-      authorityToLeave,
+      // authorityToLeaveChanged,
+      // authorityToLeave,
     };
   },
 };

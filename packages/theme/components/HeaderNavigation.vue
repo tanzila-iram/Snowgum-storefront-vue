@@ -4,9 +4,8 @@
       <div class="header-menu-loader" v-if="loader">
         <Skeleton :loading="loader" height="30px" width="10%" :count="10" />
       </div>
-      <!-- {{ categoryTree }} -->
       <SfHeaderNavigationItem
-        v-else
+      v-else
         v-for="(category, index) in categoryTree"
         :key="index"
         class="nav-item"
@@ -21,6 +20,8 @@
           </SfListItem>
         </SfList>
       </SfHeaderNavigationItem>
+
+            <!-- {{ categoryTree }} -->
       <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
         :key="index"

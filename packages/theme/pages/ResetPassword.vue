@@ -1,72 +1,78 @@
 <template>
-  <SfModal
-    v-e2e="'login-modal'"
-    visible
-    class="modal"
-    :cross="false"
-  >
+  <SfModal v-e2e="'login-modal'" visible class="modal" :cross="false">
     <template #modal-bar>
       <SfBar
         class="sf-modal__bar"
         :title="$t('pages.reset_password.reset_password')"
       />
     </template>
-      <div v-if="!isPasswordChanged">
-        <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
-          <form class="form" @submit.prevent="handleSubmit(setNewPassword)">
-            <ValidationProvider rules="required" v-slot="{ errors }">
-              <SfInput
-                v-e2e="'reset-password-modal-password'"
-                v-model="form.password"
-                :valid="!errors[0]"
-                :errorMessage="errors[0]"
-                :label="$t('pages.reset_password.password')"
-                name="password"
-                type="password"
-                class="form__element"
-              />
-            </ValidationProvider>
-            <ValidationProvider rules="required" v-slot="{ errors }">
-              <SfInput
-                v-e2e="'reset-password-modal-password-repeat'"
-                v-model="form.repeatPassword"
-                :valid="!errors[0]"
-                :errorMessage="errors[0]"
-                :label="$t('pages.reset_password.repeat_password')"
-                name="repeat-password"
-                type="password"
-                class="form__element"
-              />
-            </ValidationProvider>
-            <div v-if="passwordMatchError || forgotPasswordError.setNew">
-              {{ passwordMatchError || forgotPasswordError.setNew.message }}
-            </div>
-            <SfButton
-              v-e2e="'reset-password-modal-submit'"
-              type="submit"
-              class="sf-button--full-width form__button"
-              :disabled="forgotPasswordLoading"
+    <div v-if="!isPasswordChanged">
+      <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
+        <form class="form" @submit.prevent="handleSubmit(setNewPassword)">
+          <ValidationProvider rules="required" v-slot="{ errors }">
+            <SfInput
+              v-e2e="'reset-password-modal-password'"
+              v-model="form.password"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+              :label="$t('pages.reset_password.password')"
+              name="password"
+              type="password"
+              class="form__element"
+            />
+          </ValidationProvider>
+          <ValidationProvider rules="required" v-slot="{ errors }">
+            <SfInput
+              v-e2e="'reset-password-modal-password-repeat'"
+              v-model="form.repeatPassword"
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+              :label="$t('pages.reset_password.repeat_password')"
+              name="repeat-password"
+              type="password"
+              class="form__element"
+            />
+          </ValidationProvider>
+          <div v-if="passwordMatchError || forgotPasswordError.setNew">
+            {{ passwordMatchError || forgotPasswordError.setNew.message }}
+          </div>
+          <SfButton
+            v-e2e="'reset-password-modal-submit'"
+            type="submit"
+            class="sf-button--full-width form__button"
+            :disabled="forgotPasswordLoading"
+          >
+            <SfLoader
+              :class="{ loader: forgotPasswordLoading }"
+              :loading="forgotPasswordLoading"
             >
-              <SfLoader :class="{ loader: forgotPasswordLoading }" :loading="forgotPasswordLoading">
-                <div>{{ $t('pages.reset_password.save_password') }}</div>
-              </SfLoader>
-            </SfButton>
-          </form>
-        </ValidationObserver>
-      </div>
-      <div v-else>
-        <p>{{ $t('pages.reset_password.password_changed') }}</p>
-        <SfButton class="sf-button--text" link="/">
-          {{ $t('pages.reset_password.back_to_home') }}
-        </SfButton>
-      </div>
+              <div>{{ $t('pages.reset_password.save_password') }}</div>
+            </SfLoader>
+          </SfButton>
+        </form>
+      </ValidationObserver>
+    </div>
+    <div v-else>
+      <p>{{ $t('pages.reset_password.password_changed') }}</p>
+      <SfButton class="sf-button--text" link="/">
+        {{ $t('pages.reset_password.back_to_home') }}
+      </SfButton>
+    </div>
   </SfModal>
 </template>
 <script>
-
-import { SfModal, SfButton, SfLoader, SfBar, SfInput } from '@storefront-ui/vue';
+import {
+  SfModal,
+  SfButton,
+  SfLoader,
+  SfBar,
+  SfInput,
+} from '@storefront-ui/vue';
 import { ref, computed, useRoute } from '@nuxtjs/composition-api';
-import { useForgotPassword, forgotPasswordGetters } from '@vue-storefront/spree';
+import {
+  useForgotPassword,
+  forgotPasswordGetters,
+} from '@vue-storefront/spree';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required } from 'vee-validate/dist/rules';
 
@@ -85,20 +91,27 @@ export default {
     SfBar,
     SfInput,
     ValidationProvider,
-    ValidationObserver
+    ValidationObserver,
   },
   created() {
     extend('required', {
       ...required,
-      message: this.$i18n.t('shared.validation.required')
+      message: this.$i18n.t('shared.validation.required'),
     });
   },
   setup() {
     const route = useRoute();
-    const { result, setNew, error: forgotPasswordError, loading: forgotPasswordLoading } = useForgotPassword();
+    const {
+      result,
+      setNew,
+      error: forgotPasswordError,
+      loading: forgotPasswordLoading,
+    } = useForgotPassword();
     const passwordMatchError = ref(false);
     const form = ref({});
-    const isPasswordChanged = computed(() => forgotPasswordGetters.isPasswordChanged(result.value));
+    const isPasswordChanged = computed(() =>
+      forgotPasswordGetters.isPasswordChanged(result.value)
+    );
 
     const setNewPassword = async () => {
       passwordMatchError.value = false;
@@ -109,7 +122,7 @@ export default {
 
       await setNew({
         tokenValue: route.value.query.token,
-        newPassword: form.value.password
+        newPassword: form.value.password,
       });
     };
 
@@ -119,17 +132,16 @@ export default {
       setNewPassword,
       forgotPasswordLoading,
       forgotPasswordError,
-      passwordMatchError
+      passwordMatchError,
     };
-  }
+  },
 };
 </script>
 
 <style lang="scss" scoped>
-
 .modal {
-  --modal-index: 2;
-  --overlay-z-index: 2;
+  --modal-index: 3;
+  --overlay-z-index: 3;
 }
 .form {
   margin-top: var(--spacer-sm);
@@ -142,7 +154,8 @@ export default {
   align-items: center;
   justify-content: center;
   margin: var(--spacer-xl) 0 var(--spacer-xl) 0;
-  font: var(--font-weight--light) var(--font-size--base) / 1.6 var(--font-family--secondary);
+  font: var(--font-weight--light) var(--font-size--base) / 1.6
+    var(--font-family--secondary);
   & > * {
     margin: 0 0 0 var(--spacer-xs);
   }

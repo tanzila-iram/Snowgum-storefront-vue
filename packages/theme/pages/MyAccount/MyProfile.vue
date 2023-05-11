@@ -119,7 +119,7 @@ export default {
 }
 
 .message {
-  margin: 0 0 var(--spacer-xl) 0;
+  margin: var(--spacer-sm) 0 var(--spacer-xl) 0;
   font-size: var(--font-size--base);
 
   &__label {

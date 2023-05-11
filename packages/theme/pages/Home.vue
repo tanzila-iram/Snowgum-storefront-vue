@@ -38,7 +38,12 @@
 
       <LazyHydrate when-visible class="slider-skeleton">
         <div v-if="promotionLoading">
-          <Skeleton :loading="promotionLoading" height="300px" width="25%" :count="4" />
+          <Skeleton
+            :loading="promotionLoading"
+            height="300px"
+            width="25%"
+            :count="4"
+          />
         </div>
         <div v-else>
           <Slider :settings="settings" v-if="promotionProducts.length > 0">
@@ -143,8 +148,7 @@
         <div class="cat-half" v-for="(image, i) in imagess" :key="i">
           <div class="cat-inner">
             <NuxtLink :to="localePath(`/c/${image.permalink}`)">
-             
-                <img v-bind:src="image.attributes.original_url" />
+              <img v-bind:src="image.attributes.original_url" />
               <button
                 class="sf-button"
                 :aria-disabled="false"
@@ -152,7 +156,7 @@
                 type="button"
                 aria-label="button"
               >
-                 {{ (image.productName) ? "Shop "+image.productName : "" }}
+                {{ image.productName ? 'Shop ' + image.productName : '' }}
               </button>
             </NuxtLink>
           </div>
@@ -164,7 +168,6 @@
           </div> -->
         </div>
       </div>
-    
     </div>
 
     <!--<LazyHydrate when-visible>
@@ -202,7 +205,6 @@
             :title="$t('pages.home.sales_products_heading')"
             :level="2"
           />
-    
         </div>
       </LazyHydrate>
 
@@ -304,9 +306,15 @@ import {
   SfBannerGrid,
   SfHeading,
   SfArrow,
-  SfButton
+  SfButton,
 } from '@storefront-ui/vue';
-import { computed, onMounted, useContext,ref,watch } from '@nuxtjs/composition-api';
+import {
+  computed,
+  onMounted,
+  useContext,
+  ref,
+  watch,
+} from '@nuxtjs/composition-api';
 import {
   useFacet,
   facetGetters,
@@ -316,7 +324,7 @@ import {
   wishlistGetters,
   useBanners,
   useCategoryBanners,
-  bannerGetters
+  bannerGetters,
 } from '@vue-storefront/spree';
 import InstagramFeed from '~/components/InstagramFeed.vue';
 import NewsletterModal from '~/components/NewsletterModal.vue';
@@ -334,7 +342,7 @@ export default {
   name: 'Home',
   middleware: cacheControl({
     'max-age': 60,
-    'stale-when-revalidate': 5
+    'stale-when-revalidate': 5,
   }),
   components: {
     InstagramFeed,
@@ -353,7 +361,7 @@ export default {
     LazyHydrate,
     Slider,
     ProductCard,
-    Skeleton
+    Skeleton,
   },
   data() {
     return {
@@ -367,33 +375,37 @@ export default {
             breakpoint: 1024,
             settings: {
               slidesToShow: 3,
-              slidesToScroll: 3
-            }
+              slidesToScroll: 3,
+            },
           },
           {
             breakpoint: 600,
             settings: {
               slidesToShow: 2,
               slidesToScroll: 2,
-              initialSlide: 2
-            }
+              initialSlide: 2,
+            },
           },
           {
             breakpoint: 420,
             settings: {
               slidesToShow: 1,
-              slidesToScroll: 1
-            }
-          }
-        ]
-      }
+              slidesToScroll: 1,
+            },
+          },
+        ],
+      },
     };
   },
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
     const { search, loading, result } = useFacet('home');
-    const { search:searchPromotion, loading:promotionLoading, result:promotionResult } = useFacet();
+    const {
+      search: searchPromotion,
+      loading: promotionLoading,
+      result: promotionResult,
+    } = useFacet();
     const { getImages, banners } = useBanners();
     const { getCategoryImages, categoryBanners } = useCategoryBanners();
     const { isAuthenticated } = useUser();
@@ -402,14 +414,15 @@ export default {
       wishlist,
       addItem: addItemToWishlist,
       isInWishlist,
-      removeItem: removeItemFromWishlist
+      removeItem: removeItemFromWishlist,
     } = useWishlist();
-    const backendUrl=ref("");
-    
+    const backendUrl = ref('');
+
     const products = computed(() => facetGetters.getProducts(result.value));
 
-    const promotionProducts =computed(() => facetGetters.getProducts(promotionResult.value));
-  
+    const promotionProducts = computed(() =>
+      facetGetters.getProducts(promotionResult.value)
+    );
 
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
@@ -419,13 +432,17 @@ export default {
       await getImages();
     });
 
-    onMounted(async ()=>{
+    onMounted(async () => {
       let url = await $spree.api.getBackendUrl();
-      backendUrl.value=url;
-      await getCategoryImages()
-      await searchPromotion({ categorySlug: "promotions",categoryShowOnly:["promotions/promoted","promotions/new-products"],itemsPerPage:20 });
-    })
-    
+      backendUrl.value = url;
+      await getCategoryImages();
+      await searchPromotion({
+        categorySlug: 'promotions',
+        categoryShowOnly: ['promotions/promoted', 'promotions/new-products'],
+        itemsPerPage: 20,
+      });
+    });
+
     let banner = computed(
       () =>
         banners?.value?.included?.filter((el) => !!el.attributes.image) || []
@@ -436,8 +453,10 @@ export default {
         return acc;
       }, [])
     );
-  
-    const imagess = computed(()=>bannerGetters.getCategoryBanners(categoryBanners?.value,backendUrl.value))
+
+    const imagess = computed(() =>
+      bannerGetters.getCategoryBanners(categoryBanners?.value, backendUrl.value)
+    );
 
     const onSubscribe = () => {
       toggleNewsletterModal();
@@ -466,9 +485,9 @@ export default {
       loading,
       imagess,
       promotionLoading,
-      promotionProducts
+      promotionProducts,
     };
-  }
+  },
 };
 </script>
 
@@ -616,7 +635,7 @@ export default {
           position: relative;
           height: 100%;
           &::before {
-            content: "";
+            content: '';
             position: absolute;
             left: 0;
             right: 0;
@@ -624,7 +643,7 @@ export default {
             bottom: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 1;
           }
           img {
@@ -639,7 +658,7 @@ export default {
           text-transform: capitalize;
           border-radius: 5px;
           position: absolute;
-          z-index: 2;
+          z-index: 1;
           left: 50%;
           top: 50%;
           -ms-transform: translate(-50%, -50%);

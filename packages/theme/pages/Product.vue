@@ -99,7 +99,19 @@
                     <img
                       :src="color.image"
                       :alt="color.label"
-                      @click="updateFilter({ Colour: color.value })"
+                      :class="
+                        colorClass(color) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      @click="
+                        colorClass(color) != 1
+                          ? customUpdateFilter(
+                              { Colour: color.value },
+                              'Colour'
+                            )
+                          : ''
+                      "
                     />
                   </span>
                 </div>
@@ -114,7 +126,7 @@
               width="240px"
             />
             <div v-else>
-              <div class="product__select">
+              <!-- <div class="product__select">
                 <SfSelect
                   v-e2e="'size-select'"
                   v-if="options.Size"
@@ -132,9 +144,9 @@
                     {{ size.value }}
                   </SfSelectOption>
                 </SfSelect>
-              </div>
+              </div> -->
 
-              <!-- <div
+              <div
                 v-if="options.Size && options.Size.length > 0"
                 class="product__size"
               >
@@ -147,15 +159,24 @@
                   :key="i"
                 >
                   <span
+                    :class="
+                      sizeClass(size) == 1
+                        ? 'cannot-be-clicked'
+                        : 'cannbe-clicked'
+                    "
                     v-tooltip.bottom-end="{ content: size.value }"
                     :selected="size.value === configuration.Size"
-                    @click="updateFilter({ Size: size.value })"
+                    @click="
+                      sizeClass(size) != 1
+                        ? updateFilter({ Size: size.value })
+                        : ''
+                    "
                     :key="i"
                   >
                     {{ size.value }}
                   </span>
                 </div>
-              </div> -->
+              </div>
 
               <!-- <SfButton
                 v-if="options.Size"
@@ -169,7 +190,7 @@
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
             v-model="qty"
-            :disabled="loading || !isInStock"
+            :disabled="loading || !isInStock || IsMaster"
             class="product__add-to-cart"
             @click="addItemToCart({ product, quantity: parseInt(qty) })"
           />
@@ -297,8 +318,9 @@ export default {
     'max-age': 60,
     'stale-when-revalidate': 5,
   }),
-  setup() {
+  setup({ root }) {
     const qty = ref(1);
+    const availableOption = ref();
     const route = useRoute();
     const router = useRouter();
     const context = useContext();
@@ -336,9 +358,40 @@ export default {
     const options = computed(() =>
       productGetters.getAttributes(products.value, optionTypes.value)
     );
+
     const configuration = computed(() =>
       productGetters.getAttributes(product.value, optionTypes.value)
     );
+
+    setTimeout(function(){
+    if ( products.value && !product.value && (Object.keys(route?.value?.query).length <= 0 || Object.keys(route?.value?.query).length > 0)
+    ) {
+      var redirectTo = true;
+      if (Object.keys(route?.value?.query).length > 0) {
+        if (
+          route.value.query.Size &&
+          typeof route.value.query.Size !== 'undefined'
+        ) {
+          redirectTo = false;
+        }
+        if (
+          route.value.query.Colour &&
+          typeof route.value.query.Colour !== 'undefined'
+        ) {
+          redirectTo = false;
+        }
+      } else {
+        redirectTo = true;
+      }
+
+      if (redirectTo == true) {
+        var errorMessage = 'No variant available';
+        context?.$toast?.show(errorMessage, { duration: 5000 });
+        router.push('/');
+      }
+    }
+  },5000)
+
     const categories = computed(() =>
       productGetters.getCategoryIds(product.value)
     );
@@ -423,6 +476,9 @@ export default {
     };
 
     const isInStock = computed(() => productGetters.getInStock(product.value));
+    const IsMaster = computed(() =>
+      productGetters.getMasterDetails(product.value)
+    );
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
     );
@@ -453,6 +509,39 @@ export default {
       }
     });
 
+    const dd = computed(
+      () =>
+        productGetters.getProductFiltered233(products.value, {
+          master: true,
+          attributes: route.value.query,
+        })[0]
+    );
+
+    const customUpdateFilter = async (filter, change) => {
+      let newConfig = configuration.value;
+      if (change == 'Colour') {
+        if (newConfig.Size) {
+          delete newConfig['Size'];
+        }
+      }
+      var results = get_query();
+      var CategoryId = categories.value[0];
+      if (results && results?.categoryId) {
+        CategoryId = results.categoryId;
+      } else {
+        CategoryId = categories.value[0];
+      }
+
+      await router.push({
+        path: route.value.path,
+        query: {
+          ...newConfig,
+          ...filter,
+          categoryId: CategoryId,
+        },
+      });
+    };
+
     const updateFilter = async (filter) => {
       var results = get_query();
       var CategoryId = categories.value[0];
@@ -482,6 +571,229 @@ export default {
         $toast.success('Product added to cart successfully', {
           duration: 5000,
         });
+      }
+    };
+
+    const colorClass = (color) => {
+      //1 = not available cannot be clicked
+      //2 not available can be clicked
+      // 3 available can be clicked
+      // return 3;
+      
+      if (!options.value.Size && color.is_available == false) {
+        return 1;
+      } else if (options.value.Size && color.is_available == false) {
+        var sizeValue = configuration.value.Size;
+        var MatchedValue = 2;
+        var colorMatched = 0;
+        var sizeMatched = 0;
+        var totalMatched=0;
+        var foundsize;
+        var notAvailableSize;
+        var totalMatched2=0;
+        var TotalColourFound=0;
+
+        products.value.map(function (obj, i) {
+          colorMatched = 0;
+          sizeMatched = 0;
+          notAvailableSize=0;
+          
+              obj.optionValues.map(function (obj1, i1) {
+                if (obj1.presentation == sizeValue) {
+                  sizeMatched = 1;
+                 foundsize=  options.value.Size.find((optionType) => optionType.value === sizeValue);
+                if(foundsize){
+                 if(foundsize.is_available == false){
+                  notAvailableSize=1;
+                 }
+                }
+                }
+                if (obj1.presentation == color.value) {
+                  colorMatched = 1;
+                  TotalColourFound=TotalColourFound+1;
+                }
+                if (colorMatched == 1 && sizeMatched == 1 && notAvailableSize==1) {
+                  totalMatched=totalMatched+1;
+                }
+                if (colorMatched == 1 && sizeMatched ==1) {
+                  totalMatched2=totalMatched2+1;
+                }
+              });
+        })
+        if(totalMatched == totalMatched2  && totalMatched2 !=0){
+          MatchedValue=1;
+        }
+
+        if(MatchedValue == 2){
+        //   sizeMatched = 0;
+        //   colorMatched = 0;
+        var colorFound=0;
+        var sizeFound=0;
+        var totalAvailable=0;
+        var TotalnotAvailableSize=0;
+        products.value.map(function (obj, i) {
+          colorFound=0;
+
+          obj.optionValues.map(function (obj1, i1) {
+            if (obj1.presentation == color.value) {
+                colorFound=1;
+              }
+            options.value.Size.map(function(obj2,i2){
+              sizeFound=0;
+              if(obj2.value ==obj1.presentation){
+                sizeFound=1;
+              }
+              if(colorFound==1 && sizeFound==1){
+                totalAvailable=totalAvailable+1;
+                if(obj2.is_available == false){
+                  TotalnotAvailableSize= TotalnotAvailableSize+1;
+                }
+              }
+
+            });
+                
+              });
+            });
+            // console.log(color.value," this is color value")
+            // console.log(TotalColourFound," this is colour found total")
+        // console.log(totalAvailable," total available here")
+        // console.log(TotalnotAvailableSize," total not availalbe here")
+
+        if(TotalnotAvailableSize ==totalAvailable && TotalnotAvailableSize !=0){
+          MatchedValue=1; 
+        }
+        // console.log("--------->")
+           
+        }
+
+        // console.log(totalMatched," this is total matched 1 and 2 ",totalMatched2)
+        // console.log(color.value," this is color")
+        // console.log(sizeValue," this is size");
+  
+       
+
+        return MatchedValue;
+      } else {
+        return 3;
+      }
+    };
+
+    const sizeClass = (size) => {
+      //1 = not available cannot be clicked
+      //2 not available can be clicked
+      // 3 available can be clicked
+      if (!options.value.Colour && size.is_available == false) {
+        return 1;
+      } else if (options.value.Colour && size.is_available == false) {
+        var colorValue = configuration.value.Colour;
+        var MatchedValue = 2;
+        var colorMatched = 0;
+        var sizeMatched = 0;
+        products.value.map(function (obj, i) {
+          var d1 = new Date();
+          if (obj.discontinue_on) {
+            var d2 = new Date(obj.discontinue_on);
+
+            if (d2.getTime() < d1.getTime()) {
+              colorMatched = 0;
+              sizeMatched = 0;
+              obj.optionValues.map(function (obj1, i1) {
+                if (obj1.presentation == colorValue) {
+                  colorMatched = 1;
+                }
+                if (obj1.presentation == size.value) {
+                  sizeMatched = 1;
+                }
+                if (colorMatched == 1 && sizeMatched == 1) {
+                  MatchedValue = 1;
+                }
+              });
+            }
+          }
+          if (
+            MatchedValue == 2 &&
+            obj.is_master == false &&
+            obj.inStock == false
+          ) {
+            colorMatched = 0;
+            sizeMatched = 0;
+            obj.optionValues.map(function (obj1, i1) {
+              if (obj1.presentation == colorValue) {
+                colorMatched = 1;
+              }
+              if (obj1.presentation == size.value) {
+                sizeMatched = 1;
+              }
+              if (colorMatched == 1 && sizeMatched == 1) {
+                MatchedValue = 1;
+              }
+            });
+          }
+        });
+        if (MatchedValue == 2) {
+          MatchedValue = 1;
+          products.value.map(function (obj, i) {
+            // var colorValue = configuration.value.Colour;
+            // var MatchedValue = 2;
+            // var colorMatched = 0;
+            // var sizeMatched = 0;
+            if (obj.is_master == false) {
+              colorMatched = 0;
+              sizeMatched = 0;
+              obj.optionValues.map(function (obj1, i1) {
+                if (obj1.presentation == colorValue) {
+                  colorMatched = 1;
+                }
+                if (obj1.presentation == size.value) {
+                  sizeMatched = 1;
+                }
+                if (colorMatched == 1 && sizeMatched == 1) {
+                  MatchedValue = 2;
+                }
+              });
+            }
+          });
+          // console.log("last Matched 2 ")
+          //   console.log(size.value," this is size");
+          //   console.log(colorValue," this is color");
+          //   console.log(MatchedValue," this is match")
+          //   console.log(" ------>")
+        }
+
+        return MatchedValue;
+      } else if (options.value.Colour) {
+        var colorValue = configuration.value.Colour;
+        var MatchedValue = 1;
+        var colorMatched = 0;
+        var sizeMatched = 0;
+        products.value.map(function (obj, i) {
+          if (MatchedValue == 1 && obj.is_master == false) {
+            colorMatched = 0;
+            sizeMatched = 0;
+            obj.optionValues.map(function (obj1, i1) {
+              if (obj1.presentation == colorValue) {
+                colorMatched = 1;
+              }
+              if (obj1.presentation == size.value) {
+                sizeMatched = 1;
+              }
+              if (colorMatched == 1 && sizeMatched == 1) {
+                MatchedValue = 3;
+              }
+              // console.log(obj1," this is obje1")
+              // console.log(size.value," this is size")
+              // console.log(colorValue," thisi scolor")
+            });
+            // console.log("else if optionValue color")
+            // console.log(size.value," this is size");
+            // console.log(colorValue," this is color");
+            // console.log(MatchedValue," this is match")
+            // console.log(" ------>")
+          }
+        });
+        return MatchedValue;
+      } else {
+        return 3;
       }
     };
 
@@ -527,9 +839,11 @@ export default {
 
     return {
       updateFilter,
+      customUpdateFilter,
       configuration,
       product,
       isInStock,
+      IsMaster,
       relatedProducts: computed(() =>
         productGetters.getFiltered(relatedProducts.value, { master: true })
       ),
@@ -548,6 +862,8 @@ export default {
       addItemToCart,
       productDescription,
       checkDescription,
+      colorClass,
+      sizeClass,
     };
   },
   components: {
@@ -633,6 +949,7 @@ export default {
     margin: 0 var(--spacer-sm);
     display: flex;
     justify-content: space-between;
+
     .sf-heading {
       &__title {
         &.h3 {
@@ -721,15 +1038,19 @@ export default {
 
     span,
     .has-tooltip {
-      padding: 4px;
+      padding: 4px 8px;
       margin: 0 10px 10px 0;
-      border: 3px solid #e3e3e3;
-      width: 36px;
+      border: 1px solid #e3e3e3;
+      border-radius: 5px;
+      width: auto;
       height: 30px;
+      min-width: 36px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #8d7f7b;
+      cursor: pointer;
 
       @include font(
         --product-color-font,
@@ -748,6 +1069,13 @@ export default {
 
       &[selected='selected'] {
         border-color: #7d7d7d;
+      }
+
+      &.cannot-be-clicked {
+        border-color: #f0f0f0;
+        color: #dddddd;
+        cursor: default;
+        pointer-events: none;
       }
     }
 
@@ -781,6 +1109,11 @@ export default {
         height: 100%;
         object-fit: cover;
         cursor: pointer;
+        &.cannot-be-clicked {
+          opacity: 0.3;
+          cursor: default;
+          pointer-events: none;
+        }
       }
 
       &[selected='selected'] {
@@ -995,6 +1328,7 @@ export default {
     }
   }
 }
+
 @media (max-width: 575px) {
   .product {
     &__colors {

@@ -159,7 +159,7 @@ export default {
       saved_addresses_details: {
         tab_title_saved_addresses: 'Saved addresses',
         contact_details_updated: 'Keep your addresses and contact details updated.',
-        manage_saved_addresses: 'Add or manage your saves address below',
+        manage_saved_addresses: 'Add or manage your saved addresses below',
         change: 'Change',
         delete: 'Delete',
         add_new_address: 'Add new address',

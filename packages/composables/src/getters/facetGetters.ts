@@ -37,10 +37,13 @@ const getSortOptions = (searchData: FacetSearchResult<SearchData>): AgnosticSort
     // {type: 'sort', id: '-updated_at', value: 'composables.facet_getters.sort_updated_at_descending'},
 
   ];
-  
-  let selectedOption = options.find(option => option.id === sort);
 
+  let selectedOption = options.find(option => option.id === sort);
+if(selectedOption){
   return { options, selected: selectedOption.id };
+}else{
+  return { options, selected: "" };
+}
 };
 
 const getCategoryTree = (searchData: FacetSearchResult<SearchData>): AgnosticCategoryTree => {

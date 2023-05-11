@@ -1,14 +1,63 @@
 <template>
-  <div>
-    <ShippingRatePicker
-      v-for="(shipment, index) in shipments"
-      :key="shipment.id"
-      :name="`Shipment #${index + 1}`"
-      :shipment="shipment"
-      class="vsf-shipping-provider__rate-picker"
-      @change="shippingRateId => selectShippingRate(shipment.id, shippingRateId)"
-    />
-    <SfLoader :loading="continueToBillingVal" :class="{ loader: continueToBillingVal }">
+  <SfLoader
+    :loading="continueToBillingVal"
+    :class="{ loader: continueToBillingVal }"
+  >
+    <div>
+      <ShippingRatePicker
+        v-for="(shipment, index) in shipments"
+        :key="shipment.id"
+        :name="`Shipment #${index + 1}`"
+        :shipment="shipment"
+        class="vsf-shipping-provider__rate-picker"
+        @change="
+          (shippingRateId) => selectShippingRate(shipment.id, shippingRateId)
+        "
+      />
+
+      <div class="form__action special-inst-field">
+        <ValidationProvider
+          name="special_instructions"
+          :rules="{
+            required: false,
+            max: 60,
+          }"
+          v-slot="{ errors }"
+          slim
+        >
+          <SfInput
+            :class="{ 'disable-input': continueToBillingVal }"
+            v-model="specialInstructions.special_instructions"
+            label="Shipping Instructions (Optional)"
+            name="special_instructions"
+            class="form__element"
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
+          />
+        </ValidationProvider>
+      </div>
+      <div class="form__action">
+        <SfRadio
+          v-e2e="'payment-method'"
+          :key="0"
+          :label="$t('pages.checkout.shipping.authority_to_leave')"
+          name="authorityToLeave"
+          class="form__radio"
+          value="trueValue"
+          :selected="authorityToLeave"
+          @input="authorityToLeaveChanged('trueValue')"
+        />
+        <SfRadio
+          v-e2e="'payment-method'"
+          :key="1"
+          :label="$t('pages.checkout.shipping.authority_to_leave_disable')"
+          name="authorityToLeave"
+          class="form__radio"
+          value="falseValue"
+          :selected="authorityToLeave"
+          @input="authorityToLeaveChanged('falseValue')"
+        />
+      </div>
       <div class="form__action">
         <SfButton
           v-e2e="'get-back-to-shipping'"
@@ -19,7 +68,6 @@
         >
           {{ $t('Change shipping details') }}
         </SfButton>
-
         <SfButton
           v-e2e="'continue-to-billing'"
           class="checkout__button"
@@ -27,71 +75,134 @@
           @click="save"
           :disabled="continueToBillingVal"
         >
-          {{ $t('components.checkout.vsf_shipping_provider.continue_to_billing') }}
+          {{
+            (isCopyToBillingSelectedVal== true) ?  $t('pages.checkout.billing.button_continue_to_payment_label')   :
+            $t('components.checkout.vsf_shipping_provider.continue_to_billing')
+          }}
         </SfButton>
       </div>
-      </SfLoader>
-  </div>
+    </div>
+  </SfLoader>
 </template>
 
 <script>
-
-import { SfButton,SfLoader } from '@storefront-ui/vue';
+import { SfButton, SfLoader, SfRadio, SfInput } from '@storefront-ui/vue';
 import { computed, ref, onMounted } from '@nuxtjs/composition-api';
 import { Logger, useVSFContext } from '@vue-storefront/core';
-import { useCart, useShippingProvider } from '@vue-storefront/spree';
+import {
+  useCart,
+  useShippingProvider,
+  useShipping,
+} from '@vue-storefront/spree';
 import ShippingRatePicker from '~/components/Checkout/ShippingRatePicker.vue';
+import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 
 export default {
   name: 'VsfShippingProvider',
   props: {
-    updateBillingStatus:Function,
-    continueToBilling:Boolean,
+    updateBillingStatus: Function,
+    continueToBilling: Boolean,
+    isCopyToBillingSelected:Boolean,
     buttonText: {
       type: String,
-      required: true
-    }
+      required: true,
+    },
   },
   components: {
     SfButton,
     ShippingRatePicker,
-    SfLoader
+    SfLoader,
+    ValidationProvider,
+    SfRadio,
+    SfInput,
   },
 
   setup(_props, { emit }) {
+    const specialInstructions = ref({ special_instructions: '' });
     const { $spree } = useVSFContext();
     const { setCart } = useCart();
-    const { state: shipments, save: saveShipments, load: loadShipments } = useShippingProvider();
+    const {
+      state: shipments,
+      save: saveShipments,
+      load: loadShipments,
+    } = useShippingProvider();
+    const { $toast } = useVSFContext();
+    const context = useVSFContext();
+    const formIsLoading = ref(false);
+    const { save: saveShipping } = useShipping();
+    const form = ref({
+      authority_to_leave: false,
+    });
     const getBackToShippingDetails = () => emit('back');
+    const continueToBillingVal = computed(() => _props.continueToBilling);
+    const isCopyToBillingSelectedVal =computed(() => _props.isCopyToBillingSelected);
 
-    const continueToBillingVal=computed(() =>_props.continueToBilling);
     const selectedShippingRates = ref({});
+    const authorityToLeave = ref(null);
+    const authorityToLeaveChanged = (value) => {
+      authorityToLeave.value = value;
+
+      if (authorityToLeave.value == 'falseValue') {
+        form.value.authority_to_leave = false;
+      } else {
+        form.value.authority_to_leave = true;
+      }
+    };
 
     // const allShipmentsSelected = computed(() => {
     //   const shippingCodes = Object.values(selectedShippingRates.value);
     //   return shippingCodes.length && shippingCodes.every(e => e !== null);
     // });
 
-    // onMounted(async () => {
-      // await loadShipments();
-    // });
+    onMounted(async () => {
+      await loadShipments();
+      authorityToLeaveChanged('falseValue');
+    });
 
     const selectShippingRate = (shipmentId, shippingRateId) => {
-      selectedShippingRates.value = { ...selectedShippingRates.value, [shipmentId]: shippingRateId };
+      selectedShippingRates.value = {
+        ...selectedShippingRates.value,
+        [shipmentId]: shippingRateId,
+      };
     };
 
     const save = async () => {
+      formIsLoading.value = true;
       try {
         _props.updateBillingStatus(true);
-        await saveShipments({ shippingMethod: selectedShippingRates.value });
-        const updatedCart = await $spree.api.getCart();
-        setCart(updatedCart);
 
+        // await saveShipments({ shippingMethod: selectedShippingRates.value,customQuery:form.value.authority_to_leave });
+        const updatedCart = await $spree.api.getCart();
+        let billingAddress;
+        if (updatedCart?.address?.billing) {
+          billingAddress = updatedCart.address.billing;
+        } else {
+          billingAddress = {};
+        }
+
+        sessionStorage.setItem("authority_to_leave",form.value.authority_to_leave)
+
+        billingAddress.authority_to_leave = form.value.authority_to_leave;
+        setCart(updatedCart);
+        var customQuery={
+          billingAddress:billingAddress,
+          specialInstructions:specialInstructions.value.special_instructions
+        }
+          await saveShipments({ shippingMethod: selectedShippingRates.value,customQuery:customQuery });
+        // if (specialInstructions.value.special_instructions != "") {
+        //   let instructionResponse = await context.$spree.api.saveShippingInstructions(specialInstructions.value);
+        //   if (instructionResponse && instructionResponse.summary) {
+        //     $toast.error(instructionResponse.summary, { duration: 5000 });
+        //     return true;
+        //   }
+        // }
         emit('submit');
       } catch (e) {
+        formIsLoading.value = false;
         _props.updateBillingStatus(false);
         Logger.error('VsfShippingProvider', e);
       }
+      formIsLoading.value = false;
     };
 
     return {
@@ -100,9 +211,14 @@ export default {
       selectShippingRate,
       save,
       getBackToShippingDetails,
-      continueToBillingVal
+      continueToBillingVal,
+      isCopyToBillingSelectedVal,
+      authorityToLeaveChanged,
+      authorityToLeave,
+      specialInstructions,
+      formIsLoading,
     };
-  }
+  },
 };
 </script>
 
@@ -110,6 +226,7 @@ export default {
 .vsf-shipping-provider__rate-picker {
   margin-bottom: var(--spacer-base);
 }
+
 .form {
   &__action {
     @include for-desktop {
@@ -119,11 +236,13 @@ export default {
   }
 }
 
-.checkout__button{
+.checkout__button {
   margin: var(--spacer-xl) 0 var(--spacer-sm);
+
   &:hover {
-    color:  white;
+    color: white;
   }
+
   @include for-desktop {
     margin: 0 var(--spacer-xl) 0 0;
   }

@@ -221,7 +221,7 @@
             />
           </ValidationProvider>
 
-          <ValidationProvider
+          <!-- <ValidationProvider
           name="special_instructions"
           :rules="{
             required:false,
@@ -238,7 +238,7 @@
               :valid="!errors[0]"
               :errorMessage="errors[0]"
             />
-          </ValidationProvider>
+          </ValidationProvider> -->
           <SfCheckbox
             class="form__save-address"
             v-if="isAuthenticated && !isFormSubmitted"
@@ -248,7 +248,7 @@
         </div>
 
         <div class="form">
-          <div v-if="selectedSavedAddressId" class="form__action">
+          <!-- <div v-if="selectedSavedAddressId" class="form__action">
             <ValidationProvider
           name="special_instructions"
           :rules="{
@@ -267,7 +267,7 @@
               :errorMessage="errors[0]"
             />
             </ValidationProvider>
-            </div>
+            </div> -->
           <div class="form__action">
             <SfCheckbox
               name="shippingToBilling"
@@ -282,7 +282,7 @@
               @change="sameBillingAddress"
             />
           </div>
-          <div class="form__action" v-if="isCopyToBillingSelected">
+          <!-- <div class="form__action" v-if="isCopyToBillingSelected">
             <SfRadio
               v-e2e="'payment-method'"
               :key="0"
@@ -303,7 +303,7 @@
               :selected="authorityToLeave"
               @input="authorityToLeaveChanged('falseValue')"
             />
-          </div>
+          </div> -->
           <div class="form__action">
             <SfButton
               v-if="!isFormSubmitted"
@@ -322,6 +322,7 @@
           :buttonText="buttonText"
           :updateBillingStatus="updateBillingStatus"
           :continueToBilling="continueToBilling"
+          :isCopyToBillingSelected="isCopyToBillingSelected"
         />
       </form>
     </SfLoader>
@@ -450,19 +451,19 @@ export default {
 
     const specialInstructions=ref({special_instructions:""});
 
-    const authorityToLeaveChanged = (value) => {
-      authorityToLeave.value = value;
-      if (authorityToLeave.value == 'falseValue') {
-        form.value.authority_to_leave = false;
-      } else {
-        form.value.authority_to_leave = true;
-      }
-    };
+    // const authorityToLeaveChanged = (value) => {
+    //   authorityToLeave.value = value;
+    //   if (authorityToLeave.value == 'falseValue') {
+    //     form.value.authority_to_leave = false;
+    //   } else {
+    //     form.value.authority_to_leave = true;
+    //   }
+    // };
 
     const sameBillingAddress = computed(() => {
-      if (isCopyToBillingSelected.value == false) {
-        authorityToLeaveChanged('falseValue');
-      }
+      // if (isCopyToBillingSelected.value == false) {
+      //   authorityToLeaveChanged('falseValue');
+      // }
     });
 
     const selectedSavedAddress = computed(() => {
@@ -500,13 +501,13 @@ export default {
       shippingAddress.authority_to_leave = form.value.authority_to_leave;
 
       await save({ shippingDetails: shippingAddress });
-      if(specialInstructions.value.special_instructions != ""){
-       let instructionResponse= await context.$spree.api.saveShippingInstructions(specialInstructions.value);
-       if(instructionResponse && instructionResponse.summary){
-        $toast.error(instructionResponse.summary, { duration: 5000 });
-        return true;
-       }
-      }
+      // if(specialInstructions.value.special_instructions != ""){
+      //  let instructionResponse= await context.$spree.api.saveShippingInstructions(specialInstructions.value);
+      //  if(instructionResponse && instructionResponse.summary){
+      //   $toast.error(instructionResponse.summary, { duration: 5000 });
+      //   return true;
+      //  }
+      // }
 
       if (shippingError?.value?.save?.message) {
         let errorMessage = shippingError?.value?.save?.message;
@@ -579,7 +580,7 @@ export default {
 
       populateSelectedAddressId();
       continueToBilling.value = false;
-      authorityToLeaveChanged('falseValue');
+      // authorityToLeaveChanged('falseValue');
     });
 
     onSSR(async () => {
@@ -636,10 +637,10 @@ export default {
       continueToBilling,
       updateBillingStatus,
       loadingStates,
-      authorityToLeave,
-      authorityToLeaveChanged,
+      // authorityToLeave,
+      // authorityToLeaveChanged,
       sameBillingAddress,
-      specialInstructions
+      // specialInstructions
     };
   },
 };

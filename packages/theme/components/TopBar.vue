@@ -45,7 +45,7 @@ export default {
   components: {
     SfTopBar,
     SfButton,
-    LocaleSelector
+    LocaleSelector,
   },
   setup(props, { root }) {
     const { toggleLoginModal, toggleSignupModal } = useUiState();
@@ -62,16 +62,16 @@ export default {
     return {
       handleAccountClick,
       toggleSignupModal,
-      isAuthenticated
+      isAuthenticated,
     };
-  }
+  },
 };
 </script>
 <style lang="scss" scoped>
 .topbar {
-  position: relative;
-  z-index: 2;
-  background-color: #3f3f3f;
+  // position: relative;
+  // z-index: 2;
+  // background-color: #3f3f3f;
   &__button {
     margin: 0;
   }

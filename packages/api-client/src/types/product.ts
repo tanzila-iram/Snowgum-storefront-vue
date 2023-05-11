@@ -56,6 +56,8 @@ export type ProductVariant = {
   }
   displayPrice: string;
   member_price: string;
+  active_variants:any;
+  is_master:boolean;
 };
 
 export type ProductSearchMetadata = {

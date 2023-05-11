@@ -164,7 +164,9 @@ const partialDeserializeProductVariant = (
     current: variant.attributes.price
   },
   inStock: variant.attributes.in_stock,
-  member_price: product.attributes.member_price
+  member_price: product.attributes.member_price,
+  active_variants: product.attributes.active_variants || {},
+  is_master:product.attributes.is_master || variant.attributes.is_master,
 });
 
 const maybePrimaryVariantId = (product: ProductAttr): RelationType['id'] | undefined =>
@@ -180,13 +182,13 @@ export const deserializeSingleProductVariants = (apiProduct: IProduct): ProductV
     attachments,
     {
       primaryVariants: (document) => (isVariantOfProduct(document, productId) && document.id === primaryVariantId),
+      // optionVariants: (document) => (isVariantOfProduct(document, productId))
       optionVariants: (document) => (isVariantOfProduct(document, productId) && document.id !== primaryVariantId)
     }
   );
 
   if (groupedVariants.optionVariants.length === 0) {
     const images = deserializeImages(attachments, groupedVariants.primaryVariants);
-
     return [{
       ...partialDeserializeProductVariant(apiProduct.data, groupedVariants.primaryVariants[0], attachments),
       images

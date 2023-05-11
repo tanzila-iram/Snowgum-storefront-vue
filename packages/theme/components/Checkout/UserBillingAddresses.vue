@@ -17,13 +17,14 @@
           >{{ userBillingGetters.getStreetName(billingAddress) }}
           {{ userBillingGetters.getApartmentNumber(billingAddress) }}</span
         >
-        <span>{{ userBillingGetters.getPostCode(billingAddress) }}</span>
         <span
           >{{ userBillingGetters.getCity(billingAddress)
           }}{{ userBillingGetters.getProvince(billingAddress) ? `, ${userBillingGetters.getProvince(billingAddress)}` : '' }}</span
         >
-        <span>{{ userBillingGetters.getCountry(billingAddress)}}</span>
-        <span>{{ userBillingGetters.getPhone(billingAddress) }}</span>
+        <span>{{ userBillingGetters.getPostCode(billingAddress) }}</span>
+       
+        <!-- <span>{{ userBillingGetters.getCountry(billingAddress)}}</span>
+        <span>{{ userBillingGetters.getPhone(billingAddress) }}</span> -->
       </SfAddress>
     </SfAddressPicker>
     <SfCheckbox

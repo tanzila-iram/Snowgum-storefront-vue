@@ -174,7 +174,7 @@ export default {
   }
 }
 .message {
-  margin: 0 0 var(--spacer-xl) 0;
+  margin: var(--spacer-sm) 0 var(--spacer-xl) 0;
   font: var(--font-weight--light) var(--font-size--base) / 1.6
     var(--font-family--primary);
   &__link {

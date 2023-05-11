@@ -265,7 +265,13 @@ export default {
     const createAccount = ref(false);
     const rememberMe = ref(false);
     const fogotError = ref({});
-    const { register, login, loading, error: userError,load:loadUser } = useUser();
+    const {
+      register,
+      login,
+      loading,
+      error: userError,
+      load: loadUser,
+    } = useUser();
     const {
       request,
       error: forgotPasswordError,
@@ -346,12 +352,15 @@ export default {
       await request({ email: userEmail.value });
       if (!forgotPasswordError.value.request) {
         setCurrentScreen(SCREEN_THANK_YOU);
-        fogotError.value="";
-      }else if(forgotPasswordError?.value?.request ){
-        if(forgotPasswordError.value.request.message == "Request failed with status code 404"){
-        fogotError.value="No user registerd from this email address.";
-        }else{
-          fogotError.value=forgotPasswordError.value.request.message;
+        fogotError.value = '';
+      } else if (forgotPasswordError?.value?.request) {
+        if (
+          forgotPasswordError.value.request.message ==
+          'Request failed with status code 404'
+        ) {
+          fogotError.value = 'No user registerd from this email address.';
+        } else {
+          fogotError.value = forgotPasswordError.value.request.message;
         }
       }
     };
@@ -380,7 +389,7 @@ export default {
       // SCREEN_REGISTER,
       SCREEN_THANK_YOU,
       SCREEN_FORGOTTEN,
-      fogotError
+      fogotError,
     };
   },
 };
@@ -388,8 +397,8 @@ export default {
 
 <style lang="scss" scoped>
 .modal {
-  --modal-index: 2;
-  --overlay-z-index: 2;
+  --modal-index: 3;
+  --overlay-z-index: 3;
 }
 .form {
   margin-top: var(--spacer-sm);
