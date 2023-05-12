@@ -57,7 +57,12 @@ export default {
   },
 
   mounted() {
-    const preselectedRateId = (this.shippingRates?.find((rate) => rate?.selected)?.id) ?? null;
+    let preselectedRateId = (this.shippingRates?.find((rate) => rate?.selected)?.id) ?? null;
+    if(this.shippingRates && this.shippingRates[0]){
+      if(this.shippingRates[0] && this.shippingRates[0]?.id){
+        preselectedRateId=(this.shippingRates[0]?.id || null)
+      }
+    }
     this.selectRate(preselectedRateId);
   },
 

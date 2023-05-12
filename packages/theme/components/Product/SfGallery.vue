@@ -16,7 +16,7 @@
                 ref="sfGalleryBigImage"
                 class="sf-gallery__big-image"
                 :class="{ 'sf-gallery__big-image--has-zoom': enableZoom }"
-                :src="picture.big.url"
+                :src="checkMobile() == true ? picture.desktop.url : picture.big.url"
                 :alt="picture.alt"
                 :width="imageWidth"
                 :height="imageHeight"
@@ -253,6 +253,10 @@ export default {
      
     }
     this.thumbs_arrow=showThumbValue
+    },
+    checkMobile (){
+      var isMobile= this.checkisMobile;
+      return isMobile.value;
     },
     positionObject(index) {
       if (this.$refs.sfGalleryBigImage) {

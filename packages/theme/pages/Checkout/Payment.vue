@@ -90,7 +90,11 @@
             class="sf-property--full-width property"
           />
         <SfDivider />
-
+        <SfProperty
+        :name="$t('components.checkout.cart_preview.shipping')"
+        :value="$n((shippingPrice || 0), 'currency')"
+        class="sf-property--full-width property"
+      />
         <SfProperty
           name="Total price"
           :value="$n(totals.total, 'currency')"
@@ -178,7 +182,7 @@ import {
   SfLoader
 } from '@storefront-ui/vue';
 import { onSSR, Logger,useVSFContext } from '@vue-storefront/core';
-import { ref, computed, useRouter } from '@nuxtjs/composition-api';
+import { ref, computed, useRouter,onMounted } from '@nuxtjs/composition-api';
 import {
   useMakeOrder,
   useCart,
@@ -213,6 +217,7 @@ export default {
     const savePayment = ref(null);
     const isLoading=ref(false);
     const gatewayUsed=ref("");
+
     // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
@@ -272,6 +277,11 @@ export default {
       
     };
 
+    onMounted(async () => {
+      const updatedCart = await $spree.api.getCart();
+      setCart(updatedCart);
+    })
+
     return {
       router,
       isPaymentReady,
@@ -280,6 +290,7 @@ export default {
       products: computed(() => cartGetters.getItems(cart.value)),
       totals: computed(() => cartGetters.getTotals(cart.value)),
       taxAmount: computed(() => cartGetters.getCartTaxAmount(cart.value)),
+      shippingPrice : computed(() => cartGetters.getShippingPrice(cart.value)),
       cartGetters,
       processOrder,
       handlePaymentChange,

@@ -250,7 +250,9 @@ import {
   useCountry,
   useUser,
   useUserBilling,
+  useCart
 } from '@vue-storefront/spree';
+import { Logger, useVSFContext } from '@vue-storefront/core';
 import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import AddressPicker from '~/components/Checkout/AddressPicker';
@@ -299,6 +301,9 @@ export default {
     const { isAuthenticated } = useUser();
     const { billing: savedAddresses, load: loadSavedAddresses } =
       useUserBilling();
+      const { setCart } = useCart();
+      const { $spree } = useVSFContext();
+      const context = useVSFContext();
     const router = useRouter();
     // const authorityToLeave = ref(null);
 
@@ -397,6 +402,8 @@ export default {
       }
 
       populateSelectedAddressId();
+      const updatedCart = await $spree.api.getCart();
+      setCart(updatedCart);
       // authorityToLeaveChanged('falseValue');
     });
 

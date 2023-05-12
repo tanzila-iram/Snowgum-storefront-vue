@@ -35,10 +35,11 @@
         :value="$n(totals.special, 'currency')"
         class="sf-property--full-width sf-property--small property special-price"
       />
+      <!-- v-if="shippingPrice" -->
       <SfProperty
         :name="$t('components.checkout.cart_preview.shipping')"
-        v-if="shippingPrice"
-        :value="$n(shippingPrice, 'currency')"
+        
+        :value="$n((shippingPrice || 0), 'currency')"
         class="sf-property--full-width sf-property--large property"
       />
       <SfProperty
