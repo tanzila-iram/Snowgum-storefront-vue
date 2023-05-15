@@ -16,7 +16,7 @@
                 ref="sfGalleryBigImage"
                 class="sf-gallery__big-image"
                 :class="{ 'sf-gallery__big-image--has-zoom': enableZoom }"
-                :src="checkMobile() == true ? picture.desktop.url : picture.big.url"
+                :src="checkMobile() == true ? picture.big.url : picture.big.url"
                 :alt="picture.alt"
                 :width="imageWidth"
                 :height="imageHeight"
@@ -56,7 +56,7 @@
           >
             <SfImage
               class="sf-gallery__thumb"
-              :src="image.desktop.url"
+              :src="image.mobile.url"
               :alt="image.alt"
               :width="thumbWidth"
               :height="thumbHeight"
@@ -77,11 +77,7 @@ import {
   unMapMobileObserver,
 } from '@storefront-ui/vue/src/utilities/mobile-observer.js';
 
-import {
-  computed,
-  onBeforeUnmount,
-  onMounted,
-} from '@nuxtjs/composition-api';
+import { computed, onBeforeUnmount, onMounted } from '@nuxtjs/composition-api';
 
 export default {
   name: 'SfGallery',
@@ -93,7 +89,7 @@ export default {
     /**
      * Images list
      */
-    
+
     images: {
       type: Array,
       default: () => [],
@@ -170,13 +166,13 @@ export default {
       glide: null,
       activeIndex: this.current - 1,
       style: '',
-      thumbs_arrow:false,
+      thumbs_arrow: false,
     };
   },
   computed: {
-     checkisMobile (){
-     return computed(mapMobileObserver().isMobile);
-     },
+    checkisMobile() {
+      return computed(mapMobileObserver().isMobile);
+    },
     mapPictures() {
       // map images to handle picture tags with SfImage
       return this.images.map(({ desktop, big }) => ({
@@ -215,47 +211,41 @@ export default {
     window.addEventListener('resize', this.showThumbArrow);
   },
 
-
   methods: {
-    
-
     showThumbArrow() {
-      var showThumbValue=this.thumbs_arrow;
-    var isMobile=  this.checkisMobile;
-    var imageLength= this.images.length;
-    if(isMobile.value ==false){
-      if(imageLength >= 4){
-        showThumbValue= true
-      }else{
-        showThumbValue= false;
+      var showThumbValue = this.thumbs_arrow;
+      var isMobile = this.checkisMobile;
+      var imageLength = this.images.length;
+      if (isMobile.value == false) {
+        if (imageLength >= 4) {
+          showThumbValue = true;
+        } else {
+          showThumbValue = false;
+        }
+      } else {
+        let jQuery = require('jquery');
+        var windowWidth = jQuery('html').width();
+        if (windowWidth <= 320 && imageLength >= 2) {
+          showThumbValue = true;
+        } else if (windowWidth <= 480 && imageLength >= 3) {
+          showThumbValue = true;
+        } else if (windowWidth <= 680 && imageLength >= 4) {
+          showThumbValue = true;
+        } else if (windowWidth <= 850 && imageLength >= 6) {
+          showThumbValue = true;
+        } else if (
+          (windowWidth <= 985 || windowWidth >= 985) &&
+          imageLength >= 7
+        ) {
+          showThumbValue = true;
+        } else {
+          showThumbValue = false;
+        }
       }
-    }else{
-      let jQuery = require("jquery");
-      var windowWidth=jQuery("html").width();
-      if(windowWidth <= 320 && imageLength >=2){
-        showThumbValue= true;
-      }
-      else if(windowWidth <= 480 && imageLength >=3){
-        showThumbValue= true;
-      }
-      else if(windowWidth <= 680 && imageLength >=4){
-        showThumbValue= true;
-      }
-      else if(windowWidth <= 850 && imageLength >=6){
-        showThumbValue= true;
-      }
-      else if((windowWidth <= 985 || windowWidth >= 985) && imageLength >=7){
-        showThumbValue= true;
-      }
-      else{
-        showThumbValue= false
-      }
-     
-    }
-    this.thumbs_arrow=showThumbValue
+      this.thumbs_arrow = showThumbValue;
     },
-    checkMobile (){
-      var isMobile= this.checkisMobile;
+    checkMobile() {
+      var isMobile = this.checkisMobile;
       return isMobile.value;
     },
     positionObject(index) {

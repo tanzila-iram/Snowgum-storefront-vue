@@ -1,6 +1,9 @@
 <template>
   <div id="product">
-    <SfBreadcrumbs class="breadcrumbs desktop-only" :breadcrumbs="breadcrumbs" />
+    <SfBreadcrumbs
+      class="breadcrumbs desktop-only"
+      :breadcrumbs="breadcrumbs"
+    />
     <div class="product">
       <LazyHydrate when-idle>
         <div v-if="loader" class="product__gallery product-loader">
@@ -22,9 +25,18 @@
       </LazyHydrate>
       <div class="product__info">
         <div class="product__header">
-          <Skeleton v-if="loader" :loading="loader" height="50px" width="280px" />
-          <SfHeading v-else :title="productGetters.getName(product)" :level="3"
-            class="sf-heading--no-underline sf-heading--left" />
+          <Skeleton
+            v-if="loader"
+            :loading="loader"
+            height="50px"
+            width="280px"
+          />
+          <SfHeading
+            v-else
+            :title="productGetters.getName(product)"
+            :level="3"
+            class="sf-heading--no-underline sf-heading--left"
+          />
           <!-- <SfIcon
             icon="drag"
             size="xxl"
@@ -33,49 +45,86 @@
           /> -->
         </div>
         <div class="product__sku">
-          <Skeleton v-if="loader" :loading="loader" height="25px" width="180px" />
+          <Skeleton
+            v-if="loader"
+            :loading="loader"
+            height="25px"
+            width="180px"
+          />
           <p v-else-if="!!productSku"><b>SKU:</b> {{ productSku }}</p>
         </div>
         <div class="product__price-and-rating">
-          <Skeleton v-if="loader" :loading="loader" height="30px" width="160px" />
-          <SfPrice v-else :regular="$n(productGetters.getPrice(product).regular, 'currency')" :special="productGetters.getPrice(product).special &&
-            $n(productGetters.getPrice(product).special, 'currency')
-            " />
+          <Skeleton
+            v-if="loader"
+            :loading="loader"
+            height="30px"
+            width="160px"
+          />
+          <SfPrice
+            v-else
+            :regular="$n(productGetters.getPrice(product).regular, 'currency')"
+            :special="
+              productGetters.getPrice(product).special &&
+              $n(productGetters.getPrice(product).special, 'currency')
+            "
+          />
         </div>
         <div>
           <div>
-            <Skeleton v-if="loader" :loading="loader" height="60px" width="240px" />
+            <Skeleton
+              v-if="loader"
+              :loading="loader"
+              height="60px"
+              width="240px"
+            />
             <div v-else>
-              <div v-if="options.Colour && options.Colour.length > 0" class="product__colors">
+              <div
+                v-if="options.Colour && options.Colour.length > 0"
+                class="product__colors"
+              >
                 <p class="product__color-label">
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <span v-tooltip.bottom-end="{ content: color.value }" :selected="color.value === configuration.Colour">
+                  <span
+                    v-tooltip.bottom-end="{ content: color.value }"
+                    :selected="color.value === configuration.Colour"
+                    :class="
+                      colorClass(color) == 1
+                        ? 'cannot-be-clicked'
+                        : 'cannbe-clicked'
+                    "
+                  >
                     <!-- <SfColor
                       :color="color.label"
                       :selected="color.value === configuration.Colour"
                       class="product__color"
                       @click="updateFilter({ Colour: color.value })"
                     /> -->
-                    <img :src="color.image" :alt="color.label" :class="colorClass(color) == 1
-                        ? 'cannot-be-clicked'
-                        : 'cannbe-clicked'
-                      " @click="
-    colorClass(color) != 1
-      ? customUpdateFilter(
-        { Colour: color.value },
-        'Colour'
-      )
-      : ''
-    " />
+                    <img
+                      :src="color.image"
+                      :alt="color.label"
+                      @click="
+                        colorClass(color) != 1
+                          ? customUpdateFilter(
+                              { Colour: color.value },
+                              'Colour'
+                            )
+                          : ''
+                      "
+                    />
                   </span>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <Skeleton v-if="loader" :loading="loader" height="55px" width="240px" />
+            <Skeleton
+              v-if="loader"
+              :loading="loader"
+              height="55px"
+              width="240px"
+            />
             <div v-else>
               <!-- <div class="product__select">
                 <SfSelect
@@ -97,20 +146,33 @@
                 </SfSelect>
               </div> -->
 
-              <div v-if="options.Size && options.Size.length > 0" class="product__size">
+              <div
+                v-if="options.Size && options.Size.length > 0"
+                class="product__size"
+              >
                 <p class="product__size-label">
                   {{ $t('pages.product.size_select_label') }}
                 </p>
-                <div class="size-rep" v-for="(size, i) in options.Size" :key="i">
-                  <span :class="sizeClass(size) == 1
-                      ? 'cannot-be-clicked'
-                      : 'cannbe-clicked'
-                    " v-tooltip.bottom-end="{ content: size.value }" :selected="size.value === configuration.Size"
+                <div
+                  class="size-rep"
+                  v-for="(size, i) in options.Size"
+                  :key="i"
+                >
+                  <span
+                    :class="
+                      sizeClass(size) == 1
+                        ? 'cannot-be-clicked'
+                        : 'cannbe-clicked'
+                    "
+                    v-tooltip.bottom-end="{ content: size.value }"
+                    :selected="size.value === configuration.Size"
                     @click="
                       sizeClass(size) != 1
                         ? updateFilter({ Size: size.value })
                         : ''
-                      " :key="i">
+                    "
+                    :key="i"
+                  >
                     {{ size.value }}
                   </span>
                 </div>
@@ -125,21 +187,38 @@
             </div>
           </div>
           <p v-if="!loader && !isInStock" class="out-of-stock">Out of Stock</p>
-          <SfAddToCart v-e2e="'product_add-to-cart'" v-model="qty" :disabled="loading || !isInStock || IsMaster"
-            class="product__add-to-cart" @click="addItemToCart({ product, quantity: parseInt(qty) })" />
+          <SfAddToCart
+            v-e2e="'product_add-to-cart'"
+            v-model="qty"
+            :disabled="loading || !isInStock || IsMaster"
+            class="product__add-to-cart"
+            @click="addItemToCart({ product, quantity: parseInt(qty) })"
+          />
         </div>
       </div>
     </div>
     <div class="cus-product-tabs">
       <LazyHydrate when-idle>
         <SfTabs :open-tab="1" class="product__tabs">
-          <SfTab style="padding: 0; margin: 0" :title="$t('pages.product.tab_title_description')">
-            <div v-html="!!productDescription
-                ? productDescription
-                : '<p>No Description Found</p>'
-              " class="product__description" @click="checkDescription($event)"></div>
+          <SfTab
+            style="padding: 0; margin: 0"
+            :title="$t('pages.product.tab_title_description')"
+          >
+            <div
+              v-html="
+                !!productDescription
+                  ? productDescription
+                  : '<p>No Description Found</p>'
+              "
+              class="product__description"
+              @click="checkDescription($event)"
+            ></div>
           </SfTab>
-          <SfTab :title="$t('pages.product.tab_title_properties')" class="product__tab" v-if="properties.length > 0">
+          <SfTab
+            :title="$t('pages.product.tab_title_properties')"
+            class="product__tab"
+            v-if="properties.length > 0"
+          >
             <div v-if="properties.length > 0">
               <!-- <SfProperty
                 v-for="(property, i) in properties"
@@ -154,8 +233,13 @@
                   </SfButton>
                 </template>
               </SfProperty> -->
-              <div v-for="(property, i) in properties" :key="i" :name="property.name" :value="property.value"
-                class="sf-property--full-width product__property">
+              <div
+                v-for="(property, i) in properties"
+                :key="i"
+                :name="property.name"
+                :value="property.value"
+                class="sf-property--full-width product__property"
+              >
                 {{ property.name }} : {{ property.value }}
               </div>
             </div>
@@ -168,8 +252,11 @@
     </div>
 
     <LazyHydrate when-visible>
-      <RelatedProducts :products="relatedProducts" :loading="relatedLoading"
-        :title="$t('pages.product.related_products_title')" />
+      <RelatedProducts
+        :products="relatedProducts"
+        :loading="relatedLoading"
+        :title="$t('pages.product.related_products_title')"
+      />
     </LazyHydrate>
 
     <!-- <LazyHydrate when-visible>
@@ -277,7 +364,11 @@ export default {
     );
 
     setTimeout(function () {
-      if (products.value && !product.value && (Object.keys(route?.value?.query).length <= 0 || Object.keys(route?.value?.query).length > 0)
+      if (
+        products.value &&
+        !product.value &&
+        (Object.keys(route?.value?.query).length <= 0 ||
+          Object.keys(route?.value?.query).length > 0)
       ) {
         var redirectTo = true;
         if (Object.keys(route?.value?.query).length > 0) {
@@ -303,7 +394,7 @@ export default {
           router.push('/');
         }
       }
-    }, 5000)
+    }, 5000);
 
     const categories = computed(() =>
       productGetters.getCategoryIds(product.value)
@@ -433,9 +524,11 @@ export default {
     const customUpdateFilter = async (filter, change) => {
       let newConfig = configuration.value;
       if (change == 'Colour') {
-        if (newConfig.Size) {
-          delete newConfig['Size'];
-        }
+        // if (newConfig.Size) {
+        //   delete newConfig['Size'];
+        // }
+       var validKeys = ['Colour'];
+        Object.keys(newConfig).forEach((key) => validKeys.includes(key) || delete newConfig[key]);
       }
       var results = get_query();
       var CategoryId = categories.value[0];
@@ -444,7 +537,6 @@ export default {
       } else {
         CategoryId = categories.value[0];
       }
-
       await router.push({
         path: route.value.path,
         query: {
@@ -487,6 +579,21 @@ export default {
       }
     };
 
+    const checkIfVariantAvailable = (variant, count) => {
+      if (variant.discontinue_on) {
+        var d1 = new Date();
+        var d2 = new Date(variant.discontinue_on);
+        if (d2.getTime() < d1.getTime()) {
+          count = count + 1;
+        } else if (variant.inStock == false) {
+          count = count + 1;
+        }
+      } else if (variant.inStock == false) {
+        count = count + 1;
+      }
+      return count;
+    };
+
     const colorClass = (color) => {
       //1 = not available cannot be clicked
       //2 not available can be clicked
@@ -494,7 +601,7 @@ export default {
       // return 3;
 
       if (!options.value.Size && color.is_available == false) {
-        console.log(color.value," size is not available")
+        console.log(color.value, ' size is not available');
         return 1;
       } else if (options.value.Size && color.is_available == false) {
         var sizeValue = configuration.value.Size;
@@ -503,13 +610,14 @@ export default {
         var colorMatched = 0;
         var sizeMatched = 0;
         var TotalSizeNotAvailable = 0;
-
+        var NtAvailableArr = [];
+        var totalDiscontinued = 0;
 
         if (MatchedValue == 2) {
           var colorFound = 0;
           var sizeFound = 0;
           var totalAvailable = 0;
-          var TotalnotAvailableSize = 0;
+          // var TotalnotAvailableSize = 0;
           var dddd = 0;
           var objectVal;
           products.value.map(function (obj, i) {
@@ -517,60 +625,79 @@ export default {
             obj.optionValues.map(function (obj1, i1) {
               if (obj1.presentation == color.value) {
                 TotalColourFound = TotalColourFound + 1;
+                totalDiscontinued = checkIfVariantAvailable(
+                    obj,
+                    totalDiscontinued
+                  );
               }
-              if (sizeFound == 1 && obj1.presentation == color.value) {
-                if ((objectVal.is_available == false || obj.inStock == false)) {
-                  TotalnotAvailableSize = TotalnotAvailableSize + 1;
-                }
-                sizeFound = 0
-              } else if (obj1.presentation == color.value) {
-                colorFound = 1;
-                totalAvailable = totalAvailable + 1;
-                options.value.Size.map(function (obj2, i2) {
-                  sizeFound = 0;
-                  if (obj2.value == obj1.presentation) {
-                    sizeFound = 1;
-
-                  }
-                  if (colorFound == 1 && sizeFound == 1) {
-
-                    if ((obj2.is_available == false || obj.inStock == false)) {
-                      TotalnotAvailableSize = TotalnotAvailableSize + 1;
-                    }
-                  }
-                  sizeFound = 0;
-                });
-              } else {
-                sizeFound = 0
-                options.value.Size.map(function (obj2, i2) {
-                  if (obj2.value == obj1.presentation) {
-                    sizeFound = 1;
-                    objectVal = obj2;
-                    if (colorFound == 1) {
-                      if ((obj2.is_available == false || obj.inStock == false)) {
-                      TotalnotAvailableSize = TotalnotAvailableSize + 1;
-                      }
-                    }
-                    return false;
-                  }
-                });
-              }
-
+              // if (sizeFound == 1 && obj1.presentation == color.value) {
+              //   if (objectVal.is_available == false || obj.inStock == false) {
+              //     // TotalnotAvailableSize = TotalnotAvailableSize + 1;
+              //     totalDiscontinued = checkIfVariantAvailable(
+              //       obj,
+              //       totalDiscontinued
+              //     );
+              //   }
+              //   sizeFound = 0;
+              // } else if (obj1.presentation == color.value) {
+              //   colorFound = 1;
+              //   totalAvailable = totalAvailable + 1;
+              //   options.value.Size.map(function (obj2, i2) {
+              //     sizeFound = 0;
+              //     if (obj2.value == obj1.presentation) {
+              //       sizeFound = 1;
+              //     }
+              //     if (colorFound == 1 && sizeFound == 1) {
+              //       if (obj2.is_available == false || obj.inStock == false) {
+              //         // TotalnotAvailableSize = TotalnotAvailableSize + 1;
+              //         totalDiscontinued = checkIfVariantAvailable(
+              //           obj,
+              //           totalDiscontinued
+              //         );
+              //       }
+              //     }
+              //     sizeFound = 0;
+              //   });
+              // } else {
+              //   sizeFound = 0;
+              //   options.value.Size.map(function (obj2, i2) {
+              //     if (obj2.value == obj1.presentation) {
+              //       sizeFound = 1;
+              //       objectVal = obj2;
+              //       if (colorFound == 1) {
+              //         if (obj2.is_available == false || obj.inStock == false) {
+              //           // TotalnotAvailableSize = TotalnotAvailableSize + 1;
+              //           totalDiscontinued = checkIfVariantAvailable(
+              //             obj,
+              //             totalDiscontinued
+              //           );
+              //         }
+              //       }
+              //       return false;
+              //     }
+              //   });
+              // }
             });
           });
 
-          if (TotalnotAvailableSize == TotalColourFound && TotalnotAvailableSize != 0 && typeof TotalnotAvailableSize !== 'undefined' && TotalnotAvailableSize != null) {
+          if (
+            totalDiscontinued == TotalColourFound &&
+            totalDiscontinued != 0 &&
+            typeof totalDiscontinued !== 'undefined' &&
+            totalDiscontinued != null
+          ) {
             MatchedValue = 1;
           }
           // if(color.value == "Navy"){
           // console.log(color.value," this is color value")
           //     console.log(TotalColourFound," this is colour found total")
           // console.log(totalAvailable," total available here")
-          // console.log(TotalnotAvailableSize," total not availalbe here")
+          //  //console.log(TotalnotAvailableSize," total not availalbe here")
           // console.log(color.value," this is color")
           // console.log(sizeValue," this is size");
           // console.log(MatchedValue," Matched Value here ");
-          // console.log("--------->")  
+          // console.log(  totalDiscontinued," this is totalDis");
+          // console.log("--------->")
           // }
         }
         return MatchedValue;
@@ -697,7 +824,7 @@ export default {
         return 3;
       }
     };
-
+// setTimeout(function(){
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
         var errorMessage = 'No variant available for';
@@ -733,6 +860,7 @@ export default {
         });
       }
     }
+  // },5000);
 
     // if (!!errorCart.value && errorCart?.value?.status !== 200) {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
@@ -832,11 +960,13 @@ export default {
 
     p {
       margin-top: 0;
-      @include font(--count-font,
+      @include font(
+        --count-font,
         var(--font-weight--normal),
         var(--font-size--md),
         1.4,
-        var(--font-family--secondary));
+        var(--font-family--secondary)
+      );
       color: #8d7f7b;
     }
   }
@@ -886,22 +1016,26 @@ export default {
   }
 
   &__count {
-    @include font(--count-font,
+    @include font(
+      --count-font,
       var(--font-weight--normal),
       var(--font-size--sm),
       1.4,
-      var(--font-family--secondary));
+      var(--font-family--secondary)
+    );
     color: var(--c-text);
     text-decoration: none;
     margin: 0 0 0 var(--spacer-xs);
   }
 
   &__description {
-    @include font(--product-description-font,
+    @include font(
+      --product-description-font,
       var(--font-weight--light),
       var(--font-size--base),
       1.6,
-      var(--font-family--secondary));
+      var(--font-family--secondary)
+    );
     padding: 0;
     margin: 0;
   }
@@ -923,11 +1057,13 @@ export default {
     align-items: center;
     margin-top: var(--spacer-sm);
 
-    @include font(--product-color-font,
+    @include font(
+      --product-color-font,
       var(--font-weight--normal),
       var(--font-size--lg),
       1.6,
-      var(--font-family--secondary));
+      var(--font-family--secondary)
+    );
 
     span,
     .has-tooltip {
@@ -945,11 +1081,13 @@ export default {
       color: #8d7f7b;
       cursor: pointer;
 
-      @include font(--product-color-font,
+      @include font(
+        --product-color-font,
         var(--font-weight--normal),
         var(--font-size--sm),
         1.6,
-        var(--font-family--secondary));
+        var(--font-family--secondary)
+      );
 
       img {
         width: 100%;
@@ -972,7 +1110,6 @@ export default {
 
     .size-rep {
       &:last-child {
-
         span,
         .has-tooltip {
           margin-right: 0;
@@ -1001,24 +1138,67 @@ export default {
         height: 100%;
         object-fit: cover;
         cursor: pointer;
+      }
 
-        &.cannot-be-clicked {
-          opacity: 0.3;
+      &.cannot-be-clicked {
+        opacity: 0.3;
+        cursor: default;
+        pointer-events: none;
+        position: relative;
+        img {
           cursor: default;
           pointer-events: none;
+        }
+        &:after,
+        &:before {
+          content: '';
+          border-top: 1px solid #cccccc;
+          width: 72px;
+          height: 1px;
+          display: inline-block;
+          -ms-transform: rotate(39deg);
+          -webkit-transform: rotate(39deg);
+          -moz-transform: rotate(39deg);
+          -o-transform: rotate(39deg);
+          transform: rotate(39deg);
+          position: absolute;
+          top: 22px;
+          left: -8px;
+        }
+        &:before {
+          -ms-transform: rotate(142deg);
+          -webkit-transform: rotate(142deg);
+          -moz-transform: rotate(142deg);
+          -o-transform: rotate(142deg);
+          transform: rotate(142deg);
+          top: 21px;
+          left: -8px;
         }
       }
 
       &[selected='selected'] {
+        opacity: 1;
+        cursor: pointer;
+        pointer-events: auto;
         background: #f0652b;
+        img {
+          cursor: pointer;
+          pointer-events: auto;
+        }
+        &:after,
+        &:before {
+          content: none;
+        }
       }
     }
 
-    @include font(--product-color-font,
+    @include font(
+      --product-color-font,
       var(--font-weight--normal),
       var(--font-size--lg),
       1.6,
-      var(--font-family--secondary));
+      var(--font-family--secondary)
+    );
 
     button {
       border-radius: 50% !important;
@@ -1031,11 +1211,13 @@ export default {
     align-items: center;
     margin-top: var(--spacer-sm);
 
-    @include font(--product-color-font,
+    @include font(
+      --product-color-font,
       var(--font-weight--normal),
       var(--font-size--lg),
       1.6,
-      var(--font-family--secondary));
+      var(--font-family--secondary)
+    );
 
     @include for-desktop {
       margin-top: var(--spacer-lg);
@@ -1111,11 +1293,13 @@ export default {
 
   &__additional-info {
     color: var(--c-link);
-    @include font(--additional-info-font,
+    @include font(
+      --additional-info-font,
       var(--font-weight--light),
       var(--font-size--sm),
       1.6,
-      var(--font-family--primary));
+      var(--font-family--primary)
+    );
 
     &__title {
       font-weight: var(--font-weight--normal);
@@ -1155,22 +1339,26 @@ export default {
 .sf-tabs {
   &__content {
     p {
-      @include font(--count-font,
+      @include font(
+        --count-font,
         var(--font-weight--light),
         var(--font-size--lg),
         1.4,
-        var(--font-family--secondary));
+        var(--font-family--secondary)
+      );
     }
   }
 }
 
 .product__description {
   p {
-    @include font(--count-font,
+    @include font(
+      --count-font,
       var(--font-weight--light),
       var(--font-size--lg),
       1.4,
-      var(--font-family--secondary));
+      var(--font-family--secondary)
+    );
   }
 }
 
@@ -1215,12 +1403,33 @@ export default {
 @media (max-width: 575px) {
   .product {
     &__colors {
-
       span,
       .has-tooltip {
         padding: 4px;
         width: 46px;
         height: 40px;
+        &.cannot-be-clicked {
+          &:after,
+          &:before {
+            width: 62px;
+            -ms-transform: rotate(41deg);
+            -webkit-transform: rotate(41deg);
+            -moz-transform: rotate(41deg);
+            -o-transform: rotate(41deg);
+            transform: rotate(41deg);
+            top: 20px;
+            left: -8px;
+          }
+          &:before {
+            -ms-transform: rotate(139deg);
+            -webkit-transform: rotate(139deg);
+            -moz-transform: rotate(139deg);
+            -o-transform: rotate(139deg);
+            transform: rotate(139deg);
+            top: 19px;
+            left: -9px;
+          }
+        }
       }
     }
   }

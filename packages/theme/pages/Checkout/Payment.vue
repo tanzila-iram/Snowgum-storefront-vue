@@ -91,6 +91,7 @@
           />
         <SfDivider />
         <SfProperty
+          v-if="totals.balance <= 99"
         :name="$t('components.checkout.cart_preview.shipping')"
         :value="$n((shippingPrice || 0), 'currency')"
         class="sf-property--full-width property"

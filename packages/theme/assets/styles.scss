@@ -407,6 +407,21 @@ body{
     width: 100%;
     margin-top: var(--spacer-xs);
   }
+
+  .sf-d-grid {
+    .sf-property--half-width {
+      width: 100%;
+      padding: var(--spacer-sm) 0 var(--spacer-xs) 0;
+      .sf-select__label {
+        top: 0;
+      }
+      select {
+        height: 30px;
+        background-color: transparent;
+        font: var(--input-font, var(--input-font-weight, var(--font-weight--normal)) var(--input-font-size, var(--font-size--lg))/var(--input-font-line-height, 1) var(--input-font-family, var(--font-family--secondary)));
+      }
+    }
+  }
 }
 
 body{
@@ -1477,6 +1492,7 @@ nav{
 }
 
 
+
 @media (min-width: 601px){
   body{
     .toasted-container{
@@ -1967,6 +1983,12 @@ nav{
       }
       .glide__slide{
         width: 100% !important;
+        .sf-image--wrapper{
+          width: 100% !important;
+          img{
+            object-fit: contain;
+          }
+        }
       }
     }
   }

@@ -38,7 +38,7 @@
       <!-- v-if="shippingPrice" -->
       <SfProperty
         :name="$t('components.checkout.cart_preview.shipping')"
-        
+        v-if="totals.balance <= 99"
         :value="$n((shippingPrice || 0), 'currency')"
         class="sf-property--full-width sf-property--large property"
       />
