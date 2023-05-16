@@ -415,10 +415,55 @@ body{
       .sf-select__label {
         top: 0;
       }
-      select {
-        height: 30px;
-        background-color: transparent;
-        font: var(--input-font, var(--input-font-weight, var(--font-weight--normal)) var(--input-font-size, var(--font-size--lg))/var(--input-font-line-height, 1) var(--input-font-family, var(--font-family--secondary)));
+      .sf-select{
+        label{
+          font: var(--input-font, var(--input-font-weight, var(--font-weight--normal)) var(--input-font-size, var(--font-size--lg))/var(--input-font-line-height, 1) var(--input-font-family, var(--font-family--secondary)));
+        }
+        select {
+          height: 30px;
+          background-color: transparent;
+          font: var(--input-font, var(--input-font-weight, var(--font-weight--normal)) var(--input-font-size, var(--font-size--lg))/var(--input-font-line-height, 1) var(--input-font-family, var(--font-family--secondary)));
+        }
+      }
+    }
+  }
+
+  &.form-eway{
+    .sf-select__label{
+      &::after {
+        color: #1d1f22;
+      }
+    }
+    .sf-input input:focus ~ *, 
+    .sf-input input:placeholder-shown ~ *, 
+    .sf-input input:-webkit-autofill ~ *, 
+    .sf-input input:-webkit-autofill:hover ~ *, 
+    .sf-input input:-webkit-autofill:focus ~ * {
+      --input-label-color: #1d1f22;
+    }
+    .sf-input__wrapper {
+      --c-primary: #1d1f22;
+    }
+    ::-webkit-input-placeholder {
+      color: #aaaaaa;
+    }
+    ::-moz-placeholder {
+      color: #aaaaaa;
+    }
+    :-ms-input-placeholder {
+      color: #aaaaaa;
+    }
+    :-moz-placeholder {
+      color: #aaaaaa;
+    }
+  }
+  .error-reported{
+    label{
+      &.sf-select__label {
+        color: #ff0000;
+        &::after {
+          color: #ff0000;
+        }
       }
     }
   }

@@ -621,9 +621,9 @@ export default {
       width: 50%;
       .cat-inner {
         text-align: center;
-        height: 300px;
-        min-height: 300px;
-        max-height: 300px;
+        // height: 300px;
+        // min-height: 300px;
+        // max-height: 300px;
         width: 100%;
         display: flex;
         align-items: center;
@@ -649,7 +649,8 @@ export default {
           img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            // object-fit: cover;
+            float: left;
           }
         }
         button {
@@ -729,9 +730,9 @@ export default {
     .cus-cat-inner {
       .cat-half {
         .cat-inner {
-          height: 200px;
-          min-height: 200px;
-          max-height: 200px;
+          // height: 200px;
+          // min-height: 200px;
+          // max-height: 200px;
         }
       }
     }
@@ -755,9 +756,9 @@ export default {
     .cus-cat-inner {
       .cat-half {
         .cat-inner {
-          height: 150px;
-          min-height: 150px;
-          max-height: 150px;
+          // height: 150px;
+          // min-height: 150px;
+          // max-height: 150px;
           button {
             font-size: 14px;
           }

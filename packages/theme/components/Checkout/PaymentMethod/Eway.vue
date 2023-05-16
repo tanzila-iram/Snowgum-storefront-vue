@@ -1,118 +1,101 @@
 <template>
   <div>
-    <form class="form">
+    <form class="form form-eway">
       <div class="sf-property--full-width">
         <SfInput
           value=""
-          label="Name on Card *"
+          label="Name on Card"
           name="name"
           type="text"
           valid
           v-model="form.card_name"
           errorMessage="Error message here."
-          :required="false"
+          :required="true"
           :disabled="false"
           :hasShowPassword="false"
-          placeholder=""
+          placeholder="XXX XXX XXX"
+          v-on:keyup="() => checkIfReady()"
         />
       </div>
       <div class="sf-property--full-width">
         <SfInput
           value=""
-          label="Card Number *"
+          label="Card Number"
           name="card_number"
           type="text"
           valid
           errorMessage="Error message here."
           v-model="form.card_number"
-          v-on:keyup="() => cc_format()"
-          :required="false"
+          v-on:keyup="(card) => cc_format(card)"
+          :required="true"
           :disabled="false"
           :hasShowPassword="false"
-          placeholder=""
+          placeholder=".... .... .... ...."
         />
       </div>
       <div class="sf-property--full-width sf-d-grid">
-        <div class="sf-property--half-width">
-          <!-- <SfInput value="" label="Expiration Date *" name="exp_date" type="text" valid
-                        errorMessage="Error message here." :required="false" :disabled="false" :hasShowPassword="false"
-                        placeholder="" /> -->
+        <div
+          class="sf-property--half-width"
+          :class="errors.date == true ? 'error-reported' : ''"
+        >
           <SfSelect
             v-e2e="'size-select'"
             v-if="options.month"
-            :value="form.exp_month"
+            v-model="form.exp_month"
             label="Expiration Month"
             class="sf-select--underlined"
             :required="true"
+            @input="() => validateDate()"
+            placeholder="MM"
           >
             <SfSelectOption
               v-for="month in options.month"
-              :key="month"
-              :value="month"
+              :key="month.value"
+              :value="month.value"
             >
-              {{ month }}
+              {{ month.show }}
             </SfSelectOption>
           </SfSelect>
         </div>
-        <div class="sf-property--half-width">
-          <!-- <SfInput value="" label="Expiration Date *" name="exp_date" type="text" valid
-                        errorMessage="Error message here." :required="false" :disabled="false" :hasShowPassword="false"
-                        placeholder="" /> -->
+        <div
+          class="sf-property--half-width"
+          :class="errors.date == true ? 'error-reported' : ''"
+        >
           <SfSelect
             v-e2e="'size-select'"
             v-if="options.year"
-            :value="form.exp_year"
+            v-model="form.exp_year"
             label="Expiration Year"
             class="sf-select--underlined"
             :required="true"
+            @input="() => validateDate()"
+            placeholder="YYYY"
           >
             <SfSelectOption
               v-for="year in options.year"
-              :key="year"
-              :value="year"
+              :key="year.value"
+              :value="year.value"
             >
-              {{ year }}
+              {{ year.show }}
             </SfSelectOption>
           </SfSelect>
         </div>
-        <!-- <div class="sf-property--half-width">
-                    <SfInput value="" label="Expiration Date *" name="exp_date" type="text" valid
-                        errorMessage="Error message here." :required="false" :disabled="false" :hasShowPassword="false"
-                        placeholder="" />
-                </div> -->
+
         <div class="sf-property--half-width">
           <SfInput
             value=""
-            label="CVV *"
+            label="CVV"
             name="cvv"
             type="text"
             valid
             errorMessage="Error message here."
+            v-on:keyup="(cvv) => cvv_format(cvv)"
             v-model="form.cvv"
-            :required="false"
-            :disabled="false"
-            :hasShowPassword="false"
-            placeholder=""
+            :required="true"
+            placeholder="..."
           />
         </div>
       </div>
-      <!-- <div class="sf-property--full-width">
-                <SfInput
-                    value=""
-                    label="Coupon Code"
-                    name="name"
-                    type="text"
-                    valid
-                    errorMessage="Error message here."
-                    :required="false"
-                    :disabled="false"
-                    :hasShowPassword="false"
-                    placeholder=""
-                />
-            </div> -->
-      <!-- <div class="form__action">
-                <SfButton type="submit">Save and Continue</SfButton>
-            </div> -->
     </form>
   </div>
 </template>
@@ -121,7 +104,7 @@
 import { SfInput, SfButton, SfSelect } from '@storefront-ui/vue';
 import { onMounted, ref, computed } from '@nuxtjs/composition-api';
 import { useCart, cartGetters, useWishlist } from '@vue-storefront/spree';
-import { useVSFContext } from '@vue-storefront/core';
+import { useVSFContext, Logger } from '@vue-storefront/core';
 export default {
   name: 'Eway',
   components: {
@@ -144,50 +127,106 @@ export default {
     const methodId = props.method.id;
 
     const options = ref({
-      month: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      month: [
+        {show:"01",value:1},
+        {show:"02",value:2},
+        {show:"03",value:3},
+        {show:"04",value:4},
+        {show:"05",value:5},
+        {show:"06",value:6},
+        {show:"07",value:7},
+        {show:"08",value:8},
+        {show:"09",value:9},
+        {show:"10",value:10},
+        {show:"11",value:11},
+        {show:"12",value:12}
+    ],
       year: [
-        2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033,
-        2034, 2035, 2036, 2037, 2038, 2039, 2040,
+        { show: 2022, value: 22 },
+        { show: 2023, value: 23 },
+        { show: 2024, value: 24 },
+        { show: 2025, value: 25 },
+        { show: 2026, value: 26 },
+        { show: 2027, value: 27 },
+        { show: 2028, value: 28 },
+        { show: 2029, value: 29 },
+        { show: 2030, value: 30 },
+        { show: 2031, value: 31 },
+        { show: 2032, value: 32 },
+        { show: 2033, value: 33 },
+        { show: 2034, value: 34 },
+        { show: 2035, value: 35 },
+        { show: 2036, value: 36 },
+        { show: 2037, value: 37 },
+        { show: 2038, value: 38 },
+        { show: 2039, value: 39 },
+        { show: 2040, value: 40 },
       ],
     });
 
     const form = ref({
       card_number: '',
+      real_number: '',
       card_name: '',
       exp_month: '',
       exp_year: '',
       cvv: '',
+      cc_type: '',
     });
 
     const errors = ref({
-      date: '',
+      date: false,
     });
 
-    const { $spree } = useVSFContext();
+    const jQuery = require('jquery');
 
-    // const updateFilter =(update,type) =>{
-    //     if(type == "Month"){
-    //         console.log(update," this is update")
-    //         // form.value.exp_month=update;
-    //     }
-    // }
+    const { $spree, $toast } = useVSFContext();
+
+  
 
     const validateDate = () => {
-      var today, someday;
-      var exMonth = form.value.exp_month;
-      var exYear = form.value.exp_year;
-      today = new Date();
-      someday = new Date();
-      someday.setFullYear(exYear, exMonth, 1);
+      const d = new Date();
+        let year = (d.getFullYear()+"").substr(2);
+        let month=d.getMonth();
+        month=month+1;
+        if(year > form.value.exp_year){
+          errors.value.date=true;
+        }else if(year == form.value.exp_year){
+          if(form.value.exp_month <= month){
+            errors.value.date=true;
+          }else{
+            errors.value.date=false;
+          }
+        }else{
+            errors.value.date=false;
+          }
 
-      if (someday < today) {
-        errors.value.date =
-          "The expiry date is before today's date. Please select a valid expiry date";
+          checkIfReady();
+  }
+    const cvv_format = (cvv) => {
+      var MyCode = cvv.keyCode;
+      if (MyCode !== 8 && MyCode !== 46) {
+        var inputValue = form.value.cvv;
+        var length = inputValue.length;
+
+        if (length > 3 && jQuery.isNumeric(inputValue)) {
+          var first3 = inputValue.slice(0, 3);
+          form.value.cvv = first3;
+        } else if (!jQuery.isNumeric(inputValue)) {
+          form.value.cvv = inputValue.substring(0, inputValue.length - 1);
+        }
       }
+      checkIfReady();
     };
-
-    const cc_format = () => {
+    const cc_format = (card) => {
+      var keyPressed = card.key;
       var value = form.value.card_number;
+      if (!jQuery.isNumeric(keyPressed)) {
+        form.value.card_number = value.substring(0, value.length - 1);
+        form.value.real_number = form.value.card_number.replace(/\s/g, '');
+        getCardType();
+        return false;
+      }
       var v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
       var matches = v.match(/\d{4,16}/g);
       var match = (matches && matches[0]) || '';
@@ -204,72 +243,74 @@ export default {
         final_value = value;
       }
       form.value.card_number = final_value;
+      form.value.real_number = final_value.replace(/\s/g, '');
+      getCardType();
     };
     const getCardType = () => {
-      let number = form.value.card_number;
-      let re = new RegExp('^4');
-      if (number.match(re) != null) return 'visa';
-
-      re = new RegExp('^(34|37)');
-      if (number.match(re) != null) return 'amex';
-
-      re = new RegExp('^5[1-5]');
-      if (number.match(re) != null) return 'mastercard';
-
-      re = new RegExp('^6011');
-      if (number.match(re) != null) return 'discover';
-
-      re = new RegExp('^9792');
-      if (number.match(re) != null) return 'troy';
-
-      return 'visa'; // default type
+      var creditCardType = require('credit-card-type');
+      var number = form.value.real_number;
+      if (jQuery.isNumeric(number)) {
+        var visaCards = creditCardType(number);
+        form.value.cc_type = visaCards[0].type;
+      } else {
+        form.value.cc_type = '';
+      }
     };
 
-    const payload = {
-      // eslint-disable-next-line camelcase
-      gateway_payment_profile_id: methodId,
-      number: '4111111111111111',
-      month: '12',
-      year: '30',
-      name: 'John Doe',
+    const checkIfReady = () => {
+      let isPaymentReady = true;
+      if (form.value.real_number.length < 16) {
+        isPaymentReady = false;
+      } else if (form.value.card_name == '') {
+        isPaymentReady = false;
+      } else if (form.value.cvv.length != 3) {
+        isPaymentReady = false;
+      } else if (form.value.cc_type == '') {
+        isPaymentReady = false;
+      } else {
+        const d = new Date();
+        let year = (d.getFullYear() + '').substr(2);
+        let month = d.getMonth();
+        month = month + 1;
+        if (year > form.value.exp_year) {
+          errors.value.date = true;
+          isPaymentReady = false;
+        } else if (year == form.value.exp_year) {
+          if (form.value.exp_month <= month) {
+            errors.value.date = true;
+            isPaymentReady = false;
+          } else {
+            errors.value.date = false;
+          }
+        } else {
+          errors.value.date = false;
+        }
+      }
+      // const isPaymentReady = ev.complete && !ev.error;
+      emit('change:payment', { isPaymentReady, savePayment });
     };
 
     const savePayment = async () => {
       try {
-        await $spree.api.savePaymentMethod(methodId, payload);
-        const isPaymentReady = true;
-        emit('change:payment', { isPaymentReady, savePayment });
+        let cusMethodId=26;
+        // methodId
+        const payload = {
+          payment_method_id: methodId,
+          source_attributes:{
+            cc_type: form.value.cc_type,
+            number: form.value.real_number,
+            month: form.value.exp_month,
+            year: form.value.exp_year,
+            name: form.value.card_name,
+            verification_value: form.value.cvv,
+          }
+        };
+        const results = await $spree.api.savePaymentMethod(methodId, payload);
       } catch (e) {
         Logger.error(e);
       }
     };
 
-    // onMounted(()=>{
-    // var key = '60CF3Ce97nRS1Z1Wp5m9kMmzHHEh8Rkuj31QCtVxjPWGYA9FymyqsK0Enm1P6mHJf0THbR',
-    //     password = 'API-P4ss',
-    //     endpoint = 'sandbox';
-    // var client = rapid.createClient(key, password, endpoint);
-    // })
-
-    // client.createTransaction(rapid.Enum.Method.DIRECT, {
-    //     "Customer": {
-    //         "CardDetails": {
-    //             "Name": "John Smith",
-    //             "Number": "4444333322221111",
-    //             "ExpiryMonth": "12",
-    //             "ExpiryYear": "25",
-    //             "CVN": "123"
-    //         }
-    //     },
-    //     "Payment": {
-    //         "TotalAmount": 1000
-    //     },
-    //     "TransactionType": "Purchase"
-    // }).then(function (response) {
-    //     if (response.get('TransactionStatus')) {
-    //
-    //     }
-    // });
     return {
       savePayment,
       form,
@@ -277,6 +318,8 @@ export default {
       cc_format,
       errors,
       validateDate,
+      cvv_format,
+      checkIfReady,
     };
   },
 };
@@ -284,18 +327,30 @@ export default {
 <style lang="scss" scoped>
 .form {
   padding: var(--spacer-sm) 0;
+
   .sf-d-grid {
-    display: grid;
-    grid-template-columns: 33.33% 33.33% 33.33%;
-    gap: 10px;
+    display: flex;
+    gap: 20px;
   }
 }
-@media (max-width: 575px) {
+
+@media (max-width: 1023px) {
   .form {
     .sf-d-grid {
-      display: flex;
       gap: 0;
       flex-direction: column;
+      .sf-property--half-width {
+        padding: 0;
+      }
+    }
+    .sf-select {
+      &.is-selected {
+        padding: 18px 0 0 0 !important;
+        margin: 0;
+      }
+    }
+    .sf-select__error-message {
+      display: none;
     }
   }
 }

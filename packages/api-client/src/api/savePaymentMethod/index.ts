@@ -6,6 +6,7 @@ export default async function savePaymentMethod({ client, config }: ApiContext, 
   const token = await getCurrentBearerOrCartToken({ client, config });
   const currency = await config.internationalization.getCurrency();
 
+
   const result = await client.checkout.orderUpdate(token, {
   //   order: {
   //     payments_attributes: [

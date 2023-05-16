@@ -527,8 +527,10 @@ export default {
         // if (newConfig.Size) {
         //   delete newConfig['Size'];
         // }
-       var validKeys = ['Colour'];
-        Object.keys(newConfig).forEach((key) => validKeys.includes(key) || delete newConfig[key]);
+        var validKeys = ['Colour'];
+        Object.keys(newConfig).forEach(
+          (key) => validKeys.includes(key) || delete newConfig[key]
+        );
       }
       var results = get_query();
       var CategoryId = categories.value[0];
@@ -626,9 +628,9 @@ export default {
               if (obj1.presentation == color.value) {
                 TotalColourFound = TotalColourFound + 1;
                 totalDiscontinued = checkIfVariantAvailable(
-                    obj,
-                    totalDiscontinued
-                  );
+                  obj,
+                  totalDiscontinued
+                );
               }
               // if (sizeFound == 1 && obj1.presentation == color.value) {
               //   if (objectVal.is_available == false || obj.inStock == false) {
@@ -824,7 +826,7 @@ export default {
         return 3;
       }
     };
-// setTimeout(function(){
+    // setTimeout(function(){
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
         var errorMessage = 'No variant available for';
@@ -860,7 +862,7 @@ export default {
         });
       }
     }
-  // },5000);
+    // },5000);
 
     // if (!!errorCart.value && errorCart?.value?.status !== 200) {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
@@ -1141,7 +1143,7 @@ export default {
       }
 
       &.cannot-be-clicked {
-        opacity: 0.3;
+        opacity: 0.5;
         cursor: default;
         pointer-events: none;
         position: relative;
@@ -1152,7 +1154,7 @@ export default {
         &:after,
         &:before {
           content: '';
-          border-top: 1px solid #cccccc;
+          border-top: 1px solid #000000;
           width: 72px;
           height: 1px;
           display: inline-block;
