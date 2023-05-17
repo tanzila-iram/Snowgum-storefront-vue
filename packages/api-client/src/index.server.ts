@@ -35,6 +35,7 @@ import logIn from './api/logIn';
 import logOut from './api/logOut';
 import { makeClient } from '@spree/storefront-api-v2-sdk';
 import makeOrder from './api/makeOrder';
+import makeOrderEway from './api/makeOrderEway';
 import registerUser from './api/registerUser';
 import removeCoupon from './api/removeCoupon';
 import removeFromCart from './api/removeFromCart';
@@ -44,6 +45,7 @@ import saveCheckoutBillingAddress from './api/saveCheckoutBillingAddress';
 import saveCheckoutShippingAddress from './api/saveCheckoutShippingAddress';
 import saveGuestCheckoutEmail from './api/saveGuestCheckoutEmail';
 import savePaymentMethod from './api/savePaymentMethod';
+import savePaymentMethodEway from './api/savePaymentMethodEway';
 import saveShippingMethod from './api/saveShippingMethod';
 import updateAddress from './api/updateAddress';
 import updateCurrentUser from './api/updateCurrentUser';
@@ -131,9 +133,11 @@ const { createApiClient } = apiClientFactory<any, any>({
     saveShippingMethod,
     getPaymentMethods,
     savePaymentMethod,
+    savePaymentMethodEway,
     getPaymentConfirmationData,
     handlePaymentConfirmationResponse,
     makeOrder,
+    makeOrderEway,
     forgotPassword,
     resetPassword,
     getWishlist,

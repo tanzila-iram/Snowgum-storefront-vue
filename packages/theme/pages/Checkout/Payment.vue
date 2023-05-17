@@ -218,7 +218,6 @@ export default {
     const savePayment = ref(null);
     const isLoading=ref(false);
     const gatewayUsed=ref("");
-
     // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
@@ -262,7 +261,7 @@ export default {
         isLoading.value =false;
         return;
       }
-      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" ){
+      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" && (gatewayUsed.value != "Spree::Gateway::EwayRapid")){
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);

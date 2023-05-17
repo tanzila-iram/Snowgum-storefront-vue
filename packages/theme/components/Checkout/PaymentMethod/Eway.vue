@@ -11,12 +11,13 @@
           v-model="form.card_name"
           errorMessage="Error message here."
           :required="true"
-          :disabled="false"
+          :disabled="formIsDisable"
           :hasShowPassword="false"
           placeholder="XXX XXX XXX"
-          v-on:keyup="() => checkIfReady()"
+          @input="() => checkIfReady()"
         />
       </div>
+      <!-- v-on:keyup="(card) => cc_format(card)" -->
       <div class="sf-property--full-width">
         <SfInput
           value=""
@@ -26,9 +27,10 @@
           valid
           errorMessage="Error message here."
           v-model="form.card_number"
-          v-on:keyup="(card) => cc_format(card)"
+      
+          @input="() => cc_format()"
           :required="true"
-          :disabled="false"
+          :disabled="formIsDisable"
           :hasShowPassword="false"
           placeholder=".... .... .... ...."
         />
@@ -47,6 +49,7 @@
             :required="true"
             @input="() => validateDate()"
             placeholder="MM"
+            :disabled="formIsDisable"
           >
             <SfSelectOption
               v-for="month in options.month"
@@ -70,6 +73,7 @@
             :required="true"
             @input="() => validateDate()"
             placeholder="YYYY"
+            :disabled="formIsDisable"
           >
             <SfSelectOption
               v-for="year in options.year"
@@ -93,6 +97,7 @@
             v-model="form.cvv"
             :required="true"
             placeholder="..."
+            :disabled="formIsDisable"
           />
         </div>
       </div>
@@ -102,8 +107,8 @@
 
 <script>
 import { SfInput, SfButton, SfSelect } from '@storefront-ui/vue';
-import { onMounted, ref, computed } from '@nuxtjs/composition-api';
-import { useCart, cartGetters, useWishlist } from '@vue-storefront/spree';
+import { onMounted, ref, computed,useRouter } from '@nuxtjs/composition-api';
+import { useCart, cartGetters, useWishlist,orderGetters ,useMakeOrder} from '@vue-storefront/spree';
 import { useVSFContext, Logger } from '@vue-storefront/core';
 export default {
   name: 'Eway',
@@ -118,13 +123,18 @@ export default {
       default: () => {},
     },
   },
-  setup(props, { emit }, client, config) {
-    const { cart, removeItem, updateItemQty, loading } = useCart();
-    const products = computed(() => cartGetters.getItems(cart.value));
-    const totals = computed(() => cartGetters.getTotals(cart.value));
-    const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
-    const currency = computed(() => cartGetters.cartCurrency(cart.value));
+  setup(props, { emit,root }, client, config) {
+    const { cart, removeItem, updateItemQty, loading,setCart } = useCart();
+    // const products = computed(() => cartGetters.getItems(cart.value));
+    // const totals = computed(() => cartGetters.getTotals(cart.value));
+    // const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
+    // const currency = computed(() => cartGetters.cartCurrency(cart.value));
+
+    const formIsDisable=ref(false);
+
+    const { make, error: makeError } = useMakeOrder();
     const methodId = props.method.id;
+    const router = useRouter();
 
     const options = ref({
       month: [
@@ -218,10 +228,12 @@ export default {
       }
       checkIfReady();
     };
-    const cc_format = (card) => {
-      var keyPressed = card.key;
+    const cc_format = () => {
+      // var keyPressed = card.key;
       var value = form.value.card_number;
-      if (!jQuery.isNumeric(keyPressed)) {
+      var numberVal=value.replace(/\s/g, "");
+      
+      if (!jQuery.isNumeric(numberVal)) {
         form.value.card_number = value.substring(0, value.length - 1);
         form.value.real_number = form.value.card_number.replace(/\s/g, '');
         getCardType();
@@ -236,7 +248,6 @@ export default {
       for (i = 0, len = match.length; i < len; i += 4) {
         parts.push(match.substring(i, i + 4));
       }
-
       if (parts.length) {
         final_value = parts.join(' ');
       } else {
@@ -292,23 +303,74 @@ export default {
 
     const savePayment = async () => {
       try {
+        formIsDisable.value=true;
         let cusMethodId=26;
         // methodId
+        let myMonth=form.value.exp_month;
+        if(form.value.exp_month <=9){
+          myMonth="0"+myMonth
+        }
         const payload = {
           payment_method_id: methodId,
           source_attributes:{
             cc_type: form.value.cc_type,
             number: form.value.real_number,
-            month: form.value.exp_month,
+            month: myMonth,
             year: form.value.exp_year,
             name: form.value.card_name,
             verification_value: form.value.cvv,
           }
         };
-        const results = await $spree.api.savePaymentMethod(methodId, payload);
+        const results = await $spree.api.savePaymentMethodEway(methodId, payload);
+
+       await MakeOrder();
+       formIsDisable.value=false;
       } catch (e) {
+        formIsDisable.value=false;
         Logger.error(e);
       }
+    };
+
+    const MakeOrder = async () => {
+      const orderId = orderGetters.getId(cart.value);
+      let myMonth=form.value.exp_month;
+        if(form.value.exp_month <=9){
+          myMonth="0"+myMonth
+        }
+      let expiry=myMonth+"/"+form.value.exp_year;
+      let myPayload={
+          card_params: {
+          cc_type: form.value.cc_type,
+          number: form.value.real_number,
+          expiry: expiry,
+          verification_value: form.value.cvv
+  }
+}
+    const myResults = await $spree.api.makeOrderEway(myPayload);
+
+    if(myResults.error){
+      Logger.error(myResults.error);
+        $toast.error(myResults.error, {
+          duration: 5000,
+        });
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+       emit('change:payment', { isLoading:true });
+       return;
+    }
+    if(myResults && myResults.summary){
+      Logger.error(myResults.summary);
+        $toast.error(myResults.summary, {
+          duration: 5000,
+        });
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+        emit('change:payment', { isLoading:true });
+        return;
+       }
+
+      setCart({_id: 0, lineItems: []})
+      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
     };
 
     return {
@@ -320,6 +382,7 @@ export default {
       validateDate,
       cvv_format,
       checkIfReady,
+      formIsDisable
     };
   },
 };

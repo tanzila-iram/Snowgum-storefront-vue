@@ -25,6 +25,8 @@ export const getItemQty = (item: OrderItem): number => item?.qty || 0;
 
 export const getItemPrice = (item: OrderItem): number => item?.price?.current || 0;
 
+export const getClubPrice = (item: OrderItem): number => item?.club_price || 0;
+
 export const getFormattedPrice = (price: number) => String(price);
 
 export const getOrdersTotal = (orders: any): number => orders?.length || 0;
@@ -45,7 +47,8 @@ const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getItemPrice,
   getFormattedPrice,
   getOrdersTotal,
-  getOrderVariantId
+  getOrderVariantId,
+  getClubPrice,
 };
 
 export default orderGetters;
