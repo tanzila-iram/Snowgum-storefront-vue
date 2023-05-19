@@ -564,7 +564,7 @@ export default {
       await load();
       await loadSavedAddresses();
       await loadCountries();
-      await loadShipments();
+      // await loadShipments();
 
       if (form.value.country) {
         loadingStates.value = true;
@@ -583,25 +583,25 @@ export default {
       // authorityToLeaveChanged('falseValue');
     });
 
-    onSSR(async () => {
-      await load();
-      await loadSavedAddresses();
-      await loadCountries();
+    // onSSR(async () => {
+    //   await load();
+    //   await loadSavedAddresses();
+    //   await loadCountries();
 
-      if (form.value.country) {
-        loadingStates.value = true;
-        form.value.state = null;
-        states.value = [];
-        await loadStates(form.value.country);
-        loadingStates.value = false;
-      }
+    //   if (form.value.country) {
+    //     loadingStates.value = true;
+    //     form.value.state = null;
+    //     states.value = [];
+    //     await loadStates(form.value.country);
+    //     loadingStates.value = false;
+    //   }
 
-      if (checkoutShippingAddress.value) {
-        form.value = _.omit(checkoutShippingAddress.value, ['_id']);
-      }
+    //   if (checkoutShippingAddress.value) {
+    //     form.value = _.omit(checkoutShippingAddress.value, ['_id']);
+    //   }
 
-      populateSelectedAddressId();
-    });
+    //   populateSelectedAddressId();
+    // });
 
     watch(
       () => form.value.country,

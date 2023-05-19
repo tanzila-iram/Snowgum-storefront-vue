@@ -21,9 +21,6 @@ export default {
       script: [
         {
           src: "https://js.braintreegateway.com/web/dropin/1.33.7/js/dropin.min.js",
-        },
-        {
-          src:"https://www.paypal.com/sdk/js?client-id=test"
         }
       ],
     link: [

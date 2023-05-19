@@ -1488,6 +1488,10 @@ nav{
   }
 }
 .payment-method-details{
+  #dropin-container {
+    position: relative;
+    z-index: 1;
+  }
   .form{
     .sf-input{
       &__label {
@@ -1495,6 +1499,11 @@ nav{
         transform: none;
       }
     }
+  }
+  .payment-error {
+    color: var(--c-danger);
+    font: var(--input-error-message-font, var(--input-error-message-font-weight, var(--font-weight--medium)) var(--input-error-message-font-size, var(--font-size--xs))/var(--input-error-message-font-line-height, 1.2) var(--input-error-message-font-family, var(--font-family--secondary)));
+    margin-top: var(--spacer-xs);
   }
 }
 

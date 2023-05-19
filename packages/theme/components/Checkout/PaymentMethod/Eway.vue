@@ -104,7 +104,7 @@
     </form>
   </div>
 </template>
-
+<!-- <script src="https://secure.ewaypayments.com/scripts/eCrypt.min.js"></script> -->
 <script>
 import { SfInput, SfButton, SfSelect } from '@storefront-ui/vue';
 import { onMounted, ref, computed,useRouter } from '@nuxtjs/composition-api';
@@ -328,6 +328,8 @@ export default {
       } catch (e) {
         formIsDisable.value=false;
         Logger.error(e);
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
       }
     };
 

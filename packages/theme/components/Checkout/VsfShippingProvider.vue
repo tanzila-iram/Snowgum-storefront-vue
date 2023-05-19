@@ -33,6 +33,7 @@
             class="form__element"
             :valid="!errors[0]"
             :errorMessage="errors[0]"
+            @input="() =>checkSpecialInstructionsLength()"
           />
         </ValidationProvider>
       </div>
@@ -73,7 +74,7 @@
           class="checkout__button"
           type="button"
           @click="save"
-          :disabled="continueToBillingVal"
+          :disabled="(continueToBillingVal || ShippingInstructionValidation)"
         >
           {{
             (isCopyToBillingSelectedVal== true) ?  $t('pages.checkout.billing.button_continue_to_payment_label')   :
@@ -125,6 +126,7 @@ export default {
       state: shipments,
       save: saveShipments,
       load: loadShipments,
+      error:shipmentError
     } = useShippingProvider();
     const { $toast } = useVSFContext();
     const context = useVSFContext();
@@ -148,6 +150,17 @@ export default {
         form.value.authority_to_leave = true;
       }
     };
+    const ShippingInstructionValidation=ref(false);
+    const checkSpecialInstructionsLength =() =>{
+      var myLength=specialInstructions.value.special_instructions.length
+      if(myLength == 0){
+        ShippingInstructionValidation.value=false;
+      }else if(myLength >=61){
+        ShippingInstructionValidation.value=true;
+      }else{
+        ShippingInstructionValidation.value=false;
+      } 
+    }
 
     // const allShipmentsSelected = computed(() => {
     //   const shippingCodes = Object.values(selectedShippingRates.value);
@@ -188,14 +201,13 @@ export default {
           billingAddress:billingAddress,
           specialInstructions:specialInstructions.value.special_instructions
         }
-          await saveShipments({ shippingMethod: selectedShippingRates.value,customQuery:customQuery });
-        // if (specialInstructions.value.special_instructions != "") {
-        //   let instructionResponse = await context.$spree.api.saveShippingInstructions(specialInstructions.value);
-        //   if (instructionResponse && instructionResponse.summary) {
-        //     $toast.error(instructionResponse.summary, { duration: 5000 });
-        //     return true;
-        //   }
-        // }
+        const myShipments=  await saveShipments({ shippingMethod: selectedShippingRates.value,customQuery:customQuery });
+        if(shipmentError.value.save){
+        $toast.error(shipmentError.value.save.message, { duration: 5000 });
+        formIsLoading.value = false;
+        _props.updateBillingStatus(false);
+        return true;
+        }
         emit('submit');
       } catch (e) {
         formIsLoading.value = false;
@@ -217,6 +229,8 @@ export default {
       authorityToLeave,
       specialInstructions,
       formIsLoading,
+      ShippingInstructionValidation,
+      checkSpecialInstructionsLength
     };
   },
 };

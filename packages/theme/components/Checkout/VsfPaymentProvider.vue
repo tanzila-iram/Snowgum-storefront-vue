@@ -18,6 +18,7 @@
         :is="paymentComponent"
         :method="method"
         @change:payment="handlePaymentChange"
+        :paymentError="paymentError1"
       />
     </div>
   </div>
@@ -42,7 +43,8 @@ import {
 export default {
   name: 'VsfPaymentProvider',
   props:{
-    updateIsLoading:Function
+    updateIsLoading:Function,
+    paymentError:String
   },
   components: {
     SfButton,
@@ -62,6 +64,8 @@ export default {
     const { cart, } = useCart();
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalPayableAmount=computed(() => totals.value.total);
+
+    const paymentError1 =computed(()=>props.paymentError);
     watch(() => totals.value.total, async (newValue, oldValue) => {
       if (newValue !== oldValue) {
         selectedMethod.value="";
@@ -112,7 +116,8 @@ export default {
       selectedMethod,
       selectMethod,
       paymentComponent,
-      handlePaymentChange
+      handlePaymentChange,
+      paymentError1
     };
   }
 };

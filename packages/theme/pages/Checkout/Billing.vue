@@ -407,23 +407,23 @@ export default {
       // authorityToLeaveChanged('falseValue');
     });
 
-    onSSR(async () => {
-      await load();
-      await loadSavedAddresses();
-      await loadCountries();
+    // onSSR(async () => {
+    //   await load();
+    //   await loadSavedAddresses();
+    //   await loadCountries();
 
-      if (form.value.country) {
-        loadingStates.value = true;
-        await loadStates(form.value.country);
-        loadingStates.value = false;
-      }
+    //   if (form.value.country) {
+    //     loadingStates.value = true;
+    //     await loadStates(form.value.country);
+    //     loadingStates.value = false;
+    //   }
 
-      if (checkoutBillingAddress.value) {
-        form.value = _.omit(checkoutBillingAddress.value, ['_id']);
-      }
+    //   if (checkoutBillingAddress.value) {
+    //     form.value = _.omit(checkoutBillingAddress.value, ['_id']);
+    //   }
 
-      populateSelectedAddressId();
-    });
+    //   populateSelectedAddressId();
+    // });
 
     watch(
       () => form.value.country,

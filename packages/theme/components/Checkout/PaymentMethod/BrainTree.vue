@@ -162,7 +162,13 @@ if(totalPayableAmount.value > 0){
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
-        $toast.error(makeError.value.make.message, {
+        var myError="";
+        if(makeError.value.make.message == "No payment found"){
+           myError="Transaction Failed. Please check your card details carefully.";  
+        }else{
+          myError=makeError.value.make.message;
+        }
+        $toast.error(myError, {
           duration: 5000,
         });
         const updatedCart = await $spree.api.getCart();

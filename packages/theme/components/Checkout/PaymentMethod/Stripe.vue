@@ -1,5 +1,8 @@
 <template>
+  <div>
   <div ref="cardRef" />
+  <div v-if="paymentError1" class="payment-error">{{ paymentError1}}</div>
+</div>
 </template>
 
 <script>
@@ -12,7 +15,8 @@ export default {
     method: {
       type: Object,
       default: () => {}
-    }
+    },
+    paymentError:String
   },
 
   setup(props, { emit }) {
@@ -22,7 +26,7 @@ export default {
     const cardRef = ref(null);
     const areIntentsEnabled = computed(() => props.method.preferences?.intents);
     const publishableKey = computed(() => props.method.preferences?.publishable_key);
-
+    const paymentError1=computed(()=>props.paymentError);
     const savePayment = async () => {
       try {
         const methodId = props.method.id;
@@ -75,7 +79,8 @@ export default {
     });
 
     return {
-      cardRef
+      cardRef,
+      paymentError1
     };
   }
 };

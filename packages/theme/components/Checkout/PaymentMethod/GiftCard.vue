@@ -88,7 +88,7 @@ export default{
         loading.value =true;
         const methodId = props.method.id;
         const payload = {code:val.value.code};
-        console.log(payload," this i payload")
+        // console.log(payload," this i payload")
         // form.value.code="";
         await $spree.api.giftCardPayment(methodId, payload);
         const updatedCart = await $spree.api.getCart();

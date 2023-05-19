@@ -124,7 +124,7 @@
           </SfButton>
         </div>
 
-        <VsfPaymentProvider @change:payment="handlePaymentChange" :updateIsLoading="updateIsLoading" />
+        <VsfPaymentProvider @change:payment="handlePaymentChange" :updateIsLoading="updateIsLoading" :paymentError="paymentError"/>
 
         <!-- <SfCheckbox
           v-e2e="'terms'"
@@ -221,6 +221,8 @@ export default {
     // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
+
+    const paymentError=ref("");
   
     onSSR(async () => {
       await load();
@@ -229,8 +231,10 @@ export default {
     const handlePaymentChange = (params) => {
       isPaymentReady.value = params.isPaymentReady;
       savePayment.value = params.savePayment;
+      
       if(params.gatewayUsed){
         gatewayUsed.value=params.gatewayUsed;
+        paymentError.value="";
       }
     };
 
@@ -265,7 +269,16 @@ export default {
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
-        $toast.error(makeError.value.make.message, { duration: 5000 });
+      
+        if(makeError.value.make.message == "No payment found"){
+          paymentError.value="Transaction Failed. Please check your card details carefully.";  
+          if(gatewayUsed.value =="Spree::PaymentMethod::GiftCard"){
+            $toast.error(paymentError.value, { duration: 5000 });
+          }
+        }else{
+          $toast.error(makeError.value.make.message, { duration: 5000 });
+        paymentError.value="";
+        }
         const updatedCart = await $spree.api.getCart();
         setCart(updatedCart);
         isLoading.value =false;
@@ -297,7 +310,8 @@ export default {
       isAuthenticated,
       previousPage,
       updateIsLoading,
-      removeGiftCard
+      removeGiftCard,
+      paymentError
     };
   }
 };
