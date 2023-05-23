@@ -64,6 +64,7 @@ module.exports = {
         backendUrl: process.env.BACKEND_URL,
         assetsUrl: process.env.ASSETS_URL,
         braintreeAuth:process.env.BRAINTREE_AUTHORIZATION,
+        ewayAuth:process.env.EWAY_ENCRYPT_KEY,
         spreeFeatures: {
           ...defaultFeatures[process.env.SPREE_VERSION || 'spree43'],
           // Accepted wishlist values:

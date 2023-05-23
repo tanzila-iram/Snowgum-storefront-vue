@@ -58,6 +58,7 @@ import removeGiftCard from './api/removeGiftCard'
 import getCategoryBanners from './api/getCategoryBanners'
 import getBackendUrl from './api/getBackendUrl'
 import getBrainTreeAuth from './api/getBrainTreeAuth'
+import getEwayAuth from './api/getEwayAuth'
 import affiliateCode from './api/affiliateCode'
 import saveShippingInstructions from './api/saveShippingInstructions';
 const defaultSettings = {
@@ -66,6 +67,7 @@ const defaultSettings = {
   backendUrl: '',
   assetsUrl: null,
   braintreeAuth:"",
+  ewayAuth:"",
   spreeFeatures: {
     associateGuestCart: true,
     fetchPrimaryVariant: true
@@ -156,6 +158,7 @@ const { createApiClient } = apiClientFactory<any, any>({
     getCategoryBanners,
     getBackendUrl,
     getBrainTreeAuth,
+    getEwayAuth,
     affiliateCode,
     saveShippingInstructions
   },

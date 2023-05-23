@@ -74,7 +74,7 @@
           class="checkout__button"
           type="button"
           @click="save"
-          :disabled="(continueToBillingVal || ShippingInstructionValidation)"
+          :disabled="(continueToBillingVal || ShippingInstructionValidation || OnMountLoading)"
         >
           {{
             (isCopyToBillingSelectedVal== true) ?  $t('pages.checkout.billing.button_continue_to_payment_label')   :
@@ -139,6 +139,9 @@ export default {
     const continueToBillingVal = computed(() => _props.continueToBilling);
     const isCopyToBillingSelectedVal =computed(() => _props.isCopyToBillingSelected);
 
+    const updatedCart=ref({})
+    const OnMountLoading=ref(false);
+
     const selectedShippingRates = ref({});
     const authorityToLeave = ref(null);
     const authorityToLeaveChanged = (value) => {
@@ -168,8 +171,13 @@ export default {
     // });
 
     onMounted(async () => {
-      await loadShipments();
+      OnMountLoading.value=true;
       authorityToLeaveChanged('falseValue');
+      await loadShipments();
+      console.log(shipments," these are ship")
+      updatedCart.value=await $spree.api.getCart();
+      // setCart(updatedCart.value);
+      OnMountLoading.value=false;
     });
 
     const selectShippingRate = (shipmentId, shippingRateId) => {
@@ -184,11 +192,10 @@ export default {
       try {
         _props.updateBillingStatus(true);
 
-        // await saveShipments({ shippingMethod: selectedShippingRates.value,customQuery:form.value.authority_to_leave });
-        const updatedCart = await $spree.api.getCart();
+        // const updatedCart = await $spree.api.getCart();
         let billingAddress;
-        if (updatedCart?.address?.billing) {
-          billingAddress = updatedCart.address.billing;
+        if (updatedCart?.value?.address?.billing) {
+          billingAddress = updatedCart?.value?.address.billing;
         } else {
           billingAddress = {};
         }
@@ -196,18 +203,25 @@ export default {
         sessionStorage.setItem("authority_to_leave",form.value.authority_to_leave)
 
         billingAddress.authority_to_leave = form.value.authority_to_leave;
-        setCart(updatedCart);
-        var customQuery={
-          billingAddress:billingAddress,
-          specialInstructions:specialInstructions.value.special_instructions
-        }
-        const myShipments=  await saveShipments({ shippingMethod: selectedShippingRates.value,customQuery:customQuery });
-        if(shipmentError.value.save){
-        $toast.error(shipmentError.value.save.message, { duration: 5000 });
-        formIsLoading.value = false;
-        _props.updateBillingStatus(false);
-        return true;
-        }
+        // setCart(updatedCart);
+        // var customQuery={
+        //   billingAddress:billingAddress,
+        //   specialInstructions:specialInstructions.value.special_instructions
+        // }
+
+          let instructionResponse = await context.$spree.api.saveShippingInstructions(specialInstructions.value,{billingAddress:billingAddress});
+          if (instructionResponse && instructionResponse.summary) {
+            $toast.error(instructionResponse.summary, { duration: 5000 });
+            // return true;
+          }
+
+          await saveShipments({ shippingMethod: selectedShippingRates.value });
+        // if(shipmentError.value.save){
+        // $toast.error(shipmentError.value.save.message, { duration: 5000 });
+        // formIsLoading.value = false;
+        // _props.updateBillingStatus(false);
+        // return true;
+        // }
         emit('submit');
       } catch (e) {
         formIsLoading.value = false;
@@ -230,7 +244,8 @@ export default {
       specialInstructions,
       formIsLoading,
       ShippingInstructionValidation,
-      checkSpecialInstructionsLength
+      checkSpecialInstructionsLength,
+      OnMountLoading
     };
   },
 };

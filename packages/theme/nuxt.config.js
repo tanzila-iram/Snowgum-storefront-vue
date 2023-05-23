@@ -15,12 +15,36 @@ export default {
       {
         hid: 'description',
         name: 'description',
-        content: process.env.npm_package_description || ''
-      }
+        content:  ''
+      },
+      {hid:"apple-mobile-web-app-title",
+        name:"apple-mobile-web-app-title",
+        content: ''},
+        {hid:"og:site_name",
+        name:"og:site_name",
+        content: ''},
+        {hid:"og:site_name",
+        name:"og:site_name",
+        content: ''},
+        {hid:"og:title",
+        name:"og:title",
+        content: ''},
+        {
+        name:"generator",
+        content: ''},
+        {
+          name:"generator",
+          content: ''},
+        {hid:"og:description",
+        name:"og:description",
+        content: ''}
     ],
       script: [
         {
           src: "https://js.braintreegateway.com/web/dropin/1.33.7/js/dropin.min.js",
+        },
+        {
+          src: "https://secure.ewaypayments.com/scripts/eCrypt.min.js",
         }
       ],
     link: [

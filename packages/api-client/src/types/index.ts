@@ -51,6 +51,7 @@ export type ApiConfig = {
   backendUrl: string;
   assetsUrl: string;
   braintreeAuth:string;
+  ewayAuth:string;
   spreeFeatures: {
     associateGuestCart: boolean;
     fetchPrimaryVariant: boolean;

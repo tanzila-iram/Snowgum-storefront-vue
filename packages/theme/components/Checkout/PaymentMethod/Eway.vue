@@ -1,6 +1,6 @@
 <template>
   <div>
-    <form class="form form-eway">
+    <form v-if="ewayAuth"  class="form form-eway">
       <div class="sf-property--full-width">
         <SfInput
           value=""
@@ -93,7 +93,7 @@
             type="text"
             valid
             errorMessage="Error message here."
-            v-on:keyup="(cvv) => cvv_format(cvv)"
+            @input="(cvv) => cvv_format()"
             v-model="form.cvv"
             :required="true"
             placeholder="..."
@@ -102,6 +102,7 @@
         </div>
       </div>
     </form>
+    <div v-else>Auth not found</div>
   </div>
 </template>
 <!-- <script src="https://secure.ewaypayments.com/scripts/eCrypt.min.js"></script> -->
@@ -131,6 +132,11 @@ export default {
     // const currency = computed(() => cartGetters.cartCurrency(cart.value));
 
     const formIsDisable=ref(false);
+
+    const ewayAuth=ref("");
+    onMounted(async () => {
+       ewayAuth.value = await $spree.api.getEwayAuth();
+    })
 
     const { make, error: makeError } = useMakeOrder();
     const methodId = props.method.id;
@@ -181,6 +187,7 @@ export default {
       exp_month: '',
       exp_year: '',
       cvv: '',
+      real_cvv:'',
       cc_type: '',
     });
 
@@ -213,19 +220,25 @@ export default {
 
           checkIfReady();
   }
-    const cvv_format = (cvv) => {
-      var MyCode = cvv.keyCode;
-      if (MyCode !== 8 && MyCode !== 46) {
+    const cvv_format = () => {
+      // var MyCode = cvv.keyCode;
+      // if (MyCode !== 8 && MyCode !== 46) {
         var inputValue = form.value.cvv;
         var length = inputValue.length;
-
+        var finalVal;
         if (length > 3 && jQuery.isNumeric(inputValue)) {
           var first3 = inputValue.slice(0, 3);
           form.value.cvv = first3;
+          form.value.real_cvv=eCrypt.encryptValue(first3,ewayAuth.value);
         } else if (!jQuery.isNumeric(inputValue)) {
           form.value.cvv = inputValue.substring(0, inputValue.length - 1);
+           finalVal=inputValue.substring(0, inputValue.length - 1);
+          form.value.real_cvv=eCrypt.encryptValue(finalVal,ewayAuth.value);
+        }else{
+          finalVal=form.value.cvv;
+          form.value.real_cvv=eCrypt.encryptValue(finalVal,ewayAuth.value);
         }
-      }
+      // }
       checkIfReady();
     };
     const cc_format = () => {
@@ -235,7 +248,7 @@ export default {
       
       if (!jQuery.isNumeric(numberVal)) {
         form.value.card_number = value.substring(0, value.length - 1);
-        form.value.real_number = form.value.card_number.replace(/\s/g, '');
+        form.value.real_number = eCrypt.encryptValue(numberVal,ewayAuth.value);
         getCardType();
         return false;
       }
@@ -254,27 +267,32 @@ export default {
         final_value = value;
       }
       form.value.card_number = final_value;
-      form.value.real_number = final_value.replace(/\s/g, '');
+      var finalNumber=final_value.replace(/\s/g, '');
+      form.value.real_number = eCrypt.encryptValue(finalNumber,ewayAuth.value);
       getCardType();
     };
     const getCardType = () => {
       var creditCardType = require('credit-card-type');
-      var number = form.value.real_number;
+      let number=form.value.card_number.replace(/\s/g, "");
       if (jQuery.isNumeric(number)) {
         var visaCards = creditCardType(number);
         form.value.cc_type = visaCards[0].type;
       } else {
         form.value.cc_type = '';
       }
+      checkIfReady();
     };
 
     const checkIfReady = () => {
+      console.log(form," this is form")
+      let cvvValue=form.value.cvv.replace(/\s/g, "");
+      let cardNumberValue=form.value.card_number.replace(/\s/g, "");
       let isPaymentReady = true;
-      if (form.value.real_number.length < 16) {
+      if (cardNumberValue.length < 16 || !jQuery.isNumeric(cardNumberValue)) {
         isPaymentReady = false;
       } else if (form.value.card_name == '') {
         isPaymentReady = false;
-      } else if (form.value.cvv.length != 3) {
+      } else if (form.value.cvv.length != 3 || !jQuery.isNumeric(cvvValue)) {
         isPaymentReady = false;
       } else if (form.value.cc_type == '') {
         isPaymentReady = false;
@@ -318,7 +336,7 @@ export default {
             month: myMonth,
             year: form.value.exp_year,
             name: form.value.card_name,
-            verification_value: form.value.cvv,
+            verification_value: form.value.real_cvv,
           }
         };
         const results = await $spree.api.savePaymentMethodEway(methodId, payload);
@@ -345,7 +363,7 @@ export default {
           cc_type: form.value.cc_type,
           number: form.value.real_number,
           expiry: expiry,
-          verification_value: form.value.cvv
+          verification_value: form.value.real_cvv
   }
 }
     const myResults = await $spree.api.makeOrderEway(myPayload);
@@ -384,7 +402,8 @@ export default {
       validateDate,
       cvv_format,
       checkIfReady,
-      formIsDisable
+      formIsDisable,
+      ewayAuth
     };
   },
 };

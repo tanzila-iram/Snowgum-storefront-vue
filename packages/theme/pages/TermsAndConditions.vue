@@ -140,7 +140,10 @@ export default {
   name: 'TermsAndConditions',
   head() {
     return {
-      title: 'Terms And Conditions - Snowgum Shop'
+      title: 'Terms And Conditions - Snowgum Shop',
+      meta: [
+        {content: ''},
+    ]
     };
   }
 };
