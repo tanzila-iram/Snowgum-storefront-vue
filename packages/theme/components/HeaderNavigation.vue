@@ -5,14 +5,15 @@
         <Skeleton :loading="loader" height="30px" width="10%" :count="10" />
       </div>
       <SfHeaderNavigationItem
-      v-else
+        v-else
         v-for="(category, index) in categoryTree"
         :key="index"
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.name"
         :link="localePath(`/c/${category.slug}`)"
-        @mouseenter="checkEdge($event)" @mouseleave="checkEdge($event)"
+        @mouseenter="checkEdge($event)"
+        @mouseleave="checkEdge($event)"
       >
         <SfList class="sub-cat-menus" v-if="category.items.length > 0">
           <SfListItem v-for="(subcat, i) in category.items" :key="i">
@@ -21,7 +22,7 @@
         </SfList>
       </SfHeaderNavigationItem>
 
-            <!-- {{ categoryTree }} -->
+      <!-- {{ categoryTree }} -->
       <!-- <SfHeaderNavigationItem
         v-for="(category, index) in categories"
         :key="index"
@@ -36,7 +37,7 @@
       <SfAccordion open="" :multiple="false" transition="" showChevron>
         <SfAccordionItem
           v-for="(cat, i) in (menu && menu.items) ||
-            (categoryTree && categoryTree)"
+          (categoryTree && categoryTree)"
           :key="i"
           class="nav-item"
           :header="cat.name || cat.label"
@@ -61,7 +62,7 @@
           </SfList>
         </SfAccordionItem>
       </SfAccordion>
-      <div class="cus-right-menus cus-res-menus">
+      <!-- <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
             <nuxt-link to="/c/special-events/one-day-deal"  @click.native="toggleMobileMenu"
@@ -72,7 +73,7 @@
             <nuxt-link :to="localePath('/giftcards')"  @click.native="toggleMobileMenu">GIFT CARDS</nuxt-link>
           </li>
         </ul>
-      </div>
+      </div> -->
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
       <Skeleton :loading="loader" height="40px" width="90%" :count="16" />
@@ -110,7 +111,12 @@
 <script>
 import { SfMenuItem, SfModal, SfAccordion, SfList } from '@storefront-ui/vue';
 import { useUiState } from '~/composables';
-import { computed, onMounted,useRoute,useRouter } from '@nuxtjs/composition-api';
+import {
+  computed,
+  onMounted,
+  useRoute,
+  useRouter,
+} from '@nuxtjs/composition-api';
 import { facetGetters, useFacet, useMenus } from '@vue-storefront/spree';
 import { onSSR, useVSFContext } from '@vue-storefront/core';
 import { Skeleton } from 'vue-loading-skeleton';
@@ -122,7 +128,7 @@ export default {
     SfModal,
     SfAccordion,
     SfList,
-    Skeleton
+    Skeleton,
   },
 
   setup(props, context) {
@@ -134,8 +140,6 @@ export default {
     const { $spree } = useVSFContext();
 
     onMounted(async () => {
-
-
       await search({ categorySlug: 'last-chance-deals' });
     });
 
@@ -163,37 +167,37 @@ export default {
       await loadMenu({
         menuType: 'header',
         menuName: 'Main menu',
-        locale: locale
+        locale: locale,
       });
-      if(query?.ac){
-       let result= await $spree.api.affiliateCode(query.ac);
+      if (query?.ac) {
+        let result = await $spree.api.affiliateCode(query.ac);
         delete query.ac;
         await router.push({
-        path: route.value.path,
-        query:{query}
-      });
+          path: route.value.path,
+          query: { query },
+        });
         // await router.replace({ query });
       }
     });
 
-    const checkEdge =(event) =>{
-      let jQuery = require("jquery");
-     let currentelement=event.target;
-     if (jQuery('ul', currentelement).length) {
-            var elm = jQuery('ul:first', currentelement);
-            var off = elm.offset();
-            var l = off.left;
-            var w = elm.width();
-            var docH = jQuery(".header-navigation").height();
-            var docW = jQuery(".header-navigation").width();
-            var isEntirelyVisible = (l + w <= docW);
-            if (!isEntirelyVisible) {
-              jQuery(currentelement).addClass('edge');
-            } else {
-              jQuery(currentelement).removeClass('edge');
-            }
+    const checkEdge = (event) => {
+      let jQuery = require('jquery');
+      let currentelement = event.target;
+      if (jQuery('ul', currentelement).length) {
+        var elm = jQuery('ul:first', currentelement);
+        var off = elm.offset();
+        var l = off.left;
+        var w = elm.width();
+        var docH = jQuery('.header-navigation').height();
+        var docW = jQuery('.header-navigation').width();
+        var isEntirelyVisible = l + w <= docW;
+        if (!isEntirelyVisible) {
+          jQuery(currentelement).addClass('edge');
+        } else {
+          jQuery(currentelement).removeClass('edge');
         }
-    }
+      }
+    };
     return {
       isCategoryTreeOrMenuAvailable,
       categoryTree,
@@ -202,9 +206,9 @@ export default {
       menu,
       getRoute,
       loader,
-      checkEdge
+      checkEdge,
     };
-  }
+  },
 };
 </script>
 
@@ -294,7 +298,7 @@ export default {
         a {
           width: 100%;
           display: inline-block;
-          color: #3F3F3F;
+          color: #3f3f3f;
           padding: 16px 12px;
           font-weight: 600;
           font-size: 14px;

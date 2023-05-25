@@ -8,7 +8,7 @@
     >
       <!-- TODO: add mobile view buttons after SFUI team PR -->
       <template #logo>
-        <div class="desktop-only cus-right-menus">
+        <!-- <div class="desktop-only cus-right-menus">
           <ul>
             <li>
               <nuxt-link to="/c/special-events/one-day-deal"
@@ -17,6 +17,26 @@
             </li>
             <li>
               <nuxt-link :to="localePath('/giftcards')">GIFT CARDS</nuxt-link>
+            </li>
+          </ul>
+        </div> -->
+        <div class="header-social-media">
+          <ul>
+            <li>
+              <a
+                href="https://www.facebook.com/snowgum.australia"
+                target="_blank"
+              >
+                <img src="../assets/images/icon-facebook.svg" />
+            </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/snowgumaus"
+                target="_blank"
+              >
+                <img src="../assets/images/icon-instagram.svg" />
+            </a>
             </li>
           </ul>
         </div>
@@ -474,7 +494,7 @@ export default {
 }
 @media (max-width: 767px) {
   .sf-search-bar {
-    --search-bar-width: 16rem;
+    --search-bar-width: 14rem;
   }
 }
 @media (max-width: 480px) {

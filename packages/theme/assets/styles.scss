@@ -865,7 +865,7 @@ body{
   margin-top: -1px;
   p {
     color: #fff;
-    margin: 0 0 var(--spacer-lg) 0;
+    margin: 0 0 var(--spacer-base) 0;
     font-family: var(--font-family--secondary);
   }
 }
@@ -1544,7 +1544,29 @@ nav{
     }
   }
 }
-
+.header-social-media {
+  width: auto;
+  display: inline-block;
+  ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      margin-right: var(--spacer-sm);
+      display: flex;
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+    img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+  }
+}
 
 
 @media (min-width: 601px){
@@ -1727,6 +1749,11 @@ nav{
       }
     }
   }
+  .footer-copy-right{
+    p{
+      font-size: 14px;
+    }
+  }
 }
 @media (max-width: 1023px) {
   #savedAddress-details-form{
@@ -1860,14 +1887,14 @@ nav{
     + .header {
       top: 0;
       + #layout {
-        padding-top: 87px;
+        padding-top: 75px;
       }
     }
   }
   .header{
     top: 0;
     + #layout {
-      padding-top: 87px;
+      padding-top: 75px;
     }
     .sf-loader{
       .sf-loader__overlay {
@@ -1977,8 +2004,10 @@ nav{
     .sf-header{
       &__logo{
         position: static;
+        margin-left: 30px;
         img{
           margin-top: 5px;
+          max-width: 193px;
         }
       }
       &__header{
@@ -2103,6 +2132,14 @@ nav{
       border-bottom: 1px solid #E3E3E3;
     }
   }
+  .header-social-media{
+    ul{
+      img {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
   body{
     .chat {
       .open-chat {
@@ -2113,9 +2150,9 @@ nav{
     }
     .sf-header{
       &__logo{
-        position: static;
+        margin-left: 15px;
         img {
-          max-width: 180px;
+          max-width: 135px;
         }
       }
     }
@@ -2194,13 +2231,13 @@ nav{
   }
   .header{
     + #layout {
-      padding-top: 71px;
+      padding-top: 60px;
     }
   }
   .topbar{
     + .header {
       + #layout {
-        padding-top: 71px;
+        padding-top: 60px;
       }
     }
   }
@@ -2240,6 +2277,12 @@ nav{
       }
     }
   }
+  .footer-copy-right{
+    p {
+      text-align: left;
+      padding-right: 50px;
+    }
+  }
 }
 @media (max-width: 480px) {
   .cus-checkout-type{
@@ -2253,13 +2296,19 @@ nav{
         position: static;
         margin: var(--header-logo-margin,var(--spacer-xs) 0 0);
         img{
-          margin-top: 2px;
+          max-width: 167px;
         }
       }
       &__header{
         flex-direction: column;
+        align-items: flex-start;
       }
     }
+  }
+  .header-social-media {
+    position: absolute;
+    right: 15px;
+    top: 20px;
   }
   header{
     .sf-header__actions {

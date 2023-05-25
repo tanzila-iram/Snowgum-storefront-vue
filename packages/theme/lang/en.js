@@ -273,35 +273,40 @@ export default {
       }
     },
     app_footer: {
-      about_us: {
-        title: 'Learn More',
+      foot_menus: {
         items: [
           { label: 'About Us', link: "/aboutus" },
-          { label: 'Sizing Guides', link: "/sizingguides" }
-        ]
-      },
-      departments: {
-        title: 'Departments',
-        items: [
-          { label: 'Shop Womens', link: "/c/womens" },
-          { label: 'Shop Mens', link: "/c/mens" }
-        ]
-      },
-      help: {
-        title: 'Help',
-        items: [
-          { label: 'Product Returns', link: "/productreturns" },
-          { label: 'Contact Us', link: "/contactus" },
-          { label: 'FAQs', link: "/faqs" }
-        ]
-      },
-      legal: {
-        title: 'legal',
-        items: [
+          { label: 'Privacy Policy', link: "/privacypolicy" },
           { label: 'Terms & Conditions', link: "/termsandconditions" },
-          { label: 'Privacy Policy', link: "/privacypolicy" }
+          { label: 'Gift Cards', link: "/giftcards" },
+          { label: 'Sizing Guides', link: "/sizingguides" },
+          { label: 'Shipping and Returns', link: "/productreturns" },
+          { label: 'CONTACT US', link: "/contactus" }
         ]
       },
+      // departments: {
+      //   title: 'Departments',
+      //   items: [
+      //     { label: 'Shop Womens', link: "/c/womens" },
+      //     { label: 'Shop Mens', link: "/c/mens" }
+      //   ]
+      // },
+      // help: {
+      //   title: 'Help',
+      //   items: [
+      //     { label: 'Shipping and Returns', link: "/productreturns" },
+      //     { label: 'CONTACT US', link: "/contactus" },
+      //     { label: 'FAQs', link: "/faqs" }
+      //   ]
+      // },
+      // legal: {
+      //   title: 'legal',
+      //   items: [
+      //     { label: 'Terms & Conditions', link: "/termsandconditions" },
+      //     { label: 'Privacy Policy', link: "/privacypolicy" },
+      //     { label: 'Gift Cards', link: "/giftcards" }
+      //   ]
+      // },
       // payment_and_delivery: {
       //   title: 'Payment & Delivery',
       //   items: [
@@ -365,7 +370,7 @@ export default {
       done: 'Done',
       clear_all: 'Clear all',
       filters: 'Filters',
-      filter:"Filter"
+      filter: "Filter"
     },
     header_navigation: {
       all: 'All'
