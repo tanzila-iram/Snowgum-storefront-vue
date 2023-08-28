@@ -51,9 +51,9 @@ export default {
 }
 
     onMounted(async () => {
-      let authToken = await $spree.api.getBrainTreeAuth();
+      // let authToken = await $spree.api.getBrainTreeAuth();
       // test token sandbox_rzxps2v4_nmcd7z7z7btnpyzb
-      // let authToken="sandbox_rzxps2v4_nmcd7z7z7btnpyzb";
+      let authToken="sandbox_rz8sz5vh_3ws83y7xrycyxybw";
       brainTreeAuth.value=authToken;
       var submitButton = document.querySelector('#makePayment');
       var currencyValue=getCookie("vsf-spree-currency");
@@ -64,7 +64,7 @@ if(totalPayableAmount.value > 0){
       braintree.dropin.create(
         {
           authorization: brainTreeAuth.value,
-          paymentOptionPriority: ['paypal'],
+          paymentOptionPriority: ['card', 'paypal'],
           paypal: {
             flow: 'vault',
             amount: totalPayableAmount.value,
@@ -101,10 +101,11 @@ if(totalPayableAmount.value > 0){
                     //   name: payload.details.cardholderName,
                     // };
                     const requiredPayload = {
-                      payment_method_id: methodId,        
-                      braintree_nonce: payload.nonce  
+                      payment_method_id: methodId,
+                      braintree_nonce: payload.nonce
+                      // braintree_nonce: 'fake-valid-nonce'
                     }
-                    
+
                     const results = await $spree.api.savePaymentMethod(
                       methodId,
                       requiredPayload,
@@ -164,7 +165,7 @@ if(totalPayableAmount.value > 0){
         Logger.error(makeError.value.make);
         var myError="";
         if(makeError.value.make.message == "No payment found"){
-           myError="Transaction Failed. Please check your card details carefully.";  
+           myError="Transaction Failed. Please check your card details carefully.";
         }else{
           myError=makeError.value.make.message;
         }
