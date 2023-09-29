@@ -138,7 +138,8 @@ export default {
      await applyCoupon(data);
      if(cartError?.value?.applyCoupon?.message){
       couponError.value=cartError.value.applyCoupon.message;
-      $toast.error(couponError.value, { duration: 5000 });
+      let crossIcon = ' <span class="error-toast" onClick="this.parentElement.remove()"> x </span>';
+      $toast.error(couponError.value + crossIcon, { duration: 30000 });
       cartError.value.applyCoupon=null;
      }else{
       couponApplied.value =true;

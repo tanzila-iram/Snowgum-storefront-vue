@@ -511,7 +511,8 @@ export default {
 
       if (shippingError?.value?.save?.message) {
         let errorMessage = shippingError?.value?.save?.message;
-        $toast.error(errorMessage, { duration: 5000 });
+        let crossIcon = ' <span class="error-toast" onClick="this.parentElement.remove()"> x </span>';
+        $toast.error(errorMessage + crossIcon, { duration: 30000 });
         shippingError.value.save = null;
         return false;
       }

@@ -1,7 +1,7 @@
 <template>
-  <div>
+  <div class="cus-payment-method">
     <div v-for="method in paymentMethods" :key="method.type">
-      <SfRadio
+      <!-- <SfRadio
         v-e2e="'payment-method'"
         :key="method.type"
         :label="method.label"
@@ -11,11 +11,10 @@
         name="paymentMethod"
         class="form__radio"
         @input="selectMethod(method.type)"
-      />
+      /> -->
       <component
         class="payment-method-details"
-        v-if="method.type === selectedMethod"
-        :is="paymentComponent"
+        :is="paymentComponent(method.type)"
         :method="method"
         @change:payment="handlePaymentChange"
         :paymentError="paymentError1"
@@ -78,8 +77,8 @@ export default {
       selectedMethod.value = method;
     };
 
-    const paymentComponent = computed(() => {
-      switch (selectedMethod.value) {
+    const paymentComponent = (type) => {
+      switch (type) {
         case 'Spree::Gateway::StripeElementsGateway':
           return 'Stripe';
         case 'Spree::PaymentMethod::Check':
@@ -90,10 +89,10 @@ export default {
           return 'Eway';
         case 'Spree::PaymentMethod::GiftCard':
           return 'GiftCard'; 
-        case 'Spree::Gateway::BraintreeVzeroPaypalExpress':
+        case 'Spree::Gateway::BraintreeVzeroDropInUi':
           return 'BrainTree'
       }
-    });
+    };
 
     const handlePaymentChange = (params) => {
       if(params.isLoading){
@@ -124,8 +123,5 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.payment-method-details {
-  padding: var(--spacer-base);
-  background: var(--c-light);
-}
+
 </style>

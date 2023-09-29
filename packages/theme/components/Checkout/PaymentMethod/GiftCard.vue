@@ -12,7 +12,7 @@
                 :valid="!errors[0]"
                 :errorMessage="errors[0]"
                 name="Coupon Code"
-                :label="'Coupon Code'"
+                :label="'Gift Code *'"
                 class="form__element"
                 :disabled="(totals.gift_card && totals.gift_card > 0) ? true : false"
               />

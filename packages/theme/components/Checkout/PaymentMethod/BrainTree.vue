@@ -48,12 +48,13 @@ export default {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
   if (parts.length === 2) return parts.pop().split(';').shift();
-}
+}  
+
 
     onMounted(async () => {
       let authToken = await $spree.api.getBrainTreeAuth();
       // test token sandbox_rzxps2v4_nmcd7z7z7btnpyzb
-      // let authToken="sandbox_rzxps2v4_nmcd7z7z7btnpyzb";
+      // let authToken = 'sandbox_rzxps2v4_nmcd7z7z7btnpyzb';
       brainTreeAuth.value=authToken;
       var submitButton = document.querySelector('#makePayment');
       var currencyValue=getCookie("vsf-spree-currency");
@@ -64,7 +65,7 @@ if(totalPayableAmount.value > 0){
       braintree.dropin.create(
         {
           authorization: brainTreeAuth.value,
-          paymentOptionPriority: ['paypal'],
+          paymentOptionPriority: ['card','paypal'],
           paypal: {
             flow: 'vault',
             amount: totalPayableAmount.value,
@@ -79,6 +80,7 @@ if(totalPayableAmount.value > 0){
           container: '#dropin-container',
         },
         function (clientErr, clientInstance) {
+
           const savePayment = async () => {
             const returnData = await clientInstance.requestPaymentMethod(
               async function (err, payload) {
