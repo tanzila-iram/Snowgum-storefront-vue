@@ -48,7 +48,7 @@ export default {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
   if (parts.length === 2) return parts.pop().split(';').shift();
-}  
+}
 
 
     onMounted(async () => {
@@ -117,7 +117,7 @@ if(totalPayableAmount.value > 0){
                 } catch (e) {
                   Logger.error(e);
                 }
-                await MakeOrder();
+                // await MakeOrder();
               }
             );
 
@@ -160,31 +160,31 @@ if(totalPayableAmount.value > 0){
 }
     });
 
-    const MakeOrder = async () => {
-      const orderId = orderGetters.getId(cart.value);
-      await make();
-      if (makeError.value.make) {
-        Logger.error(makeError.value.make);
-        var myError="";
-        if(makeError.value.make.message == "No payment found"){
-           myError="Transaction Failed. Please check your card details carefully.";
-        }else{
-          myError=makeError.value.make.message;
-        }
-        $toast.error(myError, {
-          duration: 5000,
-        });
-        const updatedCart = await $spree.api.getCart();
-        setCart(updatedCart);
-       let isLoading= true;
-       emit('change:payment', { isLoading:true });
-        return;
-      }
-      // let isLoading= true;
-      //  emit('change:payment', { isLoading:true });
-      //   return;
-      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
-    };
+    // const MakeOrder = async () => {
+    //   const orderId = orderGetters.getId(cart.value);
+    //   await make();
+    //   if (makeError.value.make) {
+    //     Logger.error(makeError.value.make);
+    //     var myError="";
+    //     if(makeError.value.make.message == "No payment found"){
+    //        myError="Transaction Failed. Please check your card details carefully.";
+    //     }else{
+    //       myError=makeError.value.make.message;
+    //     }
+    //     $toast.error(myError, {
+    //       duration: 5000,
+    //     });
+    //     const updatedCart = await $spree.api.getCart();
+    //     setCart(updatedCart);
+    //    let isLoading= true;
+    //    emit('change:payment', { isLoading:true });
+    //     return;
+    //   }
+    //   // let isLoading= true;
+    //   //  emit('change:payment', { isLoading:true });
+    //   //   return;
+    //   router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+    // };
 
     return {
       paypal,
