@@ -38,7 +38,6 @@
       <!-- v-if="shippingPrice" -->
       <SfProperty
         :name="$t('components.checkout.cart_preview.shipping')"
-        v-if="totals.balance <= 99"
         :value="$n((shippingPrice || 0), 'currency')"
         class="sf-property--full-width sf-property--large property"
       />
@@ -70,7 +69,7 @@
         class="sf-input--filled promo-code__input"
       />
       <SfButton  class="promo-code__button" @click="() => applyForCoupon({ couponCode: promoCode })">{{ $t('components.checkout.cart_preview.apply') }}</SfButton>
-      
+
     </div>
     <span class="highlighted coupon-error" v-if="couponError != ''">{{ couponError }}</span>
     <!-- <div class="highlighted">
@@ -148,7 +147,7 @@ export default {
         });
      }
     }
- 
+
 
     return {
       discounts,

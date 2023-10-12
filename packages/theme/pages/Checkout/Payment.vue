@@ -91,7 +91,6 @@
           />
         <SfDivider />
         <SfProperty
-          v-if="totals.balance <= 99"
         :name="$t('components.checkout.cart_preview.shipping')"
         :value="$n((shippingPrice || 0), 'currency')"
         class="sf-property--full-width property"
@@ -223,7 +222,7 @@ export default {
     const { isAuthenticated } = useUser();
 
     const paymentError=ref("");
-  
+
     onSSR(async () => {
       await load();
     });
@@ -231,7 +230,7 @@ export default {
     const handlePaymentChange = (params) => {
       isPaymentReady.value = params.isPaymentReady;
       savePayment.value = params.savePayment;
-      
+
       if(params.gatewayUsed){
         gatewayUsed.value=params.gatewayUsed;
         paymentError.value="";
@@ -269,9 +268,9 @@ export default {
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
-      
+
         if(makeError.value.make.message == "No payment found"){
-          paymentError.value="Transaction Failed. Please check your card details carefully.";  
+          paymentError.value="Transaction Failed. Please check your card details carefully.";
           if(gatewayUsed.value =="Spree::PaymentMethod::GiftCard"){
             $toast.error(paymentError.value, { duration: 5000 });
           }
@@ -286,8 +285,8 @@ export default {
       }
       router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
       }
-    
-      
+
+
     };
 
     onMounted(async () => {
