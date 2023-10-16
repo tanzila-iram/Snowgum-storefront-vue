@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://snowgum-uat.oz.to/sitemap.xml
