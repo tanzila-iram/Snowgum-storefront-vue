@@ -124,9 +124,13 @@ export default {
     const { setGuestUser } = useGuest();
     const { cart } = useCart();
 
-    const club_price_savings = computed(()=>cart.value.club_price_savings)
-
+    //const club_price_savings = computed(()=>cart.value.club_price_savings)
     
+    let club_price_savings = 0;
+    const cartLineItems = computed(()=>cart.value.lineItems);
+    for (let i = 0; i < cartLineItems.value.length; i ++) {
+      club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
+    }
 
     const form = ref({});
     const guestEmail = ref('');

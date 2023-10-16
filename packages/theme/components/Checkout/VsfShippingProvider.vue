@@ -182,7 +182,7 @@ export default {
 
     const selectShippingRate = (shipmentId, shippingRateId) => {
       selectedShippingRates.value = {
-        ...selectedShippingRates.value,
+        //...selectedShippingRates.value,
         [shipmentId]: shippingRateId,
       };
     };
