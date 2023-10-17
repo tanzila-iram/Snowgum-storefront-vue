@@ -82,6 +82,7 @@ if(totalPayableAmount.value > 0){
         function (clientErr, clientInstance) {
 
           const savePayment = async () => {
+            console.log('savePayment (braintree.vue.vue)')
             const returnData = await clientInstance.requestPaymentMethod(
               async function (err, payload) {
                 try {
@@ -107,17 +108,18 @@ if(totalPayableAmount.value > 0){
                       braintree_nonce: payload.nonce
                       // braintree_nonce: 'fake-valid-nonce'
                     }
-
+          
                     const results = await $spree.api.savePaymentMethod(
                       methodId,
                       requiredPayload,
                       "brainTree"
                     );
+                    
                   }
                 } catch (e) {
                   Logger.error(e);
                 }
-                // await MakeOrder();
+                await MakeOrder();
               }
             );
 
@@ -160,31 +162,31 @@ if(totalPayableAmount.value > 0){
 }
     });
 
-    // const MakeOrder = async () => {
-    //   const orderId = orderGetters.getId(cart.value);
-    //   await make();
-    //   if (makeError.value.make) {
-    //     Logger.error(makeError.value.make);
-    //     var myError="";
-    //     if(makeError.value.make.message == "No payment found"){
-    //        myError="Transaction Failed. Please check your card details carefully.";
-    //     }else{
-    //       myError=makeError.value.make.message;
-    //     }
-    //     $toast.error(myError, {
-    //       duration: 5000,
-    //     });
-    //     const updatedCart = await $spree.api.getCart();
-    //     setCart(updatedCart);
-    //    let isLoading= true;
-    //    emit('change:payment', { isLoading:true });
-    //     return;
-    //   }
-    //   // let isLoading= true;
-    //   //  emit('change:payment', { isLoading:true });
-    //   //   return;
-    //   router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
-    // };
+    const MakeOrder = async () => {
+      const orderId = orderGetters.getId(cart.value);
+      await make();
+      if (makeError.value.make) {
+        Logger.error(makeError.value.make);
+        var myError="";
+        if(makeError.value.make.message == "No payment found"){
+           myError="Transaction Failed. Please check your card details carefully.";
+        }else{
+          myError=makeError.value.make.message;
+        }
+        $toast.error(myError, {
+          duration: 5000,
+        });
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+       let isLoading= true;
+       emit('change:payment', { isLoading:true });
+        return;
+      }
+      // let isLoading= true;
+      //  emit('change:payment', { isLoading:true });
+      //   return;
+      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+    };
 
     return {
       paypal,

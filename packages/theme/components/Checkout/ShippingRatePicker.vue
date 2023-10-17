@@ -71,7 +71,7 @@ export default {
       return this.shipment.availableShippingRates;
     },
     areShippingRatesAvailable() {
-      return this.shippingRates.length > 0;
+      return (this.shippingRates ? (this.shippingRates.length > 0) :  false);
     }
   },
 
