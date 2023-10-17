@@ -255,6 +255,7 @@ export default {
     }
 
     const processOrder = async () => {
+      const delay = ms => new Promise(res => setTimeout(res, ms));
       isLoading.value =true;
       const orderId = orderGetters.getId(cart.value);
       try {
@@ -265,6 +266,7 @@ export default {
         return;
       }
       if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" && (gatewayUsed.value != "Spree::Gateway::EwayRapid")){
+      await delay(5000);
       await make();
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
