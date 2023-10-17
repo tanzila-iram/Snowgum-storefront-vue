@@ -82,7 +82,6 @@ if(totalPayableAmount.value > 0){
         function (clientErr, clientInstance) {
 
           const savePayment = async () => {
-            console.log('savePayment (braintree.vue.vue)')
             const returnData = await clientInstance.requestPaymentMethod(
               async function (err, payload) {
                 try {
