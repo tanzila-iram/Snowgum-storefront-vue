@@ -25,8 +25,9 @@
            {{ (totals.gift_card && totals.gift_card > 0) ? "Applied" : "Apply" }}
             </SfButton> 
             <SfLoader :class="{ loader: loading }" :loading="loading"> 
-                 <div></div> 
-              </SfLoader> 
+                <div></div> 
+            </SfLoader> 
+            <p class="gift-card-message">{{ "Spit Payments using Gift Card and Paypal is not available" }}</p>
             </form>
         </ValidationObserver>
     </div>

@@ -283,7 +283,7 @@ export default {
         isLoading.value =false;
         return;
       }
-      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+      //router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
       }
 
 

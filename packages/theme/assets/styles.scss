@@ -1605,8 +1605,20 @@ nav{
       position: relative;
       max-width: 700px;
       align-items: flex-end;
+      flex-wrap: wrap;
       > span {
         width: calc(100% - 130px);
+      }
+      &:has(.sf-input__error-message > div){
+        .gift-card-message {
+          margin: 0;
+        }
+      }
+      p{
+        margin: -10px 0 0 0;
+        font-size: 14px;
+        color: var(--c-primary);
+        font-weight: bold;
       }
       .sf-input{
         input{
