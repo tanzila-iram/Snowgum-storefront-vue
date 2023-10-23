@@ -462,8 +462,6 @@ export default {
         }
         relatedSearch({
           categorySlug: requiredSlug,
-          sort: 'latest',
-          itemsPerPage: 2,
           category_Id: similarProductCategory.value,
         });
       }
