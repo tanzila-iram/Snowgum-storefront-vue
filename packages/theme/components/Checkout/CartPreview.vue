@@ -127,9 +127,6 @@ export default {
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
     const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
-    console.log("discounts",discounts);
-    console.log("totals",totals);
-    console.log("taxAmount",taxAmount);
 
   const changePromoCode = () => {
     couponError.value="";
