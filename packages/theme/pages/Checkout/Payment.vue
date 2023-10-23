@@ -41,7 +41,8 @@
               class="table__data"
               v-for="(value, key) in cartGetters.getItemAttributes(product, [
                 'size',
-                'colour'
+                'colour',
+                'style'
               ])"
               :key="key"
             >
@@ -222,6 +223,7 @@ export default {
     const { isAuthenticated } = useUser();
 
     const paymentError=ref("");
+    console.log("cart",cart)
 
     onSSR(async () => {
       await load();
@@ -243,7 +245,8 @@ export default {
 
     const previousPage =() =>{
       isLoading.value=true;
-      router.push(root.localePath('/checkout/billing'))
+      router.push(root.localePath('/checkout/billing'));
+      console.log("cart2222",cart)
     }
 
     const removeGiftCard = async() =>{
@@ -291,6 +294,7 @@ export default {
 
     onMounted(async () => {
       const updatedCart = await $spree.api.getCart();
+      console.log("Updated Cart",updatedCart)
       setCart(updatedCart);
     })
 

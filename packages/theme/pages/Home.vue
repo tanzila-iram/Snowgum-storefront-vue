@@ -420,7 +420,7 @@ export default {
 
     const products = computed(() => facetGetters.getProducts(result.value));
 
-    const promotionProducts = computed(() =>
+    const promotionProducts = computed(() => 
       facetGetters.getProducts(promotionResult.value)
     );
 
@@ -437,8 +437,8 @@ export default {
       backendUrl.value = url;
       await getCategoryImages();
       await searchPromotion({
-        categorySlug: 'promotions',
-        categoryShowOnly: ['promotions/promoted', 'promotions/new-products'],
+        categorySlug: 'new-in',
+        categoryShowOnly: ['new-in/new-product'],
         itemsPerPage: 20,
       });
     });

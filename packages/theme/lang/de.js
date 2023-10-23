@@ -71,6 +71,7 @@ export default {
           { key: 'description', value: 'Beschreibung' },
           { key: 'size', value: 'Größe' },
           { key: 'color', value: 'Farbe' },
+          { key: 'style', value: 'Stil' },
           { key: 'quantity', value: 'Menge' },
           { key: 'amount', value: 'Menge' }
         ]

@@ -186,6 +186,48 @@
               </SfButton> -->
             </div>
           </div>
+
+          <div>
+            <Skeleton
+              v-if="loader"
+              :loading="loader"
+              height="55px"
+              width="240px"
+            />
+            <div v-else>
+              <div
+                v-if="options.Style && options.Style.length > 0"
+                class="product__size"
+              >
+                <p class="product__size-label">
+                  {{ $t('pages.product.style_label') }}
+                </p>
+                <div
+                  class="size-rep"
+                  v-for="(style, i) in options.Style"
+                  :key="i"
+                >
+                  <span
+                    :class="
+                      sizeClass(style) == 1
+                        ? 'cannot-be-clicked'
+                        : 'cannbe-clicked'
+                    "
+                    v-tooltip.bottom-end="{ content: style.value }"
+                    :selected="style.value === configuration.Style"
+                    @click="
+                      sizeClass(style) != 1
+                        ? updateFilter({ Style: style.value })
+                        : ''
+                    "
+                    :key="i"
+                  >
+                    {{ style.value }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
           <p v-if="!loader && !isInStock" class="out-of-stock">Out of Stock</p>
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
@@ -420,7 +462,8 @@ export default {
         }
         relatedSearch({
           categorySlug: requiredSlug,
-          itemsPerPage: 20,
+          sort: 'latest',
+          itemsPerPage: 2,
           category_Id: similarProductCategory.value,
         });
       }
@@ -465,6 +508,7 @@ export default {
       }
     };
     onMounted(() => {
+      console.log("products============>",product)
       customizeDescription();
     });
 

@@ -71,6 +71,7 @@ export default {
           { key: 'description', value: 'Description' },
           { key: 'size', value: 'Size' },
           { key: 'color', value: 'Color' },
+          { key: 'style', value: 'Style' },
           { key: 'quantity', value: 'Quantity' },
           { key: 'amount', value: 'Amount' }
         ]
@@ -187,6 +188,7 @@ export default {
       size_select_label: 'Size',
       button_size_guide_label: 'Size guide',
       color_label: 'Colour',
+      style_label: 'Style',
       tab_title_description: 'Description',
       tab_title_properties: 'Properties',
       related_products_title: 'Look for Similar Items'
