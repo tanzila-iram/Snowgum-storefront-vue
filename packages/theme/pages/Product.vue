@@ -461,6 +461,7 @@ export default {
           similarProductCategory.value = categories.value[0];
         }
         relatedSearch({
+          sort:'-updated_at',
           categorySlug: requiredSlug,
           category_Id: similarProductCategory.value,
         });
