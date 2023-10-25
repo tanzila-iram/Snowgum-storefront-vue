@@ -400,7 +400,7 @@ export default {
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
-    const { search, loading, result } = useFacet('home');
+    const { search: saleSearch, loading, result } = useFacet('home');
     const {
       search: searchPromotion,
       loading: promotionLoading,
@@ -436,10 +436,20 @@ export default {
       let url = await $spree.api.getBackendUrl();
       backendUrl.value = url;
       await getCategoryImages();
+      // await searchPromotion({
+      //   categorySlug: 'new-in',
+      //   categoryShowOnly: ['new-in/new-product'],
+      //   itemsPerPage: 20,
+      // });
       await searchPromotion({
-        categorySlug: 'new-in',
-        categoryShowOnly: ['new-in/new-product'],
+        sort:'-updated_at',
+        categorySlug: 'promotions',
+        categoryShowOnly: ['promotions/new-product','promotions/promoted'],
         itemsPerPage: 20,
+      });
+      
+      await saleSearch({
+        sort:'-updated_at',
       });
     });
 
