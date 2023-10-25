@@ -6,7 +6,7 @@
             @submit.prevent="handleSubmit(handlePayment)"
             autocomplete="off"
           >
-          <ValidationProvider rules="required" v-slot="{ errors }">
+            <ValidationProvider rules="required" v-slot="{ errors }">
               <SfInput
                 v-model="form.code"
                 :valid="!errors[0]"
@@ -27,8 +27,7 @@
             <SfLoader :class="{ loader: loading }" :loading="loading">
                 <div></div>
             </SfLoader>
-            <p class="gift-card-message">{{ "Split Payments using Gift Card and Paypal is not available." }}</p>
-            </form>
+          </form>
         </ValidationObserver>
     </div>
 </template>
