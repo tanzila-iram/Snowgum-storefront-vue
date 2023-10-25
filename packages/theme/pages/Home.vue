@@ -449,9 +449,10 @@ export default {
         categoryShowOnly: ['promotions/new-product','promotions/promoted'],
         itemsPerPage: 20,
       });
-      
+
       await saleSearch({
         sort:'-updated_at',
+        categorySlug: 'last-chance-deals',
       });
     });
 
