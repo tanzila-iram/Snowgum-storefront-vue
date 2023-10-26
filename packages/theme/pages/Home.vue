@@ -437,22 +437,17 @@ export default {
     onMounted(async () => {
       let url = await $spree.api.getBackendUrl();
       backendUrl.value = url;
-      await getCategoryImages();
-      // await searchPromotion({
-      //   categorySlug: 'new-in',
-      //   categoryShowOnly: ['new-in/new-product'],
-      //   itemsPerPage: 20,
-      // });
+      await getCategoryImages(); 
       await searchPromotion({
         sort:'-updated_at',
-        categorySlug: 'promotions',
-        categoryShowOnly: ['promotions/new-product','promotions/promoted'],
+        categorySlug: 'new-in',
+        categoryShowOnly: ['new-in/new-product','new-in/promoted'],
         itemsPerPage: 20,
       });
 
       await saleSearch({
         sort:'-updated_at',
-        categorySlug: 'last-chance-deals',
+        categorySlug: 'last-chance-deals'        
       });
     });
 
