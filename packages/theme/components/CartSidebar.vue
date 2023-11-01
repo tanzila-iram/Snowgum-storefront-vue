@@ -133,6 +133,10 @@
       <template #content-bottom>
         <transition name="sf-fade">
           <div v-if="totalItems">
+            <div class="sf-heading__description" v-if="!isAuthenticated">
+              <b>{{$t('components.cart_sidebar.login')}}</b>
+            </div>
+
             <SfProperty
               :name="$t('components.cart_sidebar.subtotal_price')"
               class="sf-property--full-width sf-property--large my-cart__total-price"
