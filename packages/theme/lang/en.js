@@ -312,7 +312,7 @@ export default {
       // payment_and_delivery: {
       //   title: 'Payment & Delivery',
       //   items: [
-      //     'Product Returns'          
+      //     'Product Returns'
       //   ]
       // },
       social: {
@@ -349,6 +349,7 @@ export default {
       go_to_checkout: 'Go to checkout',
       go_back_shopping: 'Continue Shopping',
       my_cart: 'Your Cart',
+      login: 'Login or Join the club for Club Price',
       total_items: 'Total items',
       your_cart_is_empty_title: 'Your cart is empty',
       your_cart_is_empty_description: 'Looks like you haven’t added any items to the bag yet. Start shopping to fill it in.',
