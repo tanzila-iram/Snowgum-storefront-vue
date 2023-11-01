@@ -1,3 +1,2 @@
 User-agent: *
-Disallow: 
-Sitemap: https://snowgum.com.au/sitemap.xml
+Disallow:
