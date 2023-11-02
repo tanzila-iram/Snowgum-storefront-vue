@@ -127,7 +127,7 @@ export default {
     'vue-scrollto/nuxt',
     '@vue-storefront/middleware/nuxt',
     '@nuxtjs/toast',
-    '@nuxtjs/sitemap',
+    // '@nuxtjs/sitemap',
   ],
   toast: {
     position: 'top-right',
