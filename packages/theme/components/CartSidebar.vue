@@ -1,104 +1,58 @@
 <template>
   <div id="cart">
-    <div
-      v-bind:class="
-        loading == true ? 'sidebar-overlay on' : 'sidebar-overlay off'
-      "
-    ></div>
-    <SfSidebar
-      v-e2e="'sidebar-cart'"
-      :visible="isCartSidebarOpen"
-      :title="$t('components.cart_sidebar.my_cart')"
-      class="sf-sidebar--right"
-      @close="toggleCartSidebar"
-    >
+    <div v-bind:class="loading == true ? 'sidebar-overlay on' : 'sidebar-overlay off'
+      "></div>
+    <SfSidebar v-e2e="'sidebar-cart'" :visible="isCartSidebarOpen" :title="$t('components.cart_sidebar.my_cart')"
+      class="sf-sidebar--right" @close="toggleCartSidebar">
       <template #content-top>
-        <SfProperty
-          v-if="totalItems"
-          class="sf-property--large cart-summary desktop-only"
-          :name="$t('components.cart_sidebar.total_items')"
-          :value="totalItems"
-        />
+        <SfProperty v-if="totalItems" class="sf-property--large cart-summary desktop-only"
+          :name="$t('components.cart_sidebar.total_items')" :value="totalItems" />
       </template>
       <SfLoader :class="{ loader: loading }" :loading="loading">
         <transition name="sf-fade" mode="out-in">
           <div v-if="totalItems" key="my-cart" class="my-cart">
-            <div
-              :class="`collected-product-list ${
-                !isAuthenticated && 'line-through'
-              }`"
-            >
+            <div :class="`collected-product-list ${!isAuthenticated && 'line-through'
+              }`">
               <transition-group name="sf-fade" tag="div">
-                <SfCollectedProduct
-                  v-for="product in products"
-                  v-e2e="'collected-product'"
-                  :key="generateKey(product)"
-                  :image="cartGetters.getItemImage(product)"
-                  :title="cartGetters.getItemName(product)"
-                  :regular-price="
-                    $n(cartGetters.getItemPrice(product).regular, 'currency')
-                  "
-                  :special-price="
-                    cartGetters.getItemPrice(product).special &&
-                    $n(cartGetters.getItemPrice(product).special, 'currency')
-                  "
-                  :stock="99999"
-                  :link="
-                    localePath(
-                      `/p/${cartGetters.getItemVariantId(
-                        product
-                      )}/${cartGetters.getItemSlug(product)}`
-                    )
-                  "
-                  @click:remove="
-                    removeThisItem({ product: { id: product.id } })
-                  "
-                  class="collected-product"
-                >
+                <SfCollectedProduct v-for="product in products" v-e2e="'collected-product'" :key="generateKey(product)"
+                  :image="cartGetters.getItemImage(product)" :title="cartGetters.getItemName(product)" :regular-price="$n(cartGetters.getItemPrice(product).regular, 'currency')
+                    " :special-price="cartGetters.getItemPrice(product).special &&
+    $n(cartGetters.getItemPrice(product).special, 'currency')
+    " :stock="99999" :link="localePath(
+    `/p/${cartGetters.getItemVariantId(
+      product
+    )}/${cartGetters.getItemSlug(product)}`
+  )
+    " @click:remove="
+    removeThisItem({ product: { id: product.id } })
+    " class="collected-product">
                   <template #configuration>
                     <div class="collected-product__properties">
-                      <SfProperty
-                        v-for="(
+                      <SfProperty v-for="(
                           attribute, key
                         ) in cartGetters.getItemAttributes(product, [
                           'colour',
                           'size',
-                        ])"
-                        v-if="attribute"
-                        :key="key"
-                        :name="key"
-                        :value="attribute"
-                      />
+                        ])" v-if="attribute" :key="key" :name="key" :value="attribute" />
                     </div>
                   </template>
                   <template #input>
                     <div class="sf-collected-product__quantity-wrapper">
-                      <SfQuantitySelector
-                        :disabled="loading"
-                        :qty="cartGetters.getItemQty(product)"
-                        :min="1"
-                        class="sf-collected-product__quantity-selector"
-                        @input="
+                      <SfQuantitySelector :disabled="loading" :qty="cartGetters.getItemQty(product)" :min="1"
+                        class="sf-collected-product__quantity-selector" @input="
                           updateQuantity({
                             product: { id: product.id },
                             quantity: Number($event),
                           })
-                        "
-                      />
+                          " />
                     </div>
                   </template>
                   <template #actions>
-                    <SfButton
-                      v-if="!isInWishlist({ product }) && !isWishlistDisabled"
-                      class="sf-button--text desktop-only"
-                      @click="handleSaveForLaterClick(product)"
-                    >
+                    <SfButton v-if="!isInWishlist({ product }) && !isWishlistDisabled"
+                      class="sf-button--text desktop-only" @click="handleSaveForLaterClick(product)">
                       Save for later
                     </SfButton>
-                    <p
-                      v-else-if="!isWishlistDisabled"
-                      class="wishlist__text desktop-only"
-                    >
+                    <p v-else-if="!isWishlistDisabled" class="wishlist__text desktop-only">
                       {{
                         $t(
                           'components.cart_sidebar.product_already_in_your_wishlist'
@@ -119,13 +73,8 @@
                 :title="$t('components.cart_sidebar.go_back_shopping')"
                 :level="2" class="empty-cart__heading" :description="
                 $t('components.cart_sidebar.your_cart_is_empty_description') " /> -->
-              <SfHeading
-                :level="2"
-                class="empty-cart__heading"
-                :description="
-                  $t('components.cart_sidebar.your_cart_is_empty_title')
-                "
-              />
+              <SfHeading :level="2" class="empty-cart__heading" :description="$t('components.cart_sidebar.your_cart_is_empty_title')
+                " />
             </div>
           </div>
         </transition>
@@ -133,44 +82,34 @@
       <template #content-bottom>
         <transition name="sf-fade">
           <div v-if="totalItems">
-            <SfProperty
-              :name="$t('components.cart_sidebar.subtotal_price')"
-              class="sf-property--full-width sf-property--large my-cart__total-price"
-            >
+            <h5 class="login-join-club"> <a href="/checkout/shipping">Login or Join the Club</a> to save <span
+                class="d-flex"> <span>{{ $n(club_price, 'currency') }}</span> </span> on this order</h5>
+            <SfProperty :name="$t('components.cart_sidebar.subtotal_price')"
+              class="sf-property--full-width sf-property--large my-cart__total-price">
               <template #value>
-                <SfPrice
-                  :regular="$n(totals.subtotal, 'currency')"
-                  :special="
-                    totals.special !== totals.subtotal
-                      ? $n(totals.special, 'currency')
-                      : 0
-                  "
-                />
+                <SfPrice :regular="$n(totals.subtotal, 'currency')" :special="totals.special !== totals.subtotal
+                  ? $n(totals.special, 'currency')
+                  : 0
+                  " />
               </template>
             </SfProperty>
-            <SfProperty
-              name="Tax: GST (Included in Price)"
-              class="sf-property--full-width sf-property--large my-cart__total-price"
-            >
+
+
+            <SfProperty name="Tax: GST (Included in Price)"
+              class="sf-property--full-width sf-property--large my-cart__total-price">
               <template #value>
                 <SfPrice :regular="$n(taxAmount || 0, 'currency')" />
               </template>
             </SfProperty>
             <nuxt-link :to="localePath({ name: 'shipping' })">
-              <SfButton
-                class="sf-button--full-width color-secondary"
-                @click="toggleCartSidebar"
-              >
+              <SfButton class="sf-button--full-width color-secondary" @click="toggleCartSidebar">
                 {{ $t('components.cart_sidebar.go_to_checkout') }}
               </SfButton>
             </nuxt-link>
           </div>
           <div v-else>
-            <SfButton
-              class="sf-button--full-width color-primary"
-              @click="router.push('/'), toggleCartSidebar()"
-              >{{ $t('components.cart_sidebar.go_back_shopping') }}</SfButton
-            >
+            <SfButton class="sf-button--full-width color-primary" @click="router.push('/'), toggleCartSidebar()">{{
+              $t('components.cart_sidebar.go_back_shopping') }}</SfButton>
           </div>
         </transition>
       </template>
@@ -222,8 +161,19 @@ export default {
     const products = computed(() => cartGetters.getItems(cart.value));
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const taxAmount = computed(() => cartGetters.getCartTaxAmount(cart.value));
+    const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const { isAuthenticated } = useUser();
+
+    const club_price = computed(() => {
+      let club_price_savings = 0;
+      for (let i = 0; i < cartLineItems.value.length; i++) {
+        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
+      }
+      return club_price_savings
+    });
+
+
     const clubPriceSavings = computed(() =>
       cartGetters.clubPriceSavings(cart.value)
     );
@@ -250,6 +200,7 @@ export default {
         $toast.success('Cart updated successfully', { duration: 5000 });
       }
     }, 500);
+
     const removeThisItem = async (data) => {
       await removeItem(data);
       if (errorResult?.value?.removeItem?.message) {
@@ -270,6 +221,8 @@ export default {
         ]);
       }
     };
+
+
 
     const generateKey = (product) => {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
@@ -295,6 +248,7 @@ export default {
       router,
       generateKey,
       removeThisItem,
+      club_price,
     };
   },
 };
@@ -304,29 +258,35 @@ export default {
 #cart {
   --sidebar-z-index: 3;
   --overlay-z-index: 3;
+
   @include for-desktop {
-    & > * {
+    &>* {
       --sidebar-bottom-padding: var(--spacer-base);
       --sidebar-content-padding: var(--spacer-base);
     }
   }
 }
+
 .cart-summary {
   margin-top: var(--spacer-lg);
 }
+
 .my-cart {
   flex: 1;
   display: flex;
   flex-direction: column;
+
   &__total-items {
     margin: 0;
   }
+
   &__total-price {
     --price-font-size: var(--font-size--xl);
     --price-font-weight: var(--font-weight--medium);
     margin: 0 0 var(--spacer-base) 0;
   }
 }
+
 .empty-cart {
   --heading-description-margin: 0 0 var(--spacer-xl) 0;
   --heading-title-margin: 0 0 var(--spacer-xl) 0;
@@ -336,6 +296,7 @@ export default {
   flex: 1;
   align-items: center;
   flex-direction: column;
+
   &__banner {
     display: flex;
     justify-content: center;
@@ -343,23 +304,29 @@ export default {
     align-items: center;
     flex: 1;
   }
+
   &__heading {
     padding: 0 var(--spacer-base);
   }
+
   &__image {
     --image-width: 16rem;
     margin: 0 0 var(--spacer-2xl) 7.5rem;
   }
+
   @include for-desktop {
     --heading-title-font-size: var(--font-size--xl);
     --heading-title-margin: 0 0 var(--spacer-sm) 0;
   }
 }
+
 .collected-product-list {
   flex: 1;
 }
+
 .collected-product {
   margin: 0 0 var(--spacer-sm) 0;
+
   &__properties {
     margin: var(--spacer-xs) 0 0 0;
     display: flex;
@@ -367,30 +334,38 @@ export default {
     justify-content: flex-end;
     align-items: flex-start;
     flex: 2;
+
     &:first-child {
       margin-bottom: 8px;
     }
   }
+
   &__actions {
     transition: opacity 150ms ease-in-out;
   }
+
   &__save,
   &__compare {
     --button-padding: 0;
+
     &:focus {
       --cp-save-opacity: 1;
       --cp-compare-opacity: 1;
     }
   }
+
   &__save {
     opacity: var(--cp-save-opacity, 0);
   }
+
   &__compare {
     opacity: var(--cp-compare-opacity, 0);
   }
+
   &:hover {
     --cp-save-opacity: 1;
     --cp-compare-opacity: 1;
+
     @include for-desktop {
       .collected-product__properties {
         display: none;
@@ -405,6 +380,7 @@ export default {
   font-family: var(--font-family--secondary);
   font-size: var(--font-size--sm);
 }
+
 .empty-cart__heading {
   .sf-heading__title {
     font-size: 22px;

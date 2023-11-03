@@ -1,6 +1,6 @@
 <template lang="">
   <div class="cus-content-container">
-    <h5>Login or Join the Club to save <span>{{$n(club_price_savings, 'currency')}}</span> on this order</h5>
+    <h5>Login or Join the Club to save <span>{{$n(club_price, 'currency')}}</span> on this order</h5>
     <div class="cus-checkout-type">
       <div class="w-50 border-right">
         <ValidationObserver v-slot="{ handleSubmit }" key="log-in">
@@ -96,7 +96,7 @@ export default {
 </script>
 <script>
 import { SfInput, SfButton, SfLoader } from '@storefront-ui/vue';
-import { useUser, useForgotPassword, useGuest, useCart } from '@vue-storefront/spree';
+import { useUser, useForgotPassword, useGuest, useCart  , cartGetters} from '@vue-storefront/spree';
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
@@ -123,14 +123,15 @@ export default {
     const { login, loading, error: userError } = useUser();
     const { setGuestUser } = useGuest();
     const { cart } = useCart();
-
-    //const club_price_savings = computed(()=>cart.value.club_price_savings)
+    const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     
-    let club_price_savings = 0;
-    const cartLineItems = computed(()=>cart.value.lineItems);
-    for (let i = 0; i < cartLineItems.value.length; i ++) {
-      club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
-    }
+    const club_price = computed(() => {
+      let club_price_savings = 0;
+      for (let i = 0; i < cartLineItems.value.length; i++) {
+        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
+      }
+      return club_price_savings
+    });
 
     const form = ref({});
     const guestEmail = ref('');
@@ -188,7 +189,7 @@ export default {
       validPassword,
       submit,
       handleGuest,
-      club_price_savings
+      club_price
     };
   }
 };
