@@ -1648,7 +1648,29 @@ nav{
     }
   }
 }
-
+.login-join-club {
+  font-size: 16px;
+  text-align: center;
+  color: var(--c-text);
+  font-family: sans-serif;
+  a {
+    text-decoration: underline;
+    color: var(--c-text);
+  }
+  span.d-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto;
+    span {
+      background: #f0652b;
+      border-radius: 4px;
+      color: #fff;
+      padding: 3px 12px;
+      font-size: 16px;
+    }
+  }
+}
 
 @media (min-width: 601px){
   body{
@@ -2462,3 +2484,5 @@ nav{
     }
   }
 }
+
+
