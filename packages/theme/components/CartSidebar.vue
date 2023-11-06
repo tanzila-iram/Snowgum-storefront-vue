@@ -165,6 +165,9 @@ export default {
     const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const { isAuthenticated } = useUser();
+    const router = useRouter();
+    const { $toast } = useVSFContext();
+    const errorResult = computed(() => error.value);
 
     const club_price = computed(() => {
       let club_price_savings = 0;
@@ -217,8 +220,6 @@ export default {
         ]);
       }
     };
-
-
 
     const generateKey = (product) => {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
