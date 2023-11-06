@@ -165,13 +165,16 @@ export default {
     const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const { isAuthenticated } = useUser();
+    const router = useRouter();
+    const { $toast } = useVSFContext();
+    const errorResult = computed(() => error.value);
 
     const club_price = computed(() => {
       let club_price_savings = 0;
       for (let i = 0; i < cartLineItems.value.length; i++) {
-        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
+        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0;
       }
-      return club_price_savings
+      return club_price_savings;
     });
 
 
@@ -229,8 +232,6 @@ export default {
         ]);
       }
     };
-
-
 
     const generateKey = (product) => {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
