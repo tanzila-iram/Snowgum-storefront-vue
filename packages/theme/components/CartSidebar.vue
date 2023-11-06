@@ -82,10 +82,12 @@
       <template #content-bottom>
         <transition name="sf-fade">
           <div v-if="totalItems">
-            <h5 class="login-join-club"> <a href="/checkout/shipping">Login or Join the Club</a> to save <span
+            <h5 class="login-join-club" v-if="(!isAuthenticated)"> <a href="/checkout/shipping">Login or Join the Club</a> to save <span
                 class="d-flex"> <span>{{ $n(club_price, 'currency') }}</span> </span> on this order</h5>
-            <SfProperty :name="$t('components.cart_sidebar.subtotal_price')"
-              class="sf-property--full-width sf-property--large my-cart__total-price">
+            <SfProperty
+              :name="$t('components.cart_sidebar.subtotal_price')"
+              class="sf-property--full-width sf-property--large my-cart__total-price"
+            >
               <template #value>
                 <SfPrice :regular="$n(totals.subtotal, 'currency')" :special="totals.special !== totals.subtotal
                   ? $n(totals.special, 'currency')
@@ -93,7 +95,6 @@
                   " />
               </template>
             </SfProperty>
-
 
             <SfProperty name="Tax: GST (Included in Price)"
               class="sf-property--full-width sf-property--large my-cart__total-price">
@@ -164,23 +165,17 @@ export default {
     const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const { isAuthenticated } = useUser();
+    const router = useRouter();
+    const { $toast } = useVSFContext();
+    const errorResult = computed(() => error.value);
 
     const club_price = computed(() => {
       let club_price_savings = 0;
       for (let i = 0; i < cartLineItems.value.length; i++) {
-        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
+        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0;
       }
-      return club_price_savings
+      return club_price_savings;
     });
-
-
-    const clubPriceSavings = computed(() =>
-      cartGetters.clubPriceSavings(cart.value)
-    );
-    const router = useRouter();
-    const { $toast } = useVSFContext();
-
-    const errorResult = computed(() => error.value);
 
     const {
       wishlist,
@@ -222,8 +217,6 @@ export default {
       }
     };
 
-
-
     const generateKey = (product) => {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
       return newvalue;
@@ -243,14 +236,13 @@ export default {
       isWishlistDisabled,
       isInWishlist,
       taxAmount,
-      clubPriceSavings,
+      club_price,
       isAuthenticated,
       router,
       generateKey,
-      removeThisItem,
-      club_price,
+      removeThisItem
     };
-  },
+  }
 };
 </script>
 
