@@ -291,7 +291,7 @@ export default {
       } else if (paramValue.target.value && paramValue.target.value != '') {
         term.value = paramValue.target.value;
       }
-      await search({ term: term.value });
+      await search({ term: term.value, sort:'name' });
     }, 1000);
 
     const closeOrFocusSearchBar = () => {
