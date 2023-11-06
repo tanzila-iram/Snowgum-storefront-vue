@@ -506,7 +506,6 @@ export default {
       }
     };
     onMounted(() => {
-      console.log("products============>",product)
       customizeDescription();
     });
 
