@@ -221,8 +221,6 @@ export default {
       }
     };
 
-
-
     const generateKey = (product) => {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
       return newvalue;
