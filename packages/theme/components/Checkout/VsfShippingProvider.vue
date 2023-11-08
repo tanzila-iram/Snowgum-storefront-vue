@@ -172,9 +172,8 @@ export default {
 
     onMounted(async () => {
       OnMountLoading.value=true;
-      authorityToLeaveChanged('falseValue');
+      authorityToLeaveChanged('trueValue');
       await loadShipments();
-      console.log(shipments," these are ship")
       updatedCart.value=await $spree.api.getCart();
       // setCart(updatedCart.value);
       OnMountLoading.value=false;

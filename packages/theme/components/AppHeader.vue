@@ -270,8 +270,11 @@ export default {
         const localeAccountPath = root.localePath({ name: 'my-account' });
         return router.push(localeAccountPath);
       }
+        const localPath = `${root.localePath()}/login`;
+        return router.push(localPath);
+      
 
-      toggleLoginModal();
+      // toggleLoginModal();
     };
 
     const openSearch = () => {

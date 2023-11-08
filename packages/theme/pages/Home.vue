@@ -12,9 +12,11 @@
           :class="hero.className"
         />
       </SfHero> -->
-      <Slider v-if="heroes.length > 0">
-        <div v-for="(hero, i) in heroes" :key="i">
-          <img v-bind:src="hero" />
+      <Slider v-if="sliderImages.length > 0">
+        <div v-for="(hero, i) in sliderImages" :key="i">
+          <a :href="(hero.link_url !== null ? hero.link_url : 'javascript:void(0)')" target="_blank">
+            <img v-bind:src="hero.image" />
+          </a>
         </div>
       </Slider>
     </LazyHydrate>
@@ -454,6 +456,12 @@ export default {
       }, [])
     );
 
+    const sliderImages = computed(() =>
+      (banner?.value || [])?.reduce((acc, cur) => {
+        acc.push(cur.attributes);
+        return acc;
+      }, [])
+    );
     const imagess = computed(() =>
       bannerGetters.getCategoryBanners(categoryBanners?.value, backendUrl.value)
     );
@@ -477,6 +485,7 @@ export default {
       onSubscribe,
       // banners,
       heroes,
+      sliderImages,
       products,
       productGetters,
       isInWishlist,
