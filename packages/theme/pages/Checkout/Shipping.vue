@@ -13,7 +13,6 @@
       :addresses="savedAddresses.addresses"
       :saved-address="checkoutShippingAddress"
       :isFormSubmitted="isFormSubmitted"
-      :defaultSelected="defaultSelected"      
       @input="getBackToShippingDetails()"
     />
     <SfLoader :loading="loading" :class="{ loader: loading }">
@@ -451,6 +450,8 @@ export default {
 
     const selectedSavedAddressId = ref(undefined);
 
+    console.log("selectedSavedAddressId",selectedSavedAddressId)
+
     const specialInstructions=ref({special_instructions:""});
 
     // const authorityToLeaveChanged = (value) => {
@@ -480,7 +481,7 @@ export default {
 
     const getDefaultSelected = computed( () => {
       if(savedAddresses.value?.addresses){
-        return savedAddresses.value?.addresses[0]._id;      
+        selectedSavedAddressId.vlaue =  savedAddresses.value?.addresses[0]._id;      
       }
    });
 
@@ -552,7 +553,7 @@ export default {
       if (checkoutShippingAddress.value && savedAddresses.value?.addresses) {
         selectedSavedAddressId.value = savedAddresses.value.addresses.find(
           (e) => isEqualAddress(e, checkoutShippingAddress.value)
-        )?._id;
+        )?._id || savedAddresses.value?.addresses?.[0]?._id || undefined;
       }
     };
     const updateBillingStatus = (status) => {
@@ -571,6 +572,7 @@ export default {
       continueToBilling.value = true;
       await load();
       await loadSavedAddresses();
+      populateSelectedAddressId();
       await loadCountries();
       // await loadShipments();
 
@@ -586,7 +588,6 @@ export default {
         form.value = _.omit(checkoutShippingAddress.value, ['_id']);
       }
 
-      populateSelectedAddressId();
       continueToBilling.value = false;
       // authorityToLeaveChanged('falseValue');
     });
