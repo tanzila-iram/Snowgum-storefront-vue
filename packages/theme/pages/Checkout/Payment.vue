@@ -158,7 +158,7 @@
           @click="processOrder"
           >
           <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
-            <div>{{ $t('pages.checkout.payment.make_an_order') }}</div>
+            <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
           </SfLoader>
           </SfButton>
         </div>

@@ -22,7 +22,7 @@
           :aria-label="
             $t('components.app_header.aria_label_open_account_button')
           "
-          @click="toggleSignupModal"
+          @click="handleClick"
         >
           Join the Club
         </SfButton>
@@ -40,6 +40,9 @@ import { SfButton, SfTopBar } from '@storefront-ui/vue';
 import LocaleSelector from './LocaleSelector';
 import { useUiState } from '~/composables';
 import { useUser } from '@vue-storefront/spree';
+import {
+  useRouter,
+} from '@nuxtjs/composition-api';
 
 export default {
   components: {
@@ -48,21 +51,32 @@ export default {
     LocaleSelector,
   },
   setup(props, { root }) {
+    const router = useRouter();
     const { toggleLoginModal, toggleSignupModal } = useUiState();
-    const { isAuthenticated } = useUser();
+    const { isAuthenticated } = useUser();   
 
     const handleAccountClick = async () => {
       if (isAuthenticated.value) {
         const localeAccountPath = root.localePath({ name: 'my-account' });
         return router.push(localeAccountPath);
       }
+      // toggleLoginModal
+      const localPath = `${root.localePath()}/login`;
+      return router.push(localPath);
+      
+    };
+    const handleClick = async () => {
 
-      toggleLoginModal();
+      toggleSignupModal();
+      // const localPath = `${root.localePath()}/login`;
+      // return router.push(localPath);
+      
     };
     return {
       handleAccountClick,
       toggleSignupModal,
       isAuthenticated,
+      handleClick,
     };
   },
 };
