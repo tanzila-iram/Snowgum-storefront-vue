@@ -13,6 +13,7 @@
       :addresses="savedAddresses.addresses"
       :saved-address="checkoutShippingAddress"
       :isFormSubmitted="isFormSubmitted"
+      :defaultSelected="defaultSelected"      
       @input="getBackToShippingDetails()"
     />
     <SfLoader :loading="loading" :class="{ loader: loading }">
@@ -410,6 +411,7 @@ export default {
     const authorityToLeave = ref(null);
     const continueToBilling = ref(false);
     const loadingStates = ref(false);
+    const defaultSelected = ref(undefined);
 
     const buttonText = ref(null);
     const { $toast } = useVSFContext();
@@ -433,8 +435,6 @@ export default {
     const { isAuthenticated } = useUser();
     const context = useVSFContext();
     const billing = useBilling();
-
-    const selectedSavedAddressId = ref(undefined);
     const form = ref({
       email: '',
       firstName: '',
@@ -448,6 +448,8 @@ export default {
       phone: null,
       authority_to_leave: false,
     });
+
+    const selectedSavedAddressId = ref(undefined);
 
     const specialInstructions=ref({special_instructions:""});
 
@@ -475,6 +477,12 @@ export default {
         (e) => e._id === selectedSavedAddressId.value
       );
     });
+
+    const getDefaultSelected = computed( () => {
+      if(savedAddresses.value?.addresses){
+        return savedAddresses.value?.addresses[0]._id;      
+      }
+   });
 
     const getBackToShippingDetails = () => {
       if (isFormSubmitted.value) {
@@ -559,7 +567,6 @@ export default {
         router.push(context.app.localePath('/checkout/billing'));
       }
     };
-
     onMounted(async () => {
       continueToBilling.value = true;
       await load();
@@ -641,7 +648,8 @@ export default {
       // authorityToLeave,
       // authorityToLeaveChanged,
       sameBillingAddress,
-      // specialInstructions
+      // specialInstructions,
+      defaultSelected:getDefaultSelected
     };
   },
 };

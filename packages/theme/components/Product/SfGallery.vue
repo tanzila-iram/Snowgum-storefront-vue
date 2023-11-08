@@ -53,7 +53,7 @@
             class="sf-button--pure sf-gallery__item"
             :class="{ 'sf-gallery__item--selected': index === activeIndex }"
             @click="go(index)"
-          >
+          >&nbsp;
             <SfImage
               class="sf-gallery__thumb"
               :src="image.mobile.url"
