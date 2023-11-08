@@ -82,7 +82,7 @@
       <template #content-bottom>
         <transition name="sf-fade">
           <div v-if="totalItems">
-            <h5 class="login-join-club" v-if="(!isAuthenticated)"> <a href="/checkout/shipping">Login or Join the Club</a> to save <span
+            <h5 class="login-join-club" v-if="(!isAuthenticated)"> <a href="/login">Login or Join the Club</a> to save <span
                 class="d-flex"> <span>{{ $n(club_price, 'currency') }}</span> </span> on this order</h5>
             <SfProperty :name="$t('components.cart_sidebar.subtotal_price')"
               class="sf-property--full-width sf-property--large my-cart__total-price">

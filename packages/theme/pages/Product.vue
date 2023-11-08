@@ -380,13 +380,19 @@ export default {
     const { addItem, loading, error } = useCart();
     const { slug } = route.value.params;
 
-    const product = computed(
-      () =>
-        productGetters.getFiltered(products.value, {
-          master: true,
-          attributes: route.value.query,
-        })[0]
-    );
+    const product = computed(() => {
+      const productFilter = productGetters.getFiltered(products.value, {
+        master: true,
+        attributes: route.value.query,
+      })[0];
+
+    if(productFilter) return productFilter;
+
+    return products.value[0];
+      
+    });
+
+
 
     const relatedProducts = computed(() =>
       facetGetters.getProducts(relatedResult.value)
@@ -429,12 +435,14 @@ export default {
         } else {
           redirectTo = true;
         }
+        var errorMessage = 'No variant available';
+        context?.$toast?.show(errorMessage, { duration: 5000 });
 
-        if (redirectTo == true) {
-          var errorMessage = 'No variant available';
-          context?.$toast?.show(errorMessage, { duration: 5000 });
-          router.push('/');
-        }
+        // if (redirectTo == true) {
+        //   var errorMessage = 'No variant available';
+        //   context?.$toast?.show(errorMessage, { duration: 5000 });
+        //   router.push('/');
+        // }
       }
     }, 5000);
 
@@ -674,53 +682,6 @@ export default {
                   totalDiscontinued
                 );
               }
-              // if (sizeFound == 1 && obj1.presentation == color.value) {
-              //   if (objectVal.is_available == false || obj.inStock == false) {
-              //     // TotalnotAvailableSize = TotalnotAvailableSize + 1;
-              //     totalDiscontinued = checkIfVariantAvailable(
-              //       obj,
-              //       totalDiscontinued
-              //     );
-              //   }
-              //   sizeFound = 0;
-              // } else if (obj1.presentation == color.value) {
-              //   colorFound = 1;
-              //   totalAvailable = totalAvailable + 1;
-              //   options.value.Size.map(function (obj2, i2) {
-              //     sizeFound = 0;
-              //     if (obj2.value == obj1.presentation) {
-              //       sizeFound = 1;
-              //     }
-              //     if (colorFound == 1 && sizeFound == 1) {
-              //       if (obj2.is_available == false || obj.inStock == false) {
-              //         // TotalnotAvailableSize = TotalnotAvailableSize + 1;
-              //         totalDiscontinued = checkIfVariantAvailable(
-              //           obj,
-              //           totalDiscontinued
-              //         );
-              //       }
-              //     }
-              //     sizeFound = 0;
-              //   });
-              // } else {
-              //   sizeFound = 0;
-              //   options.value.Size.map(function (obj2, i2) {
-              //     if (obj2.value == obj1.presentation) {
-              //       sizeFound = 1;
-              //       objectVal = obj2;
-              //       if (colorFound == 1) {
-              //         if (obj2.is_available == false || obj.inStock == false) {
-              //           // TotalnotAvailableSize = TotalnotAvailableSize + 1;
-              //           totalDiscontinued = checkIfVariantAvailable(
-              //             obj,
-              //             totalDiscontinued
-              //           );
-              //         }
-              //       }
-              //       return false;
-              //     }
-              //   });
-              // }
             });
           });
 
@@ -732,17 +693,6 @@ export default {
           ) {
             MatchedValue = 1;
           }
-          // if(color.value == "Navy"){
-          // console.log(color.value," this is color value")
-          //     console.log(TotalColourFound," this is colour found total")
-          // console.log(totalAvailable," total available here")
-          //  //console.log(TotalnotAvailableSize," total not availalbe here")
-          // console.log(color.value," this is color")
-          // console.log(sizeValue," this is size");
-          // console.log(MatchedValue," Matched Value here ");
-          // console.log(  totalDiscontinued," this is totalDis");
-          // console.log("--------->")
-          // }
         }
         return MatchedValue;
       } else {
@@ -805,10 +755,6 @@ export default {
         if (MatchedValue == 2) {
           MatchedValue = 1;
           products.value.map(function (obj, i) {
-            // var colorValue = configuration.value.Colour;
-            // var MatchedValue = 2;
-            // var colorMatched = 0;
-            // var sizeMatched = 0;
             if (obj.is_master == false) {
               colorMatched = 0;
               sizeMatched = 0;
@@ -825,11 +771,6 @@ export default {
               });
             }
           });
-          // console.log("last Matched 2 ")
-          //   console.log(size.value," this is size");
-          //   console.log(colorValue," this is color");
-          //   console.log(MatchedValue," this is match")
-          //   console.log(" ------>")
         }
 
         return MatchedValue;
@@ -852,15 +793,7 @@ export default {
               if (colorMatched == 1 && sizeMatched == 1) {
                 MatchedValue = 3;
               }
-              // console.log(obj1," this is obje1")
-              // console.log(size.value," this is size")
-              // console.log(colorValue," thisi scolor")
             });
-            // console.log("else if optionValue color")
-            // console.log(size.value," this is size");
-            // console.log(colorValue," this is color");
-            // console.log(MatchedValue," this is match")
-            // console.log(" ------>")
           }
         });
         return MatchedValue;

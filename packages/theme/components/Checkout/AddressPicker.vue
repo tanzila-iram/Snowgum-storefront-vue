@@ -3,7 +3,7 @@
     class="address-picker"
     v-if="addresses && addresses.length > 0"
     :class="{'disable-input': isFormSubmitted}"
-    :selected="defaultSelected"
+    :selected="selectedAddressId"
     @change="onSelectAddress"
   >
     <SfAddress
@@ -44,18 +44,12 @@ export default {
     isFormSubmitted: {
       type: Boolean,
       default: false
-    },
-    defaultSelected:{
-      type:String,
-      default: ''
     }
   },
   data() {
     return {
       selectedAddressId: this.value
     };
-  },
-  mounted() {
   },
   methods: {
     onSelectAddress(addressId) {
