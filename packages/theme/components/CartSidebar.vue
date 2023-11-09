@@ -174,21 +174,12 @@ export default {
       return club_price_savings
     });
 
-
     const clubPriceSavings = computed(() =>
       cartGetters.clubPriceSavings(cart.value)
     );
     const router = useRouter();
     const { $toast } = useVSFContext();
     const errorResult = computed(() => error.value);
-
-    const club_price = computed(() => {
-      let club_price_savings = 0;
-      for (let i = 0; i < cartLineItems.value.length; i++) {
-        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0;
-      }
-      return club_price_savings;
-    });
 
     const {
       wishlist,
