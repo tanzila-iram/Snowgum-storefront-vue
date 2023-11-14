@@ -157,9 +157,9 @@
           id="makePayment"
           @click="processOrder"
           >
-          <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
-            <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
-          </SfLoader>
+            <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
+              <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
+            </SfLoader>
           </SfButton>
         </div>
       </div>
@@ -182,8 +182,8 @@ import {
   SfLink,
   SfLoader
 } from '@storefront-ui/vue';
-import { onSSR, Logger,useVSFContext } from '@vue-storefront/core';
-import { ref, computed, useRouter,onMounted } from '@nuxtjs/composition-api';
+import { onSSR, Logger, useVSFContext } from '@vue-storefront/core';
+import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
 import {
   useMakeOrder,
   useCart,
@@ -211,19 +211,15 @@ export default {
   },
   setup(_props, { root }) {
     const router = useRouter();
-    const { cart, load,setCart } = useCart();
-    const { make, loading, error: makeError } = useMakeOrder();
-    const { $toast,$spree } = useVSFContext();
+    const { cart, load, setCart } = useCart();
+    const { make, error: makeError } = useMakeOrder();
+    const { $toast, $spree } = useVSFContext();
     const isPaymentReady = ref(false);
     const savePayment = ref(null);
-    const isLoading=ref(false);
-    const gatewayUsed=ref("");
-    // const terms = ref(false);
-
+    const isLoading = ref(false);
+    const gatewayUsed = ref('');
     const { isAuthenticated } = useUser();
-
-    const paymentError=ref("");
-    console.log("cart",cart)
+    const paymentError = ref('');
 
     onSSR(async () => {
       await load();
@@ -233,84 +229,83 @@ export default {
       isPaymentReady.value = params.isPaymentReady;
       savePayment.value = params.savePayment;
 
-      if(params.gatewayUsed){
-        gatewayUsed.value=params.gatewayUsed;
-        paymentError.value="";
+      if (params.gatewayUsed) {
+        gatewayUsed.value = params.gatewayUsed;
+        paymentError.value = '';
       }
     };
 
-    const updateIsLoading=() =>{
-      isLoading.value=false;
-    }
+    const updateIsLoading = () =>{
+      isLoading.value = false;
+    };
 
-    const previousPage =() =>{
-      isLoading.value=true;
+    const previousPage = () =>{
+      isLoading.value = true;
       router.push(root.localePath('/checkout/billing'));
-      console.log("cart2222",cart)
-    }
+    };
 
     const removeGiftCard = async() =>{
-      isLoading.value=true;
+      isLoading.value = true;
       await $spree.api.removeGiftCard();
       const updatedCart = await $spree.api.getCart();
-        setCart(updatedCart);
-        isLoading.value=false;
-    }
+      setCart(updatedCart);
+
+      isPaymentReady.value = false;
+      isLoading.value = false;
+    };
 
     const processOrder = async () => {
-      isLoading.value =true;
+      isLoading.value = true;
       const orderId = orderGetters.getId(cart.value);
+
       try {
-           await savePayment.value();
+        await savePayment.value();
       } catch (e) {
         Logger.error(e);
-        isLoading.value =false;
+        isLoading.value = false;
         return;
       }
 
-      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" && (gatewayUsed.value != "Spree::Gateway::EwayRapid")){
-        if (gatewayUsed.value == "Spree::PaymentMethod::GiftCard") {
-          await make();
-        }
+      if (gatewayUsed.value == 'Spree::PaymentMethod::GiftCard') {
+        await make();
+      }
 
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
 
-        if(makeError.value.make.message == "No payment found"){
-          paymentError.value="Transaction Failed. Please check your card details carefully.";
-          if(gatewayUsed.value =="Spree::PaymentMethod::GiftCard"){
+        if (makeError.value.make.message == 'No payment found') {
+          paymentError.value = 'Transaction Failed. Please check your card details carefully.';
+
+          if (gatewayUsed.value == 'Spree::PaymentMethod::GiftCard') {
             $toast.error(paymentError.value, { duration: 5000 });
           }
-        }else{
+        } else {
           $toast.error(makeError.value.make.message, { duration: 5000 });
-        paymentError.value="";
+          paymentError.value = '';
         }
+
         const updatedCart = await $spree.api.getCart();
         setCart(updatedCart);
-        isLoading.value =false;
+        isLoading.value = false;
         return;
       }
+
       router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
-      }
-
-
     };
 
     onMounted(async () => {
       const updatedCart = await $spree.api.getCart();
-      console.log("Updated Cart",updatedCart)
       setCart(updatedCart);
-    })
+    });
 
     return {
       router,
       isPaymentReady,
-      // terms,
       isLoading,
       products: computed(() => cartGetters.getItems(cart.value)),
       totals: computed(() => cartGetters.getTotals(cart.value)),
       taxAmount: computed(() => cartGetters.getCartTaxAmount(cart.value)),
-      shippingPrice : computed(() => cartGetters.getShippingPrice(cart.value)),
+      shippingPrice: computed(() => cartGetters.getShippingPrice(cart.value)),
       cartGetters,
       processOrder,
       handlePaymentChange,
