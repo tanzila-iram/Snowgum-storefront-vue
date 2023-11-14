@@ -267,8 +267,12 @@ export default {
         isLoading.value =false;
         return;
       }
+
       if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" && (gatewayUsed.value != "Spree::Gateway::EwayRapid")){
-      //await make();
+        if (gatewayUsed.value == "Spree::PaymentMethod::GiftCard") {
+          await make();
+        }
+
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
 
@@ -286,7 +290,7 @@ export default {
         isLoading.value =false;
         return;
       }
-      //router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
       }
 
 

@@ -107,13 +107,13 @@ if(totalPayableAmount.value > 0){
                       braintree_nonce: payload.nonce
                       // braintree_nonce: 'fake-valid-nonce'
                     }
-          
+
                     const results = await $spree.api.savePaymentMethod(
                       methodId,
                       requiredPayload,
                       "brainTree"
                     );
-                    
+
                   }
                 } catch (e) {
                   Logger.error(e);
@@ -184,7 +184,6 @@ if(totalPayableAmount.value > 0){
       // let isLoading= true;
       //  emit('change:payment', { isLoading:true });
       //   return;
-      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
     };
 
     return {

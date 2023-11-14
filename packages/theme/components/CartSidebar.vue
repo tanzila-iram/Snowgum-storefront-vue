@@ -177,13 +177,6 @@ export default {
       return club_price_savings;
     });
 
-    const clubPriceSavings = computed(() =>
-      cartGetters.clubPriceSavings(cart.value)
-    );
-    const router = useRouter();
-    const { $toast } = useVSFContext();
-    const errorResult = computed(() => error.value);
-
     const {
       wishlist,
       addItem: addItemToWishlist,

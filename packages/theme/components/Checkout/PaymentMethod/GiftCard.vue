@@ -12,7 +12,7 @@
                 :valid="!errors[0]"
                 :errorMessage="errors[0]"
                 name="Coupon Code"
-                :label="'Gift Code *'"
+                :label="'Gift Card'"
                 class="form__element"
                 :disabled="(totals.gift_card && totals.gift_card > 0) ? true : false"
               />
@@ -91,9 +91,20 @@ export default{
         // console.log(payload," this i payload")
         // form.value.code="";
         await $spree.api.giftCardPayment(methodId, payload);
+
         const updatedCart = await $spree.api.getCart();
         setCart(updatedCart);
-        loading.value=false;
+
+        if (updatedCart.balance == 0) {
+          emit('change:payment', {
+            isPaymentReady: true,
+            savePayment,
+            gatewayUsed: 'Spree::PaymentMethod::GiftCard'
+          });
+        }
+
+        loading.value = false;
+
         return true;
       } catch (e) {
         loading.value=false;
