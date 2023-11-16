@@ -67,7 +67,7 @@ export default {
         terms_and_conditions: 'Terms and conditions',
         go_back: 'Go back',
         make_an_order: 'Make an order',
-        pay_now: 'Pay Now',        
+        pay_now: 'Complete Order',
         table_headers: [
           { key: 'description', value: 'Description' },
           { key: 'size', value: 'Size' },
