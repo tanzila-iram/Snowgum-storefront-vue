@@ -38,7 +38,8 @@ export const getCartTotals = (cart: Cart): AgnosticTotals => {
     special: cart?.itemTotalAmount || 0,
     grandTotal:cart?.total || 0,
     gift_card:cart?.gift_card || 0,
-    balance:cart?.balance || 0
+    balance:cart?.balance || 0,
+    adjustmentTotal:cart?.adjustmentTotal || 0
   };
 };
 
