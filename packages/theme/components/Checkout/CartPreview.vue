@@ -134,9 +134,10 @@ export default {
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
     const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
     const blackFridayDiscount = computed(() => {
-      if(totals.value.subtotal > (totals.value?.total- shippingPrice.value)){
-        return  (totals.value?.total-shippingPrice.value) - totals.value.subtotal
+      if (totals.value.subtotal > totals.value.total) {
+        return (totals.value.total - totals.value.subtotal);
       }
+
       return 0;
     });
 
