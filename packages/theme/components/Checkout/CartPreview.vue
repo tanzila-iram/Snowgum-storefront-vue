@@ -24,6 +24,12 @@
         :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
       />
       <SfProperty
+        v-if="adjustmentTotal"
+        :name="'Discount Applied'"
+        :value="adjustmentTotal"
+        :class="['sf-property--full-width', 'sf-property--large property']"
+      />
+      <SfProperty
         v-for="discount in discounts"
         :key="discount.id"
         :name="discount.name + (discount.code && ` (${discount.code})`)"
@@ -127,6 +133,9 @@ export default {
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
     const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
+    const adjustmentTotal = computed(() => {
+      return totals.value.adjustmentTotal;
+    });
 
   const changePromoCode = () => {
     couponError.value="";
@@ -168,6 +177,7 @@ export default {
       applyForCoupon,
       couponError,
       couponApplied,
+      adjustmentTotal
     };
   }
 };
