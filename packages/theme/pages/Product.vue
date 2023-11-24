@@ -236,6 +236,30 @@
             class="product__add-to-cart"
             @click="addItemToCart({ product, quantity: parseInt(qty) })"
           />
+          <div class="product-promotion">
+            <div v-if="product.promotions.length">
+              <div
+                class="promo-card"
+                v-for="(promotion, i) in product.promotions"
+                :key="i">
+                <h4 class="promotion-name font-black">{{promotion.name}}</h4>
+                <p class="font-black">{{promotion.description}}</p>
+                <!-- <p class="font-black">{{promotion.code}}</p> -->
+                <div v-if="promotion.productData && promotion.productData.length >= 2">
+                  <p><i>Pick and mix any of the following:</i></p>
+
+                  <ul v-for="(promotionProduct, i) in promotion.productData"
+                    :key="i">
+                     <li>
+                      <a class="promo-link" :href="'/p/'+promotionProduct.id+'/'+promotionProduct.attributes.slug+'/'">{{promotionProduct.attributes.name}}</a>
+                      </li>
+                </ul>
+                </div>
+              </div>
+            </div>
+            <div v-else="">
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -387,7 +411,6 @@ export default {
       })[0];
 
     if(productFilter) return productFilter;
-
     return products.value[0];
       
     });
@@ -1411,4 +1434,21 @@ export default {
     }
   }
 }
+.promo-card {
+    padding: 12px;
+    margin: 12px 0px;
+    border: 2px solid #f0652b;
+}
+.promo-card ul {
+  padding: 0px;
+}
+.promo-card ul li{
+    list-style-type: none;
+    text-decoration: underline;
+    color:#3D7193;
+}
+.promo-card ul li a {
+    color:#3D7193;
+}
+
 </style>

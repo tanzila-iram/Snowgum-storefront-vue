@@ -76,6 +76,34 @@ const deserializeProperties = (included, product) => {
   }));
 };
 
+const deserializePromotion = (included, product) => {
+
+  let promotions = included.filter((item)=> (item.type=="promotion"))
+  let products = included.filter((item)=> (item.type=="product"))
+
+
+
+   let data = promotions.map((promotion) => {
+    let productData = [];
+    // let productId = promotion?.relationships?.products?.data;
+    for(let i=0; i< promotion?.relationships?.products?.data.length;i++){
+      let productId = promotion?.relationships?.products?.data?.[i]?.id;
+      let product = products.find(product => product.id == productId);
+      productData.push(product);
+    }
+
+    let promo = {
+     name: promotion.attributes.name,
+     description: promotion.attributes.description,
+     code: promotion.attributes.code,
+     promotionProducts: promotion?.relationships?.products?.data || [],
+     productData: productData    
+   }
+   return promo;
+  });
+   return data;
+ };
+
 const deserializeOptionTypes = (included, product): OptionType[] => {
   const optionTypes = extractRelationships(included, 'option_type', 'option_types', product);
 
@@ -158,6 +186,7 @@ const partialDeserializeProductVariant = (
   optionValues: deserializeOptionValues(attachments, variant),
   breadcrumbs: buildBreadcrumbs(attachments, product),
   properties: deserializeProperties(attachments, product),
+  promotions: deserializePromotion(attachments, product),
   displayPrice: variant.attributes.display_price,
   price: {
     original: variant.attributes.price,
