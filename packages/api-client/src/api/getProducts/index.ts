@@ -10,9 +10,9 @@ export default async function getProducts({ client, config }: ApiContext, params
     let include;
 
     if (config.spreeFeatures.fetchPrimaryVariant) {
-      include = 'primary_variant,default_variant,variants.option_values,option_types,taxons,images';
+      include = 'primary_variant,default_variant,variants.option_values,option_types,taxons,images,advertised_promotions.products';
     } else {
-      include = 'default_variant,variants.option_values,option_types,taxons,images';
+      include = 'default_variant,variants.option_values,option_types,taxons,images,advertised_promotions.products';
     }
 
     const optionValueIds = optionTypeFilters?.map(filter => filter.optionValueId);
@@ -41,8 +41,8 @@ export default async function getProducts({ client, config }: ApiContext, params
           name: term
         },
         fields: {
-          product: 'name,slug,sku,description,primary_variant,default_variant,variants,option_types,taxons,member_price',
-          variant: 'sku,price,display_price,in_stock,product,images,option_values,is_master,attributes'
+          product: 'name,slug,sku,description,primary_variant,default_variant,variants,option_types,taxons,member_price,advertised_promotions.products',
+          variant: 'sku,price,display_price,in_stock,product,images,option_values,is_master,attributes,advertised_promotions.products'
         },
         include,
         page,
