@@ -8,9 +8,9 @@ export default async function getProduct({ client, config }: ApiContext, { slug,
   let include;
 
   if (config.spreeFeatures.fetchPrimaryVariant) {
-    include = 'primary_variant,default_variant,variants.option_values,option_types,product_properties,taxons,taxons.parent,images';
+    include = 'primary_variant,default_variant,variants.option_values,option_types,product_properties,taxons,taxons.parent,images,advertised_promotions.products';
   } else {
-    include = 'default_variant,variants.option_values,option_types,product_properties,taxons,taxons.parent,images';
+    include = 'default_variant,variants.option_values,option_types,product_properties,taxons,taxons.parent,images,advertised_promotions.products';
   }
 
   const result = await client.products.show(

@@ -33,6 +33,11 @@ export type Property = {
   name: string;
   value: string;
 };
+export type Promotion = {
+  name: string;
+  description: string;
+  code: string;
+};
 
 export type ProductVariant = {
   _id: number;
@@ -46,6 +51,7 @@ export type ProductVariant = {
   sku: string;
   images: Image[];
   properties: Property[];
+  promotions: Promotion[];  
   breadcrumbs: AgnosticBreadcrumb[];
   optionTypes: OptionType[];
   optionValues: OptionValue[];
