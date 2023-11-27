@@ -44,14 +44,14 @@ export type ProductVariant = {
   _productId: number;
   _variantId: number;
   description: string;
-  discontinue_on:string;
+  discontinue_on: string;
   _categoriesRef: string[];
   name: string;
   slug: string;
   sku: string;
   images: Image[];
   properties: Property[];
-  promotions: Promotion[];  
+  promotions: Promotion[];
   breadcrumbs: AgnosticBreadcrumb[];
   optionTypes: OptionType[];
   optionValues: OptionValue[];
