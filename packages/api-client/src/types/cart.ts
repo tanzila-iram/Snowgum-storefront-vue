@@ -1,5 +1,11 @@
 import { Address } from './checkout';
 
+export type OrderPromotion = {
+    id: number;
+    name: string;
+    amount: string;
+};
+
 export type LineItem = {
   id: number;
   _variantId: number;
@@ -35,6 +41,7 @@ export type Cart = {
   shipTotalAmount: number;
   taxTotalAmount: number;
   adjustmentTotal: string;
+  orderPromotions: OrderPromotion[];
   lineItems: LineItem[];
   itemCount: number;
   completedAt: Date;

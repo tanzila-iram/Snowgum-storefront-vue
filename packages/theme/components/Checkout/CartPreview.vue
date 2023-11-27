@@ -24,19 +24,6 @@
         :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
       />
       <SfProperty
-        v-if="adjustmentTotal"
-        :name="'Discount Applied'"
-        :value="adjustmentTotal"
-        :class="['sf-property--full-width', 'sf-property--large property']"
-      />
-      <SfProperty
-        v-for="discount in discounts"
-        :key="discount.id"
-        :name="discount.name + (discount.code && ` (${discount.code})`)"
-        :value="'-' + $n(discount.value, 'currency')"
-        class="sf-property--full-width sf-property--small"
-      />
-     <SfProperty
         v-if="hasSpecialPrice"
         :value="$n(totals.special, 'currency')"
         class="sf-property--full-width sf-property--small property special-price"
@@ -46,6 +33,13 @@
         :name="$t('components.checkout.cart_preview.shipping')"
         :value="$n((shippingPrice || 0), 'currency')"
         class="sf-property--full-width sf-property--large property"
+      />
+      <SfProperty
+        v-for="op in orderPromotions"
+        :key="op.id"
+        :name="op.name"
+        :value="op.amount"
+        class="sf-property--full-width sf-property--large"
       />
       <SfProperty
         :name="$t('components.checkout.cart_preview.total')"
@@ -128,14 +122,12 @@ export default {
     const showPromoCode = ref(false);
 
     const products = computed(() => cartGetters.getItems(cart.value));
+    const orderPromotions = computed(() => cartGetters.getPromotions(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
     const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
-    const adjustmentTotal = computed(() => {
-      return totals.value.adjustmentTotal;
-    });
 
   const changePromoCode = () => {
     couponError.value="";
@@ -177,7 +169,7 @@ export default {
       applyForCoupon,
       couponError,
       couponApplied,
-      adjustmentTotal
+      orderPromotions
     };
   }
 };
