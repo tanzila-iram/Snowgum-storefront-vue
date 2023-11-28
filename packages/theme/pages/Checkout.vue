@@ -33,7 +33,7 @@
           </SfSteps>
           <nuxt-child v-else />
         </div>
-        <div v-if="!isThankYou" class="checkout__aside desktop-only">
+        <div v-if="!isThankYou" class="checkout__aside p-2">
           <transition name="fade">
             <CartPreview key="order-summary" />
           </transition>
@@ -167,5 +167,10 @@ export default {
       cursor: default;
     }
   }
+}
+@media (max-width: 1023px){
+  .checkout__aside {
+    margin-top: 24px;
+}
 }
 </style>
