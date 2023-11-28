@@ -237,10 +237,10 @@
             @click="addItemToCart({ product, quantity: parseInt(qty) })"
           />
           <div class="product-promotion">
-            <div v-if="product.promotions.length">
+            <div v-if="productPromotions && productPromotions.length">
               <div
                 class="promo-card"
-                v-for="(promotion, i) in product.promotions"
+                v-for="(promotion, i) in productPromotions"
                 :key="i">
                 <h4 class="promotion-name font-black">{{promotion.name}}</h4>
                 <p class="font-black">{{promotion.description}}</p>
@@ -561,6 +561,8 @@ export default {
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
+    const productPromotions = computed(() => product?.value?.promotions || []);
+    
 
     watch(error, (error, prevError) => {
       if (
@@ -871,6 +873,7 @@ export default {
       customUpdateFilter,
       configuration,
       product,
+      productPromotions,
       isInStock,
       IsMaster,
       relatedProducts: computed(() =>
