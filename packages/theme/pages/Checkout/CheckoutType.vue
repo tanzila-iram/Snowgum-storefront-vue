@@ -96,7 +96,11 @@ export default {
 </script>
 <script>
 import { SfInput, SfButton, SfLoader } from '@storefront-ui/vue';
+<<<<<<< HEAD
 import { useUser, useForgotPassword, useGuest, useCart, cartGetters } from '@vue-storefront/spree';
+=======
+import { useUser, useForgotPassword, useGuest, useCart  , cartGetters} from '@vue-storefront/spree';
+>>>>>>> e8e0904 (fix: conflict resolve)
 import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
