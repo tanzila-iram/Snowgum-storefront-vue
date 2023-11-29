@@ -44,7 +44,7 @@ export type ProductVariant = {
   _productId: number;
   _variantId: number;
   description: string;
-  discontinue_on:string;
+  discontinue_on: string;
   _categoriesRef: string[];
   name: string;
   slug: string;

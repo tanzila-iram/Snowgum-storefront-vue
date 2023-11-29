@@ -1,7 +1,8 @@
 import { CartGetters, AgnosticPrice, AgnosticTotals, AgnosticCoupon, AgnosticDiscount } from '@vue-storefront/core';
-import { Cart, LineItem } from '@vue-storefront/spree-api/src/types';
+import { Cart, OrderPromotion, LineItem } from '@vue-storefront/spree-api/src/types';
 
 export const getCartItems = (cart: Cart): LineItem[] => cart?.lineItems || [];
+export const getCartPromotions = (cart: Cart): OrderPromotion[] => cart?.orderPromotions || [];
 
 export const getCartItemVariantId = (lineItem: LineItem): number => lineItem?._variantId;
 
@@ -36,14 +37,14 @@ export const getCartTotals = (cart: Cart): AgnosticTotals => {
     total: cart?.totalAmount || 0,
     subtotal: cart?.itemTotalAmount || 0,
     special: cart?.itemTotalAmount || 0,
-    grandTotal:cart?.total || 0,
-    gift_card:cart?.gift_card || 0,
-    balance:cart?.balance || 0
+    grandTotal: cart?.total || 0,
+    gift_card: cart?.gift_card || 0,
+    balance: cart?.balance || 0,
+    adjustmentTotal: cart?.adjustmentTotal || 0
   };
 };
 
-export const getCartTaxAmount =(cart:Cart):number=>cart?.taxTotalAmount || 0;
-
+export const getCartTaxAmount = (cart:Cart):number=>cart?.taxTotalAmount || 0;
 
 export const getCartShippingPrice = (cart: Cart): number => cart?.shipTotalAmount;
 
@@ -57,9 +58,9 @@ export const getCoupons = (cart: Cart): AgnosticCoupon[] => [];
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const getDiscounts = (cart: Cart): AgnosticDiscount[] => [];
 
-export const clubPriceSavings =(cart:Cart)=>cart.club_price_savings || 0;
+export const clubPriceSavings = (cart:Cart)=>cart.club_price_savings || 0;
 
-export const cartCurrency =(cart:Cart)=>cart.currency || 0;
+export const cartCurrency = (cart:Cart)=>cart.currency || 0;
 
 const cartGetters: CartGetters<Cart, LineItem> = {
   getTotals: getCartTotals,
@@ -76,6 +77,7 @@ const cartGetters: CartGetters<Cart, LineItem> = {
   getItemSlug: getCartItemSlug,
   getFormattedPrice: getFormattedPrice,
   getTotalItems: getCartTotalItems,
+  getPromotions: getCartPromotions,
   getCoupons,
   getDiscounts,
   getCartTaxAmount,

@@ -48,6 +48,13 @@
         class="sf-property--full-width sf-property--large property"
       />
       <SfProperty
+        v-for="op in orderPromotions"
+        :key="op.id"
+        :name="op.name"
+        :value="op.amount"
+        class="sf-property--full-width sf-property--large"
+      />
+      <SfProperty
         :name="$t('components.checkout.cart_preview.total')"
         :value="$n(totals.total, 'currency')"
         class="sf-property--full-width sf-property--large property-total"
@@ -128,6 +135,7 @@ export default {
     const showPromoCode = ref(false);
 
     const products = computed(() => cartGetters.getItems(cart.value));
+    const orderPromotions = computed(() => cartGetters.getPromotions(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
@@ -182,6 +190,7 @@ export default {
       applyForCoupon,
       couponError,
       couponApplied,
+      orderPromotions
     };
   }
 };
