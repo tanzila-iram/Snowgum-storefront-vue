@@ -317,8 +317,6 @@ export default {
 
     const closeOrFocusSearchBar = () => {
       router.push({path: root.localePath()});
-      isSearchOpen.value = false;
-      closeSearch();
       if (isMobile.value) {       
         term.value = '';
         return searchBarRef.value.$el.children[0].focus();
