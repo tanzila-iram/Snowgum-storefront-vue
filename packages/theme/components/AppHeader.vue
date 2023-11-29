@@ -74,13 +74,20 @@
                 <SfIcon color="var(--c-text)" size="18px" icon="cross" />
               </span>
             </SfButton>
-            <SfButton
+            <!-- <SfButton
               v-else
               :aria-label="
                 $t('components.app_header.aria_label_open_search_button')
               "
               class="sf-search-bar__button sf-button--pure"
               @click="isSearchOpen ? closeSearch() : openSearch()"
+            > -->
+            <SfButton
+              v-else
+              :aria-label="
+                $t('components.app_header.aria_label_open_search_button')
+              "
+              class="sf-search-bar__button sf-button--pure"
             >
               <span class="sf-search-bar__icon">
                 <SfIcon color="var(--c-text)" size="20px" icon="search" />
@@ -154,7 +161,6 @@
       :term="term"
       :loading="loading"
       @close="closeSearch"
-      v-click-outside="closeSearch"
       @removeSearchResults="removeSearchResults"
     />
     <template>
@@ -190,6 +196,7 @@ import {
   onBeforeUnmount,
   useRouter,
   onMounted,
+  useRoute,
 } from '@nuxtjs/composition-api';
 import { useUiHelpers } from '~/composables';
 import LocaleSelector from './LocaleSelector';
@@ -218,6 +225,8 @@ export default {
   directives: { clickOutside },
   setup(props, { root }) {
     const router = useRouter();
+    const route = useRoute()
+
     const {
       toggleCartSidebar,
       toggleWishlistSidebar,
@@ -264,6 +273,15 @@ export default {
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
 
+    onMounted( async() => {
+      term.value = route?.value?.query?.term || '';
+      if(term.value){
+        openSearch();
+        await search({term: term.value, sort:'name' });
+      }
+
+    });
+
     // TODO: https://github.com/DivanteLtd/vue-storefront/issues/4927
     const handleAccountClick = async () => {
       if (isAuthenticated.value) {
@@ -271,8 +289,7 @@ export default {
         return router.push(localeAccountPath);
       }
         const localPath = `${root.localePath()}/login`;
-        return router.push(localPath);
-      
+        return router.push(localPath);     
 
       // toggleLoginModal();
     };
@@ -283,7 +300,6 @@ export default {
 
     const closeSearch = () => {
       if (!isSearchOpen.value) return;
-
       // term.value = '';
       isSearchOpen.value = false;
     };
@@ -294,12 +310,16 @@ export default {
       } else if (paramValue.target.value && paramValue.target.value != '') {
         term.value = paramValue.target.value;
       }
+      router.push({path: root.localePath(), query: {term: term.value} });
       await search({ term: term.value, sort:'name' });
+
     }, 1000);
 
     const closeOrFocusSearchBar = () => {
-      if (isMobile.value) {
-        // return closeSearch();
+      router.push({path: root.localePath()});
+      isSearchOpen.value = false;
+      closeSearch();
+      if (isMobile.value) {       
         term.value = '';
         return searchBarRef.value.$el.children[0].focus();
       } else {
@@ -342,7 +362,6 @@ export default {
       unMapMobileObserver();
       // window.addEventListener('scroll', handleScroll);
     });
-
     return {
       accountIcon,
       cartTotalItems,
