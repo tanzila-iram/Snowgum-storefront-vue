@@ -14,8 +14,7 @@
           (shippingRateId) => selectShippingRate(shipment.id, shippingRateId)
         "
       />
-
-      <div class="form__action special-inst-field">
+     <div class="form__action special-inst-field">
         <ValidationProvider
           name="special_instructions"
           :rules="{
@@ -25,16 +24,20 @@
           v-slot="{ errors }"
           slim
         >
-          <SfInput
+        <label>Shipping Instructions (Optional)</label>
+          <SfTextarea
             :class="{ 'disable-input': continueToBillingVal }"
-            v-model="specialInstructions.special_instructions"
-            label="Shipping Instructions (Optional)"
+            v-model="specialInstructions.special_instructions"            
             name="special_instructions"
-            class="form__element"
+            class="form__element w-full block"
             :valid="!errors[0]"
             :errorMessage="errors[0]"
-            @input="() =>checkSpecialInstructionsLength()"
+            autofocus=true         
+            rows=2
+            placeholder="Write here...."
+            characterLimit="61"
           />
+
         </ValidationProvider>
       </div>
       <div class="form__action">
@@ -87,7 +90,7 @@
 </template>
 
 <script>
-import { SfButton, SfLoader, SfRadio, SfInput } from '@storefront-ui/vue';
+import { SfButton, SfLoader, SfRadio, SfInput, SfTextarea } from '@storefront-ui/vue';
 import { computed, ref, onMounted } from '@nuxtjs/composition-api';
 import { Logger, useVSFContext } from '@vue-storefront/core';
 import {
@@ -116,6 +119,7 @@ export default {
     ValidationProvider,
     SfRadio,
     SfInput,
+    SfTextarea
   },
 
   setup(_props, { emit }) {
@@ -275,4 +279,15 @@ export default {
     margin: 0 var(--spacer-xl) 0 0;
   }
 }
+.form__action.special-inst-field span, .form__action.special-inst-field div {
+    width: 100%;
+}
+.form__action.special-inst-field
+textarea#special_instructions {
+    resize: none;
+    border-radius: 4px;
+    margin-top: 9px;
+    width: 100%;
+}
+
 </style>

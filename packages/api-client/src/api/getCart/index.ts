@@ -18,6 +18,7 @@ const emptyCart: Cart = {
   taxTotalAmount: 0.0,
   adjustmentTotal: '',
   lineItems: [],
+  orderPromotions: [],
   itemCount: 0,
   completedAt: new Date(),
   address: {
@@ -47,7 +48,7 @@ export default async function getCart({ client, config }: ApiContext): Promise<C
 
     if (result.isSuccess()) {
       const payload = result.success();
-      
+
       const cart = deserializeCart(payload.data, payload.included, config);
 
       return cart;

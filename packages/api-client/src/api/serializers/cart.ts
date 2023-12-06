@@ -1,8 +1,6 @@
-import { OrderAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/Order';
 import { JsonApiDocument } from '@spree/storefront-api-v2-sdk/types/interfaces/JsonApi';
 import { CouponCode as CouponCodeAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/endpoints/CartClass';
-import { Cart, LineItem, ApiConfig } from '../../types';
-
+import { Cart, OrderPromotion, LineItem, ApiConfig } from '../../types';
 import { deserializeAddress } from './address';
 
 const findAttachment = (attachments: any[], id: string, type: string) => {
@@ -69,6 +67,20 @@ const filterIncludedLineItems = (included: any[], apiCart) => {
   return included.filter(e => e.type === 'line_item' && cartItemIds.includes(e.id));
 };
 
+const deserializeOrderPromotion = (orderPromotion: any): OrderPromotion => {
+  return {
+    id: parseInt(orderPromotion.id, 10),
+    name: orderPromotion.attributes.name,
+    amount: orderPromotion.attributes.display_amount
+  };
+};
+
+const filterIncludedOrderPromotions = (included: any[], apiCart) => {
+  const promotionIds = apiCart.relationships.promotions.data.map(p => p.id);
+
+  return included.filter(e => e.type === 'promotion' && promotionIds.includes(e.id));
+};
+
 const findAddress = (data, included) => {
   const shippingAddressId = data.relationships.shipping_address.data?.id || undefined;
   const billingAddressId = data.relationships.billing_address.data?.id || undefined;
@@ -95,6 +107,7 @@ export const deserializeCart = (apiCart: any, included: any[], config: any): Car
   shipTotalAmount: parseFloat(apiCart.attributes.ship_total),
   taxTotalAmount: parseFloat(apiCart.attributes.tax_total),
   adjustmentTotal: apiCart.attributes.display_adjustment_total,
+  orderPromotions: filterIncludedOrderPromotions(included, apiCart).map(orderPromotion => deserializeOrderPromotion(orderPromotion)),
   lineItems: filterIncludedLineItems(included, apiCart).map(item => deserializeLineItem(item, included, config)),
   itemCount: apiCart.attributes.item_count,
   address: findAddress(apiCart, included),
