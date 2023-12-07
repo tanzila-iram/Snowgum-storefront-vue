@@ -45,6 +45,7 @@
       </transition>
     </div>
     <div class="sf-gallery__thumbs">
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_up" @click="preview()"></div>
       <div class="sf-gallery__thumbs__inner">
         <slot name="thumbs" v-bind="{ images, active: activeIndex, go }">
           <SfButton
@@ -64,8 +65,8 @@
             <!-- available option image.desktop.url  image.mobile.url image.big.url -->
           </SfButton>
         </slot>
-      </div>      
-      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_down"></div>
+      </div>
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_down" @click="next()"></div>
       
     </div>
   </div>
@@ -274,6 +275,14 @@ export default {
       if (this.glide) {
         this.glide.go(`=${index}`);
       }
+    },
+    next() {
+      this.activeIndex = (this.activeIndex < (this.images.length-1))? this.activeIndex+1 : 0;
+      this.go(this.activeIndex);
+    },
+    preview() {
+      this.activeIndex = (this.activeIndex == 0)? (this.images.length-1) : this.activeIndex-1;
+      this.go(this.activeIndex);
     },
 
     startZoom(picture) {
