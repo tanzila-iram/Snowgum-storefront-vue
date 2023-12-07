@@ -1,25 +1,36 @@
 <template>
-  <div>
-    <ValidationObserver v-slot="{ handleSubmit }" key="gift-card">
-      <form class="form" @submit.prevent="handleSubmit(handlePayment)" autocomplete="off">
-        <ValidationProvider rules="required" v-slot="{ errors }">
-          <SfInput v-model="form.code" :valid="!errors[0]" :errorMessage="errors[0]"
-                   name="Coupon Code" :label="'Gift Card'" class="form__element"
-                   :disabled="(totals.gift_card && totals.gift_card > 0) ? true : false"
-          />
-        </ValidationProvider>
-
-        <SfButton :disabled="loading || (totals.gift_card && totals.gift_card > 0)" type="submit"
-                  class="form__button">
-          {{ (totals.gift_card && totals.gift_card > 0) ? "Applied" : "Apply" }}
-        </SfButton>
-
-        <SfLoader :class="{ loader: loading }" :loading="loading">
-          <div></div>
-        </SfLoader>
-      </form>
-    </ValidationObserver>
-  </div>
+    <div>
+        <ValidationObserver v-slot="{ handleSubmit }" key="gift-card">
+            <form
+            class="form"
+            @submit.prevent="handleSubmit(handlePayment)"
+            autocomplete="off"
+          >
+          <ValidationProvider rules="required" v-slot="{ errors }">
+              <SfInput
+                v-model="form.code"
+                :valid="!errors[0]"
+                :errorMessage="errors[0]"
+                name="Coupon Code"
+                :label="'Gift Code *'"
+                class="form__element"
+                :disabled="(totals.gift_card && totals.gift_card > 0) ? true : false"
+              />
+            </ValidationProvider>
+            <SfButton
+              :disabled="loading || (totals.gift_card && totals.gift_card > 0)"
+              type="submit"
+              class="form__button"
+            >
+           {{ (totals.gift_card && totals.gift_card > 0) ? "Applied" : "Apply" }}
+            </SfButton> 
+            <SfLoader :class="{ loader: loading }" :loading="loading"> 
+                <div></div> 
+            </SfLoader> 
+            <p class="gift-card-message">{{ "Spit Payments using Gift Card and Paypal is not available." }}</p>
+            </form>
+        </ValidationObserver>
+    </div>
 </template>
 <script>
 import { ref, reactive, computed } from '@nuxtjs/composition-api';
