@@ -18,13 +18,17 @@
     </div>
     <div class="chat">
       <div class="chat-controls" @click="chatVisible = !chatVisible">
-        <a class="open-chat" v-if="!chatVisible"><img src="../assets/images/live_chat.png" /></a>
+        <a class="open-chat" v-if="!chatVisible"
+          ><img src="../assets/images/live_chat.png"
+        /></a>
         <a class="close-chat" v-else>X</a>
       </div>
       <div class="chat-window" v-if="chatVisible">
-        <iframe id="chat-iframe"
+        <iframe
+          id="chat-iframe"
           src="https://risexperience.com.au/symbee-connect-chatclient/chatClient/snowgum/production/MainChat"
-          style="height: 100%; border: none; overflow: hidden;"></iframe>
+          style="height: 100%; border: none; overflow: hidden;"
+        ></iframe>
       </div>
     </div>
     <LazyHydrate when-visible>
@@ -82,14 +86,6 @@ export default {
     return {
       route
     };
-  },
-  mounted() {
-    const recaptchaScript = document.createElement("script");
-    recaptchaScript.append(`window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-877123014');`)
-    document.head.appendChild(recaptchaScript);
   }
 };
 </script>

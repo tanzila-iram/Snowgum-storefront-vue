@@ -157,9 +157,9 @@
           id="makePayment"
           @click="processOrder"
           >
-          <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
-            <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
-          </SfLoader>
+            <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
+              <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
+            </SfLoader>
           </SfButton>
         </div>
       </div>
@@ -219,8 +219,7 @@ export default {
     const isLoading = ref(false);
     const gatewayUsed = ref('');
     const { isAuthenticated } = useUser();
-
-    const paymentError=ref("");
+    const paymentError = ref('');
 
     onSSR(async () => {
       await load();
@@ -240,10 +239,10 @@ export default {
       isLoading.value = false;
     };
 
-    const previousPage =() =>{
-      isLoading.value=true;
-      router.push(root.localePath('/checkout/billing'))
-    }
+    const previousPage = () =>{
+      isLoading.value = true;
+      router.push(root.localePath('/checkout/billing'));
+    };
 
     const removeGiftCard = async() =>{
       isLoading.value = true;
@@ -296,7 +295,6 @@ export default {
 
     onMounted(async () => {
       const updatedCart = await $spree.api.getCart();
-      console.log("Updated Cart",updatedCart)
       setCart(updatedCart);
     });
 

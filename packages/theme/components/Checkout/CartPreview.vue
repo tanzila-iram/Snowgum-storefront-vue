@@ -24,19 +24,6 @@
         :class="['sf-property--full-width', 'sf-property--large property', { discounted: hasSpecialPrice }]"
       />
       <SfProperty
-        v-if="blackFridayDiscount"
-        :name="'15% Black Friday Discount'"
-        :value="$n(blackFridayDiscount || 0, 'currency')"
-        :class="['sf-property--full-width', 'sf-property--large property']"
-      />
-      <SfProperty
-        v-for="discount in discounts"
-        :key="discount.id"
-        :name="discount.name + (discount.code && ` (${discount.code})`)"
-        :value="'-' + $n(discount.value, 'currency')"
-        class="sf-property--full-width sf-property--small"
-      />
-     <SfProperty
         v-if="hasSpecialPrice"
         :value="$n(totals.special, 'currency')"
         class="sf-property--full-width sf-property--small property special-price"
@@ -141,13 +128,6 @@ export default {
     const discounts = computed(() => cartGetters.getDiscounts(cart.value));
     const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
     const taxAmount = computed(()=>cartGetters.getCartTaxAmount(cart.value));
-    const blackFridayDiscount = computed(() => {
-      if(totals.value.subtotal > (totals.value?.total- shippingPrice.value)){
-        return  (totals.value?.total-shippingPrice.value) - totals.value.subtotal
-      }
-      return 0;
-    });
-
 
   const changePromoCode = () => {
     couponError.value="";
@@ -172,7 +152,6 @@ export default {
 
     return {
       discounts,
-      blackFridayDiscount,
       totalItems,
       listIsHidden,
       products,

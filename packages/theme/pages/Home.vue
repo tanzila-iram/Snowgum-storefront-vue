@@ -468,9 +468,8 @@ export default {
         return acc;
       }, [])
     );
-    const imagess = computed(() => {
-        return bannerGetters.getCategoryBanners(categoryBanners?.value, backendUrl.value)
-      }
+    const imagess = computed(() =>
+      bannerGetters.getCategoryBanners(categoryBanners?.value, backendUrl.value)
     );
 
     const onSubscribe = () => {

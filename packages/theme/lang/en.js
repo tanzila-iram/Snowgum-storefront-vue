@@ -67,7 +67,7 @@ export default {
         terms_and_conditions: 'Terms and conditions',
         go_back: 'Go back',
         make_an_order: 'Make an order',
-        pay_now: 'Pay Now',        
+        pay_now: 'Complete Order',
         table_headers: [
           { key: 'description', value: 'Description' },
           { key: 'size', value: 'Size' },
@@ -278,13 +278,13 @@ export default {
     app_footer: {
       foot_menus: {
         items: [
-          { label: 'About Us', link: "/pages/aboutus" },
-          { label: 'Privacy Policy', link: "/pages/privacypolicy" },
-          { label: 'Terms & Conditions', link: "/pages/termsandconditions" },
-          { label: 'Gift Cards', link: "/pages/giftcards" },
-          { label: 'Sizing Guides', link: "/pages/sizingguides" },
-          { label: 'Shipping and Returns', link: "/pages/productreturns" },
-          { label: 'CONTACT US', link: "/pages/contactus" }
+          { label: 'About Us', link: "/aboutus" },
+          { label: 'Privacy Policy', link: "/privacypolicy" },
+          { label: 'Terms & Conditions', link: "/termsandconditions" },
+          { label: 'Gift Cards', link: "/giftcards" },
+          { label: 'Sizing Guides', link: "/sizingguides" },
+          { label: 'Shipping and Returns', link: "/productreturns" },
+          { label: 'CONTACT US', link: "/contactus" }
         ]
       },
       // departments: {

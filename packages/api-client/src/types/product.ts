@@ -51,7 +51,7 @@ export type ProductVariant = {
   sku: string;
   images: Image[];
   properties: Property[];
-  promotions: Promotion[];  
+  promotions: Promotion[];
   breadcrumbs: AgnosticBreadcrumb[];
   optionTypes: OptionType[];
   optionValues: OptionValue[];
