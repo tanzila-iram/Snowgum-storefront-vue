@@ -155,7 +155,7 @@ export default {
      */
     enableZoom: {
       type: Boolean,
-      default: false,
+      default: true,
     },
   },
   data() {
