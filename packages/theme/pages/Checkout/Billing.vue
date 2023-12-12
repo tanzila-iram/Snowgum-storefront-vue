@@ -129,6 +129,7 @@
               required
               :valid="!errors[0]"
               :errorMessage="errors[0]"
+              :selected="form.country"
             >
               <SfSelectOption
                 v-for="countryOption in countries"
@@ -318,7 +319,7 @@ export default {
       addressLine2: '',
       city: '',
       state: '',
-      country: '',
+      country: 'AU',
       postalCode: '',
       phone: null,
       authority_to_leave: false,
@@ -396,7 +397,6 @@ export default {
         await loadStates(form.value.country);
         loadingStates.value = false;
       }
-
       if (checkoutBillingAddress.value) {
         form.value = _.omit(checkoutBillingAddress.value, ['_id']);
       }
@@ -404,26 +404,9 @@ export default {
       populateSelectedAddressId();
       const updatedCart = await $spree.api.getCart();
       setCart(updatedCart);
-      // authorityToLeaveChanged('falseValue');
     });
 
-    // onSSR(async () => {
-    //   await load();
-    //   await loadSavedAddresses();
-    //   await loadCountries();
 
-    //   if (form.value.country) {
-    //     loadingStates.value = true;
-    //     await loadStates(form.value.country);
-    //     loadingStates.value = false;
-    //   }
-
-    //   if (checkoutBillingAddress.value) {
-    //     form.value = _.omit(checkoutBillingAddress.value, ['_id']);
-    //   }
-
-    //   populateSelectedAddressId();
-    // });
 
     watch(
       () => form.value.country,
