@@ -165,6 +165,7 @@
               :valid="!errors[0]"
               :errorMessage="errors[0]"
               @input="getBackToShippingDetails()"
+              :selected="form.country"
             >
               <SfSelectOption>Select Country</SfSelectOption>
               <SfSelectOption
@@ -442,16 +443,13 @@ export default {
       addressLine2: '',
       city: '',
       state: '',
-      country: '',
+      country: 'AU',
       postalCode: '',
       phone: null,
       authority_to_leave: false,
     });
 
     const selectedSavedAddressId = ref(undefined);
-
-    console.log("selectedSavedAddressId",selectedSavedAddressId)
-
     const specialInstructions=ref({special_instructions:""});
 
     // const authorityToLeaveChanged = (value) => {
@@ -583,8 +581,7 @@ export default {
         await loadStates(form.value.country);
         loadingStates.value = false;
       }
-
-      if (checkoutShippingAddress.value) {
+      if (checkoutShippingAddress.value && checkoutShippingAddress.value?._id) {
         form.value = _.omit(checkoutShippingAddress.value, ['_id']);
       }
 
