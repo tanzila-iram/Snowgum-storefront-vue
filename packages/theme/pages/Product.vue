@@ -145,7 +145,6 @@
                   </SfSelectOption>
                 </SfSelect>
               </div> -->
-
               <div
                 v-if="options.Size && options.Size.length > 0"
                 class="product__size"
@@ -155,9 +154,11 @@
                 </p>
                 <div
                   class="size-rep"
-                  v-for="(size, i) in options.Size"
+                  v-for="(size, i) in optionSortingByPosition(options.Size,'')"
                   :key="i"
                 >
+                
+
                   <span
                     :class="
                       sizeClass(size) == 1
@@ -204,7 +205,7 @@
                 </p>
                 <div
                   class="size-rep"
-                  v-for="(style, i) in options.Style"
+                  v-for="(style, i) in optionSortingByPosition(options.Style,'')"
                   :key="i"
                 >
                   <span
@@ -826,6 +827,29 @@ export default {
         return 3;
       }
     };
+
+    const optionSortingByPosition = (options, optionType) => {
+      let prop = 'obj.position';
+      prop = prop.split('.');
+      var len = prop.length; 
+        options.sort(function (a, b) {
+            var i = 0;
+            while( i < len ) {
+                a = a[prop[i]];
+                b = b[prop[i]];
+                i++;
+            }
+            if (a < b) {
+                return -1;
+            } else if (a > b) {
+                return 1;
+            } else {
+                return 0;
+            }
+        });
+      return options;  
+
+    };
     // setTimeout(function(){
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
@@ -896,6 +920,7 @@ export default {
       checkDescription,
       colorClass,
       sizeClass,
+      optionSortingByPosition,
     };
   },
   components: {
