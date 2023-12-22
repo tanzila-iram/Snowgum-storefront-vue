@@ -45,11 +45,13 @@
       </transition>
     </div>
     <div class="sf-gallery__thumbs">
-      <div class="sf-gallery__thumbs__inner">
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_up" id="arrow_up" @click="preview()"></div>
+      <div class="sf-gallery__thumbs__inner" id="gallery__thumbs__inner">
         <slot name="thumbs" v-bind="{ images, active: activeIndex, go }">
           <SfButton
             v-for="(image, index) in images"
             :key="'img-' + index"
+            :id="'img-' + index"
             class="sf-button--pure sf-gallery__item"
             :class="{ 'sf-gallery__item--selected': index === activeIndex }"
             @click="go(index)"
@@ -61,11 +63,10 @@
               :width="thumbWidth"
               :height="thumbHeight"
             />
-            <!-- available option image.desktop.url  image.mobile.url image.big.url -->
           </SfButton>
         </slot>
       </div>
-      <div v-if="thumbs_arrow == true" class="thumbs__arrow"></div>
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_down"  id="arrow_down" @click="next()"></div>
     </div>
   </div>
 </template>
@@ -272,6 +273,38 @@ export default {
         this.glide.go(`=${index}`);
       }
     },
+    next() {      
+      this.activeIndex = (this.activeIndex < (this.images.length-1))? this.activeIndex+1 : 0;
+      this.go(this.activeIndex);
+      if(this.checkisMobile.value){
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetWidth;
+        if(this.activeIndex==0){ 
+          document.getElementById('gallery__thumbs__inner').scrollLeft = 10;
+        }else{
+          document.getElementById('gallery__thumbs__inner').scrollLeft += sildeElement;
+        }     
+      }else{
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetTop;
+        document.getElementById('gallery__thumbs__inner').scrollTop = sildeElement - 10;
+      }
+    },
+    preview() {
+      this.activeIndex = (this.activeIndex == 0)? (this.images.length-1) : this.activeIndex-1; 
+      this.go(this.activeIndex);
+      if(this.checkisMobile.value){
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetWidth;
+        if(this.activeIndex == this.images.length-1){
+          document.getElementById('gallery__thumbs__inner').scrollLeft += sildeElement*this.images.length;
+        }else{        
+          document.getElementById('gallery__thumbs__inner').scrollLeft -= sildeElement;
+        }
+      }
+      else{
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetTop;
+        document.getElementById('gallery__thumbs__inner').scrollTop = sildeElement;
+      }
+    },
+
     startZoom(picture) {
       if (this.enableZoom) {
         this.pictureSelected = picture;
