@@ -21,7 +21,7 @@
           </div> -->
           <!-- <img class="helloworld" src="../assets/images/pro-loader.gif" /> -->
         </div>
-        <SfGallery v-else :images="productGallery" class="product__gallery" />
+        <SfGallery v-else :images="productGallery" :items="galleryitems"  class="product__gallery" />
       </LazyHydrate>
       <div class="product__info">
         <div class="product__header">
@@ -316,7 +316,7 @@
           </SfTab>
         </SfTabs>
       </LazyHydrate>
-    </div>
+    </div>productGallery
 
     <LazyHydrate when-visible>
       <RelatedProducts
@@ -559,6 +559,15 @@ export default {
     );
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
+    );
+    const galleryitems = computed(() => {
+      let images = productGetters.getGallery(product.value);
+      let allImages= [];
+      images.map(({ desktop, big }) => {
+        allImages.push(big.url);
+      })
+      return allImages;
+      }
     );
 
     const productSku = computed(() => productGetters.getSku(product.value));
@@ -891,7 +900,7 @@ export default {
     // if (!!errorCart.value && errorCart?.value?.status !== 200) {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
     // }
-
+console.log("galleryitems",galleryitems)
     return {
       updateFilter,
       customUpdateFilter,
@@ -911,6 +920,7 @@ export default {
       loader,
       productGetters,
       productGallery,
+      galleryitems,
       optionTypes,
       properties,
       breadcrumbs,
