@@ -1,26 +1,29 @@
 <template>
   <div class="sf-gallery">
+    <CoolLightBox 
+      :items="items" 
+      :index="index"  
+      @close="index = null"
+      >
+    </CoolLightBox>
     <div class="sf-gallery__stage">
       <div ref="glide" class="glide">
         <div class="glide__track" data-glide-el="track">
-          <ul class="glide__slides">
-            <li
-              v-for="(picture, index) in images"
-              :key="'slide-' + index"
-              class="glide__slide"
-              @mouseover="startZoom(picture)"
-              @mousemove="moveZoom($event, index)"
-              @mouseout="removeZoom(index)"
-            >
+          <ul class="glide__slides images-wrapper">
+          <li
+            class="glide__slide image_zoom"
+            v-for="(image, imageIndex) in items"
+            :key="imageIndex"
+          >
               <SfImage
                 ref="sfGalleryBigImage"
                 class="sf-gallery__big-image"
                 :class="{ 'sf-gallery__big-image--has-zoom': enableZoom }"
-                :src="checkMobile() == true ? picture.big.url : picture.big.url"
-                :alt="picture.alt"
+                :src="checkMobile() == true ? image : image"
+                alt="gallery"
                 :width="imageWidth"
                 :height="imageHeight"
-                @click="$emit('click:stage', { picture, index })"
+                @click="index = imageIndex"
               />
             </li>
           </ul>
@@ -67,11 +70,14 @@
       </div>
       <div v-if="thumbs_arrow == true" class="thumbs__arrow"></div>
     </div>
+      
   </div>
 </template>
 <script>
 import Glide from '@glidejs/glide';
 import { SfImage, SfButton } from '@storefront-ui/vue';
+import CoolLightBox from 'vue-cool-lightbox'
+import 'vue-cool-lightbox/dist/vue-cool-lightbox.min.css'
 import {
   mapMobileObserver,
   unMapMobileObserver,
@@ -84,6 +90,7 @@ export default {
   components: {
     SfImage,
     SfButton,
+    CoolLightBox,
   },
   props: {
     /**
@@ -157,6 +164,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    items:{
+      type: Array,
+      default: () => [],
+    }
   },
   data() {
     return {
@@ -167,6 +178,7 @@ export default {
       activeIndex: this.current - 1,
       style: '',
       thumbs_arrow: false,
+      index: null
     };
   },
   computed: {
@@ -188,6 +200,8 @@ export default {
       const definedPicture = zoom || big || desktop;
       return definedPicture ? definedPicture.url : '';
     },
+
+    
   },
   mounted() {
     this.$nextTick(() => {
@@ -308,8 +322,13 @@ export default {
       }
     },
   },
+  
 };
 </script>
 <style lang="scss">
 @import '~@storefront-ui/shared/styles/components/molecules/SfGallery.scss';
+
+.image_zoom{
+  cursor:pointer;
+}
 </style>
