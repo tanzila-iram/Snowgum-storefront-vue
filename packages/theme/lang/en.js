@@ -422,7 +422,7 @@ export default {
       categories: 'Categories',
       product_suggestions: 'Product suggestions',
       cancel: 'Cancel',
-      we_havent_found_any_results_for_given_phrase: 'We haven’t found any results for given phrase',
+      we_havent_found_any_results_for_given_phrase: 'We haven’t found any results for ',
       you_havent_searched_for_items_yet: 'You haven’t searched for items yet.',
       lets_start_now_we_will_help_you: 'Let’s start now – we’ll help you.',
       go_back: 'Go back',
