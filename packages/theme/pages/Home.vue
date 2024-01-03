@@ -215,8 +215,8 @@
           <Skeleton :loading="newSaleLoading" height="300px" width="25%" :count="4" />
         </div>
         <div v-else>
-          <Slider :settings="settings" v-if="products.length > 0">
-            <div v-for="(product, i) in products" :key="i">
+          <Slider :settings="settings" v-if="newSaleProducts.length > 0">
+            <div v-for="(product, i) in newSaleProducts" :key="i">
               <ProductCard
                 :data="product"
                 :title="productGetters.getName(product)"
@@ -408,6 +408,12 @@ export default {
       loading: promotionLoading,
       result: promotionResult,
     } = useFacet();
+
+    const {
+      search: newSaleSearch,
+      loading: newSaleLoading,
+      result:  newSaleResult,
+    } = useFacet('sale');
     const { getImages, banners } = useBanners();
     const { getCategoryImages, categoryBanners } = useCategoryBanners();
     const { isAuthenticated } = useUser();
@@ -424,6 +430,9 @@ export default {
 
     const promotionProducts = computed(() =>
       facetGetters.getProducts(promotionResult.value)
+    );
+    const newSaleProducts = computed(() =>
+      facetGetters.getProducts(newSaleResult.value)
     );
 
     const isWishlistDisabled = computed(() =>
@@ -443,6 +452,11 @@ export default {
         categorySlug: 'new-in',
         categoryShowOnly: ['new-in/new-product','new-in/promoted'],
         itemsPerPage: 20,
+      });
+
+      await newSaleSearch({
+        sort:'-updated_at',
+        categorySlug: 'sale-items'
       });
 
       await saleSearch({
@@ -501,6 +515,8 @@ export default {
       imagess,
       promotionLoading,
       promotionProducts,
+      newSaleProducts,
+      newSaleLoading,
     };
   },
 };
