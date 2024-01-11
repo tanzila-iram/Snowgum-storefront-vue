@@ -39,14 +39,13 @@
             </SfTableData>
             <SfTableData
               class="table__data"
-              v-for="(value, key) in cartGetters.getItemAttributes(product, [
-                'size',
-                'colour',
-                'style'
-              ])"
-              :key="key"
-            >
-              {{ value }}
+            > 
+            <div class="product-variation" v-for="(value, key) in cartGetters.getItemAttributes(product, productsVariations)"
+              :key="key">
+                <p v-if="value && value !=''" class="variation">
+                  <b class="variation-name">{{ key }}</b>: {{ value }}
+                </p>
+            </div>    
             </SfTableData>
             <SfTableData class="table__data">{{
               cartGetters.getItemQty(product)
@@ -254,6 +253,22 @@ export default {
       isLoading.value = false;
     };
 
+    const productsVariations = computed(() => {
+      let products = cartGetters.getItems(cart.value);
+
+      let variations = [];
+      for(let i=0; i< products.length; i++){
+        if(products[i].options){
+          let productsVariation = Object.keys(products[i].options);
+          for(let j=0; j < productsVariation.length; j++){
+            variations.push(productsVariation[j]);
+          }
+        }
+      }
+      variations.filter((value, index, array) => array.indexOf(value) === index);
+      return variations;
+    });
+
     const processOrder = async () => {
       isLoading.value = true;
       const orderId = orderGetters.getId(cart.value);
@@ -313,7 +328,8 @@ export default {
       previousPage,
       updateIsLoading,
       removeGiftCard,
-      paymentError
+      paymentError,
+      productsVariations
     };
   }
 };
@@ -348,6 +364,17 @@ export default {
       margin: 0 var(--spacer-xl) 0 0;
     }
   }
+}
+body .table-scroll td.sf-table__data.table__data .product-variation {
+    font-size: 14px;
+    text-align: left;
+}
+body .table-scroll td.sf-table__data.table__data {
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+body .table-scroll td.sf-table__data.table__data p.variation {
+    margin: 5px 0;
 }
 .product-sku {
   color: var(--c-text-muted);
