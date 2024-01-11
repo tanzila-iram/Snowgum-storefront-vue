@@ -37,6 +37,7 @@
               </div>
               <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
             </SfTableData>
+
             <SfTableData class="table__data">
               <div class="product-variation" v-for="(value, key) in cartGetters.getItemAttributes(product, productsVariations)"
                 :key="key">
@@ -45,6 +46,7 @@
                   </p>
               </div>
             </SfTableData>
+
             <SfTableData class="table__data">{{
               cartGetters.getItemQty(product)
             }}</SfTableData>
@@ -280,7 +282,6 @@ export default {
       variations.filter((value, index, array) => array.indexOf(value) === index);
       return variations;
     });
-
 
     const processOrder = async () => {
       isLoading.value =true;

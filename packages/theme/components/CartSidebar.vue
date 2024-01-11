@@ -29,7 +29,6 @@
                   <template #configuration>
                     <div class="collected-product__properties">
                       <SfProperty v-for="(attribute, key ) in cartGetters.getItemAttributes(product, productsVariations)" v-if="attribute" :key="key" :name="key" :value="attribute" />
-
                     </div>
                   </template>
                   <template #input>

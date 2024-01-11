@@ -67,9 +67,9 @@ export default {
         terms_and_conditions: 'Geschäftsbedingungen',
         go_back: 'Geh zurück',
         make_an_order: 'Eine Bestellung aufgeben',
-        pay_now: 'Zahlen Sie jetzt', 
+        pay_now: 'Zahlen Sie jetzt',
         table_headers: [
-          { key: 'description', value: 'Artikelname' },
+          { key: 'description', value: 'Beschreibung' },
           { key: 'variations', value: 'Variationen' },
           // { key: 'size', value: 'Größe' },
           // { key: 'color', value: 'Farbe' },
