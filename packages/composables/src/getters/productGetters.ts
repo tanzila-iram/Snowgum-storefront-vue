@@ -42,7 +42,7 @@ const findImageStyleUrlByDimensions = (image: Image, width: number, height: numb
     return widthLoss + heightLoss;
   });
 
-  return sortedStyles[0].url;
+  return sortedStyles[0].s3_url;
 };
 
 export const getProductGallery = (product: ProductVariant): AgnosticMediaGalleryItem[] => {
@@ -74,7 +74,7 @@ export const getProductCoverImage = (product: ProductVariant): string => {
   }
 
   const largestStyle = styles.reduce((prev, curr) => curr.height > prev.height ? curr : prev);
-  return largestStyle.url;
+  return largestStyle.s3_url;
 };
 
 export const getProductFiltered = (products: ProductVariant[], filters: ProductVariantFilters | any = {}): ProductVariant[] => {
@@ -143,10 +143,10 @@ export const getProductAttributes = (products: ProductVariant[] | ProductVariant
       var d1 = new Date();
       if(obj.discontinue_on){
       var d2= new Date(obj.discontinue_on)
-  
+
       if(d2.getTime() < d1.getTime()){
         obj.optionValues.map(function(obj1,i1){
-  
+
           var foundIndex= options.findIndex(x => x.id == obj1.id);
             indexValues.push(foundIndex)
         })
