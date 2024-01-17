@@ -211,8 +211,8 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible class="slider-skeleton">
-        <div v-if="newSaleloading">
-          <Skeleton :loading="newSaleloading" height="300px" width="25%" :count="4" />
+        <div v-if="newSaleLoading">
+          <Skeleton :loading="newSaleLoading" height="300px" width="25%" :count="4" />
         </div>
         <div v-else>
           <Slider :settings="settings" v-if="newSaleProducts.length > 0">
