@@ -61,7 +61,6 @@ const deserializeImages = (included: JsonApiDocument[], documents: JsonApiDocume
       id: parseInt(image.id, 10),
       styles: image.attributes.styles.map(style => ({
         url: style.url,
-        s3_url: style.s3_url,
         width: parseInt(style.width, 10),
         height: parseInt(style.height, 10)
       }))
@@ -98,7 +97,7 @@ const deserializePromotion = (included, product) => {
      description: promotion.attributes.description,
      code: promotion.attributes.code,
      promotionProducts: promotion?.relationships?.products?.data || [],
-     productData: productData
+     productData: productData    
    }
    return promo;
   });
@@ -282,8 +281,7 @@ const addHostToImage = (image, config: ApiConfig) => ({
     styles: image.attributes?.styles ? image.attributes.styles.map((style) => ({
       width: style.width,
       height: style.height,
-      url: (config.assetsUrl || config.backendUrl) + style.url,
-      s3_url: style.s3_url
+      url: (config.assetsUrl || config.backendUrl) + style.url
     })) : []
   }
 });
