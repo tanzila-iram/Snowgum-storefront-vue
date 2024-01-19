@@ -22,7 +22,6 @@ export type ImageStyle = {
   height: string;
   width: string;
   url: string;
-  s3_url: string;
 };
 
 export type Image = {
