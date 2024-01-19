@@ -97,7 +97,7 @@ const deserializePromotion = (included, product) => {
      description: promotion.attributes.description,
      code: promotion.attributes.code,
      promotionProducts: promotion?.relationships?.products?.data || [],
-     productData: productData    
+     productData: productData
    }
    return promo;
   });
@@ -281,7 +281,7 @@ const addHostToImage = (image, config: ApiConfig) => ({
     styles: image.attributes?.styles ? image.attributes.styles.map((style) => ({
       width: style.width,
       height: style.height,
-      url: (config.assetsUrl || config.backendUrl) + style.url
+      url: style.url
     })) : []
   }
 });
