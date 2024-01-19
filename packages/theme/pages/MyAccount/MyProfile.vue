@@ -56,6 +56,7 @@
 <script>
 import ProfileUpdateForm from '~/components/MyAccount/ProfileUpdateForm';
 import PasswordResetForm from '~/components/MyAccount/PasswordResetForm';
+import ProfileForm from '~/components/MyAccount/ProfileForm.vue';
 import { SfTabs, SfInput, SfButton } from '@storefront-ui/vue';
 import { useUser } from '@vue-storefront/spree';
 import { ref } from '@nuxtjs/composition-api';
@@ -69,6 +70,7 @@ export default {
     SfButton,
     ProfileUpdateForm,
     PasswordResetForm,
+    ProfileForm,
   },
 
   setup() {
