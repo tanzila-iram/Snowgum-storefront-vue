@@ -117,6 +117,7 @@ export default {
       content_page_title_my_account: 'My Account',
       content_category_title_personal_details: 'Personal details',
       content_page_title_my_profile: 'My details',
+      content_page_title_profile: 'Profile Update',
       content_page_title_saved_addresses: 'Saved addresses',
       content_category_title_order_details: 'Order details',
       content_page_title_order_history: 'Order history',
@@ -125,10 +126,13 @@ export default {
       my_profile: {
         tab_title_personal_data: 'Personal details',
         tab_title_password_change: 'Change password',
+        tab_title_profile_update: 'Profile update',
         feel_free_to_edit: 'Edit any of your details below to ensure your account is up to date',
         use_your_personal_data: 'At Brand name, we attach great importance to privacy issues and are committed to protecting the personal data of our users. Learn more about how we care and use your personal data in the',
         privacy_policy: 'Privacy Policy',
-        change_password_your_account: 'If you want to change the password to access your account, enter the following information'
+        change_password_your_account: 'If you want to change the password to access your account, enter the following information',
+        update_profile_details: 'Edit any of your details below to ensure your account is up to date',
+        
       },
       order_history: {
         details_and_status_orders: 'Check the details and status of your orders below.',

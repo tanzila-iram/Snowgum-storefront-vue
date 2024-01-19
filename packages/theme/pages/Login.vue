@@ -165,8 +165,8 @@ export default {
         error.login = userError.value.login?.message;
         return;
       }
-      const localPath = `${root.localePath()}/`;
-      return router.push(localPath);
+      // const localPath = `${root.localePath()}/`;
+      return router.push('/');
     };
 
     const handleLogin = async () => handleForm(login)();
@@ -175,6 +175,7 @@ export default {
       if (!!guestEmail.value) {
         setGuestUser(guestEmail.value);
         window?.sessionStorage.setItem('guest', guestEmail.value);
+        return router.push('/');
       }
     };
 
