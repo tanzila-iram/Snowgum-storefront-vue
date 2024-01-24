@@ -43,7 +43,7 @@
         </ValidationObserver>
         <div class="form">
           <div class="action">
-            <SfButton class="sf-button--text" @click="toggleLoginModal">
+            <SfButton class="sf-button--text" @click="toggleForgotPasswordModal">
               {{ $t('components.login_modal.forgotten_password') }}
             </SfButton>
           </div>
@@ -120,7 +120,7 @@ export default {
   },
   setup(props, { root }) {
     const router = useRouter();
-    const { toggleSignupModal, toggleLoginModal } = useUiState();
+    const { toggleSignupModal, toggleLoginModal, toggleForgotPasswordModal } = useUiState();
     const { login, loading, error: userError } = useUser();
     const { setGuestUser } = useGuest();
     const { cart } = useCart();
@@ -186,6 +186,7 @@ export default {
       handleLogin,
       toggleSignupModal,
       toggleLoginModal,
+      toggleForgotPasswordModal,
       handleForm,
       loading,
       validEmail,
