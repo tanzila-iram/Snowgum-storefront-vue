@@ -1,7 +1,9 @@
 <template lang=''>  <div><pre>Version detail 
- commit 68b079a383dc06c4f6d0fa6465456e49d696fd13
-Merge: 485cb3b 848f638
-Author: Harendra (harendra@techindustan.com)
-Date:   Fri Jan 19 13:00:20 2024 +0530
+ commit 0a43006212f1ea0d57800a37eef86c3af9138c2c
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Thu Feb 1 17:52:52 2024 +1030
 
-    Take latest pull</pre></div></template><script>export default { name: 'Version' };</script><style lang=''></style>
+    fix: remove angle brackets from versioning
+
+ create mode 100644 packages/theme/pages/Version.vue
+ delete mode 100644 packages/theme/pages/_Version.vue</pre></div></template><script>export default { name: 'Version' };</script><style lang=''></style>
