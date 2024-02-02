@@ -65,21 +65,27 @@
           </SfTableRow>
       </SfTable>
     </div>
+    <div class="order-summary-mobile">
+      <transition name="fade">
+        <CartPreview key="order-summary" />
+      </transition>
+    </div>
     <div class="summary">
       <div class="summary__group">
-        <div class="summary__total">
+        <div class="desktop-only">
+          <div class="summary__total">
+            <SfProperty
+              name="Subtotal"
+              :value="
+                $n(
+                  totals.special > 0 ? totals.special : totals.subtotal,
+                  'currency'
+                )
+              "
+              class="sf-property--full-width property"
+            />
+          </div>
           <SfProperty
-            name="Subtotal"
-            :value="
-              $n(
-                totals.special > 0 ? totals.special : totals.subtotal,
-                'currency'
-              )
-            "
-            class="sf-property--full-width property"
-          />
-        </div>
-        <SfProperty
             name="Tax: GST (Included in Price)"
             :value="
               $n(
@@ -89,38 +95,39 @@
             "
             class="sf-property--full-width property"
           />
-        <SfDivider />
-        <SfProperty
-        :name="$t('components.checkout.cart_preview.shipping')"
-        :value="$n((shippingPrice || 0), 'currency')"
-        class="sf-property--full-width property"
-      />
-        <SfProperty
-          name="Total price"
-          :value="$n(totals.total, 'currency')"
-          class="sf-property--full-width sf-property--large summary__property-total"
-        />
-        <SfProperty
-        v-if="(totals.gift_card && totals.gift_card > 0)"
-          name="Gift card"
-          :value="`-${$n(totals.gift_card, 'currency')}`"
-          class="sf-property--full-width sf-property--small summary__property-total"
-        />
-        <SfProperty
-        v-if="(totals.gift_card && totals.gift_card > 0)"
-          name="Balance"
-          :value="$n(totals.balance, 'currency')"
-          class="sf-property--full-width sf-property--large summary__property-total"
-        />
-        <div v-if="(totals.gift_card && totals.gift_card > 0)">
-          <SfButton
-            type="button"
-            :disabled="isLoading"
-            class="sf-button color-secondary summary__back-button"
-            @click="removeGiftCard"
-          >
-          Remove Gift Card
-          </SfButton>
+          <SfDivider />
+          <SfProperty
+            :name="$t('components.checkout.cart_preview.shipping')"
+            :value="$n((shippingPrice || 0), 'currency')"
+            class="sf-property--full-width property"
+          />
+          <SfProperty
+            name="Total price"
+            :value="$n(totals.total, 'currency')"
+            class="sf-property--full-width sf-property--large summary__property-total"
+          />
+          <SfProperty
+          v-if="(totals.gift_card && totals.gift_card > 0)"
+            name="Gift card"
+            :value="`-${$n(totals.gift_card, 'currency')}`"
+            class="sf-property--full-width sf-property--small summary__property-total"
+          />
+          <SfProperty
+          v-if="(totals.gift_card && totals.gift_card > 0)"
+            name="Balance"
+            :value="$n(totals.balance, 'currency')"
+            class="sf-property--full-width sf-property--large summary__property-total"
+          />
+          <div v-if="(totals.gift_card && totals.gift_card > 0)">
+            <SfButton
+              type="button"
+              :disabled="isLoading"
+              class="sf-button color-secondary summary__back-button"
+              @click="removeGiftCard"
+            >
+            Remove Gift Card
+            </SfButton>
+          </div>
         </div>
 
         <VsfPaymentProvider @change:payment="handlePaymentChange" :updateIsLoading="updateIsLoading" :paymentError="paymentError"/>
@@ -183,6 +190,7 @@ import {
 } from '@storefront-ui/vue';
 import { onSSR, Logger, useVSFContext } from '@vue-storefront/core';
 import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
+import CartPreview from '~/components/Checkout/CartPreview';
 import {
   useMakeOrder,
   useCart,
@@ -206,6 +214,7 @@ export default {
     SfAccordion,
     SfLink,
     SfLoader,
+    CartPreview,
     VsfPaymentProvider: () => import('~/components/Checkout/VsfPaymentProvider')
   },
   setup(_props, { root }) {
@@ -329,7 +338,8 @@ export default {
       updateIsLoading,
       removeGiftCard,
       paymentError,
-      productsVariations
+      productsVariations,
+      CartPreview
     };
   }
 };

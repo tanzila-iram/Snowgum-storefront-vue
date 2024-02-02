@@ -2539,3 +2539,26 @@ nav{
 body .checkout__main .sf-table__heading .table__header:nth-child(3) {
   text-align: left;
 }
+
+
+@media (min-width: 1024px) {
+  .order-summary-mobile {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .order-summary-mobile {
+    margin-bottom: 20px;
+    .highlighted {
+      padding: 15px 15px 0 !important;
+    }
+  }
+  .summary {
+    .cus-payment-method {
+      margin-top: 0;
+    }
+    .summary__back-button {
+      margin-top: 0px !important;
+    }
+  }
+}
