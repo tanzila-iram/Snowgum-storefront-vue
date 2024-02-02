@@ -37,13 +37,13 @@
               </div>
               <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
             </SfTableData>
-            <SfTableData class="table__data"> 
+            <SfTableData class="table__data">
               <div class="product-variation" v-for="(value, key) in cartGetters.getItemAttributes(product, productsVariations)"
                 :key="key">
                   <p v-if="value && value !=''" class="variation">
                     <b class="variation-name">{{ key }}</b>: {{ value }}
                   </p>
-              </div> 
+              </div>
             </SfTableData>
             <SfTableData class="table__data">{{
               cartGetters.getItemQty(product)
