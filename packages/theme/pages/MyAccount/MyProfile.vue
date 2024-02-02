@@ -40,6 +40,7 @@
       <!-- Profile update -->
       <SfTab
         :title="$t('pages.my_account.my_profile.tab_title_profile_update')"
+        id="update-profile-tab"
       >
         <p class="message">
           {{

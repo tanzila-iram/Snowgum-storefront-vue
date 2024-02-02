@@ -126,7 +126,7 @@ export default {
       my_profile: {
         tab_title_personal_data: 'Personal details',
         tab_title_password_change: 'Change password',
-        tab_title_profile_update: 'Profile update',
+        tab_title_profile_update: 'Update Profile',
         feel_free_to_edit: 'Edit any of your details below to ensure your account is up to date',
         use_your_personal_data: 'At Brand name, we attach great importance to privacy issues and are committed to protecting the personal data of our users. Learn more about how we care and use your personal data in the',
         privacy_policy: 'Privacy Policy',

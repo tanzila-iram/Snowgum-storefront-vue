@@ -3,7 +3,12 @@
     <SfTable>
       <SfTableRow>
         <SfTableData>{{ $t('components.my_account.profile_update_form.table_data_email') }}</SfTableData>
-        <SfTableData class="right-column">{{ userGetters.getEmailAddress(user) }}</SfTableData>
+        <SfTableData class="right-column">{{ userGetters.getEmailAddress(user) }}</SfTableData> &nbsp;
+        <SfButton
+          class="sf-button--text custom-color-btn"
+          @click="editHandler"
+          >(Edit)
+      </SfButton>
       </SfTableRow>
       <SfTableRow>
         <SfTableData>{{ $t('components.my_account.profile_update_form.table_data_store_credits') }}</SfTableData>
@@ -80,6 +85,10 @@ export default {
     const mainAddress = computed(() =>
       addresses.value ? addresses.value[0] : null
     );
+    const editHandler = () => {
+      let jQuery = require('jquery');
+      jQuery('#update-profile-tab button').click();
+    }
     onMounted(async () => {
       await loadUserShipping();
       await loadUser();
@@ -93,7 +102,8 @@ export default {
       mainAddress,
       shipping,
       userShippingGetters,
-      isAuthenticated
+      isAuthenticated,
+      editHandler,
     };
   }
 };
@@ -106,5 +116,9 @@ export default {
 .right-column {
   display: flex;
   justify-content: flex-end;
+}
+.custom-color-btn{
+  color: #f0652b !important;
+
 }
 </style>
