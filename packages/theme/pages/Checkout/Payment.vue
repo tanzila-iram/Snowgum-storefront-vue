@@ -37,15 +37,13 @@
               </div>
               <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
             </SfTableData>
-            <SfTableData
-              class="table__data"
-            > 
-            <div class="product-variation" v-for="(value, key) in cartGetters.getItemAttributes(product, productsVariations)"
-              :key="key">
-                <p v-if="value && value !=''" class="variation">
-                  <b class="variation-name">{{ key }}</b>: {{ value }}
-                </p>
-            </div>    
+            <SfTableData class="table__data"> 
+              <div class="product-variation" v-for="(value, key) in cartGetters.getItemAttributes(product, productsVariations)"
+                :key="key">
+                  <p v-if="value && value !=''" class="variation">
+                    <b class="variation-name">{{ key }}</b>: {{ value }}
+                  </p>
+              </div>  
             </SfTableData>
             <SfTableData class="table__data">{{
               cartGetters.getItemQty(product)
@@ -470,5 +468,16 @@ body .table-scroll td.sf-table__data.table__data p.variation {
   &__label {
     font-weight: var(--font-weight--normal);
   }
+}
+body .table-scroll .product-variation,
+body .table-scroll .table__description {
+  white-space: normal !important;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+body .table-scroll {
+  max-height: 100%;
+  overflow: unset;
+  margin-bottom: 20px;
 }
 </style>
