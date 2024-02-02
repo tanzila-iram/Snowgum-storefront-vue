@@ -70,7 +70,7 @@
     </div>
     <div class="summary">
       <div class="summary__group">
-          <div class="desktop-only">
+        <div class="desktop-only">
           <div class="summary__total">
             <SfProperty
               name="Subtotal"
@@ -83,7 +83,7 @@
               class="sf-property--full-width property"
             />
           </div>
-        <SfProperty
+          <SfProperty
             name="Tax: GST (Included in Price)"
             :value="
               $n(
@@ -93,8 +93,8 @@
             "
             class="sf-property--full-width property"
           />
-        <SfDivider />
-        <SfProperty
+          <SfDivider />
+          <SfProperty
             :name="$t('components.checkout.cart_preview.shipping')"
             :value="$n((shippingPrice || 0), 'currency')"
             class="sf-property--full-width property"
@@ -186,10 +186,10 @@ import {
   SfLink,
   SfLoader
 } from '@storefront-ui/vue';
-import { onSSR, Logger,useVSFContext } from '@vue-storefront/core';
-import { ref, computed, useRouter,onMounted } from '@nuxtjs/composition-api';
-import CartPreview from '~/components/Checkout/CartPreview';
 
+import { onSSR, Logger, useVSFContext } from '@vue-storefront/core';
+import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
+import CartPreview from '~/components/Checkout/CartPreview';
 import {
   useMakeOrder,
   useCart,
@@ -340,8 +340,8 @@ export default {
       updateIsLoading,
       removeGiftCard,
       paymentError,
-      CartPreview,
-      productsVariations
+      productsVariations,
+      CartPreview
     };
   }
 };

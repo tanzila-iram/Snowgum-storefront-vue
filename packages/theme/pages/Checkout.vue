@@ -45,6 +45,7 @@
 </template>
 <script>
 import { SfSteps, SfButton } from '@storefront-ui/vue';
+import {mapMobileObserver, unMapMobileObserver} from '@storefront-ui/vue/src/utilities/mobile-observer';
 import CartPreview from '~/components/Checkout/CartPreview';
 import {
   ref,
@@ -55,6 +56,7 @@ import {
 } from '@nuxtjs/composition-api';
 import { useUser, useGuest } from '@vue-storefront/spree';
 import CheckoutType from './Checkout/CheckoutType.vue';
+const isMobile = computed(mapMobileObserver().isMobile);
 const STEP_KEYS = ['shipping', 'billing', 'payment'];
 
 export default {
@@ -118,7 +120,8 @@ export default {
       isThankYou,
       stepsRef,
       checkoutType,
-      setGuestUser
+      setGuestUser,
+      isMobile
     };
   }
 };
