@@ -37,6 +37,18 @@
         </p>
         <PasswordResetForm :displayResponseMessage="displayResponseMessage" />
       </SfTab>
+      <!-- Profile update -->
+      <SfTab
+        :title="$t('pages.my_account.my_profile.tab_title_profile_update')"
+        id="update-profile-tab"
+      >
+        <p class="message">
+          {{
+            $t('pages.my_account.my_profile.update_profile_details')
+          }}:<br />
+        </p>
+        <ProfileForm />
+      </SfTab>
     </SfTabs>
   </div>
 </template>
