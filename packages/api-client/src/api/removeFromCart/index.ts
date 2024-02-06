@@ -11,7 +11,7 @@ export default async function removeFromCart({ client, config }: ApiContext, { l
 
     if (result.isSuccess()) {
       const payload = result.success();
-      const cart = deserializeCart(payload.data, payload.included, config);
+      const cart = deserializeCart(payload.data, payload.included);
       return cart;
     } else {
       throw result.fail();

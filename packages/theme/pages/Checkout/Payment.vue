@@ -37,16 +37,13 @@
               </div>
               <div class="product-sku">{{ cartGetters.getItemSku(product) }}</div>
             </SfTableData>
-            <SfTableData
-              class="table__data"
-              v-for="(value, key) in cartGetters.getItemAttributes(product, [
-                'size',
-                'colour',
-                'style'
-              ])"
-              :key="key"
-            >
-              {{ value }}
+            <SfTableData class="table__data">
+              <div class="product-variation" v-for="(value, key) in cartGetters.getItemAttributes(product, productsVariations)"
+                :key="key">
+                  <p v-if="value && value !=''" class="variation">
+                    <b class="variation-name">{{ key }}</b>: {{ value }}
+                  </p>
+              </div>
             </SfTableData>
             <SfTableData class="table__data">{{
               cartGetters.getItemQty(product)
@@ -66,21 +63,27 @@
           </SfTableRow>
       </SfTable>
     </div>
+    <div class="order-summary-mobile">
+      <transition name="fade">
+        <CartPreview key="order-summary" />
+      </transition>
+    </div>
     <div class="summary">
       <div class="summary__group">
-        <div class="summary__total">
+        <div class="desktop-only">
+          <div class="summary__total">
+            <SfProperty
+              name="Subtotal"
+              :value="
+                $n(
+                  totals.special > 0 ? totals.special : totals.subtotal,
+                  'currency'
+                )
+              "
+              class="sf-property--full-width property"
+            />
+          </div>
           <SfProperty
-            name="Subtotal"
-            :value="
-              $n(
-                totals.special > 0 ? totals.special : totals.subtotal,
-                'currency'
-              )
-            "
-            class="sf-property--full-width property"
-          />
-        </div>
-        <SfProperty
             name="Tax: GST (Included in Price)"
             :value="
               $n(
@@ -90,38 +93,39 @@
             "
             class="sf-property--full-width property"
           />
-        <SfDivider />
-        <SfProperty
-        :name="$t('components.checkout.cart_preview.shipping')"
-        :value="$n((shippingPrice || 0), 'currency')"
-        class="sf-property--full-width property"
-      />
-        <SfProperty
-          name="Total price"
-          :value="$n(totals.total, 'currency')"
-          class="sf-property--full-width sf-property--large summary__property-total"
-        />
-        <SfProperty
-        v-if="(totals.gift_card && totals.gift_card > 0)"
-          name="Gift card"
-          :value="`-${$n(totals.gift_card, 'currency')}`"
-          class="sf-property--full-width sf-property--small summary__property-total"
-        />
-        <SfProperty
-        v-if="(totals.gift_card && totals.gift_card > 0)"
-          name="Balance"
-          :value="$n(totals.balance, 'currency')"
-          class="sf-property--full-width sf-property--large summary__property-total"
-        />
-        <div v-if="(totals.gift_card && totals.gift_card > 0)">
-          <SfButton
-            type="button"
-            :disabled="isLoading"
-            class="sf-button color-secondary summary__back-button"
-            @click="removeGiftCard"
-          >
-          Remove Gift Card
-          </SfButton>
+          <SfDivider />
+          <SfProperty
+            :name="$t('components.checkout.cart_preview.shipping')"
+            :value="$n((shippingPrice || 0), 'currency')"
+            class="sf-property--full-width property"
+          />
+          <SfProperty
+            name="Total price"
+            :value="$n(totals.total, 'currency')"
+            class="sf-property--full-width sf-property--large summary__property-total"
+          />
+          <SfProperty
+          v-if="(totals.gift_card && totals.gift_card > 0)"
+            name="Gift card"
+            :value="`-${$n(totals.gift_card, 'currency')}`"
+            class="sf-property--full-width sf-property--small summary__property-total"
+          />
+          <SfProperty
+          v-if="(totals.gift_card && totals.gift_card > 0)"
+            name="Balance"
+            :value="$n(totals.balance, 'currency')"
+            class="sf-property--full-width sf-property--large summary__property-total"
+          />
+          <div v-if="(totals.gift_card && totals.gift_card > 0)">
+            <SfButton
+              type="button"
+              :disabled="isLoading"
+              class="sf-button color-secondary summary__back-button"
+              @click="removeGiftCard"
+            >
+            Remove Gift Card
+            </SfButton>
+          </div>
         </div>
 
         <VsfPaymentProvider @change:payment="handlePaymentChange" :updateIsLoading="updateIsLoading" :paymentError="paymentError"/>
@@ -157,9 +161,9 @@
           id="makePayment"
           @click="processOrder"
           >
-          <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
-            <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
-          </SfLoader>
+            <SfLoader :class="{ loader: isLoading }" :loading="isLoading">
+              <div>{{ $t('pages.checkout.payment.pay_now') }}</div>
+            </SfLoader>
           </SfButton>
         </div>
       </div>
@@ -182,8 +186,9 @@ import {
   SfLink,
   SfLoader
 } from '@storefront-ui/vue';
-import { onSSR, Logger,useVSFContext } from '@vue-storefront/core';
-import { ref, computed, useRouter,onMounted } from '@nuxtjs/composition-api';
+import { onSSR, Logger, useVSFContext } from '@vue-storefront/core';
+import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
+import CartPreview from '~/components/Checkout/CartPreview';
 import {
   useMakeOrder,
   useCart,
@@ -207,23 +212,20 @@ export default {
     SfAccordion,
     SfLink,
     SfLoader,
+    CartPreview,
     VsfPaymentProvider: () => import('~/components/Checkout/VsfPaymentProvider')
   },
   setup(_props, { root }) {
     const router = useRouter();
-    const { cart, load,setCart } = useCart();
-    const { make, loading, error: makeError } = useMakeOrder();
-    const { $toast,$spree } = useVSFContext();
+    const { cart, load, setCart } = useCart();
+    const { make, error: makeError } = useMakeOrder();
+    const { $toast, $spree } = useVSFContext();
     const isPaymentReady = ref(false);
     const savePayment = ref(null);
-    const isLoading=ref(false);
-    const gatewayUsed=ref("");
-    // const terms = ref(false);
-
+    const isLoading = ref(false);
+    const gatewayUsed = ref('');
     const { isAuthenticated } = useUser();
-
-    const paymentError=ref("");
-    console.log("cart",cart)
+    const paymentError = ref('');
 
     onSSR(async () => {
       await load();
@@ -233,80 +235,99 @@ export default {
       isPaymentReady.value = params.isPaymentReady;
       savePayment.value = params.savePayment;
 
-      if(params.gatewayUsed){
-        gatewayUsed.value=params.gatewayUsed;
-        paymentError.value="";
+      if (params.gatewayUsed) {
+        gatewayUsed.value = params.gatewayUsed;
+        paymentError.value = '';
       }
     };
 
-    const updateIsLoading=() =>{
-      isLoading.value=false;
-    }
+    const updateIsLoading = () =>{
+      isLoading.value = false;
+    };
 
-    const previousPage =() =>{
-      isLoading.value=true;
+    const previousPage = () =>{
+      isLoading.value = true;
       router.push(root.localePath('/checkout/billing'));
-      console.log("cart2222",cart)
-    }
+    };
 
     const removeGiftCard = async() =>{
-      isLoading.value=true;
+      isLoading.value = true;
       await $spree.api.removeGiftCard();
       const updatedCart = await $spree.api.getCart();
-        setCart(updatedCart);
-        isLoading.value=false;
-    }
+      setCart(updatedCart);
+
+      isPaymentReady.value = false;
+      isLoading.value = false;
+    };
+
+    const productsVariations = computed(() => {
+      let products = cartGetters.getItems(cart.value);
+
+      let variations = [];
+      for(let i=0; i< products.length; i++){
+        if(products[i].options){
+          let productsVariation = Object.keys(products[i].options);
+          for(let j=0; j < productsVariation.length; j++){
+            variations.push(productsVariation[j]);
+          }
+        }
+      }
+      variations.filter((value, index, array) => array.indexOf(value) === index);
+      return variations;
+    });
 
     const processOrder = async () => {
-      isLoading.value =true;
+      isLoading.value = true;
       const orderId = orderGetters.getId(cart.value);
+
       try {
-           await savePayment.value();
+        await savePayment.value();
       } catch (e) {
         Logger.error(e);
-        isLoading.value =false;
+        isLoading.value = false;
         return;
       }
-      if(gatewayUsed.value != "Spree::Gateway::BraintreeVzeroPaypalExpress" && (gatewayUsed.value != "Spree::Gateway::EwayRapid")){
-      //await make();
+
+      if (gatewayUsed.value == 'Spree::PaymentMethod::GiftCard') {
+        await make();
+      }
+
       if (makeError.value.make) {
         Logger.error(makeError.value.make);
 
-        if(makeError.value.make.message == "No payment found"){
-          paymentError.value="Transaction Failed. Please check your card details carefully.";
-          if(gatewayUsed.value =="Spree::PaymentMethod::GiftCard"){
+        if (makeError.value.make.message == 'No payment found') {
+          paymentError.value = 'Transaction Failed. Please check your card details carefully.';
+
+          if (gatewayUsed.value == 'Spree::PaymentMethod::GiftCard') {
             $toast.error(paymentError.value, { duration: 5000 });
           }
-        }else{
+        } else {
           $toast.error(makeError.value.make.message, { duration: 5000 });
-        paymentError.value="";
+          paymentError.value = '';
         }
+
         const updatedCart = await $spree.api.getCart();
         setCart(updatedCart);
-        isLoading.value =false;
+        isLoading.value = false;
         return;
       }
-      //router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
-      }
 
-
+      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
     };
 
     onMounted(async () => {
       const updatedCart = await $spree.api.getCart();
-      console.log("Updated Cart",updatedCart)
       setCart(updatedCart);
-    })
+    });
 
     return {
       router,
       isPaymentReady,
-      // terms,
       isLoading,
       products: computed(() => cartGetters.getItems(cart.value)),
       totals: computed(() => cartGetters.getTotals(cart.value)),
       taxAmount: computed(() => cartGetters.getCartTaxAmount(cart.value)),
-      shippingPrice : computed(() => cartGetters.getShippingPrice(cart.value)),
+      shippingPrice: computed(() => cartGetters.getShippingPrice(cart.value)),
       cartGetters,
       processOrder,
       handlePaymentChange,
@@ -314,7 +335,9 @@ export default {
       previousPage,
       updateIsLoading,
       removeGiftCard,
-      paymentError
+      paymentError,
+      productsVariations,
+      CartPreview
     };
   }
 };
@@ -349,6 +372,17 @@ export default {
       margin: 0 var(--spacer-xl) 0 0;
     }
   }
+}
+body .table-scroll td.sf-table__data.table__data .product-variation {
+    font-size: 14px;
+    text-align: left;
+}
+body .table-scroll td.sf-table__data.table__data {
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+body .table-scroll td.sf-table__data.table__data p.variation {
+    margin: 5px 0;
 }
 .product-sku {
   color: var(--c-text-muted);
@@ -434,5 +468,16 @@ export default {
   &__label {
     font-weight: var(--font-weight--normal);
   }
+}
+body .table-scroll .product-variation,
+body .table-scroll .table__description {
+  white-space: normal !important;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+body .table-scroll {
+  max-height: 100%;
+  overflow: unset;
+  margin-bottom: 20px;
 }
 </style>

@@ -30,10 +30,7 @@
                     <div class="collected-product__properties">
                       <SfProperty v-for="(
                           attribute, key
-                        ) in cartGetters.getItemAttributes(product, [
-                          'colour',
-                          'size',
-                        ])" v-if="attribute" :key="key" :name="key" :value="attribute" />
+                        ) in cartGetters.getItemAttributes(product, productsVariations)" v-if="attribute" :key="key" :name="key" :value="attribute" />
                     </div>
                   </template>
                   <template #input>
@@ -169,14 +166,11 @@ export default {
     const club_price = computed(() => {
       let club_price_savings = 0;
       for (let i = 0; i < cartLineItems.value.length; i++) {
-        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0
+        club_price_savings += (cartLineItems.value[i].price.current && cartLineItems.value[i].club_price) ? ((parseFloat(cartLineItems.value[i].price.current) - parseFloat(cartLineItems.value[i].club_price)) * parseFloat(cartLineItems.value[i].qty)) : 0;
       }
-      return club_price_savings
+      return club_price_savings;
     });
 
-    const clubPriceSavings = computed(() =>
-      cartGetters.clubPriceSavings(cart.value)
-    );
     const router = useRouter();
     const { $toast } = useVSFContext();
     const errorResult = computed(() => error.value);
@@ -227,6 +221,21 @@ export default {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
       return newvalue;
     };
+    const productsVariations = computed(() => {
+      let products = cartGetters.getItems(cart.value);
+
+      let variations = [];
+      for(let i=0; i< products.length; i++){
+        if(products[i].options){
+          let productsVariation = Object.keys(products[i].options);
+          for(let j=0; j < productsVariation.length; j++){
+            variations.push(productsVariation[j]);
+          }
+        }
+      }
+      variations.filter((value, index, array) => array.indexOf(value) === index);
+      return variations;
+    });
 
     return {
       updateQuantity,
@@ -247,7 +256,7 @@ export default {
       router,
       generateKey,
       removeThisItem,
-      club_price,
+      productsVariations
     };
   }
 };

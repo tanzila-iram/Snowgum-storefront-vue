@@ -70,9 +70,7 @@ export default {
         pay_now: 'Complete Order',
         table_headers: [
           { key: 'description', value: 'Description' },
-          { key: 'size', value: 'Size' },
-          { key: 'color', value: 'Color' },
-          { key: 'style', value: 'Style' },
+          { key: 'variations', value: 'Variations' },
           { key: 'quantity', value: 'Quantity' },
           { key: 'amount', value: 'Amount' }
         ]
@@ -119,6 +117,7 @@ export default {
       content_page_title_my_account: 'My Account',
       content_category_title_personal_details: 'Personal details',
       content_page_title_my_profile: 'My details',
+      content_page_title_profile: 'Profile Update',
       content_page_title_saved_addresses: 'Saved addresses',
       content_category_title_order_details: 'Order details',
       content_page_title_order_history: 'Order history',
@@ -127,10 +126,13 @@ export default {
       my_profile: {
         tab_title_personal_data: 'Personal details',
         tab_title_password_change: 'Change password',
+        tab_title_profile_update: 'Update Profile',
         feel_free_to_edit: 'Edit any of your details below to ensure your account is up to date',
         use_your_personal_data: 'At Brand name, we attach great importance to privacy issues and are committed to protecting the personal data of our users. Learn more about how we care and use your personal data in the',
         privacy_policy: 'Privacy Policy',
-        change_password_your_account: 'If you want to change the password to access your account, enter the following information'
+        change_password_your_account: 'If you want to change the password to access your account, enter the following information',
+        update_profile_details: 'Edit any of your details below to ensure your account is up to date',
+        
       },
       order_history: {
         details_and_status_orders: 'Check the details and status of your orders below.',
@@ -278,13 +280,13 @@ export default {
     app_footer: {
       foot_menus: {
         items: [
-          { label: 'About Us', link: "/aboutus" },
-          { label: 'Privacy Policy', link: "/privacypolicy" },
-          { label: 'Terms & Conditions', link: "/termsandconditions" },
-          { label: 'Gift Cards', link: "/giftcards" },
-          { label: 'Sizing Guides', link: "/sizingguides" },
-          { label: 'Shipping and Returns', link: "/productreturns" },
-          { label: 'CONTACT US', link: "/contactus" }
+          { label: 'About Us', link: "/pages/aboutus" },
+          { label: 'Privacy Policy', link: "/pages/privacypolicy" },
+          { label: 'Terms & Conditions', link: "/pages/termsandconditions" },
+          { label: 'Gift Cards', link: "/pages/giftcards" },
+          { label: 'Sizing Guides', link: "/pages/sizingguides" },
+          { label: 'Shipping and Returns', link: "/pages/productreturns" },
+          { label: 'CONTACT US', link: "/pages/contactus" }
         ]
       },
       // departments: {
@@ -422,7 +424,7 @@ export default {
       categories: 'Categories',
       product_suggestions: 'Product suggestions',
       cancel: 'Cancel',
-      we_havent_found_any_results_for_given_phrase: 'We haven’t found any results for given phrase',
+      we_havent_found_any_results_for_given_phrase: 'We haven’t found any results for ',
       you_havent_searched_for_items_yet: 'You haven’t searched for items yet.',
       lets_start_now_we_will_help_you: 'Let’s start now – we’ll help you.',
       go_back: 'Go back',

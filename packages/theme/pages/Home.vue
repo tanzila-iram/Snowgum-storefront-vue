@@ -115,14 +115,14 @@
               :title="productGetters.getName(product)"
               :image="productGetters.getCoverImage(product)"
               :regular-price="$n(productGetters.getPrice(product).regular, 'currency')"
-              :max-rating="0"            
+              :max-rating="0"
               :show-add-to-cart-button="false"
               :is-in-wishlist="isInWishlist({ product })"
               :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
               :wishlist-icon="isWishlistDisabled ? false : undefined"
               class="carousel__item__product"
               @click:wishlist="handleWishlistClick(product)"
-            /> 
+            />
           </SfCarouselItem>
         </SfCarousel> -->
       </LazyHydrate>
@@ -211,12 +211,12 @@
       </LazyHydrate>
 
       <LazyHydrate when-visible class="slider-skeleton">
-        <div v-if="loading">
-          <Skeleton :loading="loading" height="300px" width="25%" :count="4" />
+        <div v-if="newSaleLoading">
+          <Skeleton :loading="newSaleLoading" height="300px" width="25%" :count="4" />
         </div>
         <div v-else>
-          <Slider :settings="settings" v-if="products.length > 0">
-            <div v-for="(product, i) in products" :key="i">
+          <Slider :settings="settings" v-if="newSaleProducts.length > 0">
+            <div v-for="(product, i) in newSaleProducts" :key="i">
               <ProductCard
                 :data="product"
                 :title="productGetters.getName(product)"
@@ -408,6 +408,12 @@ export default {
       loading: promotionLoading,
       result: promotionResult,
     } = useFacet();
+
+    const {
+      search: newSaleSearch,
+      loading: newSaleLoading,
+      result:  newSaleResult,
+    } = useFacet('sale');
     const { getImages, banners } = useBanners();
     const { getCategoryImages, categoryBanners } = useCategoryBanners();
     const { isAuthenticated } = useUser();
@@ -422,8 +428,11 @@ export default {
 
     const products = computed(() => facetGetters.getProducts(result.value));
 
-    const promotionProducts = computed(() => 
+    const promotionProducts = computed(() =>
       facetGetters.getProducts(promotionResult.value)
+    );
+    const newSaleProducts = computed(() =>
+      facetGetters.getProducts(newSaleResult.value)
     );
 
     const isWishlistDisabled = computed(() =>
@@ -437,7 +446,7 @@ export default {
     onMounted(async () => {
       let url = await $spree.api.getBackendUrl();
       backendUrl.value = url;
-      await getCategoryImages(); 
+      await getCategoryImages();
       await searchPromotion({
         sort:'-updated_at',
         categorySlug: 'new-in',
@@ -445,9 +454,14 @@ export default {
         itemsPerPage: 20,
       });
 
+      await newSaleSearch({
+        sort:'-updated_at',
+        categorySlug: 'sale-items'
+      });
+
       await saleSearch({
         sort:'-updated_at',
-        categorySlug: 'last-chance-deals'        
+        categorySlug: 'last-chance-deals'
       });
     });
 
@@ -501,6 +515,8 @@ export default {
       imagess,
       promotionLoading,
       promotionProducts,
+      newSaleProducts,
+      newSaleLoading,
     };
   },
 };

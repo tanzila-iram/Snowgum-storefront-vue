@@ -70,9 +70,10 @@ export default {
         pay_now: 'Zahlen Sie jetzt', 
         table_headers: [
           { key: 'description', value: 'Beschreibung' },
-          { key: 'size', value: 'Größe' },
-          { key: 'color', value: 'Farbe' },
-          { key: 'style', value: 'Stil' },
+          { key: 'variations', value: 'Variationen' },
+          // { key: 'size', value: 'Größe' },
+          // { key: 'color', value: 'Farbe' },
+          // { key: 'style', value: 'Stil' },
           { key: 'quantity', value: 'Menge' },
           { key: 'amount', value: 'Menge' }
         ]
@@ -394,7 +395,7 @@ export default {
       categories: 'Kategorien',
       product_suggestions: 'Produktvorschläge',
       cancel: 'Absagen',
-      we_havent_found_any_results_for_given_phrase: 'Wir haben keine Ergebnisse für den angegebenen Ausdruck gefunden',
+      we_havent_found_any_results_for_given_phrase: 'Wir haben keine Ergebnisse für ',
       you_havent_searched_for_items_yet: 'Sie haben noch nicht nach Artikeln gesucht.',
       lets_start_now_we_will_help_you: 'Fangen wir jetzt an – wir helfen Ihnen.',
       go_back: 'Geh zurück',

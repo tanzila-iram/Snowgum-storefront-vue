@@ -74,6 +74,7 @@
   ],
   "dependencies": {
     "@nuxtjs/sitemap": "^2.4.0",
-    "credit-card-type": "^9.1.0"
+    "credit-card-type": "^9.1.0",
+    "vue-cool-lightbox": "^2.7.5"
   }
 }
