@@ -30,7 +30,10 @@
                     <div class="collected-product__properties">
                       <SfProperty v-for="(
                           attribute, key
-                        ) in cartGetters.getItemAttributes(product, productsVariations)" v-if="attribute" :key="key" :name="key" :value="attribute" />
+                        ) in cartGetters.getItemAttributes(product, [
+                          'colour',
+                          'size',
+                        ])" v-if="attribute" :key="key" :name="key" :value="attribute" />
                     </div>
                   </template>
                   <template #input>
@@ -221,21 +224,6 @@ export default {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
       return newvalue;
     };
-    const productsVariations = computed(() => {
-      let products = cartGetters.getItems(cart.value);
-
-      let variations = [];
-      for(let i=0; i< products.length; i++){
-        if(products[i].options){
-          let productsVariation = Object.keys(products[i].options);
-          for(let j=0; j < productsVariation.length; j++){
-            variations.push(productsVariation[j]);
-          }
-        }
-      }
-      variations.filter((value, index, array) => array.indexOf(value) === index);
-      return variations;
-    });
 
     return {
       updateQuantity,
@@ -255,8 +243,7 @@ export default {
       isAuthenticated,
       router,
       generateKey,
-      removeThisItem,
-      productsVariations
+      removeThisItem
     };
   }
 };

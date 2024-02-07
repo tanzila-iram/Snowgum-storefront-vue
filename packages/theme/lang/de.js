@@ -70,10 +70,9 @@ export default {
         pay_now: 'Zahlen Sie jetzt', 
         table_headers: [
           { key: 'description', value: 'Beschreibung' },
-          { key: 'variations', value: 'Variationen' },
-          // { key: 'size', value: 'Größe' },
-          // { key: 'color', value: 'Farbe' },
-          // { key: 'style', value: 'Stil' },
+          { key: 'size', value: 'Größe' },
+          { key: 'color', value: 'Farbe' },
+          { key: 'style', value: 'Stil' },
           { key: 'quantity', value: 'Menge' },
           { key: 'amount', value: 'Menge' }
         ]
