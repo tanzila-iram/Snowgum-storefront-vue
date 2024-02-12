@@ -157,25 +157,44 @@
                   v-for="(size, i) in optionSortingByPosition(options.Size,'')"
                   :key="i"
                 >
-
-
-                  <span
-                    :class="
-                      sizeClass(size) == 1
-                        ? 'cannot-be-clicked'
-                        : 'cannbe-clicked'
-                    "
-                    v-tooltip.bottom-end="{ content: size.value }"
-                    :selected="size.value === configuration.Size"
-                    @click="
-                      sizeClass(size) != 1
-                        ? updateFilter({ Size: size.value })
-                        : ''
-                    "
-                    :key="i"
-                  >
+                  <div class="mobile-only" >
+                    <span
+                      :class="
+                        sizeClass(size) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      :selected="size.value === configuration.Size"
+                      @click="
+                        sizeClass(size) != 1
+                          ? updateFilter({ Size: size.value })
+                          : ''
+                      "
+                      :key="i"
+                    >
+                      {{ size.value }}
+                    </span>
+                  </div>
+                  <div class="desktop-only">
+                    <span
+                      :class="
+                        sizeClass(size) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      v-tooltip.bottom-end="{ content: size.value }"
+                      :selected="size.value === configuration.Size"
+                      @click="
+                        sizeClass(size) != 1
+                          ? updateFilter({ Size: size.value })
+                          : ''
+                      "
+                      :key="i"
+                    >
                     {{ size.value }}
-                  </span>
+                    </span>
+
+                  </div>
                 </div>
               </div>
             </div>
@@ -710,7 +729,6 @@ export default {
         await search({ slug, itemsPerPage: 20 });
       }
     });
-
     const dd = computed(
       () =>
         productGetters.getProductFiltered233(products.value, {
@@ -1237,6 +1255,7 @@ export default {
     // if (!!errorCart.value && errorCart?.value?.status !== 200) {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
     // }
+
     return {
       updateFilter,
       customUpdateFilter,
@@ -1828,6 +1847,7 @@ export default {
 .promo-card ul li a {
     color:#3D7193;
 }
+
 .option-types{
   width: 100%;
 }
