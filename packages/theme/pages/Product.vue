@@ -86,7 +86,31 @@
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <span
+                  <div class="mobile-only">
+                    <span 
+                      :selected="color.value === configuration.Colour"
+                      :class="
+                        colorClass(color) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                    >
+                      <img
+                        :src="color.image"
+                        :alt="color.label"
+                        @click="
+                          colorClass(color) != 1
+                            ? customUpdateFilter(
+                                { Colour: color.value },
+                                'Colour'
+                              )
+                            : ''
+                        "
+                      />
+                    </span>
+                  </div>
+                  <div class="desktop-only">
+                  <span 
                     v-tooltip.bottom-end="{ content: color.value }"
                     :selected="color.value === configuration.Colour"
                     :class="
@@ -114,6 +138,7 @@
                       "
                     />
                   </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -157,25 +182,44 @@
                   v-for="(size, i) in optionSortingByPosition(options.Size,'')"
                   :key="i"
                 >
-                
-
-                  <span
-                    :class="
-                      sizeClass(size) == 1
-                        ? 'cannot-be-clicked'
-                        : 'cannbe-clicked'
-                    "
-                    v-tooltip.bottom-end="{ content: size.value }"
-                    :selected="size.value === configuration.Size"
-                    @click="
-                      sizeClass(size) != 1
-                        ? updateFilter({ Size: size.value })
-                        : ''
-                    "
-                    :key="i"
-                  >
+                  <div class="mobile-only" >
+                    <span 
+                      :class="
+                        sizeClass(size) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      :selected="size.value === configuration.Size"
+                      @click="
+                        sizeClass(size) != 1
+                          ? updateFilter({ Size: size.value })
+                          : ''
+                      "
+                      :key="i"
+                    >
+                      {{ size.value }}
+                    </span>
+                  </div>
+                  <div class="desktop-only">
+                    <span
+                      :class="
+                        sizeClass(size) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      v-tooltip.bottom-end="{ content: size.value }"
+                      :selected="size.value === configuration.Size"
+                      @click="
+                        sizeClass(size) != 1
+                          ? updateFilter({ Size: size.value })
+                          : ''
+                      "
+                      :key="i"
+                    >
                     {{ size.value }}
-                  </span>
+                    </span>
+
+                  </div>
                 </div>
               </div>
 
@@ -208,23 +252,44 @@
                   v-for="(style, i) in optionSortingByPosition(options.Style,'')"
                   :key="i"
                 >
-                  <span
-                    :class="
-                      sizeClass(style) == 1
-                        ? 'cannot-be-clicked'
-                        : 'cannbe-clicked'
-                    "
-                    v-tooltip.bottom-end="{ content: style.value }"
-                    :selected="style.value === configuration.Style"
-                    @click="
-                      sizeClass(style) != 1
-                        ? updateFilter({ Style: style.value })
-                        : ''
-                    "
-                    :key="i"
-                  >
-                    {{ style.value }}
-                  </span>
+
+                  <div class="mobile-only">
+                    <span
+                      :class="
+                        sizeClass(style) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      :selected="style.value === configuration.Style"
+                      @click="
+                        sizeClass(style) != 1
+                          ? updateFilter({ Style: style.value })
+                          : ''
+                      "
+                      :key="i"
+                    >
+                      {{ style.value }}
+                    </span>
+                    </div>
+                    <div class="desktop-only" >
+                      <span
+                      :class="
+                        sizeClass(style) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                      v-tooltip.bottom-end="{ content: style.value }"
+                      :selected="style.value === configuration.Style"
+                      @click="
+                        sizeClass(style) != 1
+                          ? updateFilter({ Style: style.value })
+                          : ''
+                      "
+                      :key="i"
+                    >
+                      {{ style.value }}
+                    </span>
+                    </div>
                 </div>
               </div>
             </div>
@@ -316,7 +381,7 @@
           </SfTab>
         </SfTabs>
       </LazyHydrate>
-    </div>productGallery
+    </div>
 
     <LazyHydrate when-visible>
       <RelatedProducts
@@ -597,7 +662,6 @@ export default {
         await search({ slug, itemsPerPage: 20 });
       }
     });
-
     const dd = computed(
       () =>
         productGetters.getProductFiltered233(products.value, {
@@ -900,6 +964,7 @@ export default {
     // if (!!errorCart.value && errorCart?.value?.status !== 200) {
     //   context?.$toast?.error('Failed to add to cart', { duration: 5000 });
     // }
+
     return {
       updateFilter,
       customUpdateFilter,
@@ -1486,6 +1551,11 @@ export default {
 }
 .promo-card ul li a {
     color:#3D7193;
+}
+@media (min-width: 1024px) {
+  .mobile-only {
+    display: none;
+  }
 }
 
 </style>
