@@ -12,6 +12,7 @@
       :name="address._id"
     >
       <span>{{ address.firstName }} {{ address.lastName }}</span>
+      <span>{{ address.company }}</span>
       <span>{{ address.addressLine1 }}</span>
       <span>{{ address.addressLine2 }}</span>
       <span>{{ address.city }}, {{ address.state }}</span>

@@ -10,6 +10,7 @@ export type Address = {
   state: string;
   country: string;
   phone: string;
+  label?:string;
 };
 
 export type BillingAddress = {
@@ -25,6 +26,7 @@ export type BillingAddress = {
   country: string;
   phone: string;
   authority_to_leave:any;
+  label?:string;
 };
 
 export type AddressWithEmail = Address & {
@@ -47,6 +49,7 @@ export interface IAddressBilling {
   firstname: string;
   lastname: string;
   address1: string;
+  address2: string;  
   business_name?: string;
   city: string;
   zipcode: string;
@@ -55,12 +58,14 @@ export interface IAddressBilling {
   phone?: string;
   company?: string;
   authority_to_leave:any;
+  label?:string;
 }
 
 export interface IAddress {
   firstname: string;
   lastname: string;
   address1: string;
+  address2: string;  
   business_name?: string;
   city: string;
   zipcode: string;
@@ -68,5 +73,6 @@ export interface IAddress {
   country_iso: string;
   phone?: string;
   company?: string;
+  label?:string;
 }
 

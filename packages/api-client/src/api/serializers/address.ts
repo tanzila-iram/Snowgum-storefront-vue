@@ -9,13 +9,15 @@ export const deserializeAddress = (apiAddress: AccountAddressAttr): Address => (
   firstName: apiAddress.attributes.firstname,
   lastName: apiAddress.attributes.lastname,
   company: apiAddress.attributes.company,
-  addressLine1: apiAddress.attributes.business_name,
+  addressLine1: apiAddress.attributes.address2,
   addressLine2: apiAddress.attributes.address1,
   postalCode: apiAddress.attributes.zipcode,
   city: apiAddress.attributes.city,
   state: apiAddress.attributes.state_name,
   country: apiAddress.attributes.country_iso,
-  phone: apiAddress.attributes.phone
+  phone: apiAddress.attributes.phone,
+  label: apiAddress.attributes.label,
+
 });
 
 export const serializeAddress = (address: Address): IAddress => ({
@@ -23,18 +25,20 @@ export const serializeAddress = (address: Address): IAddress => ({
   lastname: address.lastName,
   company: address.company,
   business_name: address.addressLine1,
+  address2: address.addressLine1,  
   address1: address.addressLine2,
   zipcode: address.postalCode,
   city: address.city,
   state_name: address.state,
   country_iso: address.country,
-  phone: address.phone
+  phone: address.phone,
+  label: address.label
 });
 export const serializeBillingAddress = (address: BillingAddress): IAddressBilling => ({
   firstname: address.firstName,
   lastname: address.lastName,
   company: address.company,
-  business_name: address.addressLine1,
+  address2: address.addressLine1,
   address1: address.addressLine2,
   zipcode: address.postalCode,
   city: address.city,
@@ -42,6 +46,7 @@ export const serializeBillingAddress = (address: BillingAddress): IAddressBillin
   country_iso: address.country,
   phone: address.phone,
   authority_to_leave:(address.authority_to_leave || 0),        
+  label: address.label,
 });
 
 export interface AccountAddressAttr extends JsonApiDocument {

@@ -22,14 +22,15 @@ export default {
       email: 'Email',
       first_name: 'First Name',
       last_name: 'Last Name',
-      street: 'Business Name (If Applicable)',
+      street: 'Street Address cont.',
       apartment: `Street Address`,
       city: 'City',
       state: 'State/Province',
       country: 'Country',
       postal_code: 'Postcode',
       phone_number: 'Phone',
-      save_address: 'Save address'
+      save_address: 'Save address',
+      company: 'Business Name (If Applicable)',
     }
   },
   composables: {
@@ -50,7 +51,7 @@ export default {
         billing_heading: 'Billing',
         first_name_label: '@:shared.form.first_name',
         last_name_label: '@:shared.form.last_name',
-        street_label: '@:shared.form.street',
+        street_label: 'Street Address cont.',
         apartment_label: '@:shared.form.apartment',
         city_label: '@:shared.form.city',
         state_label: '@:shared.form.state',
@@ -58,7 +59,8 @@ export default {
         postal_code_label: '@:shared.form.postal_code',
         phone_number_label: '@:shared.form.phone_number',
         button_go_back_label: 'Go back',
-        button_continue_to_payment_label: 'Continue to payment'
+        button_continue_to_payment_label: 'Continue to payment',
+        company_label: 'Business Name (If Applicable)',
       },
       payment: {
         payment_heading: 'Payment',
@@ -83,7 +85,8 @@ export default {
         email_label: '@:shared.form.email',
         first_name_label: '@:shared.form.first_name',
         last_name_label: '@:shared.form.last_name',
-        street_label: '@:shared.form.street',
+        street_label: 'Street Address cont.',
+        company_label: 'Business Name (If Applicable)',
         apartment_label: '@:shared.form.apartment',
         city_label: '@:shared.form.city',
         state_label: '@:shared.form.state',
@@ -268,6 +271,7 @@ export default {
         first_name_label: '@:shared.form.first_name',
         last_name_label: '@:shared.form.last_name',
         street_label: '@:shared.form.street',
+        company_label: 'Business Name (If Applicable)',
         apartment_label: '@:shared.form.apartment',
         city_label: '@:shared.form.city',
         state_label: '@:shared.form.state',
@@ -276,7 +280,8 @@ export default {
         phone_number_label: '@:shared.form.phone_number',
         set_as_default_label: 'Set as default',
         button_add_address_label: 'Add address',
-        button_update_address_label: 'Update the address'
+        button_update_address_label: 'Update the address',
+        lineAddress1: 'Street Address cont.',
       }
     },
     app_footer: {

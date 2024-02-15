@@ -19,16 +19,16 @@
       <form @submit.prevent="handleSubmit(handleFormSubmit)">
         <div v-if="!selectedSavedAddressId" class="form">
           <ValidationProvider
-            name="streetName"
+            name="company"
             slim
           >
             <SfInput
               v-on:click="getBackToShippingDetails()"
               :class="{ 'disable-input': isFormSubmitted }"
-              v-e2e="'shipping-streetName'"
-              v-model="form.addressLine1"
-              :label="$t('pages.checkout.shipping.street_label')"
-              name="streetName"
+              v-e2e="'shipping-company'"
+              v-model="form.company"
+              :label="$t('pages.checkout.shipping.company_label')"
+              name="company"
               class="form__element"
             />
           </ValidationProvider>
@@ -88,16 +88,44 @@
               :errorMessage="errors[0]"
             />
           </ValidationProvider>
-
-          <SfInput
-            v-on:click="getBackToShippingDetails()"
-            :class="{ 'disable-input': isFormSubmitted }"
-            v-e2e="'shipping-apartment'"
-            v-model="form.addressLine2"
-            :label="$t('pages.checkout.shipping.apartment_label')"
-            name="apartment"
-            class="form__element"
-          />
+          <ValidationProvider
+            name="addressLine2"
+            rules="required|min:2|max:30"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-apartment'"
+              v-model="form.addressLine2"
+              :label="$t('pages.checkout.shipping.apartment_label')"
+              name="apartment"
+              class="form__element form__element--half"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"  
+            />
+          </ValidationProvider>  
+          <ValidationProvider
+            name="addressLine1"
+            rules="required|min:2|max:30"
+            v-slot="{ errors }"
+            slim
+          >
+            <SfInput
+              v-on:click="getBackToShippingDetails()"
+              :class="{ 'disable-input': isFormSubmitted }"
+              v-e2e="'shipping-addressLine1'"
+              v-model="form.addressLine1"
+              :label="$t('pages.checkout.shipping.street_label')"
+              name="addressLine1"
+              class="form__element form__element--half form__element--half-even"
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"      
+            />
+          </ValidationProvider>          
           <ValidationProvider
             name="city"
             rules="required|min:2"
@@ -207,7 +235,7 @@
             v-slot="{ errors }"
             slim
           >
-            <!-- rules="required|regex:/^(\61)[0-9]+$/" -->
+            <!-- rules="required|companyregex:/^(\61)[0-9]+$/" -->
             <SfInput
               v-on:click="getBackToShippingDetails()"
               :class="{ 'disable-input': isFormSubmitted }"
@@ -439,6 +467,7 @@ export default {
       email: '',
       firstName: '',
       lastName: '',
+      company:'',
       addressLine1: '',
       addressLine2: '',
       city: '',
@@ -447,6 +476,7 @@ export default {
       postalCode: '',
       phone: null,
       authority_to_leave: false,
+     
     });
 
     const selectedSavedAddressId = ref(undefined);
@@ -506,6 +536,7 @@ export default {
           : form.value;
 
       shippingAddress.authority_to_leave = form.value.authority_to_leave;
+      console.log("shippingAddress==>",shippingAddress);
 
       await save({ shippingDetails: shippingAddress });
       // if(specialInstructions.value.special_instructions != ""){

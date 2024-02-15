@@ -19,14 +19,14 @@
       <form @submit.prevent="handleSubmit(handleFormSubmit)">
         <div v-if="!selectedSavedAddressId" class="form">
           <ValidationProvider
-            name="streetName"
+            name="company"
             slim
           >
             <SfInput
-              v-e2e="'billing-streetName'"
-              v-model="form.addressLine1"
-              :label="$t('pages.checkout.billing.street_label')"
-              name="streetName"
+              v-e2e="'billing-company'"
+              v-model="form.company"
+              :label="$t('pages.checkout.billing.company_label')"
+              name="company"
               class="form__element"
             />
           </ValidationProvider>
@@ -59,19 +59,49 @@
               :label="$t('pages.checkout.billing.last_name_label')"
               name="lastName"
               class="form__element form__element--half form__element--half-even"
+
               required
               :valid="!errors[0]"
               :errorMessage="errors[0]"
             />
           </ValidationProvider>
-
+          <ValidationProvider
+          name="addressLine2"        
+          rules=required|min:2|max:30
+          v-slot="{ errors }"
+          slim
+          >
           <SfInput
             v-e2e="'billing-apartment'"
             v-model="form.addressLine2"
             :label="$t('pages.checkout.billing.apartment_label')"
             name="apartment"
-            class="form__element"
+            class="form__element form__element--half"
+
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
           />
+        </ValidationProvider>  
+        <ValidationProvider
+          name="addressLine1"        
+          rules=required|min:2|max:30
+          v-slot="{ errors }"
+          slim
+          >
+          <SfInput
+              v-e2e="'shipping-addressLine1'"
+              v-model="form.addressLine1"
+              :label="$t('pages.checkout.shipping.street_label')"
+              name="addressLine1"
+              class="form__element form__element--half form__element--half-even"
+
+              required
+              :valid="!errors[0]"
+              :errorMessage="errors[0]"
+      
+          />
+        </ValidationProvider>          
           <ValidationProvider
             name="city"
             rules="required|min:2"
@@ -285,7 +315,7 @@ export default {
     extend(/*'digits'*/ 'max', {
       /*...digits,*/
       ...max,
-      message: this.$i18n.t('shared.validation.digits.phone_number'),
+      message: this.$i18n.t('shared.validation.max'),
     });
     // extend('regex', {
     //   ...regex,
@@ -317,6 +347,7 @@ export default {
       lastName: '',
       addressLine1: '',
       addressLine2: '',
+      company:'',
       city: '',
       state: '',
       country: 'AU',
