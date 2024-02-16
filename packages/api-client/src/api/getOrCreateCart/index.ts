@@ -12,7 +12,7 @@ async function createCart({ client, config }: ApiContext, token: IToken): Promis
 
   if (createCartResult.isSuccess()) {
     const payload = createCartResult.success();
-    const cart = deserializeCart(payload.data, payload.included);
+    const cart = deserializeCart(payload.data, payload.included, config);
 
     const isGuestUser = !(token?.bearerToken);
     if (isGuestUser) {
@@ -34,7 +34,7 @@ export default async function getOrCreateCart({ client, config }: ApiContext): P
 
     if (result.isSuccess()) {
       const payload = result.success();
-      const cart = deserializeCart(payload.data, payload.included);
+      const cart = deserializeCart(payload.data, payload.included, config);
       return cart;
     } else {
       const error = result.fail() as SpreeError;

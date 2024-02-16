@@ -15,8 +15,6 @@
       <LoginModal />
       <SignupModal />
       <Notification />
-      <ForgotPasswordModal />
-      
     </div>
     <div class="chat">
       <div class="chat-controls" @click="chatVisible = !chatVisible">
@@ -53,7 +51,6 @@ import { onSSR } from '@vue-storefront/core';
 import { useRoute } from '@nuxtjs/composition-api';
 import { useCart, useStore, useUser, useWishlist } from '@vue-storefront/spree';
 import SignupModal from '~/components/Modals/SignupModal.vue';
-import ForgotPasswordModal from '~/components/Modals/ForgotPasswordModal.vue';
 
 export default {
   name: 'DefaultLayout',
@@ -72,8 +69,7 @@ export default {
     WishlistSidebar,
     LoginModal,
     Notification,
-    SignupModal,
-    ForgotPasswordModal
+    SignupModal
   },
 
   setup() {

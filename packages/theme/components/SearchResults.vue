@@ -43,7 +43,6 @@
               :title="$t('components.search_results.product_suggestions')"
               class="sf-mega-menu-column--pined-content-on-mobile search__results"
             >
-            <p class="search-result-cus">Here are the results for <b>{{term}}</b> in your search.</p>
               <template #title="{title}">
                 <SfMenuItem
                   :label="title"
@@ -153,7 +152,6 @@
                     'components.search_results.we_havent_found_any_results_for_given_phrase'
                   )
                 }}
-                <b>{{term}}.</b>
               </p>
             </template>
             <template v-else>
@@ -288,15 +286,6 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-.search-result-cus p {
-  margin-left: var(--spacer-sm);
-  font-size: 16px;
-  padding-right: 16px;
-}
-.search-result-cus p b {
-  color: #f0632b;
-  text-transform: capitalize;
-}
 .search {
   position: absolute;
   right: 0;

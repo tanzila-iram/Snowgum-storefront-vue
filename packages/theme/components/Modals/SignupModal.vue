@@ -107,7 +107,7 @@
   </SfModal>
 </template>
 <script>
-import { ref, watch, reactive, computed,useRouter } from '@nuxtjs/composition-api';
+import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import {
   SfModal,
   SfInput,
@@ -160,7 +160,6 @@ export default {
       useUiState();
     const form = ref({});
     const userEmail = ref('');
-    const router = useRouter();
     const createAccount = ref(false);
     const { register, loading, error: userError, load: loadUser } = useUser();
 
@@ -197,7 +196,6 @@ export default {
       }
       await loadUser();
       toggleSignupModal();
-      return router.push('/');
     };
 
     const handleLoginClick = () => {

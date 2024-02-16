@@ -77,29 +77,32 @@ const deserializeProperties = (included, product) => {
 };
 
 const deserializePromotion = (included, product) => {
-  let promotions = included.filter((item)=> (item.type=="promotion"));
-  let products = included.filter((item)=> (item.type=="product"));
-  let data = promotions.map((promotion) => {
+
+  let promotions = included.filter((item)=> (item.type=="promotion"))
+  let products = included.filter((item)=> (item.type=="product"))
+
+
+
+   let data = promotions.map((promotion) => {
     let productData = [];
     // let productId = promotion?.relationships?.products?.data;
-    for (let i = 0; i < promotion?.relationships?.products?.data.length; i++) {
+    for(let i=0; i< promotion?.relationships?.products?.data.length;i++){
       let productId = promotion?.relationships?.products?.data?.[i]?.id;
       let product = products.find(product => product.id == productId);
       productData.push(product);
     }
 
     let promo = {
-      name: promotion.attributes.name,
-      description: promotion.attributes.description,
-      code: promotion.attributes.code,
-      promotionProducts: promotion?.relationships?.products?.data || [],
-      productData: productData
-    }
-    return promo;
+     name: promotion.attributes.name,
+     description: promotion.attributes.description,
+     code: promotion.attributes.code,
+     promotionProducts: promotion?.relationships?.products?.data || [],
+     productData: productData    
+   }
+   return promo;
   });
-
-  return data;
-};
+   return data;
+ };
 
 const deserializeOptionTypes = (included, product): OptionType[] => {
   const optionTypes = extractRelationships(included, 'option_type', 'option_types', product);
@@ -192,7 +195,7 @@ const partialDeserializeProductVariant = (
   inStock: variant.attributes.in_stock,
   member_price: product.attributes.member_price,
   active_variants: product.attributes.active_variants || {},
-  is_master: product.attributes.is_master || variant.attributes.is_master
+  is_master:product.attributes.is_master || variant.attributes.is_master,
 });
 
 const maybePrimaryVariantId = (product: ProductAttr): RelationType['id'] | undefined =>
@@ -278,7 +281,7 @@ const addHostToImage = (image, config: ApiConfig) => ({
     styles: image.attributes?.styles ? image.attributes.styles.map((style) => ({
       width: style.width,
       height: style.height,
-      url: style.url
+      url: (config.assetsUrl || config.backendUrl) + style.url
     })) : []
   }
 });

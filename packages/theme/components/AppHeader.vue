@@ -158,7 +158,7 @@
     <SearchResults
       :visible="isSearchOpen"
       :result="result"
-      :term="searchTerm"
+      :term="term"
       :loading="loading"
       @close="closeSearch"
       @removeSearchResults="removeSearchResults"
@@ -239,7 +239,6 @@ export default {
     const { cart } = useCart();
     const { wishlist } = useWishlist();
     const term = ref(getFacetsFromURL().phrase);
-    const searchTerm = ref(getFacetsFromURL().phrase);
     const isSearchOpen = ref(false);
     const searchBarRef = ref(null);
     const isMobile = computed(mapMobileObserver().isMobile);
@@ -276,13 +275,11 @@ export default {
 
     onMounted( async() => {
       term.value = route?.value?.query?.term || '';
-      searchTerm.value = route?.value?.query?.term || '';
-
       if(term.value){
         openSearch();
         await search({term: term.value, sort:'name' });
-        term.value = '';
       }
+
     });
 
     // TODO: https://github.com/DivanteLtd/vue-storefront/issues/4927
@@ -292,7 +289,7 @@ export default {
         return router.push(localeAccountPath);
       }
         const localPath = `${root.localePath()}/login`;
-        return router.push(localPath);
+        return router.push(localPath);     
 
       // toggleLoginModal();
     };
@@ -310,25 +307,21 @@ export default {
     const handleSearch = debounce(async (paramValue) => {
       if (!paramValue.target && paramValue != '') {
         term.value = paramValue;
-        searchTerm.value = paramValue;
       } else if (paramValue.target.value && paramValue.target.value != '') {
         term.value = paramValue.target.value;
-        searchTerm.value = paramValue.target.value;
       }
       router.push({path: root.localePath(), query: {term: term.value} });
       await search({ term: term.value, sort:'name' });
-      term.value = '';
+
     }, 1000);
 
     const closeOrFocusSearchBar = () => {
       router.push({path: root.localePath()});
-      if (isMobile.value) {
+      if (isMobile.value) {       
         term.value = '';
-        searchTerm.value = '';
         return searchBarRef.value.$el.children[0].focus();
       } else {
         term.value = '';
-        searchTerm.value = '';
         return searchBarRef.value.$el.children[0].focus();
       }
     };
@@ -343,10 +336,9 @@ export default {
             (newVal.length !== oldVal.length && isSearchOpen.value === false));
         if (shouldSearchBeOpened) {
           openSearch();
+        } else {
+          closeSearch();
         }
-        // else {
-        //  closeSearch();
-        // }
       }
     );
 
@@ -377,7 +369,6 @@ export default {
       toggleWishlistSidebar,
       setTermForUrl,
       term,
-      searchTerm,
       isSearchOpen,
       closeSearch,
       openSearch,
@@ -440,6 +431,7 @@ export default {
   line-height: normal;
   bottom: 60%;
 }
+
 .sf-search-bar {
   font-weight: 400;
   font-size: 14px;

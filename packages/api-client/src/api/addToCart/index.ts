@@ -22,7 +22,7 @@ export default async function addToCart({ client, config }: ApiContext, { token,
 
     if (result.isSuccess()) {
       const payload = result.success();
-      const cart = deserializeCart(payload.data, payload.included);
+      const cart = deserializeCart(payload.data, payload.included, config);
       return cart;
     } else {
       throw result.fail();

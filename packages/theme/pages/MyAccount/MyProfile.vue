@@ -37,18 +37,6 @@
         </p>
         <PasswordResetForm :displayResponseMessage="displayResponseMessage" />
       </SfTab>
-      <!-- Profile update -->
-      <SfTab
-        :title="$t('pages.my_account.my_profile.tab_title_profile_update')"
-        id="update-profile-tab"
-      >
-        <p class="message">
-          {{
-            $t('pages.my_account.my_profile.update_profile_details')
-          }}:<br />
-        </p>
-        <ProfileForm />
-      </SfTab>
     </SfTabs>
   </div>
 </template>
@@ -56,7 +44,6 @@
 <script>
 import ProfileUpdateForm from '~/components/MyAccount/ProfileUpdateForm';
 import PasswordResetForm from '~/components/MyAccount/PasswordResetForm';
-import ProfileForm from '~/components/MyAccount/ProfileForm.vue';
 import { SfTabs, SfInput, SfButton } from '@storefront-ui/vue';
 import { useUser } from '@vue-storefront/spree';
 import { ref } from '@nuxtjs/composition-api';
@@ -70,7 +57,6 @@ export default {
     SfButton,
     ProfileUpdateForm,
     PasswordResetForm,
-    ProfileForm,
   },
 
   setup() {

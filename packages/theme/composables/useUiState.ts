@@ -8,9 +8,7 @@ const state = reactive({
   isNewsletterModalOpen: false,
   isCategoryGridView: true,
   isFilterSidebarOpen: false,
-  isMobileMenuOpen: false,
-  isForgotPasswordModalOpen: false,
-  
+  isMobileMenuOpen: false
 });
 
 const useUiState = () => {
@@ -43,12 +41,6 @@ const useUiState = () => {
     state.isSignupModalOpen = !state.isSignupModalOpen;
   };
 
-  const isForgotPasswordModalOpen = computed(() => state.isForgotPasswordModalOpen);
-  const toggleForgotPasswordModal = () => {
-    if (state.isMobileMenuOpen) toggleMobileMenu();
-    state.isForgotPasswordModalOpen = !state.isForgotPasswordModalOpen;
-  };
-
   const isNewsletterModalOpen = computed(() => state.isNewsletterModalOpen);
   const toggleNewsletterModal = () => {
     state.isNewsletterModalOpen = !state.isNewsletterModalOpen;
@@ -76,7 +68,6 @@ const useUiState = () => {
     isCategoryGridView,
     isFilterSidebarOpen,
     isMobileMenuOpen,
-    isForgotPasswordModalOpen,
     toggleCartSidebar,
     toggleWishlistSidebar,
     toggleLoginModal,
@@ -85,8 +76,7 @@ const useUiState = () => {
     changeToCategoryGridView,
     changeToCategoryListView,
     toggleFilterSidebar,
-    toggleMobileMenu,
-    toggleForgotPasswordModal
+    toggleMobileMenu
   };
 };
 
