@@ -22,23 +22,30 @@
   </div>
 </template>
 <script>
-import { ref, reactive, computed } from '@nuxtjs/composition-api';
-import { SfInput, SfButton, SfLoader } from '@storefront-ui/vue';
+import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
+import {
+  SfInput,
+  SfButton,
+  SfLoader
+} from '@storefront-ui/vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
-import { required } from 'vee-validate/dist/rules';
+import { required, email } from 'vee-validate/dist/rules';
 import { onMounted } from '@nuxtjs/composition-api';
 import { useVSFContext, Logger } from '@vue-storefront/core';
-import { useCart, cartGetters } from '@vue-storefront/spree';
+import {
+  useCart,
+  cartGetters
+} from '@vue-storefront/spree';
 
-export default {
-  name: 'GiftCard',
-  props: {
+export default{
+    name:'GiftCard',
+    props: {
     method: {
       type: Object,
       default: () => {}
     }
   },
-  components: {
+  components:{
     SfInput,
     SfButton,
     ValidationProvider,
@@ -53,70 +60,67 @@ export default {
   },
   setup(props, { emit }) {
     const form = ref({});
-    const loading = ref(false);
-    const { $spree } = useVSFContext();
-    const { setCart, cart } = useCart();
-    const error = reactive({ giftCard: null });
-    const isPaymentReady = ref(false);
+    const loading = ref(false)
+    const { $spree, $toast } = useVSFContext();
+    const { setCart,cart } = useCart();
+    const error = reactive({
+      giftCard: null
+    });
 
     const resetErrorValues = () => {
       error.giftCard = null;
     };
+    const savePayment =async() =>{
 
-    const savePayment = async() => { };
-
+    }
     const applyGiftCard = async (val) => {
       try {
-        loading.value = true;
-        isPaymentReady.value = true;
+        loading.value =true;
         const methodId = props.method.id;
-        const payload = { code: val.value.code };
+        const payload = {code:val.value.code};
+        // console.log(payload," this i payload")
+        // form.value.code="";
         await $spree.api.giftCardPayment(methodId, payload);
-
         const updatedCart = await $spree.api.getCart();
         setCart(updatedCart);
-
-        if (updatedCart.balance == 0) {
-          emit('change:payment', {
-            isPaymentReady: isPaymentReady.value,
-            savePayment,
-            gatewayUsed: 'Spree::PaymentMethod::GiftCard'
-          });
-        }
-
-        loading.value = false;
-
+        loading.value=false;
         return true;
       } catch (e) {
-        loading.value = false;
-        isPaymentReady.value = false;
-
+        loading.value=false;
         Logger.error(e);
-
         return false;
       }
     };
 
     onMounted(async () => {
-      emit('change:payment', { isPaymentReady: isPaymentReady.value, savePayment });
+      emit('change:payment', { isPaymentReady: true, savePayment });
     });
 
     const handleForm = (fn) => async () => {
       resetErrorValues();
+       await fn({ user: form.value });
 
-      await fn({ user: form.value });
-      await applyGiftCard(form);
+      await applyGiftCard(form)
+
+    //   const hasUserErrors = userError.value.giftCard;
+
+    //   if (hasUserErrors) {
+    //     error.giftCard = userError.value.giftCard?.message;
+    //     return;
+    //   }
+    //   toggleSignupModal();
     };
 
     const handlePayment1 = () => async () => {};
     const handlePayment = async () => handleForm(handlePayment1)();
 
+
     return {
-      form,
-      handlePayment,
-      loading,
-      totals: computed(() => cartGetters.getTotals(cart.value))
+        form,
+        handlePayment,
+        loading,
+        totals: computed(() => cartGetters.getTotals(cart.value)),
     };
   }
-};
+}
 </script>

@@ -43,7 +43,7 @@
         </ValidationObserver>
         <div class="form">
           <div class="action">
-            <SfButton class="sf-button--text" @click="toggleForgotPasswordModal">
+            <SfButton class="sf-button--text" @click="toggleLoginModal">
               {{ $t('components.login_modal.forgotten_password') }}
             </SfButton>
           </div>
@@ -120,7 +120,7 @@ export default {
   },
   setup(props, { root }) {
     const router = useRouter();
-    const { toggleSignupModal, toggleLoginModal, toggleForgotPasswordModal } = useUiState();
+    const { toggleSignupModal, toggleLoginModal } = useUiState();
     const { login, loading, error: userError } = useUser();
     const { setGuestUser } = useGuest();
     const { cart } = useCart();
@@ -165,8 +165,8 @@ export default {
         error.login = userError.value.login?.message;
         return;
       }
-      // const localPath = `${root.localePath()}/`;
-      return router.push('/');
+      const localPath = `${root.localePath()}/`;
+      return router.push(localPath);
     };
 
     const handleLogin = async () => handleForm(login)();
@@ -175,7 +175,6 @@ export default {
       if (!!guestEmail.value) {
         setGuestUser(guestEmail.value);
         window?.sessionStorage.setItem('guest', guestEmail.value);
-        return router.push('/');
       }
     };
 
@@ -187,7 +186,6 @@ export default {
       handleLogin,
       toggleSignupModal,
       toggleLoginModal,
-      toggleForgotPasswordModal,
       handleForm,
       loading,
       validEmail,

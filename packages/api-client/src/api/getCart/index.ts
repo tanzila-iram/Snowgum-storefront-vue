@@ -48,8 +48,7 @@ export default async function getCart({ client, config }: ApiContext): Promise<C
 
     if (result.isSuccess()) {
       const payload = result.success();
-
-      const cart = deserializeCart(payload.data, payload.included);
+      const cart = deserializeCart(payload.data, payload.included, config);
 
       return cart;
     } else {

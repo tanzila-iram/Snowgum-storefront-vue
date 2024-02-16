@@ -21,7 +21,7 @@
           </div> -->
           <!-- <img class="helloworld" src="../assets/images/pro-loader.gif" /> -->
         </div>
-        <SfGallery v-else :images="productGallery" :items="galleryitems"  class="product__gallery" />
+        <SfGallery v-else :images="productGallery" class="product__gallery" />
       </LazyHydrate>
       <div class="product__info">
         <div class="product__header">
@@ -86,39 +86,21 @@
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <div class="mobile-only">
-                    <span
-                      :selected="color.value === configuration.Colour"
-                      :class="
-                        colorClass(color) == 1
-                          ? 'cannot-be-clicked'
-                          : 'cannbe-clicked'
-                      "
-                    >
-                      <img
-                        :src="color.image"
-                        :alt="color.label"
-                        @click="
-                          colorClass(color) != 1
-                            ? customUpdateFilter(
-                                { Colour: color.value },
-                                'Colour'
-                              )
-                            : ''
-                        "
-                      />
-                    </span>
-                  </div>
-                  <div class="desktop-only">
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
                     :selected="color.value === configuration.Colour"
                     :class="
-                      colorClass('Colour') == 1
+                      colorClass(color) == 1
                         ? 'cannot-be-clicked'
                         : 'cannbe-clicked'
-                    ">
-
+                    "
+                  >
+                    <!-- <SfColor
+                      :color="color.label"
+                      :selected="color.value === configuration.Colour"
+                      class="product__color"
+                      @click="updateFilter({ Colour: color.value })"
+                    /> -->
                     <img
                       :src="color.image"
                       :alt="color.label"
@@ -132,12 +114,11 @@
                       "
                     />
                   </span>
-                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <!---<div>
+          <div>
             <Skeleton
               v-if="loader"
               :loading="loader"
@@ -145,6 +126,25 @@
               width="240px"
             />
             <div v-else>
+              <!-- <div class="product__select">
+                <SfSelect
+                  v-e2e="'size-select'"
+                  v-if="options.Size"
+                  :value="configuration.Size"
+                  @input="(Size) => updateFilter({ Size })"
+                  :label="$t('pages.product.size_select_label')"
+                  class="sf-select--underlined product__select-size"
+                  :required="true"
+                >
+                  <SfSelectOption
+                    v-for="size in options.Size"
+                    :key="size.value"
+                    :value="size.value"
+                  >
+                    {{ size.value }}
+                  </SfSelectOption>
+                </SfSelect>
+              </div> -->
               <div
                 v-if="options.Size && options.Size.length > 0"
                 class="product__size"
@@ -157,50 +157,38 @@
                   v-for="(size, i) in optionSortingByPosition(options.Size,'')"
                   :key="i"
                 >
-                  <div class="mobile-only" >
-                    <span
-                      :class="
-                        sizeClass(size) == 1
-                          ? 'cannot-be-clicked'
-                          : 'cannbe-clicked'
-                      "
-                      :selected="size.value === configuration.Size"
-                      @click="
-                        sizeClass(size) != 1
-                          ? updateFilter({ Size: size.value })
-                          : ''
-                      "
-                      :key="i"
-                    >
-                      {{ size.value }}
-                    </span>
-                  </div>
-                  <div class="desktop-only">
-                    <span
-                      :class="
-                        sizeClass(size) == 1
-                          ? 'cannot-be-clicked'
-                          : 'cannbe-clicked'
-                      "
-                      v-tooltip.bottom-end="{ content: size.value }"
-                      :selected="size.value === configuration.Size"
-                      @click="
-                        sizeClass(size) != 1
-                          ? updateFilter({ Size: size.value })
-                          : ''
-                      "
-                      :key="i"
-                    >
-                    {{ size.value }}
-                    </span>
 
-                  </div>
+
+                  <span
+                    :class="
+                      sizeClass(size) == 1
+                        ? 'cannot-be-clicked'
+                        : 'cannbe-clicked'
+                    "
+                    v-tooltip.bottom-end="{ content: size.value }"
+                    :selected="size.value === configuration.Size"
+                    @click="
+                      sizeClass(size) != 1
+                        ? updateFilter({ Size: size.value })
+                        : ''
+                    "
+                    :key="i"
+                  >
+                    {{ size.value }}
+                  </span>
                 </div>
               </div>
-            </div>
-          </div>-->
 
-          <!---<div>
+              <!-- <SfButton
+                v-if="options.Size"
+                class="sf-button--text product__guide"
+              >
+                {{ $t('pages.product.button_size_guide_label') }}
+              </SfButton> -->
+            </div>
+          </div>
+
+          <div>
             <Skeleton
               v-if="loader"
               :loading="loader"
@@ -220,98 +208,23 @@
                   v-for="(style, i) in optionSortingByPosition(options.Style,'')"
                   :key="i"
                 >
-
-                  <div class="mobile-only">
-                    <span
-                      :class="
-                        sizeClass(style) == 1
-                          ? 'cannot-be-clicked'
-                          : 'cannbe-clicked'
-                      "
-                      :selected="style.value === configuration.Style"
-                      @click="
-                        sizeClass(style) != 1
-                          ? updateFilter({ Style: style.value })
-                          : ''
-                      "
-                      :key="i"
-                    >
-                      {{ style.value }}
-                    </span>
-                    </div>
-                    <div class="desktop-only" >
-                      <span
-                      :class="
-                        sizeClass(style) == 1
-                          ? 'cannot-be-clicked'
-                          : 'cannbe-clicked'
-                      "
-                      v-tooltip.bottom-end="{ content: style.value }"
-                      :selected="style.value === configuration.Style"
-                      @click="
-                        sizeClass(style) != 1
-                          ? updateFilter({ Style: style.value })
-                          : ''
-                      "
-                      :key="i"
-                    >
-                      {{ style.value }}
-                    </span>
-                    </div>
-                </div>
-              </div>
-            </div>
-          </div>-->
-
-         <!-- Product Variations -->
-         <div>
-            <Skeleton
-              v-if="loader"
-              :loading="loader"
-              height="55px"
-              width="240px"
-            />
-            <div v-else>
-              <div
-                v-if="optionTypes && optionTypes.length > 0"
-                class="product__size">
-                <div
-                  class="option-types"
-                  v-for="(optionType, i) in optionTypes"
-                  :key="i"
+                  <span
+                    :class="
+                      sizeClass(style) == 1
+                        ? 'cannot-be-clicked'
+                        : 'cannbe-clicked'
+                    "
+                    v-tooltip.bottom-end="{ content: style.value }"
+                    :selected="style.value === configuration.Style"
+                    @click="
+                      sizeClass(style) != 1
+                        ? updateFilter({ Style: style.value })
+                        : ''
+                    "
+                    :key="i"
                   >
-                  <div v-if="(optionType !='Colour')">
-                    <div v-if="options[optionType] && options[optionType].length > 0"
-                      class="product__size"
-                      >
-                      <p class="product__size-label">
-                        {{optionType}}
-                      </p>
-                      <div
-                        class="size-rep"
-                        v-for="(option, i) in options[optionType]"
-                        :key="i"
-                      >
-                      <span
-                        :class="
-                          variationClass(optionType, option) == 1
-                            ? 'cannot-be-clicked'
-                            : 'cannbe-clicked'
-                        "
-                        v-tooltip.bottom-end="{ content: option.value }"
-                        :selected="option.value === configuration[optionType]"
-                        @click="
-                          variationClass(optionType, option) != 1
-                            ? updateVariationFilter(option.value, optionType)
-                            : ''
-                        "
-                        :key="i"
-                      >
-                        {{ option.value }}
-                      </span>
-                      </div>
-                    </div>
-                  </div>
+                    {{ style.value }}
+                  </span>
                 </div>
               </div>
             </div>
@@ -337,11 +250,11 @@
                   <p><i>Pick and mix any of the following:</i></p>
 
                   <ul v-for="(promotionProduct, i) in promotion.productData"
-                    :key="i">
-                     <li>
+                      :key="i">
+                    <li>
                       <a class="promo-link" :href="'/p/'+promotionProduct.id+'/'+promotionProduct.attributes.slug+'/'">{{promotionProduct.attributes.name}}</a>
-                      </li>
-                </ul>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -493,18 +406,13 @@ export default {
     const { slug } = route.value.params;
 
     const product = computed(() => {
-      if(!!route.value.query.categoryId){
-      }else{
-        delete route.value.query.categoryId
-      }
-
       const productFilter = productGetters.getFiltered(products.value, {
         master: true,
         attributes: route.value.query,
       })[0];
 
-    if(productFilter) return productFilter;
-    return products.value[0];
+      if(productFilter) return productFilter;
+      return products.value[0];
 
     });
 
@@ -652,15 +560,6 @@ export default {
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
     );
-    const galleryitems = computed(() => {
-      let images = productGetters.getGallery(product.value);
-      let allImages= [];
-      images.map(({ desktop, big }) => {
-        allImages.push(big.url);
-      })
-      return allImages;
-      }
-    );
 
     const productSku = computed(() => productGetters.getSku(product.value));
     const productPromotions = computed(() => product?.value?.promotions || []);
@@ -689,6 +588,7 @@ export default {
         await search({ slug, itemsPerPage: 20 });
       }
     });
+
     const dd = computed(
       () =>
         productGetters.getProductFiltered233(products.value, {
@@ -724,8 +624,8 @@ export default {
         },
       });
     };
+
     const updateFilter = async (filter) => {
-     let data = await this.dd();
       var results = get_query();
       var CategoryId = categories.value[0];
       if (results && results?.categoryId) {
@@ -741,40 +641,6 @@ export default {
           categoryId: CategoryId,
         },
       });
-    };
-
-
-
-    const updateVariationFilter = async (value, optionType) => {
-      let filter = {}
-      filter[optionType] = value;
-      var results = get_query();
-      var CategoryId = categories.value[0];
-      if (results && results?.categoryId) {
-        CategoryId = results.categoryId;
-      } else {
-        CategoryId = categories.value[0];
-      }
-      await router.push({
-        path: route.value.path,
-        query: {
-          ...configuration.value,
-          ...filter,
-          categoryId: CategoryId,
-        },
-      });
-
-      const productFilter = productGetters.getFiltered(products.value, {
-        master: true,
-        attributes:{
-          ...configuration.value,
-          ...filter,
-          categoryId: CategoryId,
-        },
-      })[0];
-
-    // if(productFilter) return productFilter;
-    // return products.value[0];
     };
 
     const addItemToCart = async (data) => {
@@ -810,7 +676,7 @@ export default {
       //1 = not available cannot be clicked
       //2 not available can be clicked
       // 3 available can be clicked
-       return 3;
+      // return 3;
 
       if (!options.value.Size && color.is_available == false) {
         console.log(color.value, ' size is not available');
@@ -966,25 +832,24 @@ export default {
       let prop = 'obj.position';
       prop = prop.split('.');
       var len = prop.length;
-        options.sort(function (a, b) {
-            var i = 0;
-            while( i < len ) {
-                a = a[prop[i]];
-                b = b[prop[i]];
-                i++;
-            }
-            if (a < b) {
-                return -1;
-            } else if (a > b) {
-                return 1;
-            } else {
-                return 0;
-            }
-        });
+      options.sort(function (a, b) {
+        var i = 0;
+        while( i < len ) {
+          a = a[prop[i]];
+          b = b[prop[i]];
+          i++;
+        }
+        if (a < b) {
+          return -1;
+        } else if (a > b) {
+          return 1;
+        } else {
+          return 0;
+        }
+      });
       return options;
 
     };
-
     // setTimeout(function(){
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
@@ -1030,7 +895,6 @@ export default {
     return {
       updateFilter,
       customUpdateFilter,
-      updateVariationFilter,
       configuration,
       product,
       productPromotions,
@@ -1047,7 +911,6 @@ export default {
       loader,
       productGetters,
       productGallery,
-      galleryitems,
       optionTypes,
       properties,
       breadcrumbs,
@@ -1058,7 +921,6 @@ export default {
       colorClass,
       sizeClass,
       optionSortingByPosition,
-      variationClass
     };
   },
   components: {
@@ -1127,11 +989,11 @@ export default {
     p {
       margin-top: 0;
       @include font(
-        --count-font,
-        var(--font-weight--normal),
-        var(--font-size--md),
-        1.4,
-        var(--font-family--secondary)
+          --count-font,
+          var(--font-weight--normal),
+          var(--font-size--md),
+          1.4,
+          var(--font-family--secondary)
       );
       color: #8d7f7b;
     }
@@ -1183,11 +1045,11 @@ export default {
 
   &__count {
     @include font(
-      --count-font,
-      var(--font-weight--normal),
-      var(--font-size--sm),
-      1.4,
-      var(--font-family--secondary)
+        --count-font,
+        var(--font-weight--normal),
+        var(--font-size--sm),
+        1.4,
+        var(--font-family--secondary)
     );
     color: var(--c-text);
     text-decoration: none;
@@ -1196,11 +1058,11 @@ export default {
 
   &__description {
     @include font(
-      --product-description-font,
-      var(--font-weight--light),
-      var(--font-size--base),
-      1.6,
-      var(--font-family--secondary)
+        --product-description-font,
+        var(--font-weight--light),
+        var(--font-size--base),
+        1.6,
+        var(--font-family--secondary)
     );
     padding: 0;
     margin: 0;
@@ -1224,11 +1086,11 @@ export default {
     margin-top: var(--spacer-sm);
 
     @include font(
-      --product-color-font,
-      var(--font-weight--normal),
-      var(--font-size--lg),
-      1.6,
-      var(--font-family--secondary)
+        --product-color-font,
+        var(--font-weight--normal),
+        var(--font-size--lg),
+        1.6,
+        var(--font-family--secondary)
     );
 
     span,
@@ -1248,11 +1110,11 @@ export default {
       cursor: pointer;
 
       @include font(
-        --product-color-font,
-        var(--font-weight--normal),
-        var(--font-size--sm),
-        1.6,
-        var(--font-family--secondary)
+          --product-color-font,
+          var(--font-weight--normal),
+          var(--font-size--sm),
+          1.6,
+          var(--font-family--secondary)
       );
 
       img {
@@ -1359,11 +1221,11 @@ export default {
     }
 
     @include font(
-      --product-color-font,
-      var(--font-weight--normal),
-      var(--font-size--lg),
-      1.6,
-      var(--font-family--secondary)
+        --product-color-font,
+        var(--font-weight--normal),
+        var(--font-size--lg),
+        1.6,
+        var(--font-family--secondary)
     );
 
     button {
@@ -1378,11 +1240,11 @@ export default {
     margin-top: var(--spacer-sm);
 
     @include font(
-      --product-color-font,
-      var(--font-weight--normal),
-      var(--font-size--lg),
-      1.6,
-      var(--font-family--secondary)
+        --product-color-font,
+        var(--font-weight--normal),
+        var(--font-size--lg),
+        1.6,
+        var(--font-family--secondary)
     );
 
     @include for-desktop {
@@ -1460,11 +1322,11 @@ export default {
   &__additional-info {
     color: var(--c-link);
     @include font(
-      --additional-info-font,
-      var(--font-weight--light),
-      var(--font-size--sm),
-      1.6,
-      var(--font-family--primary)
+        --additional-info-font,
+        var(--font-weight--light),
+        var(--font-size--sm),
+        1.6,
+        var(--font-family--primary)
     );
 
     &__title {
@@ -1506,11 +1368,11 @@ export default {
   &__content {
     p {
       @include font(
-        --count-font,
-        var(--font-weight--light),
-        var(--font-size--lg),
-        1.4,
-        var(--font-family--secondary)
+          --count-font,
+          var(--font-weight--light),
+          var(--font-size--lg),
+          1.4,
+          var(--font-family--secondary)
       );
     }
   }
@@ -1519,11 +1381,11 @@ export default {
 .product__description {
   p {
     @include font(
-      --count-font,
-      var(--font-weight--light),
-      var(--font-size--lg),
-      1.4,
-      var(--font-family--secondary)
+        --count-font,
+        var(--font-weight--light),
+        var(--font-size--lg),
+        1.4,
+        var(--font-family--secondary)
     );
   }
 }
@@ -1601,29 +1463,20 @@ export default {
   }
 }
 .promo-card {
-    padding: 12px;
-    margin: 12px 0px;
-    border: 2px solid #f0652b;
+  padding: 12px;
+  margin: 12px 0px;
+  border: 2px solid #f0652b;
 }
 .promo-card ul {
   padding: 0px;
 }
 .promo-card ul li{
-    list-style-type: none;
-    text-decoration: underline;
-    color:#3D7193;
+  list-style-type: none;
+  text-decoration: underline;
+  color:#3D7193;
 }
 .promo-card ul li a {
-    color:#3D7193;
-}
-@media (min-width: 1024px) {
-  .mobile-only {
-    display: none;
-  }
-}
-
-.option-types{
-  width: 100%;
+  color:#3D7193;
 }
 
 </style>

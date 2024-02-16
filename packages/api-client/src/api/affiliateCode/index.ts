@@ -16,6 +16,7 @@ async function createCart({ client, config }: ApiContext, token: IToken): Promis
 
   if (createCartResult.isSuccess()) {
     const payload = createCartResult.success();
+    const cart = deserializeCart(payload.data, payload.included, config);
 
     const isGuestUser = !(token?.bearerToken);
     newCartToken = payload.data.attributes.token;
@@ -24,6 +25,7 @@ async function createCart({ client, config }: ApiContext, token: IToken): Promis
     }
   }
 }
+
 
 export default async function affiliateCode({ client, config }: ApiContext, affiliate_code: any): Promise<any> {
   let token = await getCurrentBearerOrCartToken({ client, config });
