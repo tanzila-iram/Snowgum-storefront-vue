@@ -87,7 +87,7 @@
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
                   <div class="mobile-only">
-                    <span 
+                    <span
                       :selected="color.value === configuration.Colour"
                       :class="
                         colorClass(color) == 1
@@ -110,21 +110,15 @@
                     </span>
                   </div>
                   <div class="desktop-only">
-                  <span 
+                  <span
                     v-tooltip.bottom-end="{ content: color.value }"
                     :selected="color.value === configuration.Colour"
                     :class="
-                      colorClass(color) == 1
+                      colorClass('Colour') == 1
                         ? 'cannot-be-clicked'
                         : 'cannbe-clicked'
-                    "
-                  >
-                    <!-- <SfColor
-                      :color="color.label"
-                      :selected="color.value === configuration.Colour"
-                      class="product__color"
-                      @click="updateFilter({ Colour: color.value })"
-                    /> -->
+                    ">
+
                     <img
                       :src="color.image"
                       :alt="color.label"
@@ -143,7 +137,7 @@
               </div>
             </div>
           </div>
-          <div>
+          <!---<div>
             <Skeleton
               v-if="loader"
               :loading="loader"
@@ -151,25 +145,6 @@
               width="240px"
             />
             <div v-else>
-              <!-- <div class="product__select">
-                <SfSelect
-                  v-e2e="'size-select'"
-                  v-if="options.Size"
-                  :value="configuration.Size"
-                  @input="(Size) => updateFilter({ Size })"
-                  :label="$t('pages.product.size_select_label')"
-                  class="sf-select--underlined product__select-size"
-                  :required="true"
-                >
-                  <SfSelectOption
-                    v-for="size in options.Size"
-                    :key="size.value"
-                    :value="size.value"
-                  >
-                    {{ size.value }}
-                  </SfSelectOption>
-                </SfSelect>
-              </div> -->
               <div
                 v-if="options.Size && options.Size.length > 0"
                 class="product__size"
@@ -183,7 +158,7 @@
                   :key="i"
                 >
                   <div class="mobile-only" >
-                    <span 
+                    <span
                       :class="
                         sizeClass(size) == 1
                           ? 'cannot-be-clicked'
@@ -222,17 +197,10 @@
                   </div>
                 </div>
               </div>
-
-              <!-- <SfButton
-                v-if="options.Size"
-                class="sf-button--text product__guide"
-              >
-                {{ $t('pages.product.button_size_guide_label') }}
-              </SfButton> -->
             </div>
-          </div>
+          </div>-->
 
-          <div>
+          <!---<div>
             <Skeleton
               v-if="loader"
               :loading="loader"
@@ -290,6 +258,60 @@
                       {{ style.value }}
                     </span>
                     </div>
+                </div>
+              </div>
+            </div>
+          </div>-->
+
+         <!-- Product Variations -->
+         <div>
+            <Skeleton
+              v-if="loader"
+              :loading="loader"
+              height="55px"
+              width="240px"
+            />
+            <div v-else>
+              <div
+                v-if="optionTypes && optionTypes.length > 0"
+                class="product__size">
+                <div
+                  class="option-types"
+                  v-for="(optionType, i) in optionTypes"
+                  :key="i"
+                  >
+                  <div v-if="(optionType !='Colour')">
+                    <div v-if="options[optionType] && options[optionType].length > 0"
+                      class="product__size"
+                      >
+                      <p class="product__size-label">
+                        {{optionType}}
+                      </p>
+                      <div
+                        class="size-rep"
+                        v-for="(option, i) in options[optionType]"
+                        :key="i"
+                      >
+                      <span
+                        :class="
+                          variationClass(optionType, option) == 1
+                            ? 'cannot-be-clicked'
+                            : 'cannbe-clicked'
+                        "
+                        v-tooltip.bottom-end="{ content: option.value }"
+                        :selected="option.value === configuration[optionType]"
+                        @click="
+                          variationClass(optionType, option) != 1
+                            ? updateVariationFilter(option.value, optionType)
+                            : ''
+                        "
+                        :key="i"
+                      >
+                        {{ option.value }}
+                      </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -471,6 +493,11 @@ export default {
     const { slug } = route.value.params;
 
     const product = computed(() => {
+      if(!!route.value.query.categoryId){
+      }else{
+        delete route.value.query.categoryId
+      }
+
       const productFilter = productGetters.getFiltered(products.value, {
         master: true,
         attributes: route.value.query,
@@ -478,7 +505,7 @@ export default {
 
     if(productFilter) return productFilter;
     return products.value[0];
-      
+
     });
 
 
@@ -637,7 +664,7 @@ export default {
 
     const productSku = computed(() => productGetters.getSku(product.value));
     const productPromotions = computed(() => product?.value?.promotions || []);
-    
+
 
     watch(error, (error, prevError) => {
       if (
@@ -697,8 +724,8 @@ export default {
         },
       });
     };
-
     const updateFilter = async (filter) => {
+     let data = await this.dd();
       var results = get_query();
       var CategoryId = categories.value[0];
       if (results && results?.categoryId) {
@@ -714,6 +741,40 @@ export default {
           categoryId: CategoryId,
         },
       });
+    };
+
+
+
+    const updateVariationFilter = async (value, optionType) => {
+      let filter = {}
+      filter[optionType] = value;
+      var results = get_query();
+      var CategoryId = categories.value[0];
+      if (results && results?.categoryId) {
+        CategoryId = results.categoryId;
+      } else {
+        CategoryId = categories.value[0];
+      }
+      await router.push({
+        path: route.value.path,
+        query: {
+          ...configuration.value,
+          ...filter,
+          categoryId: CategoryId,
+        },
+      });
+
+      const productFilter = productGetters.getFiltered(products.value, {
+        master: true,
+        attributes:{
+          ...configuration.value,
+          ...filter,
+          categoryId: CategoryId,
+        },
+      })[0];
+
+    // if(productFilter) return productFilter;
+    // return products.value[0];
     };
 
     const addItemToCart = async (data) => {
@@ -749,7 +810,7 @@ export default {
       //1 = not available cannot be clicked
       //2 not available can be clicked
       // 3 available can be clicked
-      // return 3;
+       return 3;
 
       if (!options.value.Size && color.is_available == false) {
         console.log(color.value, ' size is not available');
@@ -904,7 +965,7 @@ export default {
     const optionSortingByPosition = (options, optionType) => {
       let prop = 'obj.position';
       prop = prop.split('.');
-      var len = prop.length; 
+      var len = prop.length;
         options.sort(function (a, b) {
             var i = 0;
             while( i < len ) {
@@ -920,9 +981,10 @@ export default {
                 return 0;
             }
         });
-      return options;  
+      return options;
 
     };
+
     // setTimeout(function(){
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
@@ -968,6 +1030,7 @@ export default {
     return {
       updateFilter,
       customUpdateFilter,
+      updateVariationFilter,
       configuration,
       product,
       productPromotions,
@@ -995,6 +1058,7 @@ export default {
       colorClass,
       sizeClass,
       optionSortingByPosition,
+      variationClass
     };
   },
   components: {
@@ -1556,6 +1620,10 @@ export default {
   .mobile-only {
     display: none;
   }
+}
+
+.option-types{
+  width: 100%;
 }
 
 </style>

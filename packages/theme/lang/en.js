@@ -72,9 +72,7 @@ export default {
         pay_now: 'Complete Order',
         table_headers: [
           { key: 'description', value: 'Description' },
-          { key: 'size', value: 'Size' },
-          { key: 'color', value: 'Color' },
-          { key: 'style', value: 'Style' },
+          { key: 'variations', value: 'Variations' },
           { key: 'quantity', value: 'Quantity' },
           { key: 'amount', value: 'Amount' }
         ]
