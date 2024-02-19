@@ -17,23 +17,19 @@
                 <SfCollectedProduct v-for="product in products" v-e2e="'collected-product'" :key="generateKey(product)"
                   :image="cartGetters.getItemImage(product)" :title="cartGetters.getItemName(product)" :regular-price="$n(cartGetters.getItemPrice(product).regular, 'currency')
                     " :special-price="cartGetters.getItemPrice(product).special &&
-    $n(cartGetters.getItemPrice(product).special, 'currency')
-    " :stock="99999" :link="localePath(
-    `/p/${cartGetters.getItemVariantId(
-      product
-    )}/${cartGetters.getItemSlug(product)}`
-  )
-    " @click:remove="
-    removeThisItem({ product: { id: product.id } })
-    " class="collected-product">
+                      $n(cartGetters.getItemPrice(product).special, 'currency')
+                      " :stock="99999" :link="localePath(
+                      `/p/${cartGetters.getItemVariantId(
+                        product
+                      )}/${cartGetters.getItemSlug(product)}`
+                    )
+                      " @click:remove="
+                      removeThisItem({ product: { id: product.id } })
+                      " class="collected-product">
                   <template #configuration>
                     <div class="collected-product__properties">
-                      <SfProperty v-for="(
-                          attribute, key
-                        ) in cartGetters.getItemAttributes(product, [
-                          'colour',
-                          'size',
-                        ])" v-if="attribute" :key="key" :name="key" :value="attribute" />
+                      <SfProperty v-for="(attribute, key ) in cartGetters.getItemAttributes(product, productsVariations)" v-if="attribute" :key="key" :name="key" :value="attribute" />
+
                     </div>
                   </template>
                   <template #input>
@@ -225,6 +221,21 @@ export default {
       var newvalue = product.id + Math.floor(Math.random() * 1000);
       return newvalue;
     };
+    const productsVariations = computed(() => {
+      let products = cartGetters.getItems(cart.value);
+
+      let variations = [];
+      for(let i=0; i< products.length; i++){
+        if(products[i].options){
+          let productsVariation = Object.keys(products[i].options);
+          for(let j=0; j < productsVariation.length; j++){
+            variations.push(productsVariation[j]);
+          }
+        }
+      }
+      variations.filter((value, index, array) => array.indexOf(value) === index);
+      return variations;
+    });
 
     return {
       updateQuantity,
@@ -245,7 +256,7 @@ export default {
       router,
       generateKey,
       removeThisItem,
-      club_price,
+      productsVariations
     };
   }
 };

@@ -536,7 +536,6 @@ export default {
           : form.value;
 
       shippingAddress.authority_to_leave = form.value.authority_to_leave;
-      console.log("shippingAddress==>",shippingAddress);
 
       await save({ shippingDetails: shippingAddress });
       // if(specialInstructions.value.special_instructions != ""){

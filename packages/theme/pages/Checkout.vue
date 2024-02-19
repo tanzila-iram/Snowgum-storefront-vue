@@ -33,7 +33,7 @@
           </SfSteps>
           <nuxt-child v-else />
         </div>
-        <div v-if="!isThankYou" class="checkout__aside p-2">
+        <div v-if="!isThankYou" class="checkout__aside p-2 desktop-only">
           <transition name="fade">
             <CartPreview key="order-summary" />
           </transition>

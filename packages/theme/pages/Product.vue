@@ -86,9 +86,33 @@
                   {{ $t('pages.product.color_label') }}
                 </p>
                 <div v-for="(color, i) in options.Colour" :key="i">
-                  <span
+                  <div class="mobile-only">
+                    <span 
+                      :selected="color.value === configuration.Colour && colorClass(color) != 1"
+                      :class="
+                        colorClass(color) == 1
+                          ? 'cannot-be-clicked'
+                          : 'cannbe-clicked'
+                      "
+                    >
+                      <img
+                        :src="color.image"
+                        :alt="color.label"
+                        @click="
+                          colorClass(color) != 1
+                            ? customUpdateFilter(
+                                { Colour: color.value },
+                                'Colour'
+                              )
+                            : ''
+                        "
+                      />
+                    </span>
+                  </div>
+                  <div class="desktop-only">
+                  <span 
                     v-tooltip.bottom-end="{ content: color.value }"
-                    :selected="color.value === configuration.Colour"
+                    :selected="color.value === configuration.Colour && colorClass(color) != 1"
                     :class="
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
@@ -114,11 +138,12 @@
                       "
                     />
                   </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div>
+          <!--<div>
             <Skeleton
               v-if="loader"
               :loading="loader"
@@ -126,25 +151,6 @@
               width="240px"
             />
             <div v-else>
-              <!-- <div class="product__select">
-                <SfSelect
-                  v-e2e="'size-select'"
-                  v-if="options.Size"
-                  :value="configuration.Size"
-                  @input="(Size) => updateFilter({ Size })"
-                  :label="$t('pages.product.size_select_label')"
-                  class="sf-select--underlined product__select-size"
-                  :required="true"
-                >
-                  <SfSelectOption
-                    v-for="size in options.Size"
-                    :key="size.value"
-                    :value="size.value"
-                  >
-                    {{ size.value }}
-                  </SfSelectOption>
-                </SfSelect>
-              </div> -->
               <div
                 v-if="options.Size && options.Size.length > 0"
                 class="product__size"
@@ -178,90 +184,116 @@
                   </span>
                 </div>
               </div>
-
-              <!-- <SfButton
-                v-if="options.Size"
-                class="sf-button--text product__guide"
-              >
-                {{ $t('pages.product.button_size_guide_label') }}
-              </SfButton> -->
             </div>
-          </div>
+          </div>-->
 
+        <!-- Product Variations -->
           <div>
-            <Skeleton
-              v-if="loader"
-              :loading="loader"
-              height="55px"
-              width="240px"
-            />
-            <div v-else>
-              <div
-                v-if="options.Style && options.Style.length > 0"
-                class="product__size"
-              >
-                <p class="product__size-label">
-                  {{ $t('pages.product.style_label') }}
-                </p>
+              <Skeleton
+                v-if="loader"
+                :loading="loader"
+                height="55px"
+                width="240px"
+              />
+              <div v-else>
                 <div
-                  class="size-rep"
-                  v-for="(style, i) in optionSortingByPosition(options.Style,'')"
-                  :key="i"
-                >
-                  <span
-                    :class="
-                      sizeClass(style) == 1
-                        ? 'cannot-be-clicked'
-                        : 'cannbe-clicked'
-                    "
-                    v-tooltip.bottom-end="{ content: style.value }"
-                    :selected="style.value === configuration.Style"
-                    @click="
-                      sizeClass(style) != 1
-                        ? updateFilter({ Style: style.value })
-                        : ''
-                    "
+                  v-if="optionTypes && optionTypes.length > 0"
+                  class="product__size">
+                  <div
+                    class="option-types"
+                    v-for="(optionType, i) in optionTypes"
                     :key="i"
-                  >
-                    {{ style.value }}
-                  </span>
+                    >
+                    <div v-if="(optionType !='Colour')"> 
+                      <div v-if="options[optionType] && options[optionType].length > 0"
+                        class="product__size"
+                        >
+                        <p class="product__size-label">
+                          {{optionType}} 
+                        </p>
+                        <div
+                          class="size-rep"
+                          v-for="(option, i) in options[optionType]"
+                          :key="i"
+                        >
+                          <div class="mobile-only">
+                            <span
+                              :class="
+                                variationClass(optionType, option) == 1
+                                  ? 'cannot-be-clicked'
+                                  : 'cannbe-clicked'
+                              "
+                              :selected="option.value === configuration[optionType]"
+                              @click="
+                                variationClass(optionType, option) != 1
+                                  ? updateVariationFilter(option.value, optionType)
+                                  : ''
+                              " 
+                              :key="i"
+                            >
+                              {{ option.value }}
+                            </span>
+                          </div>
+                          <div class="desktop-only">
+                            <span
+                              :class="
+                                variationClass(optionType, option) == 1
+                                  ? 'cannot-be-clicked'
+                                  : 'cannbe-clicked'
+                              "
+                              v-tooltip.bottom-end="{ content: option.value }"
+                              :selected="queryParams(optionType,  option.value)"
+                              @click="
+                                variationClass(optionType, option) != 1
+                                  ? updateVariationFilter(option.value, optionType)
+                                  : ''
+                              " 
+                              :key="i"
+                            >
+                              {{ option.value }}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <p v-if="!loader && !isInStock" class="out-of-stock">Out of Stock</p>
-          <SfAddToCart
-            v-e2e="'product_add-to-cart'"
-            v-model="qty"
-            :disabled="loading || !isInStock || IsMaster"
-            class="product__add-to-cart"
-            @click="addItemToCart({ product, quantity: parseInt(qty) })"
-          />
-          <div class="product-promotion">
-            <div v-if="productPromotions && productPromotions.length">
-              <div
-                class="promo-card"
-                v-for="(promotion, i) in productPromotions"
-                :key="i">
-                <h4 class="promotion-name font-black">{{promotion.name}}</h4>
-                <p class="font-black">{{promotion.description}}</p>
-                <!-- <p class="font-black">{{promotion.code}}</p> -->
-                <div v-if="promotion.productData && promotion.productData.length >= 2">
-                  <p><i>Pick and mix any of the following:</i></p>
 
-                  <ul v-for="(promotionProduct, i) in promotion.productData"
+            <p v-if="!loader && !isInStock" class="out-of-stock">Out of Stock</p>
+            <SfAddToCart
+              v-e2e="'product_add-to-cart'"
+              v-model="qty"
+              :disabled="loading || !isInStock || IsMaster"
+              class="product__add-to-cart"
+              @click="addItemToCart({ product, quantity: parseInt(qty) })"
+            />
+            <div class="product-promotion">
+              <div v-if="productPromotions && productPromotions.length">
+                <div
+                  class="promo-card"
+                  v-for="(promotion, i) in productPromotions"
+                  :key="i">
+                  <h4 class="promotion-name font-black">{{promotion.name}}</h4>
+                  <p class="font-black">{{promotion.description}}</p>
+                  <!-- <p class="font-black">{{promotion.code}}</p> -->
+                  <div v-if="promotion.productData && promotion.productData.length >= 2">
+                    <p><i>Pick and mix any of the following:</i></p>
+
+                    <ul v-for="(promotionProduct, i) in promotion.productData"
                       :key="i">
-                    <li>
-                      <a class="promo-link" :href="'/p/'+promotionProduct.id+'/'+promotionProduct.attributes.slug+'/'">{{promotionProduct.attributes.name}}</a>
-                    </li>
+                      <li>
+                        <a class="promo-link" :href="'/p/'+promotionProduct.id+'/'+promotionProduct.attributes.slug+'/'">{{promotionProduct.attributes.name}}</a>
+                        </li>
                   </ul>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div v-else="">
+              <div v-else="">
+              </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
     <div class="cus-product-tabs">
@@ -406,6 +438,11 @@ export default {
     const { slug } = route.value.params;
 
     const product = computed(() => {
+      if(!!route.value.query.categoryId){
+      }else{
+        delete route.value.query.categoryId
+      }
+
       const productFilter = productGetters.getFiltered(products.value, {
         master: true,
         attributes: route.value.query,
@@ -608,6 +645,7 @@ export default {
           (key) => validKeys.includes(key) || delete newConfig[key]
         );
       }
+      availableOption.value = filter
       var results = get_query();
       var CategoryId = categories.value[0];
       if (results && results?.categoryId) {
@@ -617,12 +655,52 @@ export default {
       }
       await router.push({
         path: route.value.path,
+        // query: {
+        //   ...newConfig,
+        //   ...filter,
+        //   categoryId: CategoryId,
+        // },
         query: {
-          ...newConfig,
+          ...availableOption.value,
+          categoryId: CategoryId,
+        },
+         
+      });
+    };
+
+
+    const updateVariationFilter = async (value, optionType) => {
+      var results = get_query();
+      let filter = {...results}
+      filter[optionType] = value;
+            
+      var CategoryId = categories.value[0];
+      if (results && results?.categoryId) {
+        CategoryId = results.categoryId;
+      } else {
+        CategoryId = categories.value[0];
+      }
+      // availableOption.value = filter
+      await router.push({
+        path: route.value.path,
+        query: {
+          // ...configuration.value,
           ...filter,
           categoryId: CategoryId,
         },
       });
+
+      const productFilter = productGetters.getFiltered(products.value, {
+        master: true,
+        attributes:{
+          // ...configuration.value,
+          ...filter,
+          categoryId: CategoryId,
+        },
+      })[0];
+
+    // if(productFilter) return productFilter;
+    // return products.value[0];
     };
 
     const updateFilter = async (filter) => {
@@ -672,47 +750,62 @@ export default {
       return count;
     };
 
+    const checkIfVariantAvailableNew = (variant) => {
+      let data = false;
+      if(variant.discontinue_on) {
+        var d1 = new Date();
+        var d2 = new Date(variant.discontinue_on);
+        if (d2.getTime() < d1.getTime()) {
+          data = true;
+        }
+      }
+      return data;
+    };
+  const queryParams = (optionType, value )=>{
+    const results = get_query();
+    if(results[optionType] && value === results[optionType]){
+      return true
+    }   
+    return false
+  }
+
     const colorClass = (color) => {
       //1 = not available cannot be clicked
       //2 not available can be clicked
       // 3 available can be clicked
-      // return 3;
+      
+      let optionType = 'Colour';
+      let totalMatchedFound = 0;
 
-      if (!options.value.Size && color.is_available == false) {
+      if (!options.value.Colour && color.is_available == false) {
         console.log(color.value, ' size is not available');
         return 1;
-      } else if (options.value.Size && color.is_available == false) {
-        var sizeValue = configuration.value.Size;
+      }
+      else if (options.value.Colour && color.is_available == false) {
+
         var MatchedValue = 2;
-        var TotalColourFound = 0;
-        var colorMatched = 0;
-        var sizeMatched = 0;
-        var TotalSizeNotAvailable = 0;
-        var NtAvailableArr = [];
+        var totalColourFound = 0;
         var totalDiscontinued = 0;
 
         if (MatchedValue == 2) {
-          var colorFound = 0;
-          var sizeFound = 0;
-          var totalAvailable = 0;
-          // var TotalnotAvailableSize = 0;
-          var dddd = 0;
-          var objectVal;
-          products.value.map(function (obj, i) {
-            colorFound = 0;
-            obj.optionValues.map(function (obj1, i1) {
-              if (obj1.presentation == color.value) {
-                TotalColourFound = TotalColourFound + 1;
-                totalDiscontinued = checkIfVariantAvailable(
-                  obj,
-                  totalDiscontinued
-                );
+          products.value.map(function (product, i) {
+              totalMatchedFound = 0;
+              if (product.is_master == false) {
+                if(product?.optionTypes?.length){
+                  for (let i1 = 0; i1 < product.optionValues.length; i1++) {
+                    const obj1 = product.optionValues[i1];
+                    /**check current option value existing on product options value**/
+                    if(obj1.presentation === color.value){                      
+                      totalColourFound = totalColourFound + 1;
+                      totalDiscontinued = checkIfVariantAvailable(product, totalDiscontinued);
+                    }
+                  }                  
+                }
               }
-            });
           });
 
           if (
-            totalDiscontinued == TotalColourFound &&
+            totalDiscontinued == totalColourFound &&
             totalDiscontinued != 0 &&
             typeof totalDiscontinued !== 'undefined' &&
             totalDiscontinued != null
@@ -722,6 +815,7 @@ export default {
         }
         return MatchedValue;
       } else {
+        
         return 3;
       }
     };
@@ -831,25 +925,195 @@ export default {
     const optionSortingByPosition = (options, optionType) => {
       let prop = 'obj.position';
       prop = prop.split('.');
-      var len = prop.length;
-      options.sort(function (a, b) {
-        var i = 0;
-        while( i < len ) {
-          a = a[prop[i]];
-          b = b[prop[i]];
-          i++;
-        }
-        if (a < b) {
-          return -1;
-        } else if (a > b) {
-          return 1;
-        } else {
-          return 0;
-        }
-      });
+      var len = prop.length; 
+        options.sort(function (a, b) {
+            var i = 0;
+            while( i < len ) {
+                a = a[prop[i]];
+                b = b[prop[i]];
+                i++;
+            }
+            if (a < b) {
+                return -1;
+            } else if (a > b) {
+                return 1;
+            } else {
+                return 0;
+            }
+        });
       return options;
 
     };
+
+    const variationClass =(optionType, option) => {
+        //1 = not available cannot be clicked
+        //2 not available can be clicked
+        //3 available can be clicked
+        if(!options.value[optionType] && option.is_available == false){
+          return 1;
+        }
+        else if(options.value[optionType] && option.is_available == false){
+          var MatchedValue = 2;
+          let totalMatchedFound=0;
+          var d1 = new Date();
+          products.value.map(function (product, i) {        
+            /**check the product variant discontinue date*/
+            if (product.discontinue_on) {
+              var d2 = new Date(product.discontinue_on);
+              if (d2.getTime() < d1.getTime()) {
+
+                if(product?.optionTypes?.length){
+                  for (let i1 = 0; i1 < product.optionValues.length; i1++) {
+                    const obj1 = product.optionValues[i1];
+                    const index = product.optionTypes.findIndex(p => p.id == obj1.optionTypeId);
+                    let productOption = product?.optionTypes[index]
+
+                    /**Check the other option type is avaialble for current option**/
+                    if(productOption &&  productOption.name  && optionType != productOption.name ){
+                        let selectedOption = configuration.value[productOption.name];  
+                        if( obj1.presentation === selectedOption){
+                          totalMatchedFound = totalMatchedFound + 1;
+                        }
+                    }
+                    /**check current option value existing on product options value**/
+                    if(obj1.presentation === option.value){
+                        totalMatchedFound = totalMatchedFound + 1;
+                    }
+                  }
+                  if(totalMatchedFound == product.optionTypes.length &&  product.inStock == false) {
+                    MatchedValue = 1;
+                  }
+                }
+              }
+            }
+            if (
+              MatchedValue == 2 &&
+              product.is_master == false &&
+              product.inStock == false
+            ) {
+                totalMatchedFound =0;                 
+                if(product?.optionTypes?.length){
+                  for (let i1 = 0; i1 < product.optionValues.length; i1++) {
+                    const obj1 = product.optionValues[i1];    
+                    const index = product.optionValues.findIndex(p => p.optionTypeId == product?.optionTypes[i1].id);    
+                    let productOption = (product?.optionTypes[i1].id != obj1.optionTypeId) ? product?.optionTypes[index] : product?.optionTypes[i1];
+
+                    /**Check the other option type is avaialble for current option**/
+                    if(productOption &&  productOption.name && optionType != productOption.name ){
+                       let selectedOption = configuration.value[productOption.name];  
+                        if( obj1.presentation === selectedOption){
+                          totalMatchedFound = totalMatchedFound + 1;
+                        }
+                    }
+                    /**check current option value existing on product options value**/
+                    if(obj1.presentation === option.value){
+                        totalMatchedFound = totalMatchedFound + 1;
+                    }
+                  }
+                }
+                if(totalMatchedFound == product.optionTypes.length) {
+                  MatchedValue = 1;
+                }
+            }
+          });
+
+          if (MatchedValue == 2) {
+            let totalMatchedFound = 0;
+            let totalDiscontinued = 0;
+            MatchedValue = 1;
+
+            products.value.map(function (product, i) {
+              totalMatchedFound = 0;
+              totalDiscontinued = 0;
+              if (product.is_master == false) {
+                if(product?.optionTypes?.length){
+                  for (let i1 = 0; i1 < product.optionValues.length; i1++) {
+                    const obj1 = product.optionValues[i1];
+    
+                    const index = product.optionTypes.findIndex(p => p.id == obj1.optionTypeId);
+                    let productOption = product?.optionTypes[index]
+                 
+                    /**Check the other option type is avaialble for current option**/
+                    if(productOption &&  productOption.name && optionType != productOption?.name ){
+                      var results = get_query();
+                      let selectedOption = results[productOption.name];
+                      if(selectedOption && typeof selectedOption !== 'undefined'){
+                        if( obj1.presentation === selectedOption){
+                          totalMatchedFound = totalMatchedFound + 1;
+                        }
+                      }else{
+                        totalMatchedFound = totalMatchedFound + 1;
+                      }
+                    }
+                    /**check current option value existing on product options value**/
+                    if(obj1.presentation === option.value){
+                      totalMatchedFound = totalMatchedFound + 1;
+                    }
+                  }
+                }
+                //check variant is availavle
+                if(checkIfVariantAvailableNew(product)){
+                  MatchedValue = 1;
+                }
+                else if(totalMatchedFound == product.optionTypes.length && product.inStock) {                 
+                  MatchedValue = 2;
+                }
+
+              }
+            });
+          }
+         
+          return MatchedValue;
+        }
+        else if (options.value[optionType]) {
+          var MatchedValue = 1;
+          var totalMatchedFound = 0;
+          products.value.map(function (product, i) {
+            if (MatchedValue == 1 && product.is_master == false) {
+              totalMatchedFound =0;
+              if(product?.optionTypes?.length){
+                for (let i1 = 0; i1 < product.optionValues.length; i1++) {
+                  const obj1 = product.optionValues[i1];   
+                  const index = product.optionTypes.findIndex(p => p.id == obj1.optionTypeId);  
+
+                  let productOption = product?.optionTypes[index]
+
+                  /**Check the other option type is avaialble for current option**/
+                  if(productOption &&  productOption.name && optionType != productOption.name ){
+                    var results = get_query();
+                    let selectedOption = results[productOption.name];
+                    if(selectedOption && typeof selectedOption !== 'undefined'){
+                      if( obj1.presentation === selectedOption){
+                        totalMatchedFound = totalMatchedFound + 1;
+                      }
+                    }else{
+                      totalMatchedFound = totalMatchedFound + 1;
+                    }
+                  }
+                  /**check current option value existing on product options value**/
+                  if(obj1.presentation == option.value){
+                      totalMatchedFound = totalMatchedFound + 1;
+                  }
+                }
+              }
+               //check the variant discontinue date is pass ways or not
+              if(checkIfVariantAvailableNew(product)){
+                MatchedValue =1;
+              }
+              else if (totalMatchedFound == product.optionTypes.length && product.inStock ) {
+                MatchedValue = 3;
+              }
+            }
+          });
+
+          return MatchedValue;
+        }
+
+        return 3;
+      };
+  
+
+
     // setTimeout(function(){
     if (!product.value && Object.keys(route?.value?.query).length > 0) {
       if (!route.value?.query?.categoryId) {
@@ -921,6 +1185,10 @@ export default {
       colorClass,
       sizeClass,
       optionSortingByPosition,
+      variationClass,
+      updateVariationFilter,
+      queryParams,
+      
     };
   },
   components: {
@@ -1476,7 +1744,15 @@ export default {
   color:#3D7193;
 }
 .promo-card ul li a {
-  color:#3D7193;
+    color:#3D7193;
+}
+.option-types{
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .mobile-only {
+    display: none;
+  }
 }
 
 </style>
