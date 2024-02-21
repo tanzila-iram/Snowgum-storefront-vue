@@ -278,7 +278,7 @@ const addHostToImage = (image, config: ApiConfig) => ({
     styles: image.attributes?.styles ? image.attributes.styles.map((style) => ({
       width: style.width,
       height: style.height,
-      url: style.url
+      url: (config.assetsUrl || config.backendUrl) + style.url
     })) : []
   }
 });
