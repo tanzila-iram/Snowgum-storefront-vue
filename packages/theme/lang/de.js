@@ -67,12 +67,13 @@ export default {
         terms_and_conditions: 'Geschäftsbedingungen',
         go_back: 'Geh zurück',
         make_an_order: 'Eine Bestellung aufgeben',
-        pay_now: 'Zahlen Sie jetzt', 
+        pay_now: 'Zahlen Sie jetzt',
         table_headers: [
           { key: 'description', value: 'Beschreibung' },
-          { key: 'size', value: 'Größe' },
-          { key: 'color', value: 'Farbe' },
-          { key: 'style', value: 'Stil' },
+          { key: 'variations', value: 'Variationen' },
+          // { key: 'size', value: 'Größe' },
+          // { key: 'color', value: 'Farbe' },
+          // { key: 'style', value: 'Stil' },
           { key: 'quantity', value: 'Menge' },
           { key: 'amount', value: 'Menge' }
         ]

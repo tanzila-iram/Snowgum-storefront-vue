@@ -1,26 +1,29 @@
 <template>
   <div class="sf-gallery">
+    <CoolLightBox
+      :items="items"
+      :index="index"
+      @close="index = null"
+      >
+    </CoolLightBox>
     <div class="sf-gallery__stage">
       <div ref="glide" class="glide">
         <div class="glide__track" data-glide-el="track">
-          <ul class="glide__slides">
-            <li
-              v-for="(picture, index) in images"
-              :key="'slide-' + index"
-              class="glide__slide"
-              @mouseover="startZoom(picture)"
-              @mousemove="moveZoom($event, index)"
-              @mouseout="removeZoom(index)"
-            >
+          <ul class="glide__slides images-wrapper">
+          <li
+            class="glide__slide image_zoom"
+            v-for="(image, imageIndex) in items"
+            :key="imageIndex"
+          >
               <SfImage
                 ref="sfGalleryBigImage"
                 class="sf-gallery__big-image"
                 :class="{ 'sf-gallery__big-image--has-zoom': enableZoom }"
-                :src="checkMobile() == true ? picture.big.url : picture.big.url"
-                :alt="picture.alt"
+                :src="checkMobile() == true ? image : image"
+                alt="gallery"
                 :width="imageWidth"
                 :height="imageHeight"
-                @click="$emit('click:stage', { picture, index })"
+                @click="index = imageIndex"
               />
             </li>
           </ul>
@@ -45,11 +48,13 @@
       </transition>
     </div>
     <div class="sf-gallery__thumbs">
-      <div class="sf-gallery__thumbs__inner">
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_up" id="arrow_up" @click="preview()"></div>
+      <div class="sf-gallery__thumbs__inner" id="gallery__thumbs__inner">
         <slot name="thumbs" v-bind="{ images, active: activeIndex, go }">
           <SfButton
             v-for="(image, index) in images"
             :key="'img-' + index"
+            :id="'img-' + index"
             class="sf-button--pure sf-gallery__item"
             :class="{ 'sf-gallery__item--selected': index === activeIndex }"
             @click="go(index)"
@@ -61,17 +66,19 @@
               :width="thumbWidth"
               :height="thumbHeight"
             />
-            <!-- available option image.desktop.url  image.mobile.url image.big.url -->
           </SfButton>
         </slot>
       </div>
-      <div v-if="thumbs_arrow == true" class="thumbs__arrow"></div>
+      <div v-if="thumbs_arrow == true" class="thumbs__arrow arrow_down"  id="arrow_down" @click="next()"></div>
     </div>
+
   </div>
 </template>
 <script>
 import Glide from '@glidejs/glide';
 import { SfImage, SfButton } from '@storefront-ui/vue';
+import CoolLightBox from 'vue-cool-lightbox'
+import 'vue-cool-lightbox/dist/vue-cool-lightbox.min.css'
 import {
   mapMobileObserver,
   unMapMobileObserver,
@@ -84,6 +91,7 @@ export default {
   components: {
     SfImage,
     SfButton,
+    CoolLightBox,
   },
   props: {
     /**
@@ -157,6 +165,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    items:{
+      type: Array,
+      default: () => [],
+    }
   },
   data() {
     return {
@@ -167,6 +179,7 @@ export default {
       activeIndex: this.current - 1,
       style: '',
       thumbs_arrow: false,
+      index: null
     };
   },
   computed: {
@@ -188,6 +201,8 @@ export default {
       const definedPicture = zoom || big || desktop;
       return definedPicture ? definedPicture.url : '';
     },
+
+
   },
   mounted() {
     this.$nextTick(() => {
@@ -272,6 +287,38 @@ export default {
         this.glide.go(`=${index}`);
       }
     },
+    next() {
+      this.activeIndex = (this.activeIndex < (this.images.length-1))? this.activeIndex+1 : 0;
+      this.go(this.activeIndex);
+      if(this.checkisMobile.value){
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetWidth;
+        if(this.activeIndex==0){
+          document.getElementById('gallery__thumbs__inner').scrollLeft = 10;
+        }else{
+          document.getElementById('gallery__thumbs__inner').scrollLeft += sildeElement;
+        }
+      }else{
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetTop;
+        document.getElementById('gallery__thumbs__inner').scrollTop = sildeElement - 10;
+      }
+    },
+    preview() {
+      this.activeIndex = (this.activeIndex == 0)? (this.images.length-1) : this.activeIndex-1;
+      this.go(this.activeIndex);
+      if(this.checkisMobile.value){
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetWidth;
+        if(this.activeIndex == this.images.length-1){
+          document.getElementById('gallery__thumbs__inner').scrollLeft += sildeElement*this.images.length;
+        }else{
+          document.getElementById('gallery__thumbs__inner').scrollLeft -= sildeElement;
+        }
+      }
+      else{
+        let sildeElement = document.getElementById(`img-${this.activeIndex}`)?.offsetTop;
+        document.getElementById('gallery__thumbs__inner').scrollTop = sildeElement;
+      }
+    },
+
     startZoom(picture) {
       if (this.enableZoom) {
         this.pictureSelected = picture;
@@ -308,8 +355,13 @@ export default {
       }
     },
   },
+
 };
 </script>
 <style lang="scss">
 @import '~@storefront-ui/shared/styles/components/molecules/SfGallery.scss';
+
+.image_zoom{
+  cursor:pointer;
+}
 </style>

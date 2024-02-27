@@ -80,7 +80,7 @@
                   $t('components.login_modal.create_an_account_modal_label')
                 "
                 class="form__element"
-              /> 
+              />
             </ValidationProvider> -->
             <div class="sf-input__error-message" v-if="error.register">
               {{ error.register }}
@@ -107,7 +107,7 @@
   </SfModal>
 </template>
 <script>
-import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
+import { ref, watch, reactive, computed,useRouter } from '@nuxtjs/composition-api';
 import {
   SfModal,
   SfInput,
@@ -160,6 +160,7 @@ export default {
       useUiState();
     const form = ref({});
     const userEmail = ref('');
+    const router = useRouter();
     const createAccount = ref(false);
     const { register, loading, error: userError, load: loadUser } = useUser();
 
@@ -196,6 +197,7 @@ export default {
       }
       await loadUser();
       toggleSignupModal();
+      return router.push('/');
     };
 
     const handleLoginClick = () => {

@@ -43,7 +43,7 @@
         </ValidationObserver>
         <div class="form">
           <div class="action">
-            <SfButton class="sf-button--text" @click="toggleLoginModal">
+            <SfButton class="sf-button--text" @click="toggleForgotPasswordModal">
               {{ $t('components.login_modal.forgotten_password') }}
             </SfButton>
           </div>
@@ -120,12 +120,12 @@ export default {
   },
   setup(props, { root }) {
     const router = useRouter();
-    const { toggleSignupModal, toggleLoginModal } = useUiState();
+    const { toggleSignupModal, toggleLoginModal, toggleForgotPasswordModal } = useUiState();
     const { login, loading, error: userError } = useUser();
     const { setGuestUser } = useGuest();
     const { cart } = useCart();
     const cartLineItems = computed(() => cartGetters.getItems(cart.value));
-    
+
     const club_price = computed(() => {
       let club_price_savings = 0;
       for (let i = 0; i < cartLineItems.value.length; i++) {
@@ -165,8 +165,8 @@ export default {
         error.login = userError.value.login?.message;
         return;
       }
-      const localPath = `${root.localePath()}/`;
-      return router.push(localPath);
+      // const localPath = `${root.localePath()}/`;
+      return router.push('/');
     };
 
     const handleLogin = async () => handleForm(login)();
@@ -175,6 +175,7 @@ export default {
       if (!!guestEmail.value) {
         setGuestUser(guestEmail.value);
         window?.sessionStorage.setItem('guest', guestEmail.value);
+        return router.push('/');
       }
     };
 
@@ -186,6 +187,7 @@ export default {
       handleLogin,
       toggleSignupModal,
       toggleLoginModal,
+      toggleForgotPasswordModal,
       handleForm,
       loading,
       validEmail,

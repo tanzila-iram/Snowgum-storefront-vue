@@ -22,14 +22,15 @@ export default {
       email: 'Email',
       first_name: 'First Name',
       last_name: 'Last Name',
-      street: 'Business Name (If Applicable)',
+      street: 'Street Address cont.',
       apartment: `Street Address`,
       city: 'City',
       state: 'State/Province',
       country: 'Country',
       postal_code: 'Postcode',
       phone_number: 'Phone',
-      save_address: 'Save address'
+      save_address: 'Save address',
+      company: 'Business Name (If Applicable)',
     }
   },
   composables: {
@@ -50,7 +51,7 @@ export default {
         billing_heading: 'Billing',
         first_name_label: '@:shared.form.first_name',
         last_name_label: '@:shared.form.last_name',
-        street_label: '@:shared.form.street',
+        street_label: 'Street Address cont.',
         apartment_label: '@:shared.form.apartment',
         city_label: '@:shared.form.city',
         state_label: '@:shared.form.state',
@@ -58,7 +59,8 @@ export default {
         postal_code_label: '@:shared.form.postal_code',
         phone_number_label: '@:shared.form.phone_number',
         button_go_back_label: 'Go back',
-        button_continue_to_payment_label: 'Continue to payment'
+        button_continue_to_payment_label: 'Continue to payment',
+        company_label: 'Business Name (If Applicable)',
       },
       payment: {
         payment_heading: 'Payment',
@@ -69,10 +71,11 @@ export default {
         make_an_order: 'Make an order',
         pay_now: 'Complete Order',
         table_headers: [
-          { key: 'description', value: 'Description' },
-          { key: 'size', value: 'Size' },
-          { key: 'color', value: 'Color' },
-          { key: 'style', value: 'Style' },
+          { key: 'description', value: 'Item Name' },
+          { key: 'variations', value: 'Variations' },
+          // { key: 'size', value: 'Size' },
+          // { key: 'color', value: 'Color' },
+          // { key: 'style', value: 'Style' },
           { key: 'quantity', value: 'Quantity' },
           { key: 'amount', value: 'Amount' }
         ]
@@ -83,7 +86,8 @@ export default {
         email_label: '@:shared.form.email',
         first_name_label: '@:shared.form.first_name',
         last_name_label: '@:shared.form.last_name',
-        street_label: '@:shared.form.street',
+        street_label: 'Street Address cont.',
+        company_label: 'Business Name (If Applicable)',
         apartment_label: '@:shared.form.apartment',
         city_label: '@:shared.form.city',
         state_label: '@:shared.form.state',
@@ -119,6 +123,7 @@ export default {
       content_page_title_my_account: 'My Account',
       content_category_title_personal_details: 'Personal details',
       content_page_title_my_profile: 'My details',
+      content_page_title_profile: 'Profile Update',
       content_page_title_saved_addresses: 'Saved addresses',
       content_category_title_order_details: 'Order details',
       content_page_title_order_history: 'Order history',
@@ -127,10 +132,12 @@ export default {
       my_profile: {
         tab_title_personal_data: 'Personal details',
         tab_title_password_change: 'Change password',
+        tab_title_profile_update: 'Update profile',
         feel_free_to_edit: 'Edit any of your details below to ensure your account is up to date',
         use_your_personal_data: 'At Brand name, we attach great importance to privacy issues and are committed to protecting the personal data of our users. Learn more about how we care and use your personal data in the',
         privacy_policy: 'Privacy Policy',
-        change_password_your_account: 'If you want to change the password to access your account, enter the following information'
+        change_password_your_account: 'If you want to change the password to access your account, enter the following information',
+        update_profile_details: 'Edit any of your details below to ensure your account is up to date'
       },
       order_history: {
         details_and_status_orders: 'Check the details and status of your orders below.',
@@ -264,6 +271,7 @@ export default {
         first_name_label: '@:shared.form.first_name',
         last_name_label: '@:shared.form.last_name',
         street_label: '@:shared.form.street',
+        company_label: 'Business Name (If Applicable)',
         apartment_label: '@:shared.form.apartment',
         city_label: '@:shared.form.city',
         state_label: '@:shared.form.state',
@@ -272,7 +280,8 @@ export default {
         phone_number_label: '@:shared.form.phone_number',
         set_as_default_label: 'Set as default',
         button_add_address_label: 'Add address',
-        button_update_address_label: 'Update the address'
+        button_update_address_label: 'Update the address',
+        lineAddress1: 'Street Address cont.',
       }
     },
     app_footer: {
@@ -422,7 +431,7 @@ export default {
       categories: 'Categories',
       product_suggestions: 'Product suggestions',
       cancel: 'Cancel',
-      we_havent_found_any_results_for_given_phrase: 'We haven’t found any results for given phrase',
+      we_havent_found_any_results_for_given_phrase: 'We haven’t found any results for ',
       you_havent_searched_for_items_yet: 'You haven’t searched for items yet.',
       lets_start_now_we_will_help_you: 'Let’s start now – we’ll help you.',
       go_back: 'Go back',

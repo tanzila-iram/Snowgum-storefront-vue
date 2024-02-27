@@ -6,7 +6,6 @@ export default async function saveCheckoutShippingAddress({ client, config }: Ap
   const token = await getCurrentBearerOrCartToken({ client, config });
   const currency = await config.internationalization.getCurrency();
   let dd= serializeAddress(shippingAddress);
-
   const result = await client.checkout.orderUpdate(token, {
     order: { ship_address_attributes: serializeAddress(shippingAddress) },
     currency

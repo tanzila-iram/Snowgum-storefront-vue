@@ -10,10 +10,10 @@
       >
         <SfInput
           data-cy="savedAddress-details-input_streetName"
-          v-model="form.addressLine1"
-          name="streetName"
-          :label="$t('components.my_account.saved_address_form.street_label')"
-        />
+          v-model="form.company"
+          name="company"
+          :label="$t('components.my_account.saved_address_form.company_label')"
+        />        
       </ValidationProvider>
       <div class="form__horizontal">
         <ValidationProvider
@@ -51,14 +51,40 @@
           />
         </ValidationProvider>
       </div>
+      <div class="form__horizontal">
+        <ValidationProvider
+          rules="required|min:2|max:30"
+          v-slot="{ errors }"
+          class="form__element"
+        >
+          <SfInput
+            data-cy="savedAddress-details-input_apartment"
+            v-model="form.addressLine2"
+            name="apartment"
+            :label="$t('components.my_account.saved_address_form.apartment_label')"
+            class="form__element"
 
-      <SfInput
-        data-cy="savedAddress-details-input_apartment"
-        v-model="form.addressLine2"
-        name="apartment"
-        :label="$t('components.my_account.saved_address_form.apartment_label')"
-        class="form__element"
-      />
+            required
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
+          />
+        </ValidationProvider>
+        <ValidationProvider
+          rules="required|min:2|max:30"
+          v-slot="{ errors }"
+          class="form__element"
+        >
+          <SfInput
+            data-cy="savedAddress-details-input_lineAddress1"
+            v-model="form.addressLine1"
+            name="addressLine1"
+            :label="$t('components.my_account.saved_address_form.lineAddress1') "
+             required
+            :valid="!errors[0]"
+            :errorMessage="errors[0]"
+          />
+        </ValidationProvider>
+      </div>
       <div class="form__horizontal">
         <ValidationProvider
           rules="required|min:2"
@@ -199,7 +225,7 @@ import {
   SfCheckbox,
   SfLoader,
 } from '@storefront-ui/vue';
-import { required, min, oneOf } from 'vee-validate/dist/rules';
+import { required, min, oneOf, max } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { reactive, watch, computed, onMounted } from '@nuxtjs/composition-api';
 import { onSSR } from '@vue-storefront/core';
@@ -231,6 +257,7 @@ export default {
         country: '',
         phone: '',
         isDefault: false,
+        company:''
       }),
     },
     isNew: {
@@ -251,6 +278,10 @@ export default {
       ...oneOf,
       message: this.$i18n.t('shared.validation.one_of.country'),
     });
+    extend('max', {       
+      ...max,
+      message: this.$i18n.t('shared.validation.max'),
+    });
   },
   setup(props, { emit }) {
     const { countries, states, load: loadCountries, loadStates } = useCountry();
@@ -266,6 +297,7 @@ export default {
       country: props.address.country,
       phone: props.address.phone,
       isDefault: props.address.isDefault,
+      company: props.address.company,  
     });
     const { loading } = useUserShipping();
     const isStateRequired = computed(
