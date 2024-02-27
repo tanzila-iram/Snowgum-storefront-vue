@@ -11,7 +11,7 @@ export default async function getOrder({ client, config }: ApiContext, { orderId
 
     if (response.isSuccess()) {
       const payload = response.success();
-      return deserializeCart(payload.data, payload.included);
+      return deserializeCart(payload.data, payload.included, config);
     } else {
       throw response.fail();
     }

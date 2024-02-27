@@ -1,6 +1,8 @@
 <template lang=''>  <div><pre>Version detail 
- commit f73a2fc18cdacddae04d44ad98cf4af8d4a3850d
-Author: Harendra (harendra@techindustan.com)
-Date:   Mon Feb 12 17:31:56 2024 +0530
+ commit 032855741f1fa333c604441ed9b0eb0a726b6749
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Tue Feb 27 15:16:25 2024 +1030
 
-    Task:24.Selecting Variants on Mobile</pre></div></template><script>export default { name: 'Version' };</script><style lang=''></style>
+    Revert "fix: cleaning up missed code"
+    
+    This reverts commit 64b1fbb8e8c08bb057ecc6ee95cbf420db302d48.</pre></div></template><script>export default { name: 'Version' };</script><style lang=''></style>
