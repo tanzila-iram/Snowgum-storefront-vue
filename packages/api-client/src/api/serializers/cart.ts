@@ -7,7 +7,8 @@ const findAttachment = (attachments: any[], id: string, type: string) => {
   return attachments.find(e => e.id === id && e.type === type);
 };
 
-const formatImageUrl = (styles: any[]): string => {
+const formatImageUrl = (styles: any[], config: any): string => {
+  const assetsUrl = config.assetsUrl || config.backendUrl;
   let coverImage = styles[0];
 
   styles.forEach(img => {
@@ -15,7 +16,7 @@ const formatImageUrl = (styles: any[]): string => {
       coverImage = img;
   });
 
-  return coverImage.url;
+  return assetsUrl.concat(coverImage.url);
 };
 
 const formatOptions = (optionsText: string) => {
@@ -27,7 +28,7 @@ const formatOptions = (optionsText: string) => {
   }, {});
 };
 
-const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[]): LineItem => {
+const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], config: ApiConfig): LineItem => {
   const variant = findAttachment(attachments, lineItem.relationships.variant.data.id, 'variant');
   const product = findAttachment(attachments, variant.relationships.product.data.id, 'product');
   const variantImagesData = variant.relationships.images.data;
@@ -36,7 +37,7 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[]): Lin
   const imagesData = variantImagesData.length > 0 ? variantImagesData : productImagesData;
   const image = findAttachment(attachments, imagesData[0]?.id, 'image');
 
-  const imageUrl = image ? formatImageUrl(image.attributes.styles) : '';
+  const imageUrl = image ? formatImageUrl(image.attributes.styles, config) : '';
 
   return {
     id: parseInt(lineItem.id, 10),
@@ -93,31 +94,30 @@ const findAddress = (data, included) => {
   };
 };
 
-export const deserializeCart = (apiCart: any, included: any[]): Cart => {
-  return {
-    _id: parseInt(apiCart.id, 10),
-    email: apiCart.attributes.email,
-    number: apiCart.attributes.number,
-    state: apiCart.attributes.state,
-    total: apiCart.attributes.display_total,
-    totalAmount: parseFloat(apiCart.attributes.total),
-    itemTotalAmount: parseFloat(apiCart.attributes.item_total),
-    itemTotal: apiCart.attributes.display_item_total,
-    shipTotal: apiCart.attributes.display_ship_total,
-    shipTotalAmount: parseFloat(apiCart.attributes.ship_total),
-    taxTotalAmount: parseFloat(apiCart.attributes.tax_total),
-    adjustmentTotal: apiCart.attributes.display_adjustment_total,
-    orderPromotions: filterIncludedOrderPromotions(included, apiCart).map(orderPromotion => deserializeOrderPromotion(orderPromotion)),
-    lineItems: filterIncludedLineItems(included, apiCart).map(item => deserializeLineItem(item, included)),
-    itemCount: apiCart.attributes.item_count,
-    address: findAddress(apiCart, included),
-    completedAt: apiCart.attributes.completed_at,
-    token: apiCart.attributes.token,
-    club_price_savings: parseFloat(apiCart.attributes.club_price_savings),
-    currency: apiCart?.attributes.currency,
-    gift_card: apiCart?.attributes.gift_card,
-    balance: apiCart?.attributes.balance
-  };
+export const deserializeCart = (apiCart: any, included: any[], config: any): Cart => {
+  return{_id: parseInt(apiCart.id, 10),
+  email: apiCart.attributes.email,
+  number: apiCart.attributes.number,
+  state: apiCart.attributes.state,
+  total: apiCart.attributes.display_total,
+  totalAmount: parseFloat(apiCart.attributes.total),
+  itemTotalAmount: parseFloat(apiCart.attributes.item_total),
+  itemTotal: apiCart.attributes.display_item_total,
+  shipTotal: apiCart.attributes.display_ship_total,
+  shipTotalAmount: parseFloat(apiCart.attributes.ship_total),
+  taxTotalAmount: parseFloat(apiCart.attributes.tax_total),
+  adjustmentTotal: apiCart.attributes.display_adjustment_total,
+  orderPromotions: filterIncludedOrderPromotions(included, apiCart).map(orderPromotion => deserializeOrderPromotion(orderPromotion)),
+  lineItems: filterIncludedLineItems(included, apiCart).map(item => deserializeLineItem(item, included, config)),
+  itemCount: apiCart.attributes.item_count,
+  address: findAddress(apiCart, included),
+  completedAt: apiCart.attributes.completed_at,
+  token: apiCart.attributes.token,
+  club_price_savings:parseFloat(apiCart.attributes.club_price_savings),
+  currency:apiCart?.attributes.currency,
+  gift_card:apiCart?.attributes.gift_card,
+  balance:apiCart?.attributes.balance,
+  }
 };
 
 export const serializeCouponCode = (couponCode: string): CouponCodeAttr => ({
