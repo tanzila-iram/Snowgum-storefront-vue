@@ -1,8 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 032855741f1fa333c604441ed9b0eb0a726b6749
-Author: Michael Reitano (michael@mindvision.com.au)
-Date:   Tue Feb 27 15:16:25 2024 +1030
+ commit b968d0581ff98b97bf7b5ee3f45f4952eb51a313
+Author: Harendra (harendra@techindustan.com)
+Date:   Mon Mar 4 13:21:45 2024 +0530
 
-    Revert "fix: cleaning up missed code"
-    
-    This reverts commit 64b1fbb8e8c08bb057ecc6ee95cbf420db302d48.</pre></div></template><script>export default { name: 'Version' };</script><style lang=''></style>
+    fix:correct ordering of size option types.</pre></div></template><script>export default { name: 'Version' };</script><style lang=''></style>
