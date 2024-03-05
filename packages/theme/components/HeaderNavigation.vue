@@ -16,7 +16,7 @@
         @mouseleave="checkEdge($event)"
       >
         <SfList class="sub-cat-menus" v-if="category.items.length > 0">
-          <SfListItem v-for="(subcat, i) in category.items" :key="i">
+          <SfListItem v-for="(subcat, i) in category.items ? category.items.sort((a,b)=> a.left - b.left) : [] " :key="i">
             <NuxtLink :to="`/c/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
           </SfListItem>
         </SfList>
