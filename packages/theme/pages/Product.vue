@@ -307,8 +307,7 @@
                       </p>
                       <div
                         class="size-rep"
-                        v-for="(option, i) in options[optionType]"
-                        :key="i"
+                        v-for="(option, i) in optionSortingByPosition(options[optionType],'')" :key="i"
                         >
                         <div class="mobile-only">
                             <span
