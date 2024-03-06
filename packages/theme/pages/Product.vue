@@ -773,8 +773,15 @@ export default {
 
     const updateVariationFilter = async (value, optionType) => {
       var results = get_query();
-      let filter = {...results}
-      filter[optionType] = value;
+
+      let filter = {}
+      //check the default option type selected
+      if(!results[optionType]){
+        filter[optionType] = value;
+      }else{
+        filter = {...results}
+        filter[optionType] = value;
+      }
 
       var CategoryId = categories.value[0];
       if (results && results?.categoryId) {
