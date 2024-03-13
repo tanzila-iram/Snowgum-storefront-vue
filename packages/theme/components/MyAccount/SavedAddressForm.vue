@@ -70,7 +70,7 @@
           />
         </ValidationProvider>
         <ValidationProvider
-          rules="required|min:2|max:30"
+          rules="max:30"
           v-slot="{ errors }"
           class="form__element"
         >
@@ -79,7 +79,6 @@
             v-model="form.addressLine1"
             name="addressLine1"
             :label="$t('components.my_account.saved_address_form.lineAddress1') "
-             required
             :valid="!errors[0]"
             :errorMessage="errors[0]"
           />
