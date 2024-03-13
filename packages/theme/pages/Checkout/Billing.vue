@@ -85,7 +85,7 @@
         </ValidationProvider>  
         <ValidationProvider
           name="addressLine1"        
-          rules=required|min:2|max:30
+          rules=max:30
           v-slot="{ errors }"
           slim
           >
@@ -95,8 +95,6 @@
               :label="$t('pages.checkout.shipping.street_label')"
               name="addressLine1"
               class="form__element form__element--half form__element--half-even"
-
-              required
               :valid="!errors[0]"
               :errorMessage="errors[0]"
       
