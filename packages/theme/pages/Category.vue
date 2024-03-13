@@ -56,7 +56,7 @@
                     </SfListItem>
                     <SfListItem
                       class="list__item"
-                      v-for="(subCat, j) in cat.items"
+                      v-for="(subCat, j) in cat.items ? cat.items.slice().sort((a,b)=> a.left - b.left) : [] "
                       :key="j"
                     >
                       <SfMenuItem
