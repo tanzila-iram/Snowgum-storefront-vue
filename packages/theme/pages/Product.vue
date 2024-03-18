@@ -112,8 +112,9 @@
                   <div class="desktop-only">
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
-                    :selected="color.value === configuration.Colour && colorClass(color) != 1"
-                    :class="
+                   :selected="color.value === configuration.Colour && colorClass(color) != 1"
+                   
+                   :class="
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
                         : 'cannbe-clicked'
@@ -121,7 +122,7 @@
 
                     <img
                       :src="color.image"
-                      :alt="color.label"
+                      :alt="color.label"                      
                       @click="
                         colorClass(color) != 1
                           ? customUpdateFilter(
@@ -316,7 +317,7 @@
                                   ? 'cannot-be-clicked'
                                   : 'cannbe-clicked'
                               "
-                              :selected="option.value === configuration[optionType]"
+                              :selected="queryParams(optionType,  option.value)"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -358,7 +359,7 @@
           <SfAddToCart
             v-e2e="'product_add-to-cart'"
             v-model="qty"
-            :disabled="loading || !isInStock || IsMaster"
+            :disabled="loading || !isInStock || IsMaster ||!canDoAddToCart"
             class="product__add-to-cart"
             @click="addItemToCart({ product, quantity: parseInt(qty) })"
           />
@@ -679,7 +680,10 @@ export default {
       var qs = url.substring(url.indexOf('?') + 1).split('&');
       for (var i = 0, result = {}; i < qs.length; i++) {
         qs[i] = qs[i].split('=');
-        result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+
+        if(qs[i][1]){
+          result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+        }
       }
       return result;
     };
@@ -688,6 +692,23 @@ export default {
     const IsMaster = computed(() =>
       productGetters.getMasterDetails(product.value)
     );
+
+    const canDoAddToCart = computed(() => {
+      let selectedCount = 0;
+      const results = get_query();
+
+      for(let i=0; i< optionTypes.value.length ; i++){
+        console.log("optionTypes.value[i] ",optionTypes.value[i] )
+        if(results[optionTypes.value[i]] || optionTypes.value[i] =='Colour'){
+          selectedCount = selectedCount+1
+        }
+      }
+      if(optionTypes.value.length == selectedCount){
+        return true;        
+      }
+      return false;
+    })
+
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
     );
@@ -772,16 +793,28 @@ export default {
 
 
     const updateVariationFilter = async (value, optionType) => {
-      var results = get_query();
+      var results = get_query();    
+
+      let newConfig = configuration.value;
+      var validKeys = ['Colour'];
+      Object.keys(newConfig).forEach(
+        (key) => validKeys.includes(key) || delete newConfig[key]
+      );
 
       let filter = {}
       //check the default option type selected
-      if(!results[optionType]){
-        filter[optionType] = value;
-      }else{
-        filter = {...results}
-        filter[optionType] = value;
+      filter = {
+        ...results,
+        ...newConfig
       }
+      filter[optionType] = value;
+      console.log("filter",filter)
+      // if(!results[optionType]){
+      //   filter[optionType] = value;
+      // }else{
+      //   filter = {...results}
+      //   filter[optionType] = value;
+      // }
 
       var CategoryId = categories.value[0];
       if (results && results?.categoryId) {
@@ -1295,7 +1328,8 @@ export default {
       optionSortingByPosition,
       variationClass,
       updateVariationFilter,
-      queryParams
+      queryParams,
+      canDoAddToCart
     };
   },
   components: {
