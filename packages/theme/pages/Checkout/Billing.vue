@@ -11,6 +11,7 @@
       v-model="selectedSavedAddressId"
       :addresses="savedAddresses.addresses"
       :saved-address="checkoutBillingAddress"
+      :onClick="getFormClear"
     />
     <SfLoader
       :loading="continueToPayment"
@@ -449,6 +450,23 @@ export default {
       }
     );
 
+    const getFormClear = ()=> {
+     form.value = {
+          email: '',
+          firstName: '',
+          lastName: '',
+          company:'',
+          addressLine1: '',
+          addressLine2: '',
+          city: '',
+          state: '',
+          country: 'AU',
+          postalCode: '',
+          phone: null,
+          authority_to_leave: false,
+        };
+    }
+
     return {
       router,
       isAuthenticated,
@@ -463,6 +481,7 @@ export default {
       continueToPayment,
       backButton,
       loadingStates,
+      getFormClear
       // authorityToLeaveChanged,
       // authorityToLeave,
     };

@@ -14,6 +14,7 @@
       :saved-address="checkoutShippingAddress"
       :isFormSubmitted="isFormSubmitted"
       @input="getBackToShippingDetails()"
+      :onClick="getFormClear"
     />
     <SfLoader :loading="loading" :class="{ loader: loading }">
       <form @submit.prevent="handleSubmit(handleFormSubmit)">
@@ -462,7 +463,7 @@ export default {
     const { isAuthenticated } = useUser();
     const context = useVSFContext();
     const billing = useBilling();
-    const form = ref({
+    let form = ref({
       email: '',
       firstName: '',
       lastName: '',
@@ -475,7 +476,6 @@ export default {
       postalCode: '',
       phone: null,
       authority_to_leave: false,
-     
     });
 
     const selectedSavedAddressId = ref(undefined);
@@ -596,6 +596,24 @@ export default {
         router.push(context.app.localePath('/checkout/billing'));
       }
     };
+
+    // onMounted(() => {
+    //     form.value = {
+    //       email: '',
+    //       firstName: '',
+    //       lastName: '',
+    //       company:'',
+    //       addressLine1: '',
+    //       addressLine2: '',
+    //       city: '',
+    //       state: '',
+    //       country: 'AU',
+    //       postalCode: '',
+    //       phone: null,
+    //       authority_to_leave: false,
+    //     };
+    // });
+
     onMounted(async () => {
       continueToBilling.value = true;
       await load();
@@ -652,6 +670,23 @@ export default {
       }
     );
 
+    const getFormClear = ()=> {
+     form.value = {
+          email: '',
+          firstName: '',
+          lastName: '',
+          company:'',
+          addressLine1: '',
+          addressLine2: '',
+          city: '',
+          state: '',
+          country: 'AU',
+          postalCode: '',
+          phone: null,
+          authority_to_leave: false,
+        };
+    }
+
     return {
       router,
       loading,
@@ -677,7 +712,8 @@ export default {
       // authorityToLeaveChanged,
       sameBillingAddress,
       // specialInstructions,
-      defaultSelected:getDefaultSelected
+      defaultSelected:getDefaultSelected,
+      getFormClear
     };
   },
 };

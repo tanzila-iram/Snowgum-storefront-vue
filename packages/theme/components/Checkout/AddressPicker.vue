@@ -21,7 +21,7 @@
       <span>{{ address.phone }}</span> -->
     </SfAddress>
     <SfAddress>
-      <span>Use a different address</span>
+      <div class="select-diff-address" @click="handleClearForm">Use a different address</div>
     </SfAddress>
   </SfAddressPicker>
 </template>
@@ -45,6 +45,9 @@ export default {
     isFormSubmitted: {
       type: Boolean,
       default: false
+    },
+    onClick:{
+      type: Function,
     }
   },
   data() {
@@ -58,6 +61,10 @@ export default {
 
       const addressIdToEmit = addressId === '' ? undefined : addressId;
       this.$emit('input', addressIdToEmit);
+    },
+
+    handleClearForm(){
+          this.onClick()
     }
   },
   watch: {
@@ -84,6 +91,9 @@ export default {
 .disable-input {
   --input-color: var(--c-text-disabled);
   -webkit-text-fill-color: var(--c-text-disabled);
+}
+.select-diff-address {
+  height: 100%;
 }
 
 @media (max-width: 767px) {
