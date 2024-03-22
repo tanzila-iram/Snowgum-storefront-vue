@@ -52,6 +52,35 @@ export const getOrdersTotal = (orders: any): number => orders?.length || 0;
 
 export const getOrderVariantId = (item:any) => item?._variantId || 0;
 
+export const getItemImage = (item: OrderItem): string => item?.image || '';
+
+export const getdisplayPrice = (item: OrderItem): string => item?.displayPrice || '';
+
+export const getItemVariation = (item: OrderItem): string => item?.options || '';
+
+export const getBalance = (order: Order): number | null => order?.balance || 0;
+
+export const getTotal = (order: Order): number | null => order?.total || 0;
+
+export const getSubTotal = (order: Order): number | null => order?.itemTotal || 0;
+
+export const getShipTotalAmount = (order: Order): number | null => order?.shipTotal || 0;
+
+export const getTaxTotalAmount = (order: Order): number | null => order?.taxTotalAmount || 0;
+
+export const getItemCount = (order: Order): number | null => order?.itemCount || 0;
+
+export const getOrderBillingAddress = (order: Order): number | null => order?.address?.billing || 0;
+
+export const getOrderShippingAddress = (order: Order): number | null => order?.address?.shipping || 0;
+
+export const getOrderFreeShipping = (order: Order): number | null => order?.orderPromotions || 0;
+
+export const getTrackingId = (order: OrderItem): string => {
+  const trackingId = order.shipmentItems?.find((data:any)=>{return data?.attributes?.tracking_id})?.attributes?.tracking_id;
+  return trackingId || ''; 
+};
+
 const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getDate,
   getId,
@@ -68,6 +97,19 @@ const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getOrdersTotal,
   getOrderVariantId,
   getClubPrice,
+  getItemImage,
+  getItemVariation,
+  getBalance,
+  getTotal,
+  getShipTotalAmount,
+  getTaxTotalAmount,
+  getItemCount,
+  getSubTotal,
+  getOrderBillingAddress,
+  getOrderShippingAddress,
+  getdisplayPrice,
+  getOrderFreeShipping,
+  getTrackingId
 };
 
 export default orderGetters;

@@ -1,6 +1,6 @@
 import { JsonApiDocument } from '@spree/storefront-api-v2-sdk/types/interfaces/JsonApi';
 import { CouponCode as CouponCodeAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/endpoints/CartClass';
-import { Cart, OrderPromotion, LineItem, ApiConfig } from '../../types';
+import { Cart, OrderPromotion, LineItem, ApiConfig, ShipmentItem } from '../../types';
 import { deserializeAddress } from './address';
 
 const findAttachment = (attachments: any[], id: string, type: string) => {
@@ -62,9 +62,27 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], conf
   };
 };
 
+const deserializeShipmentItem = (lineItem: any, attachments: JsonApiDocument[], config: ApiConfig): ShipmentItem => {
+  return {
+    id: parseInt(lineItem.id, 10),
+    attributes: {
+      number: lineItem.attributes.number,
+      final_price: lineItem.attributes.final_price,
+      display_final_price: lineItem.attributes.display_final_price,
+      state: lineItem.attributes.state,
+      shipped_at: lineItem.attributes.shipped_at,
+      tracking_id: lineItem.attributes.tracking,
+    },
+  };
+};
+
 const filterIncludedLineItems = (included: any[], apiCart) => {
   const cartItemIds = apiCart.relationships.line_items.data.map(l => l.id);
   return included.filter(e => e.type === 'line_item' && cartItemIds.includes(e.id));
+};
+
+const filterIncludedShipmentItems = (included: any[]) => {
+  return included.filter(e => e.type === 'shipment');
 };
 
 const deserializeOrderPromotion = (orderPromotion: any): OrderPromotion => {
@@ -109,6 +127,7 @@ export const deserializeCart = (apiCart: any, included: any[], config: any): Car
   adjustmentTotal: apiCart.attributes.display_adjustment_total,
   orderPromotions: filterIncludedOrderPromotions(included, apiCart).map(orderPromotion => deserializeOrderPromotion(orderPromotion)),
   lineItems: filterIncludedLineItems(included, apiCart).map(item => deserializeLineItem(item, included, config)),
+  shipmentItems:filterIncludedShipmentItems(included).map(item => deserializeShipmentItem(item, included, config)),
   itemCount: apiCart.attributes.item_count,
   address: findAddress(apiCart, included),
   completedAt: apiCart.attributes.completed_at,

@@ -1971,7 +1971,12 @@ nav{
               min-width: 120px;
             }
             &.orders__element--right {
-              display: none;
+              // display: none;
+              button {
+                &.desktop-only {
+                  display: block !important;
+                }
+              }
             }
           }
         }

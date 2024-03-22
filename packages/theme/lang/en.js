@@ -153,6 +153,14 @@ export default {
         ]
       },
       order_details: {
+        order_summary: 'Order summary',
+        products: 'Products',
+        subtotal: 'Subtotal',
+        shipping: 'Shipping',
+        free_shipping: 'Free Shipping',
+        total: 'Total',
+        balance: "Balance",
+
         tab_title: 'Order details - {orderId}',
         table_header_order_id: 'Order id',
         table_header_payment_date: 'Payment date',
@@ -160,9 +168,11 @@ export default {
         table_header_total: 'Total',
         button_show_all_orders_label: 'Show all orders',
         products_table_headers: [
-          { key: 'products_name', value: 'Name' },
-          { key: 'products_quantity', value: 'Quantity' },
-          { key: 'products_price', value: 'Price' }
+          { key: 'Item', value: 'ITEM' },
+          { key: 'products_name', value: 'ITEM NAME' },
+          { key: 'products_name', value: 'VARIATIONS' },
+          { key: 'products_quantity', value: 'QUANTITY' },
+          { key: 'products_price', value: 'AMOUNT' }
         ]
       },
       saved_addresses_details: {

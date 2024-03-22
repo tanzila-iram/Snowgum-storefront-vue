@@ -18,6 +18,7 @@ const emptyCart: Cart = {
   taxTotalAmount: 0.0,
   adjustmentTotal: '',
   lineItems: [],
+  shipmentItems:[],
   orderPromotions: [],
   itemCount: 0,
   completedAt: new Date(),

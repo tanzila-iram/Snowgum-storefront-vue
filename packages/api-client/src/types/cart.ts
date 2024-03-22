@@ -28,6 +28,18 @@ export type LineItem = {
   club_price: string;
 };
 
+export type ShipmentItem = {
+  id: number;
+  attributes: {
+    number: string;
+    final_price:string;
+    display_final_price:string;
+    state:string;
+    shipped_at:string;
+    tracking_id: string;
+  };
+}
+
 export type Cart = {
   _id: number;
   email: string;
@@ -43,6 +55,7 @@ export type Cart = {
   adjustmentTotal: string;
   orderPromotions: OrderPromotion[];
   lineItems: LineItem[];
+  shipmentItems:ShipmentItem[]
   itemCount: number;
   completedAt: Date;
   token: string;
