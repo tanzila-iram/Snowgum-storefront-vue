@@ -317,7 +317,7 @@
                                   ? 'cannot-be-clicked'
                                   : 'cannbe-clicked'
                               "
-                              :selected="queryParams(optionType,  option.value)"
+                               :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -336,7 +336,7 @@
                                   : 'cannbe-clicked'
                               "
                               v-tooltip.bottom-end="{ content: option.value }"
-                              :selected="queryParams(optionType,  option.value)"
+                              :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -698,7 +698,7 @@ export default {
       const results = get_query();
 
       for(let i=0; i< optionTypes.value.length ; i++){
-        if(results[optionTypes.value[i]] || (optionTypes?.value[i] =='Colour' && options?.value?.Colour?.length <= 1) ){
+        if(results[optionTypes.value[i]] || ( options?.value?.[optionTypes.value[i]]?.length <= 1) ){
           selectedCount = selectedCount+1
         }
       }
