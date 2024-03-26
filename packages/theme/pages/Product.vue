@@ -88,7 +88,7 @@
                 <div v-for="(color, i) in options.Colour" :key="i">
                   <div class="mobile-only">
                     <span
-                      :selected="color.value === configuration.Colour && colorClass(color) != 1"
+                      :selected="(queryParams('Colour', color.value) ||( color.value === configuration.Colour && colorClass(color) != 1 && options.Colour.length <=1 ))"
                       :class="
                         colorClass(color) == 1
                           ? 'cannot-be-clicked'
@@ -112,8 +112,8 @@
                   <div class="desktop-only">
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
-                   :selected="color.value === configuration.Colour && colorClass(color) != 1"
-                   
+                   :selected="(queryParams('Colour', color.value) ||( color.value === configuration.Colour && colorClass(color) != 1 && options.Colour.length <=1 ))"
+
                    :class="
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
@@ -122,7 +122,7 @@
 
                     <img
                       :src="color.image"
-                      :alt="color.label"                      
+                      :alt="color.label"
                       @click="
                         colorClass(color) != 1
                           ? customUpdateFilter(
@@ -317,7 +317,7 @@
                                   ? 'cannot-be-clicked'
                                   : 'cannbe-clicked'
                               "
-                              :selected="queryParams(optionType,  option.value)"
+                              :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -336,7 +336,7 @@
                                   : 'cannbe-clicked'
                               "
                               v-tooltip.bottom-end="{ content: option.value }"
-                              :selected="queryParams(optionType,  option.value)"
+                              :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -698,13 +698,12 @@ export default {
       const results = get_query();
 
       for(let i=0; i< optionTypes.value.length ; i++){
-        console.log("optionTypes.value[i] ",optionTypes.value[i] )
-        if(results[optionTypes.value[i]] || optionTypes.value[i] =='Colour'){
+        if(results[optionTypes.value[i]] || ( options?.value?.[optionTypes.value[i]]?.length <= 1) ){
           selectedCount = selectedCount+1
         }
       }
       if(optionTypes.value.length == selectedCount){
-        return true;        
+        return true;
       }
       return false;
     })
@@ -793,14 +792,16 @@ export default {
 
 
     const updateVariationFilter = async (value, optionType) => {
-      var results = get_query();    
+      var results = get_query();
 
       let newConfig = configuration.value;
       var validKeys = ['Colour'];
       Object.keys(newConfig).forEach(
         (key) => validKeys.includes(key) || delete newConfig[key]
       );
-
+      if(queryParams(optionType, value) || options?.value?.Colour?.length > 1 ){
+        newConfig = {}
+      }
       let filter = {}
       //check the default option type selected
       filter = {
@@ -808,7 +809,6 @@ export default {
         ...newConfig
       }
       filter[optionType] = value;
-      console.log("filter",filter)
       // if(!results[optionType]){
       //   filter[optionType] = value;
       // }else{

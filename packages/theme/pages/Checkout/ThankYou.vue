@@ -4,7 +4,6 @@
       v-e2e="'thank-you-banner'"
       class="banner"
       :title="$t('pages.checkout.thank_you.thank_you_banner_title')"
-      
     >
       <!-- :image="{
         mobile: '/thankyou/bannerM.png',
@@ -17,7 +16,6 @@
         </div>
       </template>
     </SfCallToAction>
-
     <!-- <section class="section">
       <div class="order">
         <SfHeading
@@ -72,28 +70,34 @@
         </div>
       </div>
     </section> -->
-
     <SfButton class="back-button color-secondary button-size"
     @click="router.push('/')"
       >{{ $t('pages.checkout.thank_you.go_back_to_shop') }}</SfButton
     >
   </div>
 </template>
-
 <script>
 import { SfHeading, SfButton, SfCallToAction } from '@storefront-ui/vue';
-import { ref, computed, useRouter } from '@nuxtjs/composition-api';
+import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
 import { useVSFContext } from '@vue-storefront/core';
-
+const orderData = ref('');
 export default {
   components: {
     SfHeading,
     SfButton,
     SfCallToAction
   },
+  head() {
+    return {
+      script: [
+        {
+          innerHTML:`gtag('event', 'conversion', {'send_to': 'AW-877123014/Ts-KCO3vsn4QxqufogM','value': ${orderData && orderData.value.totalAmount ? orderData.value.totalAmount : 0},'currency': ${orderData && orderData.value.currency ? orderData.value.currency : 'AUD'}});`
+        }
+      ],
+    };
+  },
    setup(props, context) {
     context.emit('changeStep', 4);
-
     const companyDetails = ref({
       name: 'Divante Headquarter',
       street: 'St. Dmowskiego 17, 53-534',
@@ -104,14 +108,20 @@ export default {
     const router =useRouter()
     const { $spree } = useVSFContext();
     const orderId = computed(()=>router?.history?.current?.query?.order)
-
-    //  $spree.api.getOrder({ orderId:router?.history?.current?.query?.order }).then((res)=>{orderNumber.value=res.number});
-
+    onMounted(async () => {
+      try {
+        const orderResponse = await $spree.api.getOrder({ orderId: router?.history?.current?.query?.order });
+        orderData.value = orderResponse;
+      } catch (error) {
+        console.error("Error fetching order:", error);
+      }
+    });
     return {
       companyDetails,
       orderNumber,
       router,
-      orderId
+      orderId,
+      orderData
     };
   }
 };

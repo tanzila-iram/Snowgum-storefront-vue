@@ -56,7 +56,7 @@ export default {
       }
     ],
 
-    script: [     
+    script: [
       {
         src: "https://js.braintreegateway.com/web/dropin/1.33.7/js/dropin.min.js",
       },
@@ -64,8 +64,15 @@ export default {
         src: "https://secure.ewaypayments.com/scripts/eCrypt.min.js",
       },
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=AW-877123014"
+        src: "https://www.googletagmanager.com/gtag/js?id=AW-877123014",
+        async: true
       },
+      {
+        innerHTML: `window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-877123014');`
+      }
     ],
     link: [
       {
