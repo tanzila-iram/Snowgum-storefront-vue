@@ -285,6 +285,20 @@ export default {
         component: resolve(__dirname, '_theme/pages/Product.vue'),
         chunkName: '_theme/pages/Product'
       });
+      // Customize route for category page
+      routes.push({
+        name: 'category',
+        path: '/t/:slug/',
+        component: resolve(__dirname, '_theme/pages/Category.vue')
+      },
+      {
+        name: 'subcategory',
+        path: '/t/:parentSlug/:slug/', // Child category route
+        component: resolve(__dirname, '_theme/pages/Category.vue')
+      },
+      )
+
+      
     }
   },
   publicRuntimeConfig: {

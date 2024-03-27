@@ -145,7 +145,7 @@
       <div class="cus-cat-inner" v-if="imagess.length > 0">
         <div class="cat-half" v-for="(image, i) in imagess" :key="i">
           <div class="cat-inner">
-            <NuxtLink :to="localePath(`/c/${image.permalink}`)">
+            <NuxtLink :to="localePath(`/t/${image.permalink}`)">
               <img v-bind:src="image.attributes.original_url" />
               <button
                 class="sf-button"

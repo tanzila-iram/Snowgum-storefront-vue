@@ -48,7 +48,7 @@ const useUiHelpers = () => {
   const { query, path } = instance.$router.history.current;
 
   const getFacetsFromURL = (): SearchParams => {
-    const categorySlug = path.split('/c/')[1];
+    const categorySlug = path.split('/t/')[1];
 
     return {
       categorySlug,
@@ -63,7 +63,7 @@ const useUiHelpers = () => {
   };
 
   const getCatLink = (category: Category): string => {
-    return `/c/${category.slug}`;
+    return `/t/${category.slug}`;
   };
 
   const changeSorting = (sort: string) => {

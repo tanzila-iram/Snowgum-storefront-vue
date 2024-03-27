@@ -2,22 +2,22 @@ export default {
   defaultCurrency: 'AUD',
   home: {
     bannerA: {
-      link: '/c/categories/women',
+      link: '/t/categories/women',
       image: {
         mobile: '/homepage/bannerB.webp',
         desktop: '/homepage/bannerF.webp'
       }
     },
     bannerB: {
-      link: '/c/categories/women',
+      link: '/t/categories/women',
       image: '/homepage/bannerE.webp'
     },
     bannerC: {
-      link: '/c/categories/women',
+      link: '/t/categories/women',
       image: '/homepage/bannerC.webp'
     },
     bannerD: {
-      link: '/c/categories/women',
+      link: '/t/categories/women',
       image: '/homepage/bannerG.webp'
     }
   }

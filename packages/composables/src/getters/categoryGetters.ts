@@ -29,7 +29,7 @@ export const getCategoryBreadcrumbs = (category: Category): AgnosticBreadcrumb[]
 
     breadcrumbs.push({
       text: category.name,
-      link: `/c/${category.slug}`
+      link: `/t/${category.slug}`
     });
   };
   buildBreadcrumbs(category);

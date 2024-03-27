@@ -144,7 +144,7 @@ const buildBreadcrumbs = (included, product) => {
 
       breadcrumbs.push({
         text: item.attributes.name,
-        link: `/c/${item.attributes.permalink}`
+        link: `/t/${item.attributes.permalink}`
       });
     };
 

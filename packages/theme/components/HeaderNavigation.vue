@@ -11,13 +11,13 @@
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.name"
-        :link="localePath(`/c/${category.slug}`)"
+        :link="localePath(`/t/${category.slug}`)"
         @mouseenter="checkEdge($event)"
         @mouseleave="checkEdge($event)"
       >
         <SfList class="sub-cat-menus" v-if="category.items.length > 0">
           <SfListItem v-for="(subcat, i) in category.items ? category.items.slice().sort((a,b)=> a.left - b.left) : [] " :key="i">
-            <NuxtLink :to="`/c/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
+            <NuxtLink :to="`/t/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
           </SfListItem>
         </SfList>
       </SfHeaderNavigationItem>
@@ -29,7 +29,7 @@
         class="nav-item"
         v-e2e="`app-header-url_${category}`"
         :label="category"
-        :link="localePath(`/c/${category}`)"
+        :link="localePath(`/t/${category}`)"
       /> -->
     </div>
 
@@ -55,7 +55,7 @@
               <SfMenuItem
                 :label="subCat.name || subCat.label"
                 class="sf-header-navigation-item__menu-item"
-                :link="`/c/${subCat.slug}`"
+                :link="`/t/${subCat.slug}`"
                 @click.native="toggleMobileMenu"
               />
             </SfListItem>
@@ -65,7 +65,7 @@
       <!-- <div class="cus-right-menus cus-res-menus">
         <ul>
           <li>
-            <nuxt-link to="/c/special-events/one-day-deal"  @click.native="toggleMobileMenu"
+            <nuxt-link to="/t/special-events/one-day-deal"  @click.native="toggleMobileMenu"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>
@@ -87,7 +87,7 @@
           <SfMenuItem
             :label="category.name"
             class="sf-header-navigation-item__menu-item"
-            :link="localePath(`/c/${category.slug}`)"
+            :link="localePath(`/t/${category.slug}`)"
             @click.native="toggleMobileMenu"
           />
         </template>
@@ -95,7 +95,7 @@
       <div class="cus-right-menus cus-res-menus">
         <ul v-if="!loader">
           <li>
-            <nuxt-link to="/c/special-events/one-day-deal"
+            <nuxt-link to="/t/special-events/one-day-deal"
               >WEDNESDAY - ONE DAY DEAL</nuxt-link
             >
           </li>
@@ -158,7 +158,7 @@ export default {
     const { locale } = context.root.$i18n;
     const getRoute = (category) => {
       if (menu.value.isDisabled) {
-        return '/c/' + category.slug;
+        return '/t/' + category.slug;
       }
       return category.link;
     };
