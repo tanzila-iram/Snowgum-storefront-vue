@@ -379,7 +379,7 @@
                   <ul v-for="(promotionProduct, i) in promotion.productData"
                     :key="i">
                     <li>
-                      <a class="promo-link" :href="'/p/'+promotionProduct.id+'/'+promotionProduct.attributes.slug+'/'">{{promotionProduct.attributes.name}}</a>
+                      <a class="promo-link" :href="'/products/'+promotionProduct.attributes.slug+'/'">{{promotionProduct.attributes.name}}</a>
                       </li>
                 </ul>
                 </div>

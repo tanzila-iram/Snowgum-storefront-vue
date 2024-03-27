@@ -104,7 +104,7 @@
                 "
                 :clubPrice="product.member_price"
                 :link="
-                  localePath(`/products/${productGetters.getSlug(product)}?categoryId=${currentCategory}`)
+                  localePath(`/products/${productGetters.getSlug(product)}`)
                 "
               />
             </div>

@@ -59,11 +59,7 @@
                 "
                 :clubPrice="product.member_price"
                 :link="
-                  localePath(
-                    `/p/${productGetters.getId(
-                      product
-                    )}/${productGetters.getSlug(product)}`
-                  )
+                  localePath(`/products/${productGetters.getSlug(product)}`)
                 "
               />
             </div>
@@ -226,11 +222,7 @@
                 "
                 :clubPrice="product.member_price"
                 :link="
-                  localePath(
-                    `/p/${productGetters.getId(
-                      product
-                    )}/${productGetters.getSlug(product)}`
-                  )
+                  localePath(`/products/${productGetters.getSlug(product)}`)
                 "
               />
             </div>

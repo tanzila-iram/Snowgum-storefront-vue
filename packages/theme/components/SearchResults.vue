@@ -71,12 +71,9 @@
                       :clubPrice="product.member_price"
                       :link="
                         localePath(
-                          `/p/${productGetters.getId(
-                            product
-                          )}/${productGetters.getSlug(product)}`
+                          `/products/${productGetters.getSlug(product)}`
                         )
                       "
-
                     />
                   </div>
                   <!-- <SfProductCard
@@ -107,9 +104,7 @@
                     :clubPrice="product.member_price"
                     :link="
                       localePath(
-                        `/p/${productGetters.getId(
-                          product
-                        )}/${productGetters.getSlug(product)}`
+                        `/products/${productGetters.getSlug(product)}`
                       )
                     "
 

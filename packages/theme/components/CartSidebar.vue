@@ -19,9 +19,7 @@
                     " :special-price="cartGetters.getItemPrice(product).special &&
                       $n(cartGetters.getItemPrice(product).special, 'currency')
                       " :stock="99999" :link="localePath(
-                      `/p/${cartGetters.getItemVariantId(
-                        product
-                      )}/${cartGetters.getItemSlug(product)}`
+                      `/products/${cartGetters.getItemSlug(product)}`
                     )
                       " @click:remove="
                       removeThisItem({ product: { id: product.id } })
