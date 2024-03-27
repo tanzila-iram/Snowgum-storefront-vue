@@ -427,9 +427,9 @@ export default {
         await loadStates(form.value.country);
         loadingStates.value = false;
       }
-      if (checkoutBillingAddress.value) {
-        form.value = _.omit(checkoutBillingAddress.value, ['_id']);
-      }
+      // if (checkoutBillingAddress.value) {
+      //   form.value = _.omit(checkoutBillingAddress.value, ['_id']);
+      // }
 
       populateSelectedAddressId();
       const updatedCart = await $spree.api.getCart();
