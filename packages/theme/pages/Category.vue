@@ -44,7 +44,7 @@
                       >
                         <template #label>
                           <nuxt-link
-                            :to="`/c/${cat.slug}`"
+                            :to="`/t/${cat.slug}`"
                             :class="
                               cat.isCurrent ? 'sidebar--cat-selected' : ''
                             "
@@ -65,7 +65,7 @@
                       >
                         <template #label="{ label }">
                           <nuxt-link
-                            :to="`/c/${subCat.slug}`"
+                            :to="`/t/${subCat.slug}`"
                             :class="
                               subCat.isCurrent ? 'sidebar--cat-selected' : ''
                             "
@@ -312,7 +312,7 @@ export default {
       let index = slug.indexOf('categories');
 
       slug.splice(index, 1).join('/');
-      const slugBasedRoute = `/c/${slug.join('/')}`;
+      const slugBasedRoute = `/t/${slug.join('/')}`;
       if (menu.value.isDisabled) {
         return slugBasedRoute;
       }
