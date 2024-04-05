@@ -280,6 +280,8 @@ import {
   useCountry,
   useUser,
   useUserBilling,
+  useShipping,
+  useShippingProvider,
   useCart
 } from '@vue-storefront/spree';
 import { Logger, useVSFContext } from '@vue-storefront/core';
@@ -327,6 +329,10 @@ export default {
   },
   setup(_props, { root }) {
     const { billing: checkoutBillingAddress, load, save } = useBilling();
+    const {
+      state: shipments,
+      save: saveShipments,
+    } = useShippingProvider();
     const { countries, states, load: loadCountries, loadStates } = useCountry();
     const { isAuthenticated } = useUser();
     const { billing: savedAddresses, load: loadSavedAddresses } =
@@ -399,6 +405,13 @@ export default {
       } else {
         form.value.authority_to_leave=authority;
         await save({ billingDetails: form.value });
+      }
+
+      let data = sessionStorage.getItem("shippingMethod");
+      
+      if(data){
+        data = JSON.parse(data);
+        await saveShipments({ shippingMethod: data });
       }
       router.push(root.localePath('/checkout/payment'));
     };

@@ -217,7 +217,7 @@ export default {
             $toast.error(instructionResponse.summary, { duration: 5000 });
             // return true;
           }
-
+          sessionStorage.setItem("shippingMethod", JSON.stringify(selectedShippingRates.value));
           await saveShipments({ shippingMethod: selectedShippingRates.value });
         // if(shipmentError.value.save){
         // $toast.error(shipmentError.value.save.message, { duration: 5000 });
