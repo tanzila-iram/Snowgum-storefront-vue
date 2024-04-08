@@ -78,8 +78,8 @@
 </template>
 <script>
 import { SfHeading, SfButton, SfCallToAction } from '@storefront-ui/vue';
-import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
-import { useVSFContext } from '@vue-storefront/core';
+import { ref, computed, useRouter } from '@nuxtjs/composition-api';
+import { useVSFContext, onSSR} from '@vue-storefront/core';
 const orderData = ref('');
 export default {
   components: {
@@ -91,12 +91,12 @@ export default {
     return {
       script: [
         {
-          innerHTML:`gtag('event', 'conversion', {'send_to': 'AW-877123014/Ts-KCO3vsn4QxqufogM','value': ${orderData && orderData.value.totalAmount ? orderData.value.totalAmount : 0},'currency': ${orderData && orderData.value.currency ? orderData.value.currency : 'AUD'}});`
+          innerHTML:`gtag('event', 'conversion', {'send_to': 'AW-877123014/Ts-KCO3vsn4QxqufogM','value': ${orderData && orderData.value ? orderData.value?.totalAmount : 0},'currency': ${orderData && orderData?.value?.currency ? orderData?.value?.currency : 'AUD'}});`
         }
       ],
     };
   },
-   setup(props, context) {
+  setup(props, context) {
     context.emit('changeStep', 4);
     const companyDetails = ref({
       name: 'Divante Headquarter',
@@ -108,7 +108,8 @@ export default {
     const router =useRouter()
     const { $spree } = useVSFContext();
     const orderId = computed(()=>router?.history?.current?.query?.order)
-    onMounted(async () => {
+
+    onSSR(async () => {
       try {
         const orderResponse = await $spree.api.getOrder({ orderId: router?.history?.current?.query?.order });
         orderData.value = orderResponse;
@@ -116,6 +117,7 @@ export default {
         console.error("Error fetching order:", error);
       }
     });
+
     return {
       companyDetails,
       orderNumber,
