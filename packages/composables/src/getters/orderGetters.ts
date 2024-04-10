@@ -81,6 +81,13 @@ export const getTrackingId = (order: OrderItem): string => {
   return trackingId || ''; 
 };
 
+export const getShipmentMethod = (order: OrderItem): string => {
+  const shipmentMethod = order.shipmentMethods?.find((data:any)=>{return data?.attributes?.name})?.attributes?.name;
+  return shipmentMethod || ''; 
+};
+
+export const getRRPPrice = (item: OrderItem): string => item?.RRP || '';
+
 const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getDate,
   getId,
@@ -109,7 +116,9 @@ const orderGetters: UserOrderGetters<Order, OrderItem> = {
   getOrderShippingAddress,
   getdisplayPrice,
   getOrderFreeShipping,
-  getTrackingId
+  getTrackingId,
+  getShipmentMethod,
+  getRRPPrice
 };
 
 export default orderGetters;

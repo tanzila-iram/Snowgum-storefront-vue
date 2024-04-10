@@ -1,4 +1,10 @@
 <template>
+<div>
+  <div v-if="loading == true">
+            <SfLoader :class="{ loader: loading }" :loading="loading">
+              <div></div>
+            </SfLoader>
+  </div>
   <SfTabs :open-tab="1" v-if="order">
     <SfTab :title="$t('pages.my_account.order_details.tab_title', { orderId: orderGetters.getId(order) || '...' })">
       <SfButton class="sf-button--text all-orders" @click="displayOrderHistory()">{{ $t('pages.my_account.order_details.button_show_all_orders_label') }}</SfButton>
@@ -24,8 +30,8 @@
             </div>
             <div class="address-list">
               <h4>Shipping Method</h4>
-              <p>1. Regular Shipping - Cost will be removed at checkout if order over $99</p>
-              <p>Tracking : {{orderGetters.getTrackingId(order)}}</p>
+              <p>{{orderGetters.getShipmentMethod(order)}}</p>
+              <p class="tracking-text">Tracking : {{orderGetters.getTrackingId(order)}}</p>
             </div>
         </div>
 
@@ -79,7 +85,10 @@
             </SfTableData>
             <SfTableData class="products__name"><div><div v-if="orderGetters.getItemVariation(item).colour">Colour : {{orderGetters.getItemVariation(item).colour}}</div> <div v-if="orderGetters.getItemVariation(item).size">Size : {{orderGetters.getItemVariation(item).size}}</div> <div v-if="orderGetters.getItemVariation(item).brand">Brand : {{orderGetters.getItemVariation(item).brand}}</div> </div></SfTableData>
             <SfTableData class="qut-col">{{orderGetters.getItemQty(item)}}</SfTableData>
-            <SfTableData>{{orderGetters.getdisplayPrice(item)}}</SfTableData>
+            <SfTableData class="product-price">
+              <span class="rrp">RRP: {{orderGetters.getRRPPrice(item)}}</span>
+              <span class="club">Club Price: {{orderGetters.getdisplayPrice(item)}}</span>
+            </SfTableData>
           </SfTableRow>
           </SfTable>
           <div class="ordersummary-sidebar">
@@ -137,6 +146,7 @@
       </div>
     </SfTab>
   </SfTabs>
+  </div>
 </template>
 
 <script>
@@ -146,7 +156,8 @@ import {
   SfButton,
   SfProperty,
   SfImage,
-  SfHeading
+  SfHeading,
+  SfLoader
 } from '@storefront-ui/vue';
 import { computed, useRoute, useRouter } from '@nuxtjs/composition-api';
 import { useUserOrder, orderGetters } from '@vue-storefront/spree';
@@ -160,7 +171,8 @@ export default {
     SfButton,
     SfProperty,
     SfImage,
-    SfHeading
+    SfHeading,
+    SfLoader
   },
 
   methods: {
@@ -173,12 +185,10 @@ export default {
     const { cart, removeItem, updateItemQty, applyCoupon, error:cartError,removeCoupon } = useCart();
     const route = useRoute();
     const router = useRouter();
-    const { orders, search } = useUserOrder();
+    const { orders, search, loading } = useUserOrder();
     const orderId = route?.value?.params?.id;
     const orderPromotions = computed(() => cartGetters.getPromotions(cart.value));
     const order = computed(() => orderId ? (orders.value || null) : null);
-console.log("order",order)
-
     const displayOrderHistory = () => {
       const localeTransformedPath = context.root.localePath('/my-account/order-history');
       router.push(localeTransformedPath);
@@ -193,7 +203,9 @@ console.log("order",order)
       displayOrderHistory,
       order,
       cartGetters,
-      orderPromotions
+      orderPromotions,
+      SfLoader,
+      loading
     };
   }
 };
@@ -283,6 +295,10 @@ console.log("order",order)
           &.property-total {
             border-top: 1px solid #ffffff;
             padding-top: 15px;
+            .sf-property__name {
+              font-weight: 600;
+              color: #000;
+            }
           }
         }
       }
@@ -291,10 +307,28 @@ console.log("order",order)
       tr {
         th, td {
           font-size: 12px;
+          flex: 1;
+          &:first-child {
+            flex: 0 0 60px;
+          }
+          &:last-child {
+            text-align: right;
+          }
+          &:not(:last-child) {
+            margin-right: 12px;
+          }
+          &:nth-last-child(2) {
+            text-align: center;
+          }
         }
         td {
           &.qut-col {
             text-align: center;
+          }
+        }
+        .products__name {
+          a {
+            color: #36729f;
           }
         }
       }
@@ -315,6 +349,26 @@ console.log("order",order)
 .sf-content-pages__content {
   &:has(.account-order-details) {
     height: auto;
+  }
+}
+
+.address-list {
+  .tracking-text {
+    margin-top: 20px !important;
+  }
+}
+
+.product-price {
+  span {
+    display: block;
+    white-space: nowrap;
+  }
+  .rrp {
+    color: #36729f;
+    text-decoration: line-through;
+  }
+  .club {
+    color: #f0652b;
   }
 }
 

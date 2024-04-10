@@ -20,6 +20,7 @@ export type LineItem = {
     current: number;
   };
   displayPrice: string;
+  RRP:string;
   displayTotal: string;
   qty: number;
   options: {
@@ -40,6 +41,22 @@ export type ShipmentItem = {
   };
 }
 
+export type shipmentMethod = {
+  id:number;
+  attributes: {
+    name: string;
+    selected:boolean;
+    final_price:string;
+    display_final_price:string;
+    cost:string;
+    display_cost:string;
+    tax_amount:string;
+    display_tax_amount:string;
+    shipping_method_id:string;
+    free:boolean;
+  }
+}
+
 export type Cart = {
   _id: number;
   email: string;
@@ -56,6 +73,7 @@ export type Cart = {
   orderPromotions: OrderPromotion[];
   lineItems: LineItem[];
   shipmentItems:ShipmentItem[]
+  shipmentMethods:shipmentMethod[]
   itemCount: number;
   completedAt: Date;
   token: string;

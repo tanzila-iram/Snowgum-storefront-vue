@@ -19,6 +19,7 @@ const emptyCart: Cart = {
   adjustmentTotal: '',
   lineItems: [],
   shipmentItems:[],
+  shipmentMethods:[],
   orderPromotions: [],
   itemCount: 0,
   completedAt: new Date(),

@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 7e85ca08afb08c9a02299132e9af5eb3a914db47
+ commit a3b48c90a2d02fc542bc3422b98be626c0cc3cda
 Author: abhishektripathi-techindustan (abhishek.tripathi@techindustan.com)
-Date:   Fri May 10 18:40:15 2024 +0530
+Date:   Wed Apr 10 11:45:36 2024 +0530
 
-    Fixed Issue: products.filter is not a function in productGetters.ts</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
+    added Shipping method and rrp price</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>

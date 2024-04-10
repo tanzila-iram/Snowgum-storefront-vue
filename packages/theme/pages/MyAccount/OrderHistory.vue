@@ -217,8 +217,7 @@ export default {
 
 table.orders {
   tr {
-    th,
-    td {
+    th, td {
       &:not(:last-child) {
         padding-right: 20px;
       }

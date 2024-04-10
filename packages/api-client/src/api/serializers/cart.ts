@@ -1,6 +1,6 @@
 import { JsonApiDocument } from '@spree/storefront-api-v2-sdk/types/interfaces/JsonApi';
 import { CouponCode as CouponCodeAttr } from '@spree/storefront-api-v2-sdk/types/interfaces/endpoints/CartClass';
-import { Cart, OrderPromotion, LineItem, ApiConfig, ShipmentItem } from '../../types';
+import { Cart, OrderPromotion, LineItem, ApiConfig, ShipmentItem, shipmentMethod } from '../../types';
 import { deserializeAddress } from './address';
 
 const findAttachment = (attachments: any[], id: string, type: string) => {
@@ -24,7 +24,7 @@ const formatOptions = (optionsText: string) => {
   return optionsArray.reduce((options, e) => {
     const key = e.split(': ')[0].toLowerCase();
     const value = e.split(': ')[1];
-    return {...options, [key]: value};
+    return { ...options, [key]: value };
   }, {});
 };
 
@@ -55,10 +55,11 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], conf
       // current: lineItem.attributes.price
     },
     displayPrice: lineItem.attributes.display_price,
+    RRP:lineItem.attributes.recommended_retail_price,
     displayTotal: lineItem.attributes.display_total,
     qty: lineItem.attributes.quantity,
     options: formatOptions(lineItem.attributes.options_text),
-    club_price:lineItem.attributes.club_price
+    club_price: lineItem.attributes.club_price
   };
 };
 
@@ -76,6 +77,25 @@ const deserializeShipmentItem = (lineItem: any, attachments: JsonApiDocument[], 
   };
 };
 
+const deserializeShipmentMethod = (lineItem: any, attachments: JsonApiDocument[], config: ApiConfig): shipmentMethod => {
+  return {
+    id: parseInt(lineItem.id, 10),
+    attributes: {
+      name: lineItem.attributes.name,
+      selected: lineItem.attributes.selected,
+      final_price: lineItem.attributes.final_price,
+      display_final_price: lineItem.attributes.display_final_price,
+      cost: lineItem.attributes.cost,
+      display_cost: lineItem.attributes.display_cost,
+      tax_amount: lineItem.attributes.tax_amount,
+      display_tax_amount: lineItem.attributes.display_tax_amount,
+      shipping_method_id: lineItem.attributes.shipping_method_id,
+      free: lineItem.attributes.free,
+    },
+  };
+};
+
+
 const filterIncludedLineItems = (included: any[], apiCart) => {
   const cartItemIds = apiCart.relationships.line_items.data.map(l => l.id);
   return included.filter(e => e.type === 'line_item' && cartItemIds.includes(e.id));
@@ -83,6 +103,10 @@ const filterIncludedLineItems = (included: any[], apiCart) => {
 
 const filterIncludedShipmentItems = (included: any[]) => {
   return included.filter(e => e.type === 'shipment');
+};
+
+const filterIncludedShipmentMethod = (included: any[]) => {
+  return included.filter(e => e.type === 'shipping_rate');
 };
 
 const deserializeOrderPromotion = (orderPromotion: any): OrderPromotion => {
