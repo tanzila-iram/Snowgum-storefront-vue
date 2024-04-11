@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 14f01cdc355393f5b3c6f20d857cf88fd7127db9
+ commit 4535c8b675d6e23ea1245390876caea691b23708
 Author: Harendra (harendra@techindustan.com)
-Date:   Fri Apr 5 13:31:06 2024 +0530
+Date:   Thu Apr 11 11:50:46 2024 +0530
 
-    Task:30. Incorrect Shipping Method on Orders with different Billing Address</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
+    Task:Permanent redirect (301) to go from /c to /t</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
