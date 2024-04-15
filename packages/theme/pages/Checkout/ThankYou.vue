@@ -79,22 +79,12 @@
 <script>
 import { SfHeading, SfButton, SfCallToAction } from '@storefront-ui/vue';
 import { ref, computed, useRouter } from '@nuxtjs/composition-api';
-import { useVSFContext, onSSR} from '@vue-storefront/core';
-const orderData = ref('');
+import { useVSFContext} from '@vue-storefront/core';
 export default {
   components: {
     SfHeading,
     SfButton,
     SfCallToAction
-  },
-  head() {
-    return {
-      script: [
-        {
-          innerHTML:`gtag('event', 'conversion', {'send_to': 'AW-877123014/Ts-KCO3vsn4QxqufogM','value': ${orderData && orderData.value ? orderData.value?.totalAmount : 0},'currency': ${orderData && orderData?.value?.currency ? orderData?.value?.currency : 'AUD'}});`
-        }
-      ],
-    };
   },
   setup(props, context) {
     context.emit('changeStep', 4);
@@ -105,25 +95,15 @@ export default {
       email: 'demo@vuestorefront.io'
     });
     const orderNumber = ref('80932031-030-00');
-    const router =useRouter()
+    const router = useRouter();
     const { $spree } = useVSFContext();
-    const orderId = computed(()=>router?.history?.current?.query?.order)
-
-    onSSR(async () => {
-      try {
-        const orderResponse = await $spree.api.getOrder({ orderId: router?.history?.current?.query?.order });
-        orderData.value = orderResponse;
-      } catch (error) {
-        console.error("Error fetching order:", error);
-      }
-    });
+    const orderId = computed(()=>router?.history?.current?.query?.order);
 
     return {
       companyDetails,
       orderNumber,
       router,
-      orderId,
-      orderData
+      orderId
     };
   }
 };
