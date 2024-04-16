@@ -10,7 +10,7 @@ export default async function getOrders({ client, config }: ApiContext,{page, pa
     const response = await client.account.completedOrdersList({ bearerToken: token }, { ...cartParams, per_page: pageSize, page:page, sort, included:'meta' });
     if (response.isSuccess()) {
       const payload = response.success();
-      return payload.data.map(order => deserializeCart(order, payload.included, config));
+      return payload.data.map(order => deserializeCart(order, payload.included, config, payload.meta.total_count));
     } else {
       throw response.fail();
     }

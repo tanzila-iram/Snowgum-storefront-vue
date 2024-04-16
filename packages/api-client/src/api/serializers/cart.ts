@@ -112,30 +112,33 @@ const findAddress = (data, included) => {
   };
 };
 
-export const deserializeCart = (apiCart: any, included: any[], config: any): Cart => {
-  return{_id: parseInt(apiCart.id, 10),
-  email: apiCart.attributes.email,
-  number: apiCart.attributes.number,
-  state: apiCart.attributes.state,
-  total: apiCart.attributes.display_total,
-  totalAmount: parseFloat(apiCart.attributes.total),
-  itemTotalAmount: parseFloat(apiCart.attributes.item_total),
-  itemTotal: apiCart.attributes.display_item_total,
-  shipTotal: apiCart.attributes.display_ship_total,
-  shipTotalAmount: parseFloat(apiCart.attributes.ship_total),
-  taxTotalAmount: parseFloat(apiCart.attributes.tax_total),
-  adjustmentTotal: apiCart.attributes.display_adjustment_total,
-  orderPromotions: filterIncludedOrderPromotions(included, apiCart).map(orderPromotion => deserializeOrderPromotion(orderPromotion)),
-  lineItems: filterIncludedLineItems(included, apiCart).map(item => deserializeLineItem(item, included, config)),
-  shipmentItems:filterIncludedShipmentItems(included).map(item => deserializeShipmentItem(item, included, config)),
-  itemCount: apiCart.attributes.item_count,
-  address: findAddress(apiCart, included),
-  completedAt: apiCart.attributes.completed_at,
-  token: apiCart.attributes.token,
-  club_price_savings:parseFloat(apiCart.attributes.club_price_savings),
-  currency:apiCart?.attributes.currency,
-  gift_card:apiCart?.attributes.gift_card,
-  balance:apiCart?.attributes.balance,
+export const deserializeCart = (apiCart: any, included: any[], config: any, itemTotalCount:any): Cart => {
+  return {
+    _id: parseInt(apiCart.id, 10),
+    metaItemTotalCount : itemTotalCount,
+    email: apiCart.attributes.email,
+    number: apiCart.attributes.number,
+    state: apiCart.attributes.state,
+    total: apiCart.attributes.display_total,
+    totalAmount: parseFloat(apiCart.attributes.total),
+    itemTotalAmount: parseFloat(apiCart.attributes.item_total),
+    itemTotal: apiCart.attributes.display_item_total,
+    shipTotal: apiCart.attributes.display_ship_total,
+    shipTotalAmount: parseFloat(apiCart.attributes.ship_total),
+    taxTotalAmount: parseFloat(apiCart.attributes.tax_total),
+    adjustmentTotal: apiCart.attributes.display_adjustment_total,
+    orderPromotions: filterIncludedOrderPromotions(included, apiCart).map(orderPromotion => deserializeOrderPromotion(orderPromotion)),
+    lineItems: filterIncludedLineItems(included, apiCart).map(item => deserializeLineItem(item, included, config)),
+    shipmentItems: filterIncludedShipmentItems(included).map(item => deserializeShipmentItem(item, included, config)),
+    shipmentMethods: filterIncludedShipmentMethod(included).map(item => deserializeShipmentMethod(item, included, config)),
+    itemCount: apiCart.attributes.item_count,
+    address: findAddress(apiCart, included),
+    completedAt: apiCart.attributes.completed_at,
+    token: apiCart.attributes.token,
+    club_price_savings: parseFloat(apiCart.attributes.club_price_savings),
+    currency: apiCart?.attributes.currency,
+    gift_card: apiCart?.attributes.gift_card,
+    balance: apiCart?.attributes.balance
   }
 };
 

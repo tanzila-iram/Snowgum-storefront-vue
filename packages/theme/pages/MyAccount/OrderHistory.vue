@@ -50,7 +50,9 @@
                 <SfTableData v-e2e="'order-number'">{{
                   orderGetters.getId(order)
                 }}</SfTableData>
-                <SfTableData>{{ orderGetters.getDate(order) }}</SfTableData>
+                <SfTableData class="payment-date">{{
+                  orderGetters.getDate(order)
+                }}</SfTableData>
                 <SfTableData>{{
                   $n(orderGetters.getPrice(order), 'currency')
                 }}</SfTableData>
@@ -78,14 +80,30 @@
             })
           }}
         </p>
+
+        <div v-if="loading == false">
+          <SfPagination
+            v-if="totalPages > 1"
+            v-model="page"
+            :current="page"
+            :total="totalPages"
+          />
+        </div>
+
       </div>
     </SfTab>
   </SfTabs>
 </template>
 
 <script>
-import { SfTabs, SfTable, SfButton, SfLoader } from '@storefront-ui/vue';
-import { computed, useRouter } from '@nuxtjs/composition-api';
+import {
+  SfTabs,
+  SfTable,
+  SfButton,
+  SfLoader,
+  SfPagination,
+} from '@storefront-ui/vue';
+import { computed, useRouter, useRoute } from '@nuxtjs/composition-api';
 import { useUserOrder, orderGetters } from '@vue-storefront/spree';
 import { AgnosticOrderStatus } from '@vue-storefront/core';
 import { onSSR } from '@vue-storefront/core';
@@ -97,11 +115,14 @@ export default {
     SfTable,
     SfButton,
     SfLoader,
+    SfPagination,
   },
   setup(_, context) {
+    const route = useRoute();
     const router = useRouter();
-    const { orders, search, loading } = useUserOrder();
-
+    const { orders, search, loading, page, pageSize } = useUserOrder();
+    const total = computed(() => orders?.value?.[0]?.metaItemTotalCount);
+    const totalPages = computed(() => Math.ceil(total?.value / 20));
     const displayOrderDetails = (order) => {
       const path = `/my-account/order-details/${orderGetters.getId(order)}`;
       const localeTransformedPath = context.root.localePath(path);
@@ -137,6 +158,9 @@ export default {
 
     return {
       orders,
+      page,
+      total,
+      pageSize,
       totalOrders: computed(() => orderGetters.getOrdersTotal(orders.value)),
       getStatusTextClass,
       orderGetters,
@@ -145,6 +169,7 @@ export default {
       checkIfOrderExists,
       loading,
       SfLoader,
+      totalPages,
     };
   },
 };
@@ -186,6 +211,26 @@ export default {
     text-decoration: none;
     &:hover {
       color: var(--c-text);
+    }
+  }
+}
+
+table.orders {
+  tr {
+    th,
+    td {
+      &:not(:last-child) {
+        padding-right: 20px;
+      }
+      &:first-child {
+        flex: 0 0 15%;
+      }
+      &:nth-child(2) {
+        flex: 0 0 35%;
+      }
+    }
+    .payment-date {
+      white-space: nowrap;
     }
   }
 }

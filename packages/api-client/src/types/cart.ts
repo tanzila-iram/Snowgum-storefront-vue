@@ -67,6 +67,7 @@ export type Cart = {
   currency?:string;
   gift_card?:number;
   balance?:number;
+  metaItemTotalCount:number;
 };
 
 export type Order = Cart;
