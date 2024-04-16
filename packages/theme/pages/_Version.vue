@@ -1,8 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 88377df46c69d92190804adaa594edf577c9c06b
-Author: Harendra (harendra@techindustan.com)
-Date:   Mon Apr 15 18:04:50 2024 +0530
+ commit 909b0ac83591006b84fd535d36b64634df32d32d
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Tue Apr 16 13:45:37 2024 +0930
 
-    Task :Gtag added with second approach
-
- create mode 100644 packages/theme/plugins/gtm.js</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
+    Missed some old google code to remove</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>

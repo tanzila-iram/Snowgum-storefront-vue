@@ -86,14 +86,6 @@ export default {
     return {
       route
     };
-  },
-  mounted() {
-    const recaptchaScript = document.createElement("script");
-    recaptchaScript.append(`window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-877123014');`)
-    document.head.appendChild(recaptchaScript);
   }
 };
 </script>
