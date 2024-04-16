@@ -26,7 +26,8 @@ const emptyCart: Cart = {
     shipping: undefined,
     billing: undefined
   },
-  token: undefined
+  token: undefined,
+  metaItemTotalCount:0
 };
 
 export default async function getCart({ client, config }: ApiContext): Promise<Cart> {
@@ -49,7 +50,7 @@ export default async function getCart({ client, config }: ApiContext): Promise<C
 
     if (result.isSuccess()) {
       const payload = result.success();
-      const cart = deserializeCart(payload.data, payload.included, config);
+      const cart = deserializeCart(payload.data, payload.included, config, 0);
 
       return cart;
     } else {

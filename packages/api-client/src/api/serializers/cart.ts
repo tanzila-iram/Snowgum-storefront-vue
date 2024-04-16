@@ -112,7 +112,7 @@ const findAddress = (data, included) => {
   };
 };
 
-export const deserializeCart = (apiCart: any, included: any[], config: any, itemTotalCount:any): Cart => {
+export const deserializeCart = (apiCart: any, included: any[], config: any, itemTotalCount? :any): Cart => {
   return {
     _id: parseInt(apiCart.id, 10),
     metaItemTotalCount : itemTotalCount,

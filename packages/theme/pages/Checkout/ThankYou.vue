@@ -86,6 +86,7 @@ export default {
     SfButton,
     SfCallToAction
   },
+
   setup(props, context) {
     context.emit('changeStep', 4);
     const companyDetails = ref({

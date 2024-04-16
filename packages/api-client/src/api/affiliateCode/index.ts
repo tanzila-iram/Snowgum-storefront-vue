@@ -16,7 +16,7 @@ async function createCart({ client, config }: ApiContext, token: IToken): Promis
 
   if (createCartResult.isSuccess()) {
     const payload = createCartResult.success();
-    const cart = deserializeCart(payload.data, payload.included, config);
+    const cart = deserializeCart(payload.data, payload.included, config,0);
 
     const isGuestUser = !(token?.bearerToken);
     newCartToken = payload.data.attributes.token;
