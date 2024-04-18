@@ -133,10 +133,10 @@
             tag="div"
             class="products__list"
           >
-          <ProductCard 
+          <ProductCard
             :data="product"
-            :title="productGetters.getName(product)" 
-            :image="productGetters.getCoverImage(product)" 
+            :title="productGetters.getName(product)"
+            :image="productGetters.getCoverImage(product)"
             :price="$n(productGetters.getPrice(product).regular, 'currency')"
              :link="localePath(`/p/${productGetters.getId(product)}/${productGetters.getSlug(product)}`)"
             />
@@ -350,7 +350,7 @@ export default {
       if (!items || !items.length) {
         return '';
       }
-  
+
       const category = items.find(
         ({ isCurrent, items }) =>
           isCurrent || items.find(({ isCurrent }) => isCurrent)
@@ -358,7 +358,7 @@ export default {
       return category?.name || items[0]?.name;
     });
 
- 
+
 
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
@@ -389,7 +389,7 @@ export default {
        if(categorySlug =="special-eventsone-day-deal"){
         customParams['disableFilterNav']=true;
        }
-       
+
       await search(customParams);
       if (error?.value?.search) context.app.nuxt.error({ statusCode: 404 });
     });
@@ -448,11 +448,11 @@ export default {
     return {
       title: metaTitle ? `${metaTitle} | Snowgum Shop` : `${catName} | Snowgum Shop`,
       meta: [
-        { name: 'keywords', content: metaKeyword || '' }, 
+        { name: 'keywords', content: metaKeyword || '' },
         { name: 'description', content: metaDescription || '' }
       ],
       link: [
-        { rel: 'canonical', href: baseUrl+link } 
+        { rel: 'canonical', href: baseUrl+link }
       ],
     };
   },

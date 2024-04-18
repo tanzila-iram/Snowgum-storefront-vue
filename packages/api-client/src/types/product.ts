@@ -48,6 +48,9 @@ export type ProductVariant = {
   _categoriesRef: string[];
   name: string;
   slug: string;
+  meta_description:string;
+  meta_title:string;
+  meta_keywords:string
   sku: string;
   images: Image[];
   properties: Property[];

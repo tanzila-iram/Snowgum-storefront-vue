@@ -20,6 +20,9 @@ const findParent = (taxon, apiTaxons) => {
   return {
     id: parent.id,
     name: parent.attributes.name,
+    meta_title: parent.attributes.meta_title,
+    meta_description: parent.attributes.meta_description,
+    meta_keywords: parent.attributes.meta_keywords,
     slug: parent.attributes.permalink,
     parent: findParent(parent, apiTaxons),
     left: parent.attributes.left,
@@ -35,6 +38,9 @@ const findItems = (taxon, apiTaxons) => {
   return items.map(item => ({
     id: item.id,
     name: item.attributes.name,
+    meta_title: item.attributes.meta_title,
+    meta_description: item.attributes.meta_description,
+    meta_keywords: item.attributes.meta_keywords,
     slug: item.attributes.permalink,
     left: item.attributes.left,
     items: findItems(item, apiTaxons),
@@ -46,6 +52,9 @@ export const deserializeCategories = (apiTaxons) =>
   apiTaxons.map(taxon => ({
     id: taxon.id,
     name: taxon.attributes.name,
+    meta_title: taxon.attributes.meta_title,
+    meta_description: taxon.attributes.meta_description,
+    meta_keywords: taxon.attributes.meta_keywords,
     slug: taxon.attributes.permalink,
     items: findItems(taxon, apiTaxons),
     left: taxon.attributes.left,

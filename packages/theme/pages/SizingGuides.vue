@@ -57,7 +57,7 @@ export default {
         },
       ],
       link: [
-        { rel: 'canonical', href: baseUrl+link } 
+        { rel: 'canonical', href: baseUrl+link }
       ],
     };
   },

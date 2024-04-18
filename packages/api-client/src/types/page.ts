@@ -29,6 +29,8 @@ export type ContentPage = {
     locale: string;
     type: string;
     slug: string;
+    meta_description: string;
+    meta_title: string;
     cmsSections: CmsSection[];
 };
 

@@ -22,7 +22,7 @@ export default {
     const pagedata = ref(null);
     const metaContents = ref(null);
     const route = useRoute();
-    
+
     onSSR(async () => {
       const response = await $spree.api.getCMSPage({'contentPageSlug' : 'slash-privacy-policy'});
       metaContents.value = response;
@@ -59,7 +59,7 @@ export default {
         },
       ],
       link: [
-        { rel: 'canonical', href: baseUrl+link } 
+        { rel: 'canonical', href: baseUrl+link }
       ],
     };
   },

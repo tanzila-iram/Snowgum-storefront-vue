@@ -113,7 +113,7 @@
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
                    :selected="(queryParams('Colour', color.value) ||( color.value === configuration.Colour && colorClass(color) != 1 && options.Colour.length <=1 ))"
-                   
+
                    :class="
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
@@ -122,7 +122,7 @@
 
                     <img
                       :src="color.image"
-                      :alt="color.label"                      
+                      :alt="color.label"
                       @click="
                         colorClass(color) != 1
                           ? customUpdateFilter(
@@ -703,7 +703,7 @@ export default {
         }
       }
       if(optionTypes.value.length == selectedCount){
-        return true;        
+        return true;
       }
       return false;
     })
@@ -1367,11 +1367,11 @@ export default {
         ? `${this?.product?.meta_title ? this?.product?.meta_title : this?.product?.name} | Snowgum Shop`
         : 'Snowgum Shop',
       meta: [
-        { name: 'keywords', content: this?.product?.meta_keywords || '' }, 
+        { name: 'keywords', content: this?.product?.meta_keywords || '' },
         { name: 'description', content: this?.product?.meta_description || '' },
       ],
       link: [
-              { rel: 'canonical', href: baseUrl+link } 
+              { rel: 'canonical', href: baseUrl+link }
       ],
 
     };

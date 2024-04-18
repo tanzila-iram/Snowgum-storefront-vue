@@ -34,6 +34,8 @@ export default {
   head() {
   const link = this.$route.path;
   const baseUrl = process.env.BASE_URL || 'https://snowgum.com.au';
+    // const title =  `${this.metaContents?.meta_title} | Snowgum Shop`;
+    // const description =  this.metaContents?.meta_description || '' ;
   let title = '';
   let description = '';
 
@@ -53,7 +55,7 @@ export default {
         },
       ],
       link: [
-        { rel: 'canonical', href: baseUrl+link } 
+        { rel: 'canonical', href: baseUrl+link }
       ],
     };
   },
