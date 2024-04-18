@@ -18,8 +18,8 @@ export default async function getProduct({ client, config }: ApiContext, { slug,
     undefined,
     {
       fields: {
-        product: 'name,slug,sku,description,primary_variant,default_variant,variants,option_types,product_properties,taxons,member_price,discontinue_on,not_discontinued,active_variants',
-        variant: 'sku,price,display_price,in_stock,product,images,option_values,is_master,attributes,discontinue_on,not_discontinued'
+        product: 'name,meta_description,meta_title,meta_keywords,slug,sku,description,primary_variant,default_variant,variants,option_types,product_properties,taxons,member_price,discontinue_on,not_discontinued,active_variants',
+        variant: 'sku,meta_description,meta_title,meta_keywords,price,display_price,in_stock,product,images,option_values,is_master,attributes,discontinue_on,not_discontinued'
       },
       include,
       currency,

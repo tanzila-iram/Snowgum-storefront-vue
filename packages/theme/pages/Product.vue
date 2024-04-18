@@ -1329,7 +1329,8 @@ export default {
       variationClass,
       updateVariationFilter,
       queryParams,
-      canDoAddToCart
+      canDoAddToCart,
+      route
     };
   },
   components: {
@@ -1359,8 +1360,20 @@ export default {
     return { detailsIsActive: false };
   },
   head() {
+    const link = this.$route.path;
+    const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
     return {
-      title: this.product?.name,
+      title: this?.product
+        ? `${this?.product?.meta_title ? this?.product?.meta_title : this?.product?.name} | Snowgum Shop`
+        : 'Snowgum Shop',
+      meta: [
+        { name: 'keywords', content: this?.product?.meta_keywords || '' }, 
+        { name: 'description', content: this?.product?.meta_description || '' },
+      ],
+      link: [
+              { rel: 'canonical', href: baseUrl+link } 
+      ],
+
     };
   },
 };
