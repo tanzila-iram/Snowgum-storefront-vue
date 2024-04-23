@@ -141,7 +141,7 @@ import {
   SfTextarea,
   SfLoader,
 } from '@storefront-ui/vue';
-import { ref, watch, reactive, computed, useRoute } from '@nuxtjs/composition-api';
+import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
 import {
@@ -167,7 +167,6 @@ export default {
     const userEmail = ref('');
     const { products, search, loading: loader } = useProduct('products');
     const { setCart } = useCart();
-    const route = useRoute();
     // const context = useVSFContext();
     const { $toast, context,$spree } = useVSFContext();
     const { search: addGift, result, error: giftCardError } = useGiftCard('');
@@ -203,7 +202,6 @@ export default {
     onSSR(async () => {
       await search({ slug: 'snowgum-e-gift-card' });
     });
-    
     const product = computed(
       () =>
         productGetters.getFiltered(products.value, {
@@ -229,17 +227,6 @@ export default {
       giftCards,
       options,
       giftCardLoader,
-    };
-  },
-  head() {
-  const link = this.$route.path;
-  const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
-  let title = 'Gift Cards | Snowgum Shop';
-    return {
-      title,
-      link: [
-        { rel: 'canonical', href: baseUrl+link } 
-      ],
     };
   },
 };

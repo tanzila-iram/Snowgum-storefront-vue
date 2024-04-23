@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit a2408d3cd09fd39158eb5f02f710abd338477a95
-Author: Harendra (harendra@techindustan.com)
-Date:   Thu Apr 18 14:17:47 2024 +0530
+ commit 909b0ac83591006b84fd535d36b64634df32d32d
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Tue Apr 16 13:45:37 2024 +0930
 
-    Task:Technical SEO (Robot.txt changes)</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
+    Missed some old google code to remove</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
