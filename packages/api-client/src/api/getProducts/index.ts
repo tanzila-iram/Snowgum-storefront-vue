@@ -41,8 +41,8 @@ export default async function getProducts({ client, config }: ApiContext, params
           name: term
         },
         fields: {
-          product: 'name,meta_description,meta_title,meta_keywords,slug,sku,description,primary_variant,default_variant,variants,option_types,taxons,member_price,advertised_promotions.products',
-          variant: 'sku,meta_description,meta_title,meta_keywords,price,display_price,in_stock,product,images,option_values,is_master,attributes,advertised_promotions.products'
+          product: 'name,slug,sku,description,primary_variant,default_variant,variants,option_types,taxons,member_price,advertised_promotions.products',
+          variant: 'sku,price,display_price,in_stock,product,images,option_values,is_master,attributes,advertised_promotions.products'
         },
         include,
         page,

@@ -49,8 +49,6 @@ export const deserializePage = (data: JsonApiDocument, included: JsonApiDocument
   locale: data.attributes.locale,
   type: data.attributes.type,
   slug: data.attributes.slug,
-  meta_description: data.attributes.meta_description,
-  meta_title: data.attributes.meta_title,
   cmsSections: deserializeCmsSection(included, backendUrl)
 });
 
