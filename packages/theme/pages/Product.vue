@@ -113,7 +113,7 @@
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
                    :selected="(queryParams('Colour', color.value) ||( color.value === configuration.Colour && colorClass(color) != 1 && options.Colour.length <=1 ))"
-
+                   
                    :class="
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
@@ -122,7 +122,7 @@
 
                     <img
                       :src="color.image"
-                      :alt="color.label"
+                      :alt="color.label"                      
                       @click="
                         colorClass(color) != 1
                           ? customUpdateFilter(
@@ -317,7 +317,7 @@
                                   ? 'cannot-be-clicked'
                                   : 'cannbe-clicked'
                               "
-                              :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
+                               :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -703,7 +703,7 @@ export default {
         }
       }
       if(optionTypes.value.length == selectedCount){
-        return true;
+        return true;        
       }
       return false;
     })
@@ -1329,7 +1329,8 @@ export default {
       variationClass,
       updateVariationFilter,
       queryParams,
-      canDoAddToCart
+      canDoAddToCart,
+      route
     };
   },
   components: {
@@ -1359,8 +1360,20 @@ export default {
     return { detailsIsActive: false };
   },
   head() {
+    const link = this.$route.path;
+    const baseUrl = process.env.BASE_URL || 'https://snowgum.com.au';
     return {
-      title: this.product?.name,
+      title: this?.product
+        ? `${this?.product?.meta_title ? this?.product?.meta_title : this?.product?.name} | Snowgum Shop`
+        : 'Snowgum Shop',
+      meta: [
+        { name: 'keywords', content: this?.product?.meta_keywords || '' }, 
+        { name: 'description', content: this?.product?.meta_description || '' },
+      ],
+      link: [
+              { rel: 'canonical', href: baseUrl+link } 
+      ],
+
     };
   },
 };

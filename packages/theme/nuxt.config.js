@@ -137,7 +137,7 @@ export default {
       }
     }],
     ['nuxt-i18n', {
-      baseUrl: process.env.BASE_URL || 'http://localhost:3000'
+      baseUrl: process.env.BASE_URL || 'https://snowgum.com.au'
     }],
     'cookie-universal-nuxt',
     'vue-scrollto/nuxt',

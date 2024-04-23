@@ -248,7 +248,7 @@ import {
   SfColor,
   SfProperty
 } from '@storefront-ui/vue';
-import { computed, onMounted, useContext,watch,useRouter } from '@nuxtjs/composition-api';
+import { computed, onMounted, useContext,watch,useRouter, useRoute } from '@nuxtjs/composition-api';
 import {
   useCart,
   useWishlist,
@@ -279,6 +279,7 @@ export default {
     const { addItem: addItemToCart, isInCart } = useCart();
     const { result, search, loading, error } = useFacet();
     const router = useRouter();
+    const route = useRoute();
     const {
       wishlist,
       addItem: addItemToWishlist,
@@ -294,13 +295,38 @@ export default {
         .map((e) => ({ ...e, link: context.localePath(e.link) }))
     );
 
+    // const product = computed(() => {
+    //   if(!!route.value.query.categoryId){
+    //   }else{
+    //     delete route.value.query.categoryId
+    //   }
+
+    //   const productFilter = productGetters.getFiltered(products.value, {
+    //     master: true,
+    //     attributes: route.value.query,
+    //   })[0];
+
+    //   if(productFilter) return productFilter;
+    //   return products.value[0];
+
+    // });
+
     const currentCategory =computed(() =>{
         let myCategoryValue= (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current?.id) || 0;
         if(typeof myCategoryValue === 'undefined' || myCategoryValue === null || myCategoryValue == 0) {
         return router.push(`/`);
         }
         return myCategoryValue;
-      })
+    })
+
+    const currentCategoryData =computed(() =>{
+        let myCategoryValue= (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current) || 0;
+        if(typeof myCategoryValue === 'undefined' || myCategoryValue === null || myCategoryValue == 0) {
+        return router.push(`/`);
+        }
+        return myCategoryValue;
+    })
+
     const pagination = computed(() => facetGetters.getPagination(result.value));
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
@@ -357,8 +383,8 @@ export default {
     });
 
     onSSR(async () => {
-      let customParams=th.getFacetsFromURL();
-      let categorySlug=customParams.categorySlug;
+      let customParams = th.getFacetsFromURL();
+      let categorySlug = customParams.categorySlug;
        categorySlug = categorySlug.replace('/','')
        if(categorySlug =="special-eventsone-day-deal"){
         customParams['disableFilterNav']=true;
@@ -371,6 +397,7 @@ export default {
       ...uiState,
       th,
       products,
+      // product,
       categoryTree,
       loading,
       productGetters,
@@ -384,7 +411,9 @@ export default {
       isWishlistDisabled,
       getRoute,
       menu,
-      currentCategory
+      currentCategory,
+      currentCategoryData,
+      route
     };
   },
   components: {
@@ -407,7 +436,27 @@ export default {
     SfProperty,
     LazyHydrate,
     ProductCard
-  }
+  },
+
+    head() {
+    const baseUrl = process.env.BASE_URL || 'https://snowgum.com.au';
+    const link = this.$route.path;
+    const metaTitle = this.currentCategoryData?.meta_title
+    const metaDescription = this.currentCategoryData?.meta_description
+    const metaKeyword = this.currentCategoryData?.meta_keywords
+    const catName = this.currentCategoryData?.name
+    return {
+      title: metaTitle ? `${metaTitle} | Snowgum Shop` : `${catName} | Snowgum Shop`,
+      meta: [
+        { name: 'keywords', content: metaKeyword || '' }, 
+        { name: 'description', content: metaDescription || '' }
+      ],
+      link: [
+        { rel: 'canonical', href: baseUrl+link } 
+      ],
+    };
+  },
+
 };
 </script>
 

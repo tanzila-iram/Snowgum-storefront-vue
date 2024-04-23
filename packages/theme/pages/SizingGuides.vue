@@ -6,28 +6,61 @@
 </template>
 <script>
 import { useVSFContext } from '@vue-storefront/core';
-import { onMounted, ref } from '@nuxtjs/composition-api';
+import { onMounted, ref, useRoute } from '@nuxtjs/composition-api';
+import { onSSR } from '@vue-storefront/core';
 
 export default {
   name: 'SizingGuides',
-  head() {
-    return {
-      title: 'Sizing Guides - Snowgum Shop'
-    };
-  },
+  // head() {
+  //   return {
+  //     title: 'Sizing Guides - Snowgum Shop'
+  //   };
+  // },
   setup () {
     const { $spree } = useVSFContext();
+    const metaContents = ref(null);
     const pagedata = ref(null);
-    
-    onMounted(async () => {
+    const route = useRoute();
+    onSSR(async () => {
       const response = await $spree.api.getCMSPage({'contentPageSlug' : 'slash-sizing-guides'});
+      metaContents.value = response;
       pagedata.value = response.content
     });
 
     return {
-      pagedata
+      pagedata,
+      metaContents,
+      route
     }
-  }
+  },
+
+    head() {
+    const link = this.$route.path;
+    const baseUrl = process.env.BASE_URL || 'https://snowgum.com.au';
+    let title = '';
+    let description = '';
+
+    if (this.metaContents) {
+      title = this.metaContents.meta_title ? `${this.metaContents.meta_title} | Snowgum Shop` : 'Sizing Guides | Snowgum Shop';
+      description = this.metaContents.meta_description || '';
+    } else {
+      title = 'Sizing Guides | Snowgum Shop';
+    }
+
+
+    return {
+      title,
+      meta: [
+        {
+          name: 'description',
+          content: description,
+        },
+      ],
+      link: [
+        { rel: 'canonical', href: baseUrl+link } 
+      ],
+    };
+  },
 };
 </script>
 <style lang=""></style>
