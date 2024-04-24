@@ -54,6 +54,9 @@ export type ProductsResponse = {
 
 export type OrderSearchParams = {
   orderId?: string
+  page?: number
+  pageSize?: number
+  sort?: string
 };
 
 export type OrdersResponse = Order[] | Order;

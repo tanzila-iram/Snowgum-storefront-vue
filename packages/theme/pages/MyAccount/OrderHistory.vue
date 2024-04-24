@@ -109,7 +109,8 @@ export default {
     };
 
     onSSR(async () => {
-      await search();
+      let page = route?.value?.query?.page || 1;
+      await search({ page: page, pageSize: 20, sort:'-completed_at'});
     });
 
     const checkIfOrderExists = (ordersObj) => {

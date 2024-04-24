@@ -3,7 +3,26 @@
 import { UserOrderGetters } from '@vue-storefront/core';
 import { Order, OrderItem } from '../types';
 
-export const getDate = (order: Order): string => order ? new Date(order.completedAt).toLocaleString('en-US') : '';
+// export const getDate = (order: Order): string => order ? new Date(order.completedAt).toLocaleString('en-US') : '';
+export const getDate = (order: Order): string => {
+  if (!order) return '';
+  const date = new Date(order.completedAt);
+  const day = date?.getDate()?.toString()?.padStart(2, '0');
+  const month = (date?.getMonth() + 1)?.toString()?.padStart(2, '0');
+  const year = date?.getFullYear();
+  let hours = date?.getHours();
+  const minutes = date?.getMinutes()?.toString()?.padStart(2, '0');
+  const seconds = date?.getSeconds()?.toString()?.padStart(2, '0');
+  const amPm = hours >= 12 ? 'PM' : 'AM';
+  if (hours === 0) {
+    hours = 12; 
+  } else if (hours > 12) {
+    hours -= 12; 
+  }
+  const formattedHours = hours?.toString()?.padStart(2, '0');
+  return `${day}/${month}/${year}, ${formattedHours}:${minutes}:${seconds} ${amPm}`;
+};
+
 
 export const getId = (order: Order): string => order?.number || '';
 

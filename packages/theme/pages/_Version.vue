@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 30a3d871f8c225ab91b1e386a161c03dfa691143
-Author: Michael Reitano (michael@mindvision.com.au)
-Date:   Mon May 6 12:40:00 2024 +0930
+ commit ed615f5bd2805c579b0d47c6a0c9e460f1ec444b
+Author: abhishektripathi-techindustan (abhishek.tripathi@techindustan.com)
+Date:   Thu Apr 18 14:01:04 2024 +0530
 
-    Copying across "Fixed : Multiple Meta Description Tags"</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
+    Technical SEO (Meta, Descriptions , Keyword and Canonical)</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
