@@ -11,6 +11,9 @@ import { onSSR } from '@vue-storefront/core';
 
 export default {
   name: 'AboutUs',
+  mounted() {
+    this.handleTrackViewItem();
+  },
   setup() {
     const { $spree } = useVSFContext();
     const pagedata = ref(null);
@@ -24,10 +27,27 @@ export default {
       metaContents.value = response;
       pagedata.value = response.content;
     });
+
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      trackEvent('pageView', {
+          'pageTitle': 'About us',  
+          'pageURL': window.location.href,
+      });
+    };
+
     return {
       pagedata,
       metaContents,
       route,
+      handleTrackViewItem
     };
   },
 

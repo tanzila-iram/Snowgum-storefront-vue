@@ -272,6 +272,9 @@ export default {
     'max-age': 60,
     'stale-when-revalidate': 5
   }),
+  mounted() {
+    this.handleTrackViewItem();
+  },
   setup( {root }) {
     const th = useUiHelpers();
     const uiState = useUiState();
@@ -391,7 +394,26 @@ export default {
 
       await search(customParams);
       if (error?.value?.search) context.app.nuxt.error({ statusCode: 404 });
+      handleTrackViewItem()
     });
+
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      if (typeof window !== 'undefined') {
+        trackEvent('pageView', {
+          pageTitle: currentCategoryData?.value?.name,
+          pageURL: window.location.href,
+        });
+      }
+    };
+
     return {
       ...uiState,
       th,
@@ -412,7 +434,8 @@ export default {
       menu,
       currentCategory,
       currentCategoryData,
-      route
+      route,
+      handleTrackViewItem,
     };
   },
   components: {

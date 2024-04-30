@@ -307,6 +307,16 @@ export default {
       isSearchOpen.value = false;
     };
 
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData
+      });
+    };
+
+
+
     const handleSearch = debounce(async (paramValue) => {
       if (!paramValue.target && paramValue != '') {
         term.value = paramValue;
@@ -318,6 +328,14 @@ export default {
       router.push({path: root.localePath(), query: {term: term.value} });
       await search({ term: term.value, sort:'name' });
       term.value='';
+      if (result) {
+        trackEvent('productSearch', {
+          searchTerms: paramValue,
+          resultsReturned: result?.value?.productsMeta?.totalCount,
+          resultsDisplayed: result?.value?.productsMeta?.count,
+        });
+      }
+
     }, 1000);
 
     const closeOrFocusSearchBar = () => {
@@ -393,6 +411,7 @@ export default {
       isAuthenticated,
       userEmail,
       userFirstName,
+      trackEvent,
     };
   },
 };

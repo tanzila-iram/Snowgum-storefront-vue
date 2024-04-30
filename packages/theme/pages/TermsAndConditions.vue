@@ -21,6 +21,10 @@ export default {
   //   };
   // },
 
+  mounted() {
+    this.handleTrackViewItem();
+  },
+
   setup () {
     const { $spree } = useVSFContext();
     const pagedata = ref(null);
@@ -32,10 +36,26 @@ export default {
       pagedata.value = response.content
     });
 
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      trackEvent('pageView', {
+          'pageTitle': 'Terms and Conditions',  
+          'pageURL': window.location.href,
+      });
+    };
+
     return {
       pagedata,
       metaContents,
-      route
+      route,
+      handleTrackViewItem
     }
   },
 

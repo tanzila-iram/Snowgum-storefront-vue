@@ -512,13 +512,18 @@ export default {
     'max-age': 60,
     'stale-when-revalidate': 5,
   }),
+
+  mounted() {
+    this.handleTrackViewItem();
+  },
+
   setup({ root }) {
     const qty = ref(1);
     const availableOption = ref();
     const route = useRoute();
     const router = useRouter();
     const context = useContext();
-    const { $toast } = useVSFContext();
+    const { $spree,$toast } = useVSFContext();
     const similarProductCategory = ref(null);
     const { products, search, loading: loader } = useProduct('products');
     const {
@@ -863,8 +868,52 @@ export default {
       });
     };
 
+
+
+function getBreadCrumb(items) {
+    const slicedItems = items.slice(1, -1);
+    const texts = slicedItems.map(item => item.text);
+    const pathString = texts.join('/');
+    return pathString;
+}
+
+
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData
+      });
+    };
+
     const addItemToCart = async (data) => {
       const response = await addItem(data);
+      let cart = await $spree.api.getCart();
+      const getBreadCrumbs = await getBreadCrumb(breadcrumbs.value);
+      let allProducts = [];
+      if (cart && cart.lineItems) {
+        cart.lineItems.forEach((item) => {
+          let product = {
+            id: item?.id,
+            name: item?.name,
+            variant: item?.options?.colour,
+            size: item?.options?.size,
+            price: item?.RRP,
+            quantity: item?.qty,
+          };
+          allProducts.push(product);
+        });
+      }
+
+
+      trackEvent('addToCart', {
+        ecommerce: {
+          currencyCode: cart?.currency,
+          add: {
+            products: allProducts
+          },
+        },
+      });
 
       if (errorResult?.value?.addItem?.message) {
         let errorMes = errorResult.value.addItem.message;
@@ -875,6 +924,22 @@ export default {
           duration: 5000,
         });
       }
+    };
+
+    const handleTrackViewItem = () => {
+    const getBreadCrumbs = getBreadCrumb(breadcrumbs.value);
+      trackEvent('viewItem', {
+        ecommerce: {
+          items: [
+            {
+              id: product?.value?.sku, 
+              name: product?.value?.name,
+              category: getBreadCrumbs,
+              price: product?.value?.price?.current,
+            },
+          ],
+        },
+      });
     };
 
     const checkIfVariantAvailable = (variant, count) => {
@@ -1330,7 +1395,10 @@ export default {
       updateVariationFilter,
       queryParams,
       canDoAddToCart,
-      route
+      route,
+      trackEvent,
+      getBreadCrumb,
+      handleTrackViewItem
     };
   },
   components: {

@@ -391,6 +391,11 @@ export default {
       },
     };
   },
+
+  mounted() {
+    this.handleTrackViewItem();
+  },
+
   setup() {
     const { $config } = useContext();
     const { toggleNewsletterModal, toggleLoginModal } = useUiState();
@@ -493,6 +498,22 @@ export default {
       }
     };
 
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      trackEvent('pageView', {
+          'event': 'pageView',
+          'pageTitle': 'Home',  
+          'pageURL': window.location.href,
+      });
+    };
+
     return {
       toggleNewsletterModal,
       onSubscribe,
@@ -510,6 +531,7 @@ export default {
       promotionProducts,
       newSaleProducts,
       newSaleLoading,
+      handleTrackViewItem
     };
   },
 };

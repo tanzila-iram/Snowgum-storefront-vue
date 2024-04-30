@@ -162,6 +162,9 @@ export default {
     ValidationObserver,
     SfLoader,
   },
+  mounted() {
+    this.handleTrackViewItem();
+  },
   setup() {
     const form = ref({});
     const userEmail = ref('');
@@ -203,6 +206,21 @@ export default {
     onSSR(async () => {
       await search({ slug: 'snowgum-e-gift-card' });
     });
+
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      trackEvent('pageView', {
+          'pageTitle': 'Gift Cards',  
+          'pageURL': window.location.href,
+      });
+    };
     
     const product = computed(
       () =>
@@ -229,6 +247,7 @@ export default {
       giftCards,
       options,
       giftCardLoader,
+      handleTrackViewItem,
     };
   },
   head() {

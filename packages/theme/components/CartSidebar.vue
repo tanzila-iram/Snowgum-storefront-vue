@@ -22,7 +22,7 @@
                       `/products/${cartGetters.getItemSlug(product)}`
                     )
                       " @click:remove="
-                      removeThisItem({ product: { id: product.id } })
+                      removeThisItem({ product: { id: product.id } }, product)
                       " class="collected-product">
                   <template #configuration>
                     <div class="collected-product__properties">
@@ -123,7 +123,7 @@ import {
   SfQuantitySelector,
   SfLoader,
 } from '@storefront-ui/vue';
-import { computed, useRouter } from '@nuxtjs/composition-api';
+import { computed, useRouter, useRoute } from '@nuxtjs/composition-api';
 import { useVSFContext } from '@vue-storefront/core';
 import {
   useCart,
@@ -133,7 +133,7 @@ import {
 } from '@vue-storefront/spree';
 import { useUiState } from '~/composables';
 import debounce from 'lodash.debounce';
-import { wishlistGetters } from '@vue-storefront/spree';
+import { wishlistGetters, productGetters } from '@vue-storefront/spree';
 
 export default {
   name: 'Cart',
@@ -171,6 +171,7 @@ export default {
       cartGetters.clubPriceSavings(cart.value)
     );
     const router = useRouter();
+    const route = useRoute();
     const { $toast } = useVSFContext();
     const errorResult = computed(() => error.value);
 
@@ -193,8 +194,34 @@ export default {
       }
     }, 500);
 
-    const removeThisItem = async (data) => {
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData
+      });
+    };
+
+    const removeThisItem = async (data, productData) => {
       await removeItem(data);
+       trackEvent('removeFromCart', {
+        ecommerce: {
+          // currencyCode: "AUD",
+          remove: {
+            products: [
+              {
+                id: productData?.id,
+                name: productData?.name,  
+                variant: productData?.options?.colour,
+                size: productData?.options?.size,
+                price: productData?.RRP,
+                quantity: productData?.qty,
+              },
+            ],
+          },
+        },
+      });
+
       if (errorResult?.value?.removeItem?.message) {
         let errorMes = errorResult.value.removeItem.message;
         $toast.error(errorMes, { duration: 5000 });
@@ -253,9 +280,11 @@ export default {
       club_price,
       isAuthenticated,
       router,
+      route,
       generateKey,
       removeThisItem,
-      productsVariations
+      productsVariations,
+      trackEvent,
     };
   }
 };

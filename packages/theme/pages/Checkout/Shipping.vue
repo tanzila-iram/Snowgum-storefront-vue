@@ -431,6 +431,11 @@ export default {
       message: 'Phone number is required',
     });
   },
+
+  mounted() {
+    this.handleTrackViewItem();
+  },
+
   setup() {
     const router = useRouter();
     const isFormSubmitted = ref(false);
@@ -442,7 +447,7 @@ export default {
     const defaultSelected = ref(undefined);
 
     const buttonText = ref(null);
-    const { $toast } = useVSFContext();
+    const { $spree, $toast } = useVSFContext();
     const { countries, states, load: loadCountries, loadStates } = useCountry();
     const { load: loadShipments } = useShippingProvider();
     const {
@@ -522,6 +527,43 @@ export default {
         form.value.country &&
         countries.value.find((e) => e.key === form.value.country).stateRequired
     );
+
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      let cart = await $spree.api.getCart();
+      let allProducts = [];
+      if (cart && cart.lineItems) {
+        cart.lineItems.forEach((item) => {
+          let product = {
+            id: item.id,
+            name: item.name,
+            variant: item.options?.colour,
+            size: item.options?.size,
+            price: item.RRP,
+            quantity: item?.qty,
+          };
+          allProducts.push(product);
+        });
+      }
+
+
+      trackEvent('beginCheckout', {
+        ecommerce: {
+          currencyCode: cart?.currency,
+          checkout: {
+            actionField: { step: 'go to checkout' },
+            products: allProducts
+          },
+        },
+      });
+    };
 
     const handleFormSubmit = async () => {
       loading.value = true;
@@ -712,7 +754,9 @@ export default {
       sameBillingAddress,
       // specialInstructions,
       defaultSelected:getDefaultSelected,
-      getFormClear
+      getFormClear,
+      handleTrackViewItem,
+      trackEvent,
     };
   },
 };

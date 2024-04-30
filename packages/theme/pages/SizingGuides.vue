@@ -16,6 +16,10 @@ export default {
   //     title: 'Sizing Guides - Snowgum Shop'
   //   };
   // },
+  mounted() {
+    this.handleTrackViewItem();
+  },
+
   setup () {
     const { $spree } = useVSFContext();
     const metaContents = ref(null);
@@ -27,10 +31,26 @@ export default {
       pagedata.value = response.content
     });
 
+    const trackEvent = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData,
+      });
+    };
+
+    const handleTrackViewItem = async () => {
+      trackEvent('pageView', {
+          'pageTitle': 'Sizing Guides',  
+          'pageURL': window.location.href,
+      });
+    };
+
     return {
       pagedata,
       metaContents,
-      route
+      route,
+      handleTrackViewItem
     }
   },
 
