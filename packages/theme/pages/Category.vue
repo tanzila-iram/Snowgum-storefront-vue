@@ -406,6 +406,9 @@ export default {
     };
 
     const handleTrackViewItem = async () => {
+      if (currentCategoryData?.value?.name == 'New In') {
+        return;
+      }
       if (typeof window !== 'undefined') {
         trackEvent('pageView', {
           pageTitle: currentCategoryData?.value?.name,
