@@ -320,11 +320,10 @@ export default {
     })
 
     const currentCategoryData =computed(() =>{
-        let myCategoryValue= (result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current) || 0;
-        if(typeof myCategoryValue === 'undefined' || myCategoryValue === null || myCategoryValue == 0) {
+        if(typeof result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current == 'undefined' || result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current == null) {
         return router.push(`/`);
         }
-        return myCategoryValue;
+        return result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current; 
     })
 
     const pagination = computed(() => facetGetters.getPagination(result.value));

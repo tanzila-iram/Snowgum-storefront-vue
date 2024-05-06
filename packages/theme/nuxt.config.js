@@ -287,27 +287,31 @@ export default {
         path: '/t/:parentSlug/:slug/',
         component: resolve(__dirname, '_theme/pages/Category.vue'),
       },
-      ///Old Category url redirect to new category
       {
         name: 'category',
+        path: '/t/:slug/',
+        component: resolve(__dirname, '_theme/pages/Category.vue'),
+      },
+      {
+        name: 'subcategory',
+        path: '/t/:parentSlug/:slug/',
+        component: resolve(__dirname, '_theme/pages/Category.vue'),
+      },
+      {
         path: '/c/:slug/',
         component: resolve(__dirname, '_theme/pages/Category.vue'),
         beforeEnter(to, from, next) {
-          next(`${to.fullPath.replace('/c/','/t/')}`);
+          next(`/t/${to.params.slug}`);
         }
       },
-      ///Old Category url redirect to new category
       {
-        name: 'subcategory',
         path: '/c/:parentSlug/:slug/',
         component: resolve(__dirname, '_theme/pages/Category.vue'),
         beforeEnter(to, from, next) {
-          next(`${to.fullPath.replace('/c/','/t/')}`)
+          next(`/t/${to.params.parentSlug}/${to.params.slug}`);
         }
       },
       )
-
-
     }
   },
   publicRuntimeConfig: {
