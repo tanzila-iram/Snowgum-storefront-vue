@@ -15,7 +15,8 @@ export default {
       {
         hid: 'description',
         name: 'description',
-        content: ''
+        content: '',
+        skip: true
       },
       {
         name: 'google-site-verification',
@@ -52,7 +53,8 @@ export default {
       {
         hid: "og:description",
         name: "og:description",
-        content: ''
+        content: '',
+        skip: true
       }
     ],
     script: [
