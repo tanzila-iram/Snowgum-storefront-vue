@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit ed615f5bd2805c579b0d47c6a0c9e460f1ec444b
+ commit 7e85ca08afb08c9a02299132e9af5eb3a914db47
 Author: abhishektripathi-techindustan (abhishek.tripathi@techindustan.com)
-Date:   Thu Apr 18 14:01:04 2024 +0530
+Date:   Fri May 10 18:40:15 2024 +0530
 
-    Technical SEO (Meta, Descriptions , Keyword and Canonical)</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
+    Fixed Issue: products.filter is not a function in productGetters.ts</pre></div></template><script>export default { name: '_Version' };</script><style lang=''></style>
