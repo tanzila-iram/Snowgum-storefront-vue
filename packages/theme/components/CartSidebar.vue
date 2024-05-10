@@ -172,7 +172,7 @@ export default {
     );
     const router = useRouter();
     const route = useRoute();
-    const { $toast } = useVSFContext();
+    const { $spree , $toast } = useVSFContext();
     const errorResult = computed(() => error.value);
 
     const {
@@ -183,16 +183,60 @@ export default {
     const isWishlistDisabled = computed(() =>
       wishlistGetters.isWishlistDisabled(wishlist.value)
     );
+
+    const trackEventSideBarQty = (eventName, eventData) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...eventData
+      });
+    };
+
     const updateQuantity = debounce(async ({ product, quantity }) => {
-      await updateItemQty({ product, quantity });
-      if (errorResult?.value?.updateItemQty?.message) {
+    const currentCart = await $spree.api.getCart();
+    const existingProduct = currentCart.lineItems.find(item => item.id === product.id);
+    const existingQuantity = existingProduct ? existingProduct?.qty : 0;
+    await updateItemQty({ product, quantity });
+    const cart = await $spree.api.getCart();
+    if (errorResult?.value?.updateItemQty?.message) {
         let errorMes = errorResult.value.updateItemQty.message;
         $toast.error(errorMes, { duration: 5000 });
         errorResult.value.updateItemQty = null;
-      } else {
+    } else {
         $toast.success('Cart updated successfully', { duration: 5000 });
-      }
-    }, 500);
+    }
+    const quantityChange = quantity - existingQuantity;
+    let eventType = '';
+    if (quantityChange > 0) {
+        eventType = 'addToCart'; 
+    } else if (quantityChange < 0) {
+        eventType = 'removeFromCart'; 
+    }
+    let allProducts = [];
+    if (cart && cart.lineItems) {
+        cart.lineItems.forEach((item) => {
+            let product = {
+                id: item?.id,
+                name: item?.name,
+                variant: item?.options?.colour,
+                size: item?.options?.size,
+                price: item?.RRP,
+                quantity: item?.qty,
+            };
+            allProducts.push(product);
+        });
+    }
+    if (eventType) {
+        trackEventSideBarQty(eventType, {
+            ecommerce: {
+                currencyCode: cart?.currency,
+                [eventType === 'addToCart' ? 'add' : 'remove']: {
+                    products: allProducts
+                }
+            }
+        });
+    }
+}, 500);
 
     const trackEvent = (eventName, eventData) => {
       window.dataLayer = window.dataLayer || [];
@@ -285,6 +329,7 @@ export default {
       removeThisItem,
       productsVariations,
       trackEvent,
+      trackEventSideBarQty,
     };
   }
 };
