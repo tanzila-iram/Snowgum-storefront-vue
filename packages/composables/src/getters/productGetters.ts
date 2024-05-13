@@ -78,7 +78,7 @@ export const getProductCoverImage = (product: ProductVariant): string => {
 };
 
 export const getProductFiltered = (products: ProductVariant[], filters: ProductVariantFilters | any = {}): ProductVariant[] => {
-  if (!Array.isArray(products) || products.length === 0) return [];
+  if (!products || products.length === 0) return [];
   if(filters?.attributes?.categoryId){
     delete filters.attributes.categoryId;
   }
@@ -106,7 +106,7 @@ export const getProductFiltered = (products: ProductVariant[], filters: ProductV
     }
     return true;
   };
-  return products?.filter(filterByAttributes);
+  return products.filter(filterByAttributes);
 };
 
 export const getProductAttributes = (products: ProductVariant[] | ProductVariant, filterByAttributeName?: string[]): Record<string, AgnosticAttribute | string> => {
