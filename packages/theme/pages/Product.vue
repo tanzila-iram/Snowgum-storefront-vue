@@ -1590,8 +1590,8 @@ function getBreadCrumb(items) {
       border: 1px solid #e3e3e3;
       border-radius: 5px;
       width: auto;
-      height: 30px;
-      min-width: 36px;
+      height: 35px;
+      min-width: 40px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1615,7 +1615,8 @@ function getBreadCrumb(items) {
       }
 
       &[selected='selected'] {
-        border-color: #7d7d7d;
+        border-color:#f0652b;
+        border-width: 5px;
       }
 
       &.cannot-be-clicked {
