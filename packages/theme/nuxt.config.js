@@ -269,6 +269,11 @@ export default {
         1
       );
 
+      routes.push({
+        path: '*',
+        redirect: '/'
+      });
+      
       // Re-register the product route with different path
       routes.push({
         name: 'Product',
