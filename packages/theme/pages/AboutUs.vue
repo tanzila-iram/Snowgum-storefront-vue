@@ -6,7 +6,7 @@
 
 <script>
 import { useVSFContext } from '@vue-storefront/core';
-import { ref, useRoute } from '@nuxtjs/composition-api';
+import { onMounted, ref, useRoute } from '@nuxtjs/composition-api';
 import { onSSR } from '@vue-storefront/core';
 
 export default {
@@ -20,13 +20,15 @@ export default {
     const metaContents = ref(null);
     const route = useRoute();
 
-    onSSR(async () => {
+    const fetchCMSPageData = async () => {
       const response = await $spree.api.getCMSPage({
         contentPageSlug: 'slash-about-us',
       });
       metaContents.value = response;
       pagedata.value = response.content;
-    });
+    };
+    onSSR(fetchCMSPageData);
+    onMounted(fetchCMSPageData);
 
     const trackEvent = (eventName, eventData) => {
       window.dataLayer = window.dataLayer || [];

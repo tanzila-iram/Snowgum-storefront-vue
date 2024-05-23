@@ -30,11 +30,13 @@ export default {
     const pagedata = ref(null);
     const metaContents = ref(null);
     const route = useRoute();
-    onSSR(async () => {
-      const response = await $spree.api.getCMSPage({'contentPageSlug' : 'slash-terms-and-conditions'});
+    const fetchCMSPageData = async () => {
+     const response = await $spree.api.getCMSPage({'contentPageSlug' : 'slash-terms-and-conditions'});
       metaContents.value = response;
       pagedata.value = response.content
-    });
+    };
+    onSSR(fetchCMSPageData);
+    onMounted(fetchCMSPageData);
 
     const trackEvent = (eventName, eventData) => {
       window.dataLayer = window.dataLayer || [];

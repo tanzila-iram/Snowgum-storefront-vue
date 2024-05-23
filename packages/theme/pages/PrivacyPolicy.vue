@@ -25,12 +25,14 @@ export default {
     const pagedata = ref(null);
     const metaContents = ref(null);
     const route = useRoute();
-
-    onSSR(async () => {
+    const fetchCMSPageData = async () => {
       const response = await $spree.api.getCMSPage({'contentPageSlug' : 'slash-privacy-policy'});
       metaContents.value = response;
-      pagedata.value = response.content
-    });
+      pagedata.value = response.content;
+    };
+
+    onSSR(fetchCMSPageData);
+    onMounted(fetchCMSPageData);
 
     const trackEvent = (eventName, eventData) => {
       window.dataLayer = window.dataLayer || [];
@@ -42,7 +44,7 @@ export default {
 
     const handleTrackViewItem = async () => {
       trackEvent('pageView', {
-          'pageTitle': 'Privacy Policy',  
+          'pageTitle': 'Privacy Policy',
           'pageURL': window.location.href,
       });
     };
