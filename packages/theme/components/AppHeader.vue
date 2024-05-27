@@ -326,7 +326,7 @@ export default {
         searchTerm.value = paramValue.target.value;
       }
       router.push({path: root.localePath(), query: {term: term.value} });
-      await search({ term: term.value, sort:'name', itemsPerPage:100, page:1 });
+      await search({ term: term.value, sort:'name', itemsPerPage:40, page:1 });
       term.value='';
       if (result) {
         trackEvent('productSearch', {
