@@ -113,7 +113,6 @@
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
                    :selected="(queryParams('Colour', color.value) ||( color.value === configuration.Colour && colorClass(color) != 1 && options.Colour.length <=1 ))"
-
                    :class="
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
@@ -317,7 +316,7 @@
                                   ? 'cannot-be-clicked'
                                   : 'cannbe-clicked'
                               "
-                               :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
+                              :selected="(queryParams(optionType,  option.value) ||( option.value === configuration[optionType] && options[optionType].length <=1 ))"
                               @click="
                                 variationClass(optionType, option) != 1
                                   ? updateVariationFilter(option.value, optionType)
@@ -932,7 +931,7 @@ function getBreadCrumb(items) {
         ecommerce: {
           items: [
             {
-              id: product?.value?.sku, 
+              id: product?.value?.sku,
               name: product?.value?.name,
               category: getBreadCrumbs,
               price: product?.value?.price?.current,
