@@ -317,26 +317,37 @@ export default {
 
 
 
-    const handleSearch = debounce(async (paramValue) => {
-      if (!paramValue.target && paramValue != '') {
-        term.value = paramValue;
-        searchTerm.value = paramValue;
-      } else if (paramValue.target.value && paramValue.target.value != '') {
-        term.value = paramValue.target.value;
-        searchTerm.value = paramValue.target.value;
-      }
-      router.push({path: root.localePath(), query: {term: term.value} });
-      await search({ term: term.value, sort:'name', itemsPerPage:40, page:1 });
-      term.value='';
-      if (result) {
-        trackEvent('productSearch', {
-          searchTerms: paramValue,
-          resultsReturned: result?.value?.productsMeta?.totalCount,
-          resultsDisplayed: result?.value?.productsMeta?.count,
-        });
-      }
+  const handleSearch = debounce(async (paramValue) => {
+    let searchTermValue = '';
+    if (!paramValue.target && paramValue != '') {
+      term.value = paramValue;
+      searchTermValue = paramValue;
+    } else if (paramValue.target.value && paramValue.target.value != '') {
+      term.value = paramValue.target.value;
+      searchTermValue = paramValue.target.value;
+    }
 
-    }, 1000);
+    if (searchTermValue !== '') {
+      router.push({ path: root.localePath(), query: { term: term.value } });
+      await search({ term: term.value, sort: 'name', itemsPerPage: 40, page: 1 });
+      term.value = '';
+    } else {
+      router.push({ path: root.localePath(), query: {} });
+    }
+
+    if (result) {
+      trackEvent('productSearch', {
+        searchTerms: searchTermValue,
+        resultsReturned: result?.value?.productsMeta?.totalCount,
+        resultsDisplayed: result?.value?.productsMeta?.count,
+      });
+    }
+  }, 1000);
+
+  onMounted(() => {
+    const syntheticEvent = { target: { value: term.value } };
+    handleSearch(syntheticEvent);
+  });
 
     const closeOrFocusSearchBar = () => {
       router.push({path: root.localePath()});
