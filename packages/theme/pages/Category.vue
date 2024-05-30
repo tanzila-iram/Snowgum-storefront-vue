@@ -4,8 +4,9 @@
       class="breadcrumbs desktop-only"
       :breadcrumbs="breadcrumbs"
     />
+
     <div class="navbar section">
-      <div class="navbar__aside desktop-only">
+      <!-- <div class="navbar__aside desktop-only">
         <LazyHydrate never>
           <SfHeading
             :level="3"
@@ -13,7 +14,7 @@
             class="navbar__title"
           />
         </LazyHydrate>
-      </div>
+      </div> -->
       <CategoryPageHeader :pagination="pagination" />
     </div>
 
@@ -84,6 +85,12 @@
       </div>
       <SfLoader :class="{ loading }" :loading="loading">
         <div class="products" v-if="!loading">
+          <div class="categories-heading">
+            <SfHeading
+              :level="1"
+              :title="formattedBreadcrumbs"
+            />
+          </div>
           <div
             v-if="isCategoryGridView"
             appear
@@ -329,6 +336,11 @@ export default {
         return result.value?.data && result.value?.data?.categories && result.value?.data?.categories?.current; 
     })
 
+    const formattedBreadcrumbs = computed(() => {
+      const texts = breadcrumbs.value.slice(1).map(crumb => crumb.text);
+      return texts.join(" | ");
+    })
+
     const pagination = computed(() => facetGetters.getPagination(result.value));
     const categoryTree = computed(() =>
       facetGetters.getCategoryTree(result.value)
@@ -439,6 +451,7 @@ export default {
       currentCategoryData,
       route,
       handleTrackViewItem,
+      formattedBreadcrumbs
     };
   },
   components: {
@@ -531,6 +544,9 @@ export default {
   &__title {
     --heading-title-font-weight: var(--font-weight--semibold);
     --heading-title-font-size: var(--font-size--xl);
+  }
+  &__main {
+    padding: var(--spacer-sm) var(--spacer-xs);
   }
 }
 .main {
@@ -650,6 +666,20 @@ export default {
   display: block;
 }
 
+.categories-heading {
+  width: 100%;
+  display: inline-block;
+  padding: var(--spacer-xs) 0 0 var(--spacer-sm);
+  h1 {
+    &.sf-heading__title {
+      text-align: left;
+      font-size: 30px;
+      padding-left: 4px;
+    }
+  }
+}
+
+
 @media (max-width: 1023px) {
   .products {
     &__grid {
@@ -658,8 +688,25 @@ export default {
       }
     }
   }
+  .categories-heading {
+    padding: 16px 16px 0 16px;
+    .sf-heading {
+      padding: 0;
+    }
+  }
 }
 @media (max-width: 767px) {
+  .categories-heading {
+    padding: 16px 0 0 0;
+    .sf-heading {
+      padding: 0;
+    }
+    h1 {
+    &.sf-heading__title {
+      font-size: 24px;
+    }
+  }
+  }
   .products {
     &__grid {
       > div {
