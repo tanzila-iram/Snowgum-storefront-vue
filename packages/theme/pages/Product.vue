@@ -37,12 +37,14 @@
             :level="1"
             class="sf-heading--no-underline sf-heading--left"
           />
+
           <!-- <SfIcon
             icon="drag"
             size="xxl"
             color="var(--c-text-disabled)"
             class="product__drag-icon smartphone-only"
           /> -->
+          
         </div>
         <div class="product__sku">
           <Skeleton
@@ -514,7 +516,6 @@ export default {
 
   mounted() {
     this.handleTrackViewItem();
-    this.addStructuredData()
   },
 
   setup({ root }) {
@@ -942,39 +943,6 @@ function getBreadCrumb(items) {
       });
     };
 
-    const addStructuredData = () => {
-      const baseUrl = process.env.BASE_URL || 'https://snowgum.com.au';
-      const productData = product && product?.value;
-      const imageUrl = productGallery && productGallery?.value?.[0]?.desktop?.url;
-      const productUrl = `${baseUrl}/products/${productData?.slug}`
-      if (productData && imageUrl) {
-        const structuredData = {
-          '@context': 'https://schema.org/',
-          '@type': 'Product',
-          name: productData ? productData?.name : '',
-          image: imageUrl ? imageUrl : '',
-          description: productData ? productData?.description : '',
-          sku: productData ? productData?.sku : '',
-          offers: {
-            '@type': 'Offer',
-            url: productUrl ? productUrl : '',
-            priceCurrency: 'AUD',
-            price: productData ? productData?.member_price : '',
-            itemCondition: 'https://schema.org/NewCondition',
-            availability: `https://schema.org/${productData?.inStock?'InStock':'OutOfStock'}`,
-            seller: {
-              '@type': 'Organization',
-              name: 'Snowgum',
-            },
-          },
-        };
-        const script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.text = JSON.stringify(structuredData);
-        document.head.appendChild(script);
-      }
-    };
-    
     const checkIfVariantAvailable = (variant, count) => {
       if (variant.discontinue_on) {
         var d1 = new Date();
@@ -1431,8 +1399,7 @@ function getBreadCrumb(items) {
       route,
       trackEvent,
       getBreadCrumb,
-      handleTrackViewItem,
-      addStructuredData
+      handleTrackViewItem
     };
   },
   components: {
