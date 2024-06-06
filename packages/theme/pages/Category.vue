@@ -673,7 +673,7 @@ export default {
   h1 {
     &.sf-heading__title {
       text-align: left;
-      font-size: 30px;
+      font-size: 24px;
       padding-left: 4px;
     }
   }
