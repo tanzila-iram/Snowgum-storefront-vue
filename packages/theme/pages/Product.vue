@@ -1,7 +1,7 @@
 <template>
   <div id="product">
     <SfBreadcrumbs
-      class="breadcrumbs desktop-only"
+      class="breadcrumbs desktop-only desktop-change-only"
       :breadcrumbs="breadcrumbs"
     />
     <div class="product">
@@ -111,7 +111,7 @@
                       />
                     </span>
                   </div>
-                  <div class="desktop-only">
+                  <div class="desktop-only desktop-change-only">
                   <span
                     v-tooltip.bottom-end="{ content: color.value }"
                    :selected="(queryParams('Colour', color.value) ||( color.value === configuration.Colour && colorClass(color) != 1 && options.Colour.length <=1 ))"
@@ -329,7 +329,7 @@
                               {{ option.value }}
                             </span>
                         </div>
-                        <div class="desktop-only">
+                        <div class="desktop-only desktop-change-only">
                             <span
                               :class="
                                 variationClass(optionType, option) == 1
@@ -1978,7 +1978,12 @@ function getBreadCrumb(items) {
   width: 100%;
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 1295px){
+  .desktop-only.desktop-change-only {
+    display: none !important;
+  }
+}
+@media (min-width: 1294px) {
   .mobile-only {
     display: none;
   }
