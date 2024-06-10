@@ -220,7 +220,7 @@ export default {
                 name: item?.name,
                 variant: item?.options?.colour,
                 size: item?.options?.size,
-                price: item?.RRP,
+                price: item?.club_price,
                 quantity: item?.qty,
             };
             allProducts.push(product);
@@ -250,7 +250,7 @@ export default {
       await removeItem(data);
        trackEvent('removeFromCart', {
         ecommerce: {
-          // currencyCode: "AUD",
+          currencyCode: "AUD",
           remove: {
             products: [
               {
@@ -258,7 +258,7 @@ export default {
                 name: productData?.name,  
                 variant: productData?.options?.colour,
                 size: productData?.options?.size,
-                price: productData?.RRP,
+                price: productData?.club_price,
                 quantity: productData?.qty,
               },
             ],

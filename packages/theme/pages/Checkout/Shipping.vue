@@ -546,7 +546,7 @@ export default {
             name: item.name,
             variant: item.options?.colour,
             size: item.options?.size,
-            price: item.RRP,
+            price: item.club_price,
             quantity: item?.qty,
           };
           allProducts.push(product);

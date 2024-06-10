@@ -345,7 +345,7 @@ export default {
             name: item.name,
             variant: item.options?.colour,
             size: item.options?.size,
-            price: item.RRP,
+            price: item.club_price,
             quantity: item?.qty,
           };
           allProducts.push(product);
@@ -357,7 +357,7 @@ export default {
           currencyCode: cart.value?.currency,
           purchase: {
             actionField: {
-              id: cart.value?.shipmentMethods[0]?.id,
+              id: orderId ? orderId : '',
               revenue: cart.value?.total,
               tax: cart.value?.shipmentMethods[0]?.attributes
                 ?.display_tax_amount,

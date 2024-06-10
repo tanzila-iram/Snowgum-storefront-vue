@@ -514,9 +514,9 @@ export default {
     'stale-when-revalidate': 5,
   }),
 
-  mounted() {
-    this.handleTrackViewItem();
-  },
+  // mounted() {
+  //   this.handleTrackViewItem();
+  // },
 
   setup({ root }) {
     const qty = ref(1);
@@ -678,6 +678,18 @@ export default {
     };
     onMounted(() => {
       customizeDescription();
+    });
+
+    onMounted(() => {
+      if (product.value) {
+        handleTrackViewItem();
+      }
+    });
+
+    watch(product, (newProduct) => {
+      if (newProduct) {
+        handleTrackViewItem();
+      }
     });
 
     const get_query = () => {
@@ -871,12 +883,12 @@ export default {
 
 
 
-function getBreadCrumb(items) {
-    const slicedItems = items.slice(1, -1);
-    const texts = slicedItems.map(item => item.text);
-    const pathString = texts.join('/');
-    return pathString;
-}
+    function getBreadCrumb(items) {
+        const slicedItems = items.slice(1, -1);
+        const texts = slicedItems.map(item => item.text);
+        const pathString = texts.join('/');
+        return pathString;
+    }
 
 
     const trackEvent = (eventName, eventData) => {
@@ -899,7 +911,7 @@ function getBreadCrumb(items) {
             name: item?.name,
             variant: item?.options?.colour,
             size: item?.options?.size,
-            price: item?.RRP,
+            price: item?.club_price,
             quantity: item?.qty,
           };
           allProducts.push(product);
@@ -931,12 +943,13 @@ function getBreadCrumb(items) {
     const getBreadCrumbs = getBreadCrumb(breadcrumbs.value);
       trackEvent('viewItem', {
         ecommerce: {
+          currencyCode: "AUD",
           items: [
             {
               id: product?.value?.sku,
               name: product?.value?.name,
               category: getBreadCrumbs,
-              price: product?.value?.price?.current,
+              price: product?.value?.member_price,
             },
           ],
         },
