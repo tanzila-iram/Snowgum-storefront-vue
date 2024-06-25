@@ -358,7 +358,7 @@ export default {
           purchase: {
             actionField: {
               id: orderId ? orderId : '',
-              revenue: cart.value?.total,
+              revenue: cart.value?.totalAmount,
               tax: cart.value?.shipmentMethods[0]?.attributes
                 ?.display_tax_amount,
               shipping: cart.value?.shipmentMethods[0]?.attributes?.cost,
