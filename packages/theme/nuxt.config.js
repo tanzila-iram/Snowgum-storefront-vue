@@ -63,6 +63,11 @@ export default {
       },
       {
         src: "https://secure.ewaypayments.com/scripts/eCrypt.min.js",
+      },
+      {
+        src: 'https://www.google.com/recaptcha/api.js?render',
+        async: true,
+        defer: true
       }
     ],
     link: [
@@ -273,7 +278,7 @@ export default {
         path: '*',
         redirect: '/'
       });
-      
+
       // Re-register the product route with different path
       routes.push({
         name: 'Product',

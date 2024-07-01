@@ -329,6 +329,7 @@ export default {
         return;
       }
       await loadUser();
+      sessionStorage.removeItem('guest');
       toggleLoginModal();
     };
 

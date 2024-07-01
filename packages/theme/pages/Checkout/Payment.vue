@@ -156,6 +156,12 @@
           </template>
         </SfCheckbox> -->
 
+        <ReCaptcha
+          v-if="isGuest"
+          sitekey="6LckmwEqAAAAADvjftmg1eTJbcmdL5c0qgrZO9Tj"
+          @captcha-success="onCaptchaSuccess"
+        />
+
         <div v-e2e="'payment-summary-buttons'" class="summary__action">
           <SfButton
             type="button"
@@ -166,7 +172,9 @@
             {{ $t('pages.checkout.payment.go_back') }}
           </SfButton>
           <SfButton
-            :disabled="isLoading || !isPaymentReady /*|| !terms*/"
+            :disabled="
+              isLoading || !isPaymentReady || (isGuest && !isCaptchaFilled)
+            "
             class="summary__action-button"
             id="makePayment"
             @click="processOrder"
@@ -207,6 +215,7 @@ import {
   useUser,
 } from '@vue-storefront/spree';
 
+import ReCaptcha from '../../components/ReCaptcha/ReCaptcha.vue';
 export default {
   name: 'ReviewOrder',
   components: {
@@ -225,6 +234,7 @@ export default {
     CartPreview,
     VsfPaymentProvider: () =>
       import('~/components/Checkout/VsfPaymentProvider'),
+    ReCaptcha,
   },
   setup(_props, { root }) {
     const router = useRouter();
@@ -240,7 +250,11 @@ export default {
     const { isAuthenticated } = useUser();
 
     const paymentError = ref('');
-    console.log('cart', cart);
+    const isCaptchaFilled = ref(false);
+    const isGuest = ref(false);
+    if (typeof window !== 'undefined') {
+      isGuest.value = !!sessionStorage.getItem('guest');
+    }
 
     onSSR(async () => {
       await load();
@@ -254,6 +268,10 @@ export default {
         gatewayUsed.value = params.gatewayUsed;
         paymentError.value = '';
       }
+    };
+
+    const onCaptchaSuccess = (token) => {
+      isCaptchaFilled.value = true;
     };
 
     const updateIsLoading = () => {
@@ -396,6 +414,9 @@ export default {
       productsVariations,
       CartPreview,
       trackEvent,
+      onCaptchaSuccess,
+      isCaptchaFilled,
+      isGuest,
     };
   },
 };

@@ -197,6 +197,7 @@ export default {
       }
       await loadUser();
       toggleSignupModal();
+      sessionStorage.removeItem('guest');
       return router.push('/');
     };
 

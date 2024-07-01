@@ -166,6 +166,7 @@ export default {
         return;
       }
       // const localPath = `${root.localePath()}/`;
+      sessionStorage.removeItem('guest');
       return router.push('/');
     };
 
