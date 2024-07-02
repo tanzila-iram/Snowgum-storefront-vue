@@ -1,8 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 299c0c41acfedf2401e97acf0e6de630b94a6a4e
+ commit 03b23f254c231a3ba4fabab08c33804c5afcbba4
 Author: Harendra (harendra@techindustan.com)
-Date:   Mon Jul 1 13:12:06 2024 +0530
+Date:   Tue Jul 2 18:58:54 2024 +0530
 
-    Task : Implemented Google reCAPTCHA for guest user
-
- create mode 100644 packages/theme/components/ReCaptcha/ReCaptcha.vue</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    Task : Update: Re-positioning and reCaptcha check for guest user</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>

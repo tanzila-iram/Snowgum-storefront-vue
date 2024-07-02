@@ -134,7 +134,14 @@
           </div>
         </div>
 
+        <ReCaptcha
+          v-if="isGuest"
+          sitekey="6LckmwEqAAAAADvjftmg1eTJbcmdL5c0qgrZO9Tj"
+          @captcha-success="onCaptchaSuccess"
+        />
+
         <VsfPaymentProvider
+          v-if="(isGuest && isCaptchaFilled) || !isGuest"
           @change:payment="handlePaymentChange"
           :updateIsLoading="updateIsLoading"
           :paymentError="paymentError"
@@ -155,12 +162,6 @@
             </div>
           </template>
         </SfCheckbox> -->
-
-        <ReCaptcha
-          v-if="isGuest"
-          sitekey="6LckmwEqAAAAADvjftmg1eTJbcmdL5c0qgrZO9Tj"
-          @captcha-success="onCaptchaSuccess"
-        />
 
         <div v-e2e="'payment-summary-buttons'" class="summary__action">
           <SfButton
@@ -559,5 +560,8 @@ body .table-scroll {
   max-height: 100%;
   overflow: unset;
   margin-bottom: 20px;
+}
+.summary__property-total {
+    margin-bottom: 20px !important;
 }
 </style>
