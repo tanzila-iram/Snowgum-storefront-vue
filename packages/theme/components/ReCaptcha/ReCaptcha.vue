@@ -20,7 +20,9 @@ export default {
     this.recaptchaInstance.ready(() => {
       this.recaptchaInstance.render(this.$refs.recaptcha, {
         sitekey: '6LckmwEqAAAAADvjftmg1eTJbcmdL5c0qgrZO9Tj',
-        callback: this.onRecaptchaChange
+        callback: this.onRecaptchaChange,
+        'expired-callback': this.onRecaptchaExpired,
+        'error-callback': this.onRecaptchaError
       });
     });
   },
