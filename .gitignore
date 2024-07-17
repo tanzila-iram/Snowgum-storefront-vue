@@ -23,6 +23,7 @@ coverage
 .idea
 .vscode
 .env.local
+.env
 # OS generated files
 .DS_STORE
 

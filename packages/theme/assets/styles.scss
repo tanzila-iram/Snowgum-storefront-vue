@@ -1605,7 +1605,8 @@ nav{
 .cus-payment-method {
   width: 100%;
   display: inline-block;
-  margin-top: 50px;
+  margin-top: 70px;
+  position: relative;
   .payment-method-details {
     margin-bottom: 20px;
     .braintree-heading, .braintree-placeholder {
@@ -1615,10 +1616,11 @@ nav{
       display: flex;
       width: 100%;
       justify-content: space-between;
-      position: relative;
       max-width: 700px;
       align-items: flex-end;
       flex-wrap: wrap;
+      position: absolute;
+      top: -38px;
       > span {
         width: calc(100% - 130px);
       }
@@ -1641,9 +1643,10 @@ nav{
           border-radius: 5px;
         }
         label {
-          top: -22px;
+          top: -18px;
           transform: none;
           font-weight: bold;
+          font-size: 16px;
         }
       }
       .sf-loader {
@@ -1659,6 +1662,7 @@ nav{
         margin-left: 10px;
       }
     }
+
   }
 }
 .login-join-club {
@@ -2561,10 +2565,17 @@ body .checkout__main .sf-table__heading .table__header:nth-child(3) {
   }
   .summary {
     .cus-payment-method {
-      margin-top: 0;
+      margin-top: 72px;
     }
     .summary__back-button {
       margin-top: 0px !important;
     }
   }
+}
+.braintree-loaded .braintree-sheet__container {
+  display: block;
+  margin-top: 5px;
+}
+.braintree-options-list {
+  margin: 30px auto 0;
 }

@@ -28,6 +28,11 @@ export default {
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalPayableAmount=computed(() => totals.value.balance);
     const brainTreeAuth=ref("");
+    const isGuest = ref(false);
+    
+    if (typeof window !== 'undefined') {
+      isGuest.value = !!sessionStorage.getItem('guest');
+    }
     const areIntentsEnabled = computed(() => props.method.preferences?.intents);
     const methodId = props.method.id;
     const { make, error: makeError } = useMakeOrder();
@@ -65,7 +70,7 @@ if(totalPayableAmount.value > 0){
       braintree.dropin.create(
         {
           authorization: brainTreeAuth.value,
-          paymentOptionPriority: ['card','paypal'],
+          paymentOptionPriority: isGuest.value ? ['paypal'] : ['card', 'paypal'],
           paypal: {
             flow: 'vault',
             amount: totalPayableAmount.value,

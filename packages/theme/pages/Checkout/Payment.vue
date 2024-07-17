@@ -145,6 +145,8 @@
           @change:payment="handlePaymentChange"
           :updateIsLoading="updateIsLoading"
           :paymentError="paymentError"
+          :isGuest="isGuest"
+          :isCaptchaFilled="isCaptchaFilled"
         />
 
         <!-- <SfCheckbox
@@ -563,5 +565,13 @@ body .table-scroll {
 }
 .summary__property-total {
     margin-bottom: 20px !important;
+}
+
+@media (max-width: 1023px) {
+  .summary {
+    &__action {
+      margin-top: 15px;
+    }
+  }
 }
 </style>
