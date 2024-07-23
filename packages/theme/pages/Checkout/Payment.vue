@@ -138,8 +138,6 @@
           v-if="isGuest"
           sitekey="6LckmwEqAAAAADvjftmg1eTJbcmdL5c0qgrZO9Tj"
           @captcha-success="onCaptchaSuccess"
-          @captcha-expired="onCaptchaExpired"
-          @captcha-error="onCaptchaError"
         />
 
         <VsfPaymentProvider
@@ -256,7 +254,6 @@ export default {
 
     const paymentError = ref('');
     const isCaptchaFilled = ref(false);
-    const captchaError = ref('');
     const isGuest = ref(false);
     if (typeof window !== 'undefined') {
       isGuest.value = !!sessionStorage.getItem('guest');
@@ -278,16 +275,6 @@ export default {
 
     const onCaptchaSuccess = (token) => {
       isCaptchaFilled.value = true;
-    };
-
-    const onCaptchaExpired = () => {
-      isCaptchaFilled.value = false;
-    };
-
-    const onCaptchaError = () => {
-      captchaError.value =
-        'An error occurred with reCAPTCHA. Please try again.';
-      isCaptchaFilled.value = false;
     };
 
     const updateIsLoading = () => {
@@ -431,8 +418,6 @@ export default {
       CartPreview,
       trackEvent,
       onCaptchaSuccess,
-      onCaptchaExpired,
-      onCaptchaError,
       isCaptchaFilled,
       isGuest,
     };
