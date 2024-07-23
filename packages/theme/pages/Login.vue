@@ -7,12 +7,15 @@
           <form class="form" @submit.prevent="handleSubmit(handleLogin)">
             <ValidationProvider rules="required|email" v-slot="{ errors }">
               <SfInput
+                type="email"
+                id="email"
                 v-model="form.username"
                 label="Email"
                 name="loginemail"
                 class="form__element form__element--full form__element--full-even"
                 :valid="!errors[0]"
                 :errorMessage="errors[0]"
+                @input="validateEmail(form.username)"
               />
               <!-- @blur="emailBlur = false" -->
               <!-- :valid="emailBlur || validEmail(form.username)" -->
@@ -66,12 +69,15 @@
               <div class="action_guest">
                 <ValidationProvider rules="required|email" v-slot="{ errors }">
                   <SfInput
+                    type="email"
+                    id="email"
                     v-model="guestEmail"
                     label="Email"
                     name="guestEmail"
                     class="form__element form__element--full form__element--full-even"
                     :valid="!errors[0]"
                     :errorMessage="errors[0]"
+                    @input="validateEmail(guestEmail)"
                   />
                 </ValidationProvider>
                 <SfButton type="submit">
@@ -90,18 +96,19 @@
 </template>
 
 <script>
-export default {
-  name: 'Login'
-};
+// export default {
+//   name: 'Login'
+// };
 </script>
 <script>
 import { SfInput, SfButton, SfLoader } from '@storefront-ui/vue';
 import { useUser, useForgotPassword, useGuest, useCart  , cartGetters} from '@vue-storefront/spree';
-import { ref, watch, reactive, computed,useRouter} from '@nuxtjs/composition-api';
+import { ref, watch, reactive, computed,useRouter, onMounted} from '@nuxtjs/composition-api';
 import { useUiState } from '~/composables';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
+import NeverbounceValidateEmail from '../components/utils/NeverbounceValidateEmail'
 export default {
-  name: 'Default',
+  name: 'Login',
   components: {
     SfButton,
     SfInput,
@@ -180,6 +187,18 @@ export default {
       }
     };
 
+   const validateEmail = async (email) => {
+      try {
+        await NeverbounceValidateEmail(email);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    // onMounted(()=>{
+    //   validateEmail()
+    // })
+
     return {
       form,
       error,
@@ -195,7 +214,8 @@ export default {
       validPassword,
       submit,
       handleGuest,
-      club_price
+      club_price,
+      validateEmail
     };
   }
 };

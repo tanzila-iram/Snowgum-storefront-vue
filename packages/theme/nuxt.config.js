@@ -19,10 +19,6 @@ export default {
         skip: true
       },
       {
-        name: 'google-site-verification',
-        content: 'p0waIAXVB_-pM9vhuuQb8UlC7E1lbrRyLeADhZ0O27w'
-      },
-      {
         hid: "apple-mobile-web-app-title",
         name: "apple-mobile-web-app-title",
         content: ''
@@ -59,7 +55,7 @@ export default {
     ],
     script: [
       {
-        src: "https://js.braintreegateway.com/web/dropin/1.33.7/js/dropin.min.js",
+        src: "https://js.braintreegateway.com/web/dropin/1.33.7/js/dropin.min.js"
       },
       {
         src: "https://secure.ewaypayments.com/scripts/eCrypt.min.js",
@@ -96,7 +92,7 @@ export default {
     ]
   },
   loading: { color: '#fff' },
-  plugins: ['~/plugins/i18n.js', '~/plugins/v-tooltip', { src: '~plugins/gtm.js', mode: 'client' }],
+  plugins: ['~/plugins/i18n.js', '~/plugins/v-tooltip', { src: '~plugins/gtm.js', mode: 'client' } , '~/plugins/never_bounce_script.js'],
   buildModules: [
     // to core
     '@nuxtjs/composition-api/module',
@@ -290,11 +286,6 @@ export default {
       routes.push({
         name: 'category',
         path: '/t/:slug/',
-        component: resolve(__dirname, '_theme/pages/Category.vue'),
-      },
-      {
-        name: 'subcategory',
-        path: '/t/:parentSlug/:slug/',
         component: resolve(__dirname, '_theme/pages/Category.vue'),
       },
       {

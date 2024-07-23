@@ -19,6 +19,8 @@
           <form class="form" @submit.prevent="handleSubmit(handleLogin)">
             <ValidationProvider rules="required|email" v-slot="{ errors }">
               <SfInput
+                type="email"
+                id="email"
                 v-e2e="'login-modal-email'"
                 v-model="form.username"
                 :valid="!errors[0]"
@@ -26,6 +28,7 @@
                 name="email"
                 :label="$t('components.login_modal.email_modal_label')"
                 class="form__element"
+                @input="validateEmail(form.username)"
               />
             </ValidationProvider>
             <ValidationProvider rules="required" v-slot="{ errors }">
@@ -228,6 +231,7 @@ import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import { required, email } from 'vee-validate/dist/rules';
 import { useUiState } from '~/composables';
 import { useUser, useForgotPassword } from '@vue-storefront/spree';
+import NeverbounceValidateEmail from '../components/utils/NeverbounceValidateEmail';
 
 export default {
   name: 'LoginModal',
@@ -366,6 +370,14 @@ export default {
       }
     };
 
+    const validateEmail = async (email) => {
+      try {
+        await NeverbounceValidateEmail(email);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
     return {
       form,
       error,
@@ -391,6 +403,7 @@ export default {
       SCREEN_THANK_YOU,
       SCREEN_FORGOTTEN,
       fogotError,
+      validateEmail,
     };
   },
 };

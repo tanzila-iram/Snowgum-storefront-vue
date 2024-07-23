@@ -20,6 +20,8 @@
             <form class="form" @submit.prevent="handleSubmit(handleForgotten)">
               <ValidationProvider rules="required|email" v-slot="{ errors }">
                 <SfInput
+                  type="email"
+                  id="email"
                   v-e2e="'forgot-modal-email'"
                   v-model="form.username"
                   :valid="!errors[0]"
@@ -29,6 +31,7 @@
                     $t('components.login_modal.forgot_password_modal_email')
                   "
                   class="form__element"
+                  @input="validateEmail(form.username)"
                 />
               </ValidationProvider>
               <div v-if="forgotPasswordError.request">
@@ -78,6 +81,7 @@
   import { required, email } from 'vee-validate/dist/rules';
   import { useUiState } from '~/composables';
   import { useUser, useForgotPassword } from '@vue-storefront/spree';
+  import NeverbounceValidateEmail from '../../components/utils/NeverbounceValidateEmail'
   
   export default {
     name: 'ForgotPasswordModal',
@@ -183,6 +187,14 @@
           }
         }
       };
+
+    const validateEmail = async (email) => {
+      try {
+        await NeverbounceValidateEmail(email);
+      } catch (error) {
+        console.error(error);
+      }
+    };
   
       return {
         form,
@@ -205,6 +217,7 @@
         SCREEN_THANK_YOU,
         SCREEN_FORGOTTEN,
         fogotError,
+        validateEmail
       };
     },
   };

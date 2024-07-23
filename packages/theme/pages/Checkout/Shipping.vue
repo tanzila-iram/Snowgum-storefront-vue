@@ -41,6 +41,8 @@
             slim
           >
             <SfInput
+              type="email"
+              id="email"
               v-on:click="getBackToShippingDetails()"
               :class="{ 'disable-input': isFormSubmitted }"
               v-model="form.email"
@@ -49,6 +51,7 @@
               class="form__element"
               :valid="!errors[0]"
               :errorMessage="errors[0]"
+              @input="validateEmail(form.email)"
             />
           </ValidationProvider>
           <ValidationProvider
@@ -389,6 +392,7 @@ import {
 import { required, min, digits, max, regex } from 'vee-validate/dist/rules';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
 import AddressPicker from '~/components/Checkout/AddressPicker';
+import NeverbounceValidateEmail from '../../components/utils/NeverbounceValidateEmail'
 import _ from 'lodash';
 
 export default {
@@ -728,6 +732,14 @@ export default {
         };
     }
 
+    const validateEmail = async (email) => {
+      try {
+        await NeverbounceValidateEmail(email);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
     return {
       router,
       loading,
@@ -757,6 +769,7 @@ export default {
       getFormClear,
       handleTrackViewItem,
       trackEvent,
+      validateEmail
     };
   },
 };

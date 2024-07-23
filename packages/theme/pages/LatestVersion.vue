@@ -1,6 +1,8 @@
 <template lang=''>  <div><pre>Version detail 
- commit 03b23f254c231a3ba4fabab08c33804c5afcbba4
-Author: Harendra (harendra@techindustan.com)
-Date:   Tue Jul 2 18:58:54 2024 +0530
+ commit e5ef2b35ffe77b3f6e77edc93a5940a8e4ef061c
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Tue Jul 23 15:32:40 2024 +0930
 
-    Task : Update: Re-positioning and reCaptcha check for guest user</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    Revert "Updated: Integrate server-side reCaptcha verification"
+    
+    This reverts commit c18915f9d963874f2ed1c2c15bcefbac38f5b7be.</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>

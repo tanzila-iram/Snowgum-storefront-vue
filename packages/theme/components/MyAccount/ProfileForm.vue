@@ -48,7 +48,8 @@
             class="form__element"
             >
             <SfInput
-                type="text"
+                type="email"
+                id="email"
                 data-cy="password-reset-input_newPasswordConfirmation"
                 v-model="form.email"
                 name="email"
@@ -56,6 +57,7 @@
                 required    
                 :valid="!errors[0]"
                 :errorMessage="errors[0]"
+                @input="validateEmail(form.email)"
             />            
             </ValidationProvider>
         </div>
@@ -80,6 +82,7 @@
   import { reactive,computed,ref} from '@nuxtjs/composition-api';
   import { useUser } from '@vue-storefront/spree';
   import { useVSFContext } from '@vue-storefront/core';
+  import NeverbounceValidateEmail from '../../components/utils/NeverbounceValidateEmail'
   
   export default {
     name: 'ProfileForm',
@@ -142,11 +145,20 @@
               $toast.success('Profile Updated Successfully', { duration: 5000 });
             }
         }
+
+        const validateEmail = async (email) => {
+          try {
+            await NeverbounceValidateEmail(email);
+          } catch (error) {
+            console.error(error);
+          }
+        };
     
       return {
         form,
         submitForm,
         loading,
+        validateEmail
       };
     }
   };
