@@ -1,8 +1,8 @@
 <template lang=''>  <div><pre>Version detail 
- commit e5ef2b35ffe77b3f6e77edc93a5940a8e4ef061c
+ commit 9cf5072c2d75a4a78bfd4f7ffedfc103d85a5a4a
 Author: Michael Reitano (michael@mindvision.com.au)
-Date:   Tue Jul 23 15:32:40 2024 +0930
+Date:   Mon Jul 29 12:41:28 2024 +0930
 
-    Revert "Updated: Integrate server-side reCaptcha verification"
+    57316: Hardcoding neverbounce
     
-    This reverts commit c18915f9d963874f2ed1c2c15bcefbac38f5b7be.</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    Also cleaning up script</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>

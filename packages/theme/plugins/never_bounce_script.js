@@ -3,7 +3,7 @@ export default ({ app }) => {
 
   if (process.client) {
     window._NBSettings =({
-      apiKey: process.env.NEVER_BOUNCE_API_KEY,
+      apiKey: 'public_47be997daea00e2e50058aeee7d21b22',
       acceptedStatusCodes: [0],
       displayPoweredBy: false,
       timeout: 10,
