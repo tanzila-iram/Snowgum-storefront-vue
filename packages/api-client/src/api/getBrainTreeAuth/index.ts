@@ -12,8 +12,15 @@ export default async function getBrainTreeAuth({ client, config }: ApiContext) {
       { headers: getAuthorizationHeaders(token) }
     );
 
-    return { success: true, token: response.data.client_token};
+    return {
+      success: true,
+      token: response.data.client_token
+    };
   } catch (e) {
-    return { success: false, message: 'unexoected reponse from payment gateway, please try again, or phone 123 for assistance' };
+    return {
+      success: false,
+      message: 'Unexpected response from payment gateway, please try again, ' +
+        'or please phone 03 8401 5907 (9am to 5pm Monday to Friday) for assistance'
+    };
   }
 }

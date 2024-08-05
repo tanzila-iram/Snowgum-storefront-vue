@@ -2,10 +2,13 @@
   <div>
     <div id="dropin-container"></div>
     <div ref="paypal" id="pay"></div>
+    <div v-if="authMessage" class="auth-message">
+      {{ authMessage }}
+    </div>
   </div>
 </template>
-<script>
 
+<script>
 import { onMounted, ref, computed, useRouter } from '@nuxtjs/composition-api';
 import {
   useCart,
@@ -28,6 +31,7 @@ export default {
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalPayableAmount = computed(() => totals.value.balance);
     const isGuest = ref(false);
+    const authMessage = ref('');
 
     if (typeof window !== 'undefined') {
       isGuest.value = Boolean(sessionStorage.getItem('guest'));
@@ -73,7 +77,6 @@ export default {
 
     onMounted(async () => {
       const authToken = await $spree.api.getBrainTreeAuth();
-      // brainTreeAuth.value = authToken;
       const submitButton = document.querySelector('#makePayment');
       let currencyValue = getCookie('vsf-spree-currency');
 
@@ -130,7 +133,7 @@ export default {
                         payment_method_id: methodId,
                         braintree_nonce: payload.nonce
                       };
-                      const results = await $spree.api.savePaymentMethod(
+                      await $spree.api.savePaymentMethod(
                         methodId,
                         requiredPayload,
                         'brainTree'
@@ -170,10 +173,12 @@ export default {
       } else if (!authToken.success) {
         // Advice on how to place message somewhere appropriate in place of dropin ui
         console.log(authToken.message);
+        authMessage.value = authToken.message;
       }
     });
 
     return {
+      authMessage,
       paypal
     };
   }

@@ -4,10 +4,6 @@
       CREDIT CARD: If you wish to use a credit card, please phone 03 8401 5907
       (9am to 5pm Monday to Friday)
     </p>
-    <p class="credit-card-wish" v-if="(isGuest && isCaptchaFilled)">
-      CREDIT CARD: If you wish to use a credit card, please phone 03 8401 5907
-      (9am to 5pm Monday to Friday)
-    </p>
     <div v-for="method in paymentMethods" :key="method.type">
       <!-- <SfRadio
         v-e2e="'payment-method'"
