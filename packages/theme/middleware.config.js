@@ -63,7 +63,6 @@ module.exports = {
       configuration: {
         backendUrl: process.env.BACKEND_URL,
         assetsUrl: process.env.ASSETS_URL,
-        braintreeAuth:process.env.BRAINTREE_AUTHORIZATION,
         ewayAuth:process.env.EWAY_ENCRYPT_KEY,
         spreeFeatures: {
           ...defaultFeatures[process.env.SPREE_VERSION || 'spree43'],
@@ -80,7 +79,7 @@ module.exports = {
       //     name: 'test',
       //     extendApiMethods: {
       //       testApiMethod: async ({ client, config }) => {
-      
+
       //         const apiresponse = await axios(config.backendUrl.concat(`/api/v2/platform/taxonomies`), {
       //           method: 'GET',
       //           headers: getAuthorizationHeaders({ bearerToken })
