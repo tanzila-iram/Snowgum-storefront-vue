@@ -94,7 +94,7 @@ export default {
         case 'Spree::Gateway::EwayRapid':
           return 'Eway';
         case 'Spree::PaymentMethod::GiftCard':
-          return 'GiftCard'; 
+          return 'GiftCard';
         case 'Spree::Gateway::BraintreeVzeroDropInUi':
           return 'BrainTree'
       }
