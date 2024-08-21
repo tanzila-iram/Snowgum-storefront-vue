@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit f9debee7721efdc883f981efe43413d1c75590ad
-Author: Michael Reitano (michael@mindvision.com.au)
-Date:   Tue Aug 6 01:10:03 2024 +0930
+ commit f60c1e078d4a4c876e43f99d89e545a8831aabb9
+Author: asimsikka (asim@amroodlabs.com)
+Date:   Wed Aug 21 16:12:45 2024 +0500
 
-    57347: Implement braintree client token - failure message</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    fix: enabled google captcha for all users</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>

@@ -1,6 +1,6 @@
 <template>
   <div class="cus-payment-method">
-    <p class="credit-card-wish" v-if="(isGuest && isCaptchaFilled)">
+    <p class="credit-card-wish" v-if="(isCaptchaFilled)">
       CREDIT CARD: If you wish to use a credit card, please phone 03 8401 5907
       (9am to 5pm Monday to Friday)
     </p>
