@@ -30,13 +30,7 @@ export default {
     const router = useRouter();
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalPayableAmount = computed(() => totals.value.balance);
-    const isGuest = ref(false);
     const authMessage = ref('');
-
-    if (typeof window !== 'undefined') {
-      isGuest.value = Boolean(sessionStorage.getItem('guest'));
-    }
-
     const { make, error: makeError } = useMakeOrder();
     const { $spree, $toast } = useVSFContext();
     const paypal = ref(null);
@@ -84,14 +78,11 @@ export default {
         currencyValue = 'AUD';
       }
 
-      console.log(authToken)
-      console.log(authToken.success)
-
       if (totalPayableAmount.value > 0 && authToken.success) {
         braintree.dropin.create(
           {
             authorization: authToken.token,
-            paymentOptionPriority: isGuest.value ? ['paypal'] : ['card', 'paypal'],
+            paymentOptionPriority: ['card', 'paypal'],
             paypal: {
               flow: 'vault',
               amount: totalPayableAmount.value,

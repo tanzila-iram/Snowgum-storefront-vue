@@ -1,6 +1,8 @@
 <template lang=''>  <div><pre>Version detail 
- commit f60c1e078d4a4c876e43f99d89e545a8831aabb9
-Author: asimsikka (asim@amroodlabs.com)
-Date:   Wed Aug 21 16:12:45 2024 +0500
+ commit c1fb153f4f857aef5f603493b5f4ea237250bc23
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Thu Aug 22 13:51:59 2024 +0930
 
-    fix: enabled google captcha for all users</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    Remove check for guest on payment handling
+    
+    Credit card for all</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>

@@ -144,7 +144,6 @@
           @change:payment="handlePaymentChange"
           :updateIsLoading="updateIsLoading"
           :paymentError="paymentError"
-          :isGuest="isGuest"
           :isCaptchaFilled="isCaptchaFilled"
         />
 
@@ -253,10 +252,6 @@ export default {
 
     const paymentError = ref('');
     const isCaptchaFilled = ref(false);
-    const isGuest = ref(false);
-    if (typeof window !== 'undefined') {
-      isGuest.value = !!sessionStorage.getItem('guest');
-    }
 
     onSSR(async () => {
       await load();
@@ -417,10 +412,9 @@ export default {
       CartPreview,
       trackEvent,
       onCaptchaSuccess,
-      isCaptchaFilled,
-      isGuest,
+      isCaptchaFilled
     };
-  },
+  }
 };
 </script>
 
@@ -564,13 +558,5 @@ body .table-scroll {
 }
 .summary__property-total {
     margin-bottom: 20px !important;
-}
-
-@media (max-width: 1023px) {
-  .summary {
-    &__action {
-      margin-top: 15px;
-    }
-  }
 }
 </style>
