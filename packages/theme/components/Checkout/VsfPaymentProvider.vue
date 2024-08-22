@@ -1,21 +1,6 @@
 <template>
   <div class="cus-payment-method">
-    <p class="credit-card-wish" v-if="(isCaptchaFilled)">
-      CREDIT CARD: If you wish to use a credit card, please phone 03 8401 5907
-      (9am to 5pm Monday to Friday)
-    </p>
     <div v-for="method in paymentMethods" :key="method.type">
-      <!-- <SfRadio
-        v-e2e="'payment-method'"
-        :key="method.type"
-        :label="method.label"
-        :value="method.type"
-        :description="method.description"
-        :selected="selectedMethod"
-        name="paymentMethod"
-        class="form__radio"
-        @input="selectMethod(method.type)"
-      /> -->
       <component
         class="payment-method-details"
         :is="paymentComponent(method.type)"
@@ -29,7 +14,7 @@
 
 <script>
 import { SfButton, SfRadio } from '@storefront-ui/vue';
-import { ref, onMounted, computed,watch } from '@nuxtjs/composition-api';
+import { ref, onMounted, computed, watch } from '@nuxtjs/composition-api';
 import { useVSFContext } from '@vue-storefront/core';
 import Stripe from '~/components/Checkout/PaymentMethod/Stripe';
 import Check from '~/components/Checkout/PaymentMethod/Check';
@@ -40,16 +25,15 @@ import BrainTree from '~/components/Checkout/PaymentMethod/BrainTree.vue';
 import { Logger } from '@vue-storefront/core';
 import {
   useCart,
-  cartGetters,
+  cartGetters
 } from '@vue-storefront/spree';
 
 export default {
   name: 'VsfPaymentProvider',
-  props:{
-    updateIsLoading:Function,
-    paymentError:String,
-    isGuest:Boolean,
-    isCaptchaFilled:Boolean,
+  props: {
+    updateIsLoading: Function,
+    paymentError: String,
+    isCaptchaFilled: Boolean
   },
   components: {
     SfButton,
@@ -127,15 +111,3 @@ export default {
   }
 };
 </script>
-
-<style lang="scss" scoped>
-  .credit-card-wish {
-    font-weight: 600;
-    color: #f0652b;
-    font-size: 13px;
-    margin: 25px 0 0;
-  }
-  .cus-payment-method .payment-method-details {
-    margin-bottom: 0;
-  }
-</style>
