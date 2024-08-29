@@ -320,7 +320,13 @@ export default {
       isLoading.value = true;
       const orderId = orderGetters.getId(cart.value);
       try {
-        await savePayment.value();
+        if(cart.value.balance > 0)
+          await savePayment.value();
+        else{
+          router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+          return
+        }
+        isLoading.value = false;
       } catch (e) {
         Logger.error(e);
         isLoading.value = false;
@@ -350,6 +356,10 @@ export default {
           return;
         }
         //router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+      }
+      else{
+        console.log("Hello from else")
+        isLoading.value = false;
       }
 
       let allProducts = [];
