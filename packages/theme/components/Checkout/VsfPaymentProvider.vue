@@ -1,5 +1,5 @@
 <template>
-  <div class="cus-payment-method">
+  <div class="cus-payment-method" v-show="!(totals.gift_card && totals.gift_card > 0 && totals.balance <= 0)">
     <div v-for="method in paymentMethods" :key="method.type">
       <component
         class="payment-method-details"
@@ -53,7 +53,7 @@ export default {
     const { cart, } = useCart();
     const totals = computed(() => cartGetters.getTotals(cart.value));
     const totalPayableAmount=computed(() => totals.value.total);
-
+    
     const paymentError1 =computed(()=>props.paymentError);
     watch(() => totals.value.total, async (newValue, oldValue) => {
       if (newValue !== oldValue) {
@@ -88,7 +88,7 @@ export default {
       if(params.isLoading){
         props.updateIsLoading();
       }else{
-      emit('change:payment', params);
+        emit('change:payment', params);
       }
     };
 
@@ -106,7 +106,8 @@ export default {
       selectMethod,
       paymentComponent,
       handlePaymentChange,
-      paymentError1
+      paymentError1,
+      totals
     };
   }
 };
