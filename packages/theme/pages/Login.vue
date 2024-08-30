@@ -7,7 +7,7 @@
           <form class="form" @submit.prevent="handleSubmit(handleLogin)">
             <ValidationProvider rules="required|email" v-slot="{ errors }">
               <SfInput
-                type="email"
+                type="text"
                 id="email"
                 v-model="form.username"
                 label="Email"
