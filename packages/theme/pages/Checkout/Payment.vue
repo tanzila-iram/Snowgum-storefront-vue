@@ -358,7 +358,6 @@ export default {
         //router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
       }
       else{
-        console.log("Hello from else")
         isLoading.value = false;
       }
 
