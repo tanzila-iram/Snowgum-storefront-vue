@@ -6,11 +6,7 @@ const findCategory = (categories: Category[], slug: string) => categories.find(e
 
 export default async function getCategory({ client }: ApiContext, { categorySlug,disableFilterNav }: GetCategoryParams): Promise<CategorySearchResult> {
   let result;
-  if(disableFilterNav == true){
-    result= await client.taxons.list({ fields: { taxon: 'name,meta_title,meta_description,meta_keywords,permalink,children,parent,is_root,left,children.left' }, per_page: 500 });
-  }else{
-    result= await client.taxons.list({ fields: { taxon: 'name,meta_title,meta_description,meta_keywords,permalink,children,parent,is_root,left,children.left' }, per_page: 500,filter:{nav_menu:"true"} });
-  }
+  result= await client.taxons.list({ fields: { taxon: 'name,meta_title,meta_description,meta_keywords,permalink,children,parent,is_root,left,children.left,hide_from_nav' }, per_page: 500 });
 
   if (result.isSuccess()) {
     try {
