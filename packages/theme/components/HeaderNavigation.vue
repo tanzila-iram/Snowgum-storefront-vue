@@ -9,6 +9,7 @@
         v-for="(category, index) in categoryTree"
         :key="index"
         class="nav-item"
+        v-show="!category.hide_from_nav"
         v-e2e="`app-header-url_${category.slug}`"
         :label="category.name"
         :link="localePath(`/t/${category.slug}`)"
@@ -17,7 +18,7 @@
       >
         <SfList class="sub-cat-menus" v-if="category.items.length > 0">
           <SfListItem v-for="(subcat, i) in category.items ? category.items.slice().sort((a,b)=> a.left - b.left) : [] " :key="i">
-            <NuxtLink :to="`/t/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
+            <NuxtLink v-show="!subcat.hide_from_nav" :to="`/t/${subcat.slug}`">{{ subcat.name }}</NuxtLink>
           </SfListItem>
         </SfList>
       </SfHeaderNavigationItem>

@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit 72b338eca4cb96e4da55c7b7004b3393c9115c82
+ commit 7c60e03cabf5cce0c265e569a93c2c30a7dd3325
 Author: asimsikka (asim@amroodlabs.com)
-Date:   Fri Aug 30 21:54:49 2024 +0500
+Date:   Tue Sep 3 00:18:04 2024 +0500
 
-    feat: show taxons in featured category which are set as featured true</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    fix: correct taxonomy are displayed in the slider and the taxonomy does not appear in the menu</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
