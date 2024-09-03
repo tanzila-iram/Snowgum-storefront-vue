@@ -70,6 +70,16 @@ export default {
     };
 
     onMounted(async () => {
+      // Get IP address
+      let ipAddress = '';
+      try {
+        const response = await fetch('https://api.ipify.org?format=json');
+        const data = await response.json();
+        ipAddress = data.ip;
+      } catch (error) {
+        Logger.error('Error fetching IP address:', error);
+      }
+
       const authToken = await $spree.api.getBrainTreeAuth();
       const submitButton = document.querySelector('#makePayment');
       let currencyValue = getCookie('vsf-spree-currency');
@@ -94,7 +104,8 @@ export default {
                 label: 'paypal'
               }
             },
-            container: '#dropin-container'
+            container: '#dropin-container',
+            dataCollector: true
           },
           function (clientErr, clientInstance) {
             // Stop if there was a problem creating the client.
@@ -118,11 +129,13 @@ export default {
 
                     proceedPayment.value = true;
 
-                    if (proceedPayment.value == true) {
+                    if (proceedPayment.value == true) {            
                       const methodId = props.method.id;
                       const requiredPayload = {
                         payment_method_id: methodId,
-                        braintree_nonce: payload.nonce
+                        braintree_nonce: payload.nonce,
+                        device_data: payload.deviceData,
+                        ip_address: ipAddress
                       };
                       await $spree.api.savePaymentMethod(
                         methodId,
