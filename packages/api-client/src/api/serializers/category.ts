@@ -25,6 +25,7 @@ const findParent = (taxon, apiTaxons) => {
     meta_keywords: parent.attributes.meta_keywords,
     slug: parent.attributes.permalink,
     hide_from_nav: parent.attributes.hide_from_nav,
+    taxonomy_position: parent.attributes.taxonomy_position,
     parent: findParent(parent, apiTaxons),
     left: parent.attributes.left,
   };
@@ -45,6 +46,7 @@ const findItems = (taxon, apiTaxons) => {
     slug: item.attributes.permalink,
     left: item.attributes.left,
     hide_from_nav: item.attributes.hide_from_nav,
+    taxonomy_position: item.attributes.taxonomy_position,
     items: findItems(item, apiTaxons),
     parent: findParent(item, apiTaxons)
   }));
@@ -58,6 +60,7 @@ export const deserializeCategories = (apiTaxons) =>
     meta_description: taxon.attributes.meta_description,
     meta_keywords: taxon.attributes.meta_keywords,
     hide_from_nav: taxon.attributes.hide_from_nav,
+    taxonomy_position: taxon.attributes.taxonomy_position,
     slug: taxon.attributes.permalink,
     items: findItems(taxon, apiTaxons),
     left: taxon.attributes.left,

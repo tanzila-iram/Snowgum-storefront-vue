@@ -117,7 +117,25 @@ export default {
             }
 
             const savePayment = async () => {
+              const userCart = await $spree.api.getCart()
+              const threeDSecureData = {
+                threeDSecure: {
+                  collectDeviceData: true,
+                  email: userCart.email,
+                  mobilePhoneNumber: userCart.address.billing.phone.replace(/[^0-9]/gm, ''), // Replace all non-numeric
+                  billingAddress: {
+                    givenName: userCart.address.billing.firstName,
+                    surname: userCart.address.billing.lastName,
+                    phoneNumber: userCart.address.billing.phone.replace(/[^0-9]/gm, ''), // Replace all non-numeric
+                  },
+                  additionalInformation: {
+                    ipAddress: ipAddress
+                  }
+                }
+              }
+              
               await clientInstance.requestPaymentMethod(
+                threeDSecureData,
                 async function (err, payload) {
                   try {
                     if (err) {

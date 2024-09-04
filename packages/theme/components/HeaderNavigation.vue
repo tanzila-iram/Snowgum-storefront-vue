@@ -6,7 +6,7 @@
       </div>
       <SfHeaderNavigationItem
         v-else
-        v-for="(category, index) in categoryTree"
+        v-for="(category, index) in sortedCategoryTree"
         :key="index"
         class="nav-item"
         v-show="!category.hide_from_nav"
@@ -22,23 +22,13 @@
           </SfListItem>
         </SfList>
       </SfHeaderNavigationItem>
-
-      <!-- {{ categoryTree }} -->
-      <!-- <SfHeaderNavigationItem
-        v-for="(category, index) in categories"
-        :key="index"
-        class="nav-item"
-        v-e2e="`app-header-url_${category}`"
-        :label="category"
-        :link="localePath(`/t/${category}`)"
-      /> -->
     </div>
 
     <SfModal v-if="isCategoryTreeOrMenuAvailable" :visible="isMobileMenuOpen">
       <SfAccordion open="" :multiple="false" transition="" showChevron>
         <SfAccordionItem
           v-for="(cat, i) in (menu && menu.items) ||
-          (categoryTree && categoryTree)"
+          (sortedCategoryTree && sortedCategoryTree)"
           :key="i"
           class="nav-item"
           :header="cat.name || cat.label"
@@ -63,23 +53,11 @@
           </SfList>
         </SfAccordionItem>
       </SfAccordion>
-      <!-- <div class="cus-right-menus cus-res-menus">
-        <ul>
-          <li>
-            <nuxt-link to="/t/special-events/one-day-deal"  @click.native="toggleMobileMenu"
-              >WEDNESDAY - ONE DAY DEAL</nuxt-link
-            >
-          </li>
-          <li>
-            <nuxt-link :to="localePath('/giftcards')"  @click.native="toggleMobileMenu">GIFT CARDS</nuxt-link>
-          </li>
-        </ul>
-      </div> -->
     </SfModal>
     <SfModal v-else :visible="isMobileMenuOpen">
       <Skeleton :loading="loader" height="40px" width="90%" :count="16" />
       <SfHeaderNavigationItem
-        v-for="(category, index) in categoryTree"
+        v-for="(category, index) in sortedCategoryTree"
         :key="index"
         class="nav-item"
         v-e2e="`app-header-url_${category.slug}`"
@@ -144,17 +122,23 @@ export default {
       await search({ categorySlug: 'last-chance-deals' });
     });
 
-    const categoryTree = computed(() =>
-      facetGetters.getCategoryTree(result.value)
-    );
+    const sortedCategoryTree = computed(() => {
+      const sortTree = (categories) => {
+        if (!Array.isArray(categories)) return [];
+        categories.sort((a, b) => new Date(a.taxonomy_position) - new Date(b.taxonomy_position));
+        categories.forEach(category => {
+          if (Array.isArray(category.items) && category.items.length > 0) {
+            category.items = sortTree(category.items);
+          }
+        });
+        return categories;
+      };
+      return sortTree(facetGetters.getCategoryTree(result.value));
+    });
 
-    //dynamic categories
-    // let categories = [];
-    // for (let i = 0; i < categoryTree.value?.items?.length; i++) {
-    //   categories.push(categoryTree.value?.items[i].label);
-    // }
+
     const isCategoryTreeOrMenuAvailable = computed(
-      () => categoryTree.value?.length > 0 || !menu.value.isDisabled
+      () => sortedCategoryTree.value?.length > 0 || !menu.value.isDisabled
     );
     const { locale } = context.root.$i18n;
     const getRoute = (category) => {
@@ -201,7 +185,7 @@ export default {
     };
     return {
       isCategoryTreeOrMenuAvailable,
-      categoryTree,
+      sortedCategoryTree,
       isMobileMenuOpen,
       toggleMobileMenu,
       menu,
