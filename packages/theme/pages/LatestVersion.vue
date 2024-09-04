@@ -1,6 +1,6 @@
 <template lang=''>  <div><pre>Version detail 
- commit b8e219b44aff6d618b43da7474a9ff810188a7ba
-Author: asimsikka (asim@amroodlabs.com)
-Date:   Tue Sep 3 13:14:57 2024 +0500
+ commit b1b5c7020e32bb389b6870af8241287159e03a97
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Wed Sep 4 22:19:23 2024 +0930
 
-    fix: show correct products in sliders</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    Reversing google code on master branch</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>

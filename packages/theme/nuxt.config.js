@@ -19,10 +19,6 @@ export default {
         skip: true
       },
       {
-        name: 'google-site-verification',
-        content: 'p0waIAXVB_-pM9vhuuQb8UlC7E1lbrRyLeADhZ0O27w'
-      },
-      {
         hid: "apple-mobile-web-app-title",
         name: "apple-mobile-web-app-title",
         content: ''
