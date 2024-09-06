@@ -320,12 +320,8 @@ export default {
       isLoading.value = true;
       const orderId = orderGetters.getId(cart.value);
       try {
-        if(cart.value.balance > 0)
-          await savePayment.value();
-        else{
-          router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
-          return
-        }
+        await savePayment.value();
+
         isLoading.value = false;
       } catch (e) {
         Logger.error(e);
