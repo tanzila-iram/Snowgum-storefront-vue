@@ -22,7 +22,7 @@
   </div>
 </template>
 <script>
-import { ref, watch, reactive, computed } from '@nuxtjs/composition-api';
+import { ref, watch, reactive, computed, useRouter } from '@nuxtjs/composition-api';
 import {
   SfInput,
   SfButton,
@@ -34,7 +34,9 @@ import { onMounted } from '@nuxtjs/composition-api';
 import { useVSFContext, Logger } from '@vue-storefront/core';
 import {
   useCart,
-  cartGetters
+  useMakeOrder,
+  cartGetters,
+  orderGetters
 } from '@vue-storefront/spree';
 
 export default{
@@ -57,12 +59,14 @@ export default{
       ...required,
       message: this.$i18n.t('shared.validation.required')
     });
-  },
-  setup(props, { emit }) {
+  }, 
+  setup(props, { emit, root }) {
     const form = ref({});
     const loading = ref(false)
+    const router = useRouter();
     const { $spree, $toast } = useVSFContext();
     const { setCart,cart } = useCart();
+    const { make, error: makeError } = useMakeOrder();
     const error = reactive({
       giftCard: null
     });
@@ -70,8 +74,31 @@ export default{
     const resetErrorValues = () => {
       error.giftCard = null;
     };
-    const savePayment =async() =>{
 
+    const MakeOrder = async () => {
+      const orderId = orderGetters.getId(cart.value);
+      await make();
+      if (makeError.value.make) {
+        Logger.error(makeError.value.make);
+        let myError = '';
+        if (makeError.value.make.message == 'No payment found') {
+          myError = 'Transaction Failed. Please check your card details carefully.';
+        } else {
+          myError = makeError.value.make.message;
+        }
+        $toast.error(myError, { duration: 5000 });
+        const updatedCart = await $spree.api.getCart();
+        setCart(updatedCart);
+        emit('change:payment', { isLoading: true });
+        return;
+      }
+      router.push(root.localePath(`/checkout/thank-you?order=${orderId}`));
+    };
+
+    const savePayment =async() =>{
+      if(cart.value.balance <= 0){
+        await MakeOrder();
+      }
     }
     const applyGiftCard = async (val) => {
       try {
@@ -101,6 +128,7 @@ export default{
        await fn({ user: form.value });
 
       await applyGiftCard(form)
+      emit('change:payment', { isPaymentReady: true, savePayment });
 
     //   const hasUserErrors = userError.value.giftCard;
 
