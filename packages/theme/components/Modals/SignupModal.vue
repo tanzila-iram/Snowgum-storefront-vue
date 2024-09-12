@@ -166,87 +166,109 @@ export default {
     });
   },
   setup(_root, context) {
-    const { isSignupModalOpen, toggleSignupModal, toggleLoginModal } =
-      useUiState();
-    const form = ref({});
-    const userEmail = ref('');
-    const router = useRouter();
-    const createAccount = ref(false);
-    const { register, loading, error: userError, load: loadUser } = useUser();
+  const { isSignupModalOpen, toggleSignupModal, toggleLoginModal } =
+  useUiState();
+  const form = ref({});
+  const userEmail = ref('');
+  const router = useRouter();
+  const createAccount = ref(false);
+  const { register, loading, error: userError, load: loadUser } = useUser();
 
-    const error = reactive({
-      register: null,
-    });
+  const error = reactive({
+    register: null,
+  });
 
-    const resetErrorValues = () => {
-      error.register = null;
+  const resetErrorValues = () => {
+    error.register = null;
+  };
+
+  const loadNeverBounceScript = () => {
+    const existingScript = document.getElementById('neverbounce-script');
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    const script = document.createElement('script');
+    script.id = 'neverbounce-script';
+    script.src = 'https://cdn.neverbounce.com/widget/dist/NeverBounce.js';
+    script.async = true;
+    document.body.appendChild(script);
+    script.onload = () => {
+      console.log('NeverBounce script reloaded');
     };
+  };
 
-    const barTitle = computed(() => {
-      return context.root.$i18n.t(
-        'components.login_modal.bar_title_screen_register'
-      );
-    });
+  const barTitle = computed(() => {
+    return context.root.$i18n.t(
+      'components.login_modal.bar_title_screen_register'
+    );
+  });
 
-    watch(isSignupModalOpen, () => {
-      if (isSignupModalOpen) {
-        form.value = {};
-        resetErrorValues();
-      }
-    });
+  watch(isSignupModalOpen, (newValue) => {
+  if (newValue) {
+    form.value = {};
+    resetErrorValues();
+    loadNeverBounceScript();
+  } else {
+    const existingScript = document.getElementById('neverbounce-script');
+    if (existingScript) {
+      existingScript.remove();
+    }
+  }
+});
 
-    const handleForm = (fn) => async () => {
-      resetErrorValues();
-      await fn({ user: form.value });
+  const handleForm = (fn) => async () => {
+    resetErrorValues();
+    await fn({ user: form.value });
 
-      const hasUserErrors = userError.value.register;
+    const hasUserErrors = userError.value.register;
 
-      if (hasUserErrors) {
-        error.register = userError.value.register?.message;
-        return;
-      }
-      await loadUser();
-      toggleSignupModal();
-      sessionStorage.removeItem('guest');
-      return router.push('/');
-    };
+    if (hasUserErrors) {
+      error.register = userError.value.register?.message;
+      return;
+    }
+    await loadUser();
+    toggleSignupModal();
+    sessionStorage.removeItem('guest');
+    return router.push('/');
+  };
 
-    const handleLoginClick = () => {
-      toggleLoginModal();
-      toggleSignupModal();
-    };
+  const handleLoginClick = () => {
+    toggleLoginModal();
+    toggleSignupModal();
+  };
 
-    const closeModal = () => {
-      resetErrorValues();
-      toggleSignupModal();
-    };
+  const closeModal = () => {
+    resetErrorValues();
+    toggleSignupModal();
+  };
 
-    const handleRegister = async () => handleForm(register)();
+  const handleRegister = async () => handleForm(register)();
 
-   const validateEmail = async (email) => {
-      try {
-        await NeverbounceValidateEmail(email);
-      } catch (error) {
-        console.error(error);
-      }
-    };
+  const validateEmail = async (email) => {
+    try {
+      await NeverbounceValidateEmail(email);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-    return {
-      form,
-      error,
-      userError,
-      loading,
-      createAccount,
-      isSignupModalOpen,
-      toggleSignupModal,
-      handleRegister,
-      closeModal,
-      userEmail,
-      barTitle,
-      handleLoginClick,
-      validateEmail
-    };
-  },
+  return {
+    form,
+    error,
+    userError,
+    loading,
+    createAccount,
+    isSignupModalOpen,
+    toggleSignupModal,
+    handleRegister,
+    closeModal,
+    userEmail,
+    barTitle,
+    handleLoginClick,
+    validateEmail
+  };
+},
 };
 </script>
 
