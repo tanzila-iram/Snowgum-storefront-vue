@@ -144,7 +144,7 @@
               class="sf-button color-secondary remove-gift-card-btn"
               @click="removeGiftCard"
             >
-              Remove Gift Card
+              Remove
             </SfButton>
           </div>
       </div>
@@ -567,12 +567,6 @@ body .table-scroll {
     margin-bottom: 20px !important;
 }
 
-@media (max-width: 768px) {
-  .payment-provider-container {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
 
 .payment-provider-container {
   display: flex;
@@ -582,7 +576,6 @@ body .table-scroll {
 }
 
 .remove-gift-card-btn {
-  margin-left: 1rem;
   height:40px;
   margin-top:1rem
 }

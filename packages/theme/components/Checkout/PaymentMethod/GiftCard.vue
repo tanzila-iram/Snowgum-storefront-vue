@@ -9,7 +9,7 @@
           />
         </ValidationProvider>
 
-        <SfButton :disabled="loading || (totals.gift_card && totals.gift_card > 0)" type="submit"
+        <SfButton v-if="totals.gift_card && totals.gift_card <= 0" :disabled="loading || (totals.gift_card && totals.gift_card > 0)" type="submit"
                   class="form__button">
           {{ (totals.gift_card && totals.gift_card > 0) ? "Applied" : "Apply" }}
         </SfButton>
