@@ -122,16 +122,6 @@
             :value="$n(totals.balance, 'currency')"
             class="sf-property--full-width sf-property--large summary__property-total"
           />
-          <div v-if="totals.gift_card && totals.gift_card > 0">
-            <SfButton
-              type="button"
-              :disabled="isLoading"
-              class="sf-button color-secondary summary__back-button"
-              @click="removeGiftCard"
-            >
-              Remove Gift Card
-            </SfButton>
-          </div>
         </div>
 
         <ReCaptcha
@@ -139,6 +129,7 @@
           @captcha-success="onCaptchaSuccess"
         />
 
+      <div class="payment-provider-container">
         <VsfPaymentProvider
           v-if="isCaptchaFilled"
           @change:payment="handlePaymentChange"
@@ -146,6 +137,17 @@
           :paymentError="paymentError"
           :isCaptchaFilled="isCaptchaFilled"
         />
+          <div v-if="totals.gift_card && totals.gift_card > 0">
+            <SfButton
+              type="button"
+              :disabled="isLoading"
+              class="sf-button color-secondary remove-gift-card-btn"
+              @click="removeGiftCard"
+            >
+              Remove
+            </SfButton>
+          </div>
+      </div>
 
         <!-- <SfCheckbox
           v-e2e="'terms'"
@@ -563,5 +565,18 @@ body .table-scroll {
 }
 .summary__property-total {
     margin-bottom: 20px !important;
+}
+
+
+.payment-provider-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.remove-gift-card-btn {
+  height:40px;
+  margin-top:1rem
 }
 </style>

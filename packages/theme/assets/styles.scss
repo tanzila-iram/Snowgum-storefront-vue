@@ -1616,13 +1616,11 @@ nav{
       display: flex;
       width: 100%;
       justify-content: space-between;
-      max-width: 700px;
       align-items: flex-end;
-      flex-wrap: wrap;
       position: absolute;
       top: -38px;
       > span {
-        width: calc(100% - 130px);
+        width: calc(100% - 10px);
       }
       &:has(.sf-input__error-message > div){
         .gift-card-message {
