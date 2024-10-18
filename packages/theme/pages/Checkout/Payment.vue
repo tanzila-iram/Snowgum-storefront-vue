@@ -571,7 +571,6 @@ body .table-scroll {
 .payment-provider-container {
   display: flex;
   justify-content: space-between;
-  // align-items: center;
   margin-bottom: 1rem;
 }
 
