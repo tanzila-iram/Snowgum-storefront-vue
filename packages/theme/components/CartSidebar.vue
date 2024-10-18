@@ -170,7 +170,6 @@ export default {
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
     const orderPromotions = computed(() => cart.value.orderPromotions || []);
 
-    console.log('Cart promo:', orderPromotions.value);
     const { isAuthenticated } = useUser();
 
     const club_price = computed(() => {
