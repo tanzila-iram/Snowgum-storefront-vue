@@ -571,12 +571,11 @@ body .table-scroll {
 .payment-provider-container {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   margin-bottom: 1rem;
 }
 
 .remove-gift-card-btn {
   height:40px;
-  margin-top:1rem
+  margin-top:2rem
 }
 </style>

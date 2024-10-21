@@ -1142,6 +1142,38 @@ export default {
       }
     };
 
+    watch(
+    options,
+    (newOptions) => {
+
+      if (!route.value.query?.Colour) {
+        // Safely check for Colour and Size availability
+        const availibleColor = newOptions?.Colour?.find((color) => colorClass(color) !== 1) || null;
+        const availibleSize = newOptions?.Size?.find((size) => sizeClass(size) !== 1) || null;
+
+
+        // Ensure both availibleColor and availibleSize are defined before pushing to router
+        const queryParams = {};
+
+        if (availibleColor?.value) {
+          queryParams.Colour = availibleColor.value;
+        }
+
+        if (availibleSize?.value) {
+          queryParams.Size = availibleSize.value;
+        }
+
+        // Only push to router if there's something to push
+        if (Object.keys(queryParams).length > 0) {
+          router.push({ query: queryParams });
+        } else {
+          console.warn('No available color or size found to push');
+        }
+      }
+    },
+    { deep: true } 
+  );
+
     const optionSortingByPosition = (options, optionType) => {
       let prop = 'obj.position';
       prop = prop.split('.');
