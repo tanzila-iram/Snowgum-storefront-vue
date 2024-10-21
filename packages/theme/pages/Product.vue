@@ -21,7 +21,7 @@
           </div> -->
           <!-- <img class="helloworld" src="../assets/images/pro-loader.gif" /> -->
         </div>
-        <SfGallery v-else :images="productGallery" :items="galleryitems"  class="product__gallery" />
+        <SfGallery v-else :images="productGallery" :items="galleryitems"  class="product__gallery" :current="selectedImageIndex" />
       </LazyHydrate>
       <div class="product__info">
         <div class="product__header">
@@ -706,6 +706,19 @@ export default {
       return result;
     };
 
+    const findImageIndex = (product) => {
+      if (!product) return 1;
+
+      const variant = product?.active_variants.find(variant => variant.sku === product.sku);
+
+      if (!variant || !variant.images || variant.images.length === 0) return 1;
+
+      // Step 2: Get the first image ID from the variant
+      const imageId = variant.images[0].id;
+      const imageIndex = product.images.findIndex(image => image.id === imageId);
+      return imageIndex !== -1 ? imageIndex + 1 : 1;
+    };
+
     const isInStock = computed(() => productGetters.getInStock(product.value));
     const IsMaster = computed(() =>
       productGetters.getMasterDetails(product.value)
@@ -728,6 +741,10 @@ export default {
 
     const productGallery = computed(() =>
       productGetters.getGallery(product.value)
+    );
+
+    const selectedImageIndex = computed(() =>
+      findImageIndex(product.value)
     );
     const galleryitems = computed(() => {
       let images = productGetters.getGallery(product.value);
@@ -1426,6 +1443,7 @@ export default {
       loader,
       productGetters,
       productGallery,
+      selectedImageIndex,
       galleryitems,
       optionTypes,
       properties,
