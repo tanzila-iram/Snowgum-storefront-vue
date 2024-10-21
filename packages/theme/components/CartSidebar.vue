@@ -72,6 +72,17 @@
           </div>
         </transition>
       </SfLoader>
+      <div class="promotions" v-if="orderPromotions && orderPromotions.length > 0">
+          <hr class="divider">
+          <p>Promotions Applied:</p>
+          <ul>
+            <li v-for="promotion in orderPromotions" :key="promotion.id">
+              <p style="font-size: medium;">{{ promotion.name }}</p>
+              <p style="font-size: medium;"><b>{{ promotion.amount }}</b></p>
+            </li>
+          </ul>
+          <hr class="divider">
+      </div>
       <template #content-bottom>
         <transition name="sf-fade">
           <div v-if="totalItems">
@@ -157,6 +168,8 @@ export default {
     const taxAmount = computed(() => cartGetters.getCartTaxAmount(cart.value));
     const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
+    const orderPromotions = computed(() => cart.value.orderPromotions || []);
+
     const { isAuthenticated } = useUser();
 
     const club_price = computed(() => {
@@ -330,6 +343,7 @@ export default {
       productsVariations,
       trackEvent,
       trackEventSideBarQty,
+      orderPromotions
     };
   }
 };
@@ -474,5 +488,31 @@ export default {
       display: flex;
     }
   }
+}
+
+.promotions {
+  margin-top: 20px;
+}
+
+.promotions ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.promotions li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.promotions li span {
+  font-weight: bold;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background-color: #aeafaf;
+  margin: 20px 0;
 }
 </style>
