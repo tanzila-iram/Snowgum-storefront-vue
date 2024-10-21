@@ -275,6 +275,12 @@ export default {
         redirect: '/'
       });
 
+      routes.push({
+        name: 'cms-pages',
+        path: '/:slug',
+        component: resolve(__dirname, '_theme/pages/CMSPage.vue'),
+      });
+
       // Re-register the product route with different path
       routes.push({
         name: 'Product',
