@@ -1,10 +1,10 @@
 <template lang=''>  <div><pre>Version detail 
- commit a5061bef3f507158a91d2650b70ee235855f1fe9
-Merge: 14ce931 ee69971
+ commit 9e1158edb565439ab6bca56371c6c2128353824c
+Merge: 9d0371a a7ff913
 Author: Michael Reitano (michael@mindvision.com.au)
-Date:   Mon Sep 9 12:03:41 2024 +0930
+Date:   Tue Oct 22 11:57:56 2024 +1030
 
-    Merge branch 'master' into transient
+    Merge branch 'fix/Task_7-Discontinued_variants' into transient
     
-    * master:
-      feat: complete order if gift card covers full order amount</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    * fix/Task_7-Discontinued_variants:
+      Modify: non-clickable variants are not displayed now</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
