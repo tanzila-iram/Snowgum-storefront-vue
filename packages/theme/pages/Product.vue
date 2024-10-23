@@ -706,6 +706,12 @@ export default {
       return result;
     };
 
+    function flattenImages(data) {
+     return data.variants.reduce((acc, variant) => {
+    return acc.concat(variant.images);
+      }, []);
+  }
+
     const findImageIndex = (product) => {
       if (!product) return 1;
 
@@ -718,6 +724,60 @@ export default {
       const imageIndex = product.images.findIndex(image => image.id === imageId);
       return imageIndex !== -1 ? imageIndex + 1 : 1;
     };
+
+    function processProductVariants(products, productSku) {
+    // Find the product with matching SKU
+      const product = products.find(p => p.sku === productSku);
+      if (!product) return null;
+
+      // Find the matching variant in active_variants
+      const matchingVariant = product.active_variants.find(v => v.sku === productSku);
+      if (!matchingVariant) return null;
+
+      // Extract color from options_text
+      // Format is typically "Colour: Color, Size: Size"
+      const optionsText = matchingVariant.options_text;
+      const colorMatch = optionsText.match(/Colour: ([^,]+)/);
+      const activeVariantColour = colorMatch ? colorMatch[1].trim() : null;
+
+      // Find all variants with the same color and collect their SKUs and image IDs
+      const activeVariantArrayWithSameColour = product.active_variants
+        .filter(variant => {
+          if (variant.sku === productSku) return false;
+          if (!variant.images || variant.images.length === 0) return false;
+
+          const variantColorMatch = variant.options_text.match(/Colour: ([^,]+)/);
+          const variantColor = variantColorMatch ? variantColorMatch[1].trim() : null;
+          return variantColor === activeVariantColour;
+        })
+        .map(variant => ({
+          sku: variant.sku,
+          imageIds: (variant.images || []).map(img => img.id)
+        }));
+
+      // Create a map to store images for each SKU
+      const result = activeVariantArrayWithSameColour.map(variantInfo => {
+      // Find the product with matching SKU
+        const matchingProduct = products.find(p => p.sku === variantInfo.sku);
+          if (!matchingProduct) return variantInfo;
+
+          // Filter images that match the imageIds
+          const matchingImages = matchingProduct.images
+              .filter(img => variantInfo.imageIds.includes(img.id));
+
+          return {
+              sku: variantInfo.sku,
+              imageIds: variantInfo.imageIds,
+              images: matchingImages
+          };
+      });
+
+      const finalMappedColorVariants = {
+          activeVariantColour,
+          variants: result
+      };
+      return flattenImages(finalMappedColorVariants);
+}
 
     const isInStock = computed(() => productGetters.getInStock(product.value));
     const IsMaster = computed(() =>
@@ -740,14 +800,14 @@ export default {
     })
 
     const productGallery = computed(() =>
-      productGetters.getGallery(product.value)
+      productGetters.getGallery({...product.value,images:[product.value?.images,processProductVariants(products.value, product.value?.sku)].flat()})
     );
 
     const selectedImageIndex = computed(() =>
       findImageIndex(product.value)
     );
     const galleryitems = computed(() => {
-      let images = productGetters.getGallery(product.value);
+      let images = productGetters.getGallery({...product.value,images:[product.value?.images,processProductVariants(products.value, product.value?.sku)].flat()});
       let allImages= [];
       images.map(({ desktop, big }) => {
         allImages.push(big.url);
