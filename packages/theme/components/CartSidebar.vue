@@ -106,6 +106,24 @@
                 <SfPrice :regular="$n(taxAmount || 0, 'currency')" />
               </template>
             </SfProperty>
+            <SfProperty name="Shipping"
+              class="sf-property--full-width sf-property--large my-cart__total-price">
+              <template #value>
+                <SfPrice :regular="$n(shippingPrice || 0,  'currency')" />
+              </template>
+            </SfProperty>
+            <SfProperty name="Total"
+              class="sf-property--full-width sf-property--large my-cart__total-price">
+              <template #value>
+                <SfPrice :regular="$n(totals.total || 0, 'currency')" />
+              </template>
+            </SfProperty>
+            <SfProperty name="Balance"
+              class="sf-property--full-width sf-property--large my-cart__total-price">
+              <template #value>
+                <SfPrice :regular="$n(totals.balance || 0, 'currency')" />
+              </template>
+            </SfProperty>
             <nuxt-link :to="localePath({ name: 'shipping' })">
               <SfButton class="sf-button--full-width color-secondary" @click="toggleCartSidebar">
                 {{ $t('components.cart_sidebar.go_to_checkout') }}
@@ -168,7 +186,8 @@ export default {
     const taxAmount = computed(() => cartGetters.getCartTaxAmount(cart.value));
     const cartLineItems = computed(() => cartGetters.getItems(cart.value));
     const totalItems = computed(() => cartGetters.getTotalItems(cart.value));
-    const orderPromotions = computed(() => cart.value.orderPromotions || []);
+    const orderPromotions = computed(() => cartGetters.getPromotions(cart.value));
+    const shippingPrice = computed(() => cartGetters.getShippingPrice(cart.value));
 
     const { isAuthenticated } = useUser();
 
@@ -343,7 +362,8 @@ export default {
       productsVariations,
       trackEvent,
       trackEventSideBarQty,
-      orderPromotions
+      orderPromotions,
+      shippingPrice
     };
   }
 };
