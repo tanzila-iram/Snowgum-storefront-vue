@@ -96,6 +96,10 @@
                           ? 'cannot-be-clicked'
                           : 'cannbe-clicked'
                       "
+                    :style="colorClass(color) == 1
+                        ? 'display: none;'
+                        : ''
+                    "
                     >
                       <img
                         :src="color.image"
@@ -119,6 +123,10 @@
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
                         : 'cannbe-clicked'
+                    "
+                    :style="colorClass(color) == 1
+                        ? 'display: none;'
+                        : ''
                     ">
 
                     <img
