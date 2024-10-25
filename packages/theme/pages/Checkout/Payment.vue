@@ -124,6 +124,27 @@
           />
         </div>
 
+      <div v-if="parseFloat(storeCredits) > 0">
+        <!-- Store Credit Applied -->
+        <div v-if="isStoreCreditApplied" class="store-credit-applied">
+          <h4>${{ parseFloat(storeCredits).toFixed(2) }} in Store Credit will be applied to this order</h4>
+          <p v-if="totals.balance > 0">
+            Select another payment method for remaining ${{ totals.balance }}
+          </p>
+          <button :disabled="isLoading" class="store-credit-btn" @click="removeStoreCredit">
+            Remove Store Credit
+          </button>
+        </div>
+
+        <!-- Store Credit Available -->
+        <div v-else class="store-credit-available">
+          <h4>You have ${{ parseFloat(storeCredits).toFixed(2) }} in Store Credit available</h4>
+          <button :disabled="isLoading" class="store-credit-btn" @click="addStoreCredit">
+            Add Store Credit
+          </button>
+        </div>
+      </div>
+
         <ReCaptcha
           sitekey="6LckmwEqAAAAADvjftmg1eTJbcmdL5c0qgrZO9Tj"
           @captcha-success="onCaptchaSuccess"
@@ -208,7 +229,7 @@ import {
   SfLoader,
 } from '@storefront-ui/vue';
 import { onSSR, Logger, useVSFContext } from '@vue-storefront/core';
-import { ref, computed, useRouter, onMounted } from '@nuxtjs/composition-api';
+import { ref, computed, useRouter, onMounted, onBeforeUnmount } from '@nuxtjs/composition-api';
 import CartPreview from '~/components/Checkout/CartPreview';
 import {
   useMakeOrder,
@@ -248,6 +269,8 @@ export default {
     const savePayment = ref(null);
     const isLoading = ref(false);
     const gatewayUsed = ref('');
+    const isStoreCreditApplied = ref(false);
+    const storeCredits = ref('0.0');
     // const terms = ref(false);
 
     const { isAuthenticated } = useUser();
@@ -258,6 +281,16 @@ export default {
     onSSR(async () => {
       await load();
     });
+
+
+    const initializeStoreCreditFlag = () => {
+      const storedFlag = localStorage.getItem('isStoreCreditApplied');
+      if (storedFlag !== null) {
+        isStoreCreditApplied.value = JSON.parse(storedFlag);
+      } else {
+        isStoreCreditApplied.value = false;
+      }
+    };
 
     const handlePaymentChange = (params) => {
       isPaymentReady.value = params.isPaymentReady;
@@ -292,6 +325,40 @@ export default {
       isPaymentReady.value = false;
       isLoading.value = false;
     };
+
+    const getCurrentUser = async () => {
+      isLoading.value = true;
+      try {
+        const currentUser = await $spree.api.getCurrentUser();
+        storeCredits.value = currentUser.storeCredits;
+      } catch (e) {
+        console.log(e);
+      }
+      isLoading.value = false;
+    };
+
+    const removeStoreCredit = async () => {
+      isLoading.value = true;
+      await $spree.api.removeStoreCredits();
+      const updatedCart = await $spree.api.getCart();
+      setCart(updatedCart);
+
+      isLoading.value = false;
+      isStoreCreditApplied.value = false;
+      localStorage.setItem('isStoreCreditApplied', false);
+    };
+
+    const addStoreCredit = async () => {
+      isLoading.value = true;
+      await $spree.api.addStoreCredit();
+      const updatedCart = await $spree.api.getCart();
+      setCart(updatedCart);
+
+      isStoreCreditApplied.value = true;
+      localStorage.setItem('isStoreCreditApplied', true);
+      isLoading.value = false;
+    };
+
     const productsVariations = computed(() => {
       let products = cartGetters.getItems(cart.value);
 
@@ -391,11 +458,16 @@ export default {
         },
       });
     };
+    onBeforeUnmount(() => {
+      localStorage.removeItem('isStoreCreditApplied');
+    });
 
     onMounted(async () => {
       const updatedCart = await $spree.api.getCart();
       console.log('Updated Cart', updatedCart);
       setCart(updatedCart);
+      initializeStoreCreditFlag();
+      getCurrentUser();
     });
 
     return {
@@ -414,6 +486,10 @@ export default {
       previousPage,
       updateIsLoading,
       removeGiftCard,
+      removeStoreCredit,
+      addStoreCredit,
+      isStoreCreditApplied,
+      storeCredits,
       paymentError,
       productsVariations,
       CartPreview,
@@ -577,5 +653,77 @@ body .table-scroll {
 .remove-gift-card-btn {
   height:40px;
   margin-top:2rem
+}
+
+.store-credit-applied,
+.store-credit-available {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.store-credit-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.store-credit-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* Store Credit Applied */
+.store-credit-applied {
+  background-color: #e0f0d9; /* Light green */
+  color: #447946; /* Dark green for text */
+}
+
+.store-credit-applied h4 {
+  margin-bottom: 10px;
+}
+
+.store-credit-applied p {
+  margin-bottom: 15px;
+}
+
+.store-credit-applied .store-credit-btn {
+  background-color: #efefef; /* Button background */
+  color: #447946; /* Button text color */
+}
+
+/* Store Credit Available */
+.store-credit-available {
+  background-color: #efefef; /* Light gray */
+  color: #174265; /* Dark blue for text */
+}
+
+.store-credit-available h4 {
+  margin-bottom: 10px;
+}
+
+.store-credit-available .store-credit-btn {
+  background-color: #174265; /* Button background */
+  color: #efefef; /* Button text color */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .store-credit-applied, .store-credit-available {
+    padding: 15px;
+  }
+
+  .store-credit-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
 }
 </style>
