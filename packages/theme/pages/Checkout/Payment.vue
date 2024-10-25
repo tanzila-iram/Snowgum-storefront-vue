@@ -111,6 +111,12 @@
             class="sf-property--full-width sf-property--large summary__property-total"
           />
           <SfProperty
+            v-if="isStoreCreditApplied"
+            name="Store Credit"
+            :value="`-${$n(storeCredits, 'currency')}`"
+            class="sf-property--full-width sf-property--large summary__property-total"
+          />
+          <SfProperty
             v-if="totals.gift_card && totals.gift_card > 0"
             name="Gift card"
             :value="`-${$n(totals.gift_card, 'currency')}`"
