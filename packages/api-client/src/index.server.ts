@@ -55,6 +55,8 @@ import buyGiftCard from './api/buyGiftCard';
 import getBanners from './api/getBanners';
 import giftCardPayment from './api/giftCardPayment'
 import removeGiftCard from './api/removeGiftCard'
+import addStoreCredit from './api/addStoreCredit'
+import removeStoreCredits from './api/removeSroreCredit'
 import getCategoryBanners from './api/getCategoryBanners'
 import getBackendUrl from './api/getBackendUrl'
 import getBrainTreeAuth from './api/getBrainTreeAuth'
@@ -155,6 +157,8 @@ const { createApiClient } = apiClientFactory<any, any>({
     getBanners,
     giftCardPayment,
     removeGiftCard,
+    addStoreCredit,
+    removeStoreCredits,
     getCategoryBanners,
     getBackendUrl,
     getBrainTreeAuth,
