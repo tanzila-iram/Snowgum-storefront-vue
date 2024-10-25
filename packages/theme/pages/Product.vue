@@ -734,6 +734,7 @@ export default {
     };
 
     function processProductVariants(products, productSku) {
+      console.log('\n\n\nINSIDE THE FUNCTION FOR TASK-3-Product-Image-Variantions\n\n\n');
     // Find the product with matching SKU
       const product = products.find(p => p.sku === productSku);
       if (!product) return null;
