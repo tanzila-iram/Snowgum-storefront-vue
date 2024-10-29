@@ -1232,10 +1232,10 @@ export default {
     options,
     (newOptions) => {
 
-      if (!route.value.query?.Colour) {
+      if (!route.value.query?.Colour && !route.value.query?.Size) {
         // Safely check for Colour and Size availability
-        const availibleColor = newOptions?.Colour?.find((color) => colorClass(color) !== 1 && color.is_available) || null;
-        const availibleSize = newOptions?.Size?.find((size) => sizeClass(size) !== 1 && size.is_available) || null;
+        const availibleColor = newOptions?.Colour?.find((color) => colorClass(color) !== 1) || null;
+        const availibleSize = newOptions?.Size?.find((size) => size.is_available) || null;
 
 
         // Ensure both availibleColor and availibleSize are defined before pushing to router
