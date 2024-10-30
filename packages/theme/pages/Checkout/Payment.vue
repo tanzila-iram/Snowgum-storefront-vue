@@ -134,6 +134,9 @@
         <!-- Store Credit Applied -->
         <div v-if="isStoreCreditApplied" class="store-credit-applied">
           <h4>${{ parseFloat(storeCredits).toFixed(2) }} in Store Credit will be applied to this order</h4>
+          <p v-if="(storeCredits - totals.total) > 0">
+              ${{ storeCredits - totals.total }} Store credits still availible
+          </p>
           <p v-if="totals.balance > 0">
             Select another payment method for remaining ${{ totals.balance }}
           </p>
