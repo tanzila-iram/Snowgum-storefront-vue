@@ -685,7 +685,6 @@ export default {
       }
     };
     onMounted(() => {
-      if (Object.keys(route.value.query).length <= 0) router.push({query: {forward: true}});
       customizeDescription();
     });
 
