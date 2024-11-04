@@ -96,10 +96,6 @@
                           ? 'cannot-be-clicked'
                           : 'cannbe-clicked'
                       "
-                    :style="colorClass(color) == 1
-                        ? 'display: none;'
-                        : ''
-                    "
                     >
                       <img
                         :src="color.image"
@@ -123,10 +119,6 @@
                       colorClass(color) == 1
                         ? 'cannot-be-clicked'
                         : 'cannbe-clicked'
-                    "
-                    :style="colorClass(color) == 1
-                        ? 'display: none;'
-                        : ''
                     ">
 
                     <img
@@ -1759,7 +1751,6 @@ export default {
         border-color: #f0f0f0;
         color: #dddddd;
         cursor: default;
-        display: none;
         pointer-events: none;
       }
     }
