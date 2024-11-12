@@ -26,7 +26,8 @@ export type LineItem = {
   options: {
     [key: string]: string
   },
-  club_price: string;
+  club_price: string,
+  productName: string
 };
 
 export type ShipmentItem = {

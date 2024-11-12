@@ -1,6 +1,9 @@
 <template lang=''>  <div><pre>Version detail 
- commit b8e219b44aff6d618b43da7474a9ff810188a7ba
-Author: asimsikka (asim@amroodlabs.com)
-Date:   Tue Sep 3 13:14:57 2024 +0500
+ commit efce175ae01dd120e0f569ea105ee696c0c61bf4
+Author: Michael Reitano (michael@mindvision.com.au)
+Date:   Tue Nov 12 15:14:31 2024 +1030
 
-    fix: show correct products in sliders</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
+    57881: Fixing product name on data layers
+    
+    A lot of files a bit messy so some cleanup happening too to make my life
+    easier.</pre></div></template><script>export default { name: 'LatestVersion' };</script><style lang=''></style>
