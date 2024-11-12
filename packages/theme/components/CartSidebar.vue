@@ -225,50 +225,55 @@ export default {
     };
 
     const updateQuantity = debounce(async ({ product, quantity }) => {
-    const currentCart = await $spree.api.getCart();
-    const existingProduct = currentCart.lineItems.find(item => item.id === product.id);
-    const existingQuantity = existingProduct ? existingProduct?.qty : 0;
-    await updateItemQty({ product, quantity });
-    const cart = await $spree.api.getCart();
-    if (errorResult?.value?.updateItemQty?.message) {
-        let errorMes = errorResult.value.updateItemQty.message;
+      const currentCart = await $spree.api.getCart();
+      const existingProduct = currentCart.lineItems.find(item => item.id === product.id);
+      const existingQuantity = existingProduct ? existingProduct?.qty : 0;
+
+      await updateItemQty({ product, quantity });
+
+      const cart = await $spree.api.getCart();
+
+      if (errorResult?.value?.updateItemQty?.message) {
+        const errorMes = errorResult.value.updateItemQty.message;
         $toast.error(errorMes, { duration: 5000 });
         errorResult.value.updateItemQty = null;
-    } else {
+      } else {
         $toast.success('Cart updated successfully', { duration: 5000 });
-    }
-    const quantityChange = quantity - existingQuantity;
-    let eventType = '';
-    if (quantityChange > 0) {
-        eventType = 'addToCart'; 
-    } else if (quantityChange < 0) {
-        eventType = 'removeFromCart'; 
-    }
-    let allProducts = [];
-    if (cart && cart.lineItems) {
+      }
+
+      let eventType = '';
+      const quantityChange = quantity - existingQuantity;
+      if (quantityChange > 0) {
+        eventType = 'addToCart';
+      } else if (quantityChange < 0) {
+        eventType = 'removeFromCart';
+      }
+
+      const allProducts = [];
+      if (cart && cart.lineItems) {
         cart.lineItems.forEach((item) => {
-            let product = {
-                id: item?.id,
-                name: item?.name,
-                variant: item?.options?.colour,
-                size: item?.options?.size,
-                price: item?.club_price,
-                quantity: item?.qty,
-            };
-            allProducts.push(product);
+          const product = {
+            id: item?.id,
+            name: item?.productName,
+            variant: item?.options?.colour,
+            size: item?.options?.size,
+            price: item?.club_price,
+            quantity: item?.qty
+          };
+
+          allProducts.push(product);
         });
-    }
-    if (eventType) {
+      }
+
+      if (eventType) {
         trackEventSideBarQty(eventType, {
-            ecommerce: {
-                currencyCode: cart?.currency,
-                [eventType === 'addToCart' ? 'add' : 'remove']: {
-                    products: allProducts
-                }
-            }
+          ecommerce: {
+            currencyCode: cart?.currency,
+            [eventType === 'addToCart' ? 'add' : 'remove']: { products: allProducts }
+          }
         });
-    }
-}, 500);
+      }
+    }, 500);
 
     const trackEvent = (eventName, eventData) => {
       window.dataLayer = window.dataLayer || [];
@@ -280,22 +285,22 @@ export default {
 
     const removeThisItem = async (data, productData) => {
       await removeItem(data);
-       trackEvent('removeFromCart', {
+      trackEvent('removeFromCart', {
         ecommerce: {
-          currencyCode: "AUD",
+          currencyCode: 'AUD',
           remove: {
             products: [
               {
                 id: productData?.id,
-                name: productData?.name,  
+                name: productData?.name,
                 variant: productData?.options?.colour,
                 size: productData?.options?.size,
                 price: productData?.club_price,
-                quantity: productData?.qty,
-              },
-            ],
-          },
-        },
+                quantity: productData?.qty
+              }
+            ]
+          }
+        }
       });
 
       if (errorResult?.value?.removeItem?.message) {

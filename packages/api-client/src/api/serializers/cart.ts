@@ -50,16 +50,15 @@ const deserializeLineItem = (lineItem: any, attachments: JsonApiDocument[], conf
     image: imageUrl,
     price: {
       original: lineItem.attributes.recommended_retail_price,
-      current: lineItem.attributes.recommended_retail_price,
-      // original: lineItem.attributes.price
-      // current: lineItem.attributes.price
+      current: lineItem.attributes.recommended_retail_price
     },
     displayPrice: lineItem.attributes.display_price,
-    RRP:lineItem.attributes.recommended_retail_price,
+    RRP: lineItem.attributes.recommended_retail_price,
     displayTotal: lineItem.attributes.display_total,
     qty: lineItem.attributes.quantity,
     options: formatOptions(lineItem.attributes.options_text),
-    club_price: lineItem.attributes.club_price
+    club_price: lineItem.attributes.club_price,
+    productName: product.attributes.name
   };
 };
 

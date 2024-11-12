@@ -517,7 +517,7 @@ export default {
 
     const getDefaultSelected = computed( () => {
       if(savedAddresses.value?.addresses){
-        selectedSavedAddressId.vlaue =  savedAddresses.value?.addresses[0]._id;      
+        selectedSavedAddressId.vlaue =  savedAddresses.value?.addresses[0]._id;
       }
    });
 
@@ -536,27 +536,28 @@ export default {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: eventName,
-        ...eventData,
+        ...eventData
       });
     };
 
     const handleTrackViewItem = async () => {
-      let cart = await $spree.api.getCart();
-      let allProducts = [];
+      const cart = await $spree.api.getCart();
+      const allProducts = [];
+
       if (cart && cart.lineItems) {
         cart.lineItems.forEach((item) => {
-          let product = {
+          const product = {
             id: item.id,
-            name: item.name,
+            name: item.productName,
             variant: item.options?.colour,
             size: item.options?.size,
             price: item.club_price,
-            quantity: item?.qty,
+            quantity: item?.qty
           };
+
           allProducts.push(product);
         });
       }
-
 
       trackEvent('beginCheckout', {
         ecommerce: {
@@ -564,8 +565,8 @@ export default {
           checkout: {
             actionField: { step: 'go to checkout' },
             products: allProducts
-          },
-        },
+          }
+        }
       });
     };
 

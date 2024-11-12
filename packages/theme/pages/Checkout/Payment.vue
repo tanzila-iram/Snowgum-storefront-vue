@@ -390,7 +390,7 @@ export default {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: eventName,
-        ...eventData,
+        ...eventData
       });
     };
 
@@ -435,17 +435,18 @@ export default {
         isLoading.value = false;
       }
 
-      let allProducts = [];
+      const allProducts = [];
       if (cart.value && cart.value.lineItems) {
         cart.value.lineItems.forEach((item) => {
-          let product = {
+          const product = {
             id: item.id,
-            name: item.name,
+            name: item.productName,
             variant: item.options?.colour,
             size: item.options?.size,
             price: item.club_price,
-            quantity: item?.qty,
+            quantity: item?.qty
           };
+
           allProducts.push(product);
         });
       }
@@ -457,16 +458,16 @@ export default {
             actionField: {
               id: orderId ? orderId : '',
               revenue: cart.value?.totalAmount,
-              tax: cart.value?.shipmentMethods[0]?.attributes
-                ?.display_tax_amount,
+              tax: cart.value?.shipmentMethods[0]?.attributes?.display_tax_amount,
               shipping: cart.value?.shipmentMethods[0]?.attributes?.cost,
-              coupon: cart.value?.orderPromotions[0]?.name,
+              coupon: cart.value?.orderPromotions[0]?.name
             },
-            products: allProducts,
-          },
-        },
+            products: allProducts
+          }
+        }
       });
     };
+
     onBeforeUnmount(() => {
       localStorage.removeItem('isStoreCreditApplied');
     });

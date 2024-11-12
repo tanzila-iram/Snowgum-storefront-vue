@@ -968,7 +968,6 @@ export default {
         return pathString;
     }
 
-
     const trackEvent = (eventName, eventData) => {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
@@ -978,32 +977,33 @@ export default {
     };
 
     const addItemToCart = async (data) => {
-      const response = await addItem(data);
-      let cart = await $spree.api.getCart();
-      const getBreadCrumbs = await getBreadCrumb(breadcrumbs.value);
-      let allProducts = [];
+      await addItem(data);
+      const allProducts = [];
+      const cart = await $spree.api.getCart();
+      // await getBreadCrumb(breadcrumbs.value); TODO: not ready to remove this but I think it can go.
+
       if (cart && cart.lineItems) {
         cart.lineItems.forEach((item) => {
-          let product = {
+          const product = {
             id: item?.id,
-            name: item?.name,
+            name: item?.productName,
             variant: item?.options?.colour,
             size: item?.options?.size,
             price: item?.club_price,
-            quantity: item?.qty,
+            quantity: item?.qty
           };
+
           allProducts.push(product);
         });
       }
-
 
       trackEvent('addToCart', {
         ecommerce: {
           currencyCode: cart?.currency,
           add: {
             products: allProducts
-          },
-        },
+          }
+        }
       });
 
       if (errorResult?.value?.addItem?.message) {
@@ -1018,19 +1018,20 @@ export default {
     };
 
     const handleTrackViewItem = () => {
-    const getBreadCrumbs = getBreadCrumb(breadcrumbs.value);
+      const getBreadCrumbs = getBreadCrumb(breadcrumbs.value);
+
       trackEvent('viewItem', {
         ecommerce: {
-          currencyCode: "AUD",
+          currencyCode: 'AUD',
           items: [
             {
               id: product?.value?.sku,
               name: product?.value?.name,
               category: getBreadCrumbs,
-              price: product?.value?.member_price,
-            },
-          ],
-        },
+              price: product?.value?.member_price
+            }
+          ]
+        }
       });
     };
 
@@ -1249,7 +1250,7 @@ export default {
         }
       }
     },
-    { deep: true } 
+    { deep: true }
   );
 
     const optionSortingByPosition = (options, optionType) => {
